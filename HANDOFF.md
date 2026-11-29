@@ -32,8 +32,11 @@ arrotondamento dosi (Q9); localStorage (Q12).
 
 ## 2. Git
 
-- Ramo `affinamento` (da `main`), 13 commit non mergiati, **nessun push**
-  (nessun remoto); `HANDOFF.md` versionato.
+- Remoto pubblico `origin` = https://github.com/scipioni/lievitazione-maturazione-pizza
+- `main` pushato: le 13 iterazioni e il README uniti in un solo commit
+  (scelta dell'utente).
+- `affinamento` ricreato da `main` per le prossime iterazioni, non pushato.
+- `affinamento-pre-squash`: storia per iterazione, solo locale (backup).
 
 ## 3. In esecuzione
 

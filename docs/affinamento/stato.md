@@ -14,7 +14,7 @@
 | LCO | scopo, principi, fuori ambito e condizioni di successo confermati dall'utente | sì: confermati dall'utente il 2026-11-28 (U1) |
 | LCA 1 | nessuna voce aperta di priorità A | sì: Q13 chiusa (P-008) |
 | LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ogni [da verificare] ha una voce |
-| LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente | sì: D9 decisione dell'utente; D1 da P1/P2, D2 e D3 decisioni dell'utente, D4 da P-002, D5 da P-003, D6 da P-004, D7 da P-007, D8 da P-008 |
+| LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente | sì: D9, D10 decisioni dell'utente; D1 da P1/P2, D2 e D3 decisioni dell'utente, D4 da P-002, D5 da P-003, D6 da P-004, D7 da P-007, D8 da P-008 |
 | LCA 4 | prova dall'inizio alla fine con il modello di produzione | sì: P-008, con la lettura del min–max confermata in U5 |
 | LCA 5 | ultima revisione d'impegno confermata | R02 confermata; R03 «proposta LCA» in attesa |
 | IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | — |
@@ -46,7 +46,7 @@ entrambi da 1 a 3). Priorità: A se blocca altre voci o un criterio LCA, oppure 
 | Q11 | PWA statica che funziona offline su telefono, senza backend (§3) | Prototipo | 1 | 2 | 2 | C | — | chiusa | P-007 confermata su Chromium: offline, 2,3 KB, installabile |
 | Q17 | PWA su telefono vero (Android e iOS Safari): avvio a freddo offline, installazione, apple-touch-icon, uso con una mano (layout mobile-first, tastierino numerico, aree di tocco, §8) (§3) | Prototipo | 2 | 1 | 2 | C | Q11 | aperta | |
 | Q12 | Archivio degli ultimi valori in localStorage (§3) | Ricerca | 1 | 1 | 1 | C | — | aperta | |
-| Q19 | Hosting statico con HTTPS per la PWA, senza funzioni lato server (D9): servizio, costo, dominio, aggiornamento della cache (§3) | Ricerca | 1 | 1 | 1 | C | — | aperta | |
+| Q19 | Hosting statico con HTTPS per la PWA, senza funzioni lato server (D9): servizio, costo, dominio, aggiornamento della cache (§3) | Ricerca | 1 | 1 | 1 | C | — | chiusa | decisione dell'utente: Cloudflare Pages via GitHub Actions (D10) |
 | Q20 | Registrazione dell'impasto reale nella PWA (orari, temperature, errore calcolato), senza conversione a mano (P-009) | Ricerca | 1 | 1 | 1 | C | — | aperta | |
 
 ## Implementazione
