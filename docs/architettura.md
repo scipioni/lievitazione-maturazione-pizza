@@ -1,8 +1,8 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 30**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
-> C1–C7 (piano in `docs/affinamento/stato.md`), app online; incremento I1
-> implementato, incremento I2 (account) in affinamento. I punti marcati
+> Stato: **bozza 31**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> C1–C8 (piano in `docs/affinamento/stato.md`), app online; incremento I1
+> implementato, incremento I2 (account): LCA raggiunto (R05), C8 implementata, C9 da fare. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
 > fuori ambito sono confermati dall'utente (2026-11-28, traguardo LCO).
@@ -261,7 +261,11 @@ Solo per chi accede: l'app senza accesso non lo usa (P1).
   dispositivi; ogni osservazione cancellata ha la sua data; un'osservazione
   è visibile se aggiunta o ripristinata dopo entrambe. La rinomina cambia
   solo il nome; salvare per nome aggiorna, o fa rivivere, la ricetta con
-  quel nome; il ripristino da file conta come un salvataggio. Unione
+  quel nome. Importare un file: per una ricetta visibile si uniscono le
+  osservazioni e restano gli ingressi più recenti; ricette e osservazioni
+  cancellate presenti nel file tornano visibili (ripristino con la data di
+  adesso). Nell'app dalla change C8 `ricette-con-id` (`app/unione.js`,
+  condiviso con il server). Unione
   commutativa, associativa, idempotente, convergente, nessuna cancellazione
   che torna, compatibile con `importa()` sul formato attuale
   **[verificato: P-011]**. Nomi doppi e riconciliazione per nome delle
@@ -303,7 +307,7 @@ Solo per chi accede: l'app senza accesso non lo usa (P1).
 | D15 | Temperatura del forno e preriscaldo fissi per tipo, come indicazione testuale, senza campo nel modulo | richiesta dell'utente (2026-11-29); la dose non dipende dalla temperatura del forno, e il forno di casa ha poco margine (250–300 °C) |
 | D16 | Account facoltativo con login Telegram OpenID Connect (codice + PKCE, segreto solo nella Function, verifica RS256 via JWKS), sessioni opache con hash in D1 | scelta dell'utente (Cloudflare Functions + D1, Telegram), 2026-11-29; il widget con hash è archiviato come legacy; P-010 |
 | D17 | Sincronizzazione: pezzi delle sole ricette cambiate, unione D18 sul server con budget, versione per utente e scrittura condizionata in un `batch`, rifiuti per ricetta, pagine dopo un cursore con epoca, orologio corretto con l'ora del server e logico | P-010; P-011 `smentita` sull'invio unico; P-012 `parziale`: punti 1–6 sì, CPU da misurare su Workers (Q27) |
-| D18 | Identità e cancellazioni: id stabile; nome, contenuto ed esistenza «vince l'ultimo»; date di cancellazione della ricetta e delle osservazioni; rinomina come cambio del nome; ripristino da file come salvataggio | P-011: unione convergente e senza cancellazioni che tornano in 400 simulazioni, 3 revisori |
+| D18 | Identità e cancellazioni: id stabile; nome, contenuto ed esistenza «vince l'ultimo»; date di cancellazione della ricetta e delle osservazioni; rinomina come cambio del nome; importazione che unisce le visibili e ripristina le cancellate | P-011: unione convergente e senza cancellazioni che tornano in 400 simulazioni, 3 revisori |
 
 ## 11. Questioni aperte
 

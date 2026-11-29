@@ -146,7 +146,25 @@ test('preferite: salvare, ricaricare, caricare, sostituire, eliminare', async ()
   assert.equal(await p.locator('[data-carica]').count(), 1);
   await p.click('[data-elimina="0"]');
   assert.equal(await p.locator('[data-carica]').count(), 0);
-  assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('impasto:preferite'))), []);
+  // D18: nel browser resta solo il segno di cancellazione, senza osservazioni
+  const salvate = await p.evaluate(() => JSON.parse(localStorage.getItem('impasto:preferite')));
+  assert.ok(salvate.length === 1 && salvate[0].eliminata === true && salvate[0].osservazioni.length === 0);
+  await ctx.close();
+});
+
+test('C8: le ricette salvate prima degli id restano, con le osservazioni, e si possono eliminare', async () => {
+  const { p, ctx } = await pagina();
+  await p.evaluate(() => localStorage.setItem('impasto:preferite', JSON.stringify([{ nome: 'Vecchia', salvata: '2026-10-01T10:00:00.000Z',
+    ingressi: { tipo: 'tonda', lievito: 'fresco', impasto: 1000, idratazione: 65, tAmbiente: 20, oreFrigo: 12, tFrigo: 4, oreAmbiente: 6 },
+    osservazioni: [{ id: 'v1', data: '2026-10-02T12:00:00.000Z', esito: 'giusto', voto: 4 }] }])));
+  await p.reload();
+  assert.match(await p.textContent('[data-carica="0"]'), /Vecchia/);
+  assert.match(await p.textContent('[data-riepilogo]'), /1 osservazione/);
+  await p.click('[data-osserva="0"]');
+  await p.click('[data-elimina-o="0:v1"]');
+  assert.match(await p.textContent('[data-riepilogo]'), /Nessuna osservazione/);
+  await p.click('[data-elimina="0"]');
+  assert.equal(await p.locator('[data-carica]').count(), 0);
   await ctx.close();
 });
 
@@ -242,5 +260,12 @@ test('esportazione JSON e CSV, reimportazione senza duplicati', async () => {
   await altro.p.setInputFiles('#importa', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
   assert.match(await messaggio(altro.p, /non è un'esportazione/), /non è un'esportazione/);
   await altro.ctx.close();
+  // C8: cancellata e poi reimportata dal backup, torna con l'osservazione
+  await p.click('[data-elimina="0"]');
+  assert.equal(await p.locator('[data-carica]').count(), 0);
+  await p.setInputFiles('#importa', percorso);
+  assert.match(await messaggio(p, /1 nuove/), /1 nuove/);
+  assert.equal(await p.locator('[data-carica]').count(), 1);
+  assert.match(await p.textContent('[data-riepilogo]'), /1 osservazione/);
   await ctx.close();
 });

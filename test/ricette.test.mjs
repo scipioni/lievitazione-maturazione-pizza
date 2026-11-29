@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { salva, osservazione, ricetta, erroreStimato, riepilogo, classifica, quantita, esportaJSON, esportaCSV, importa } from '../app/ricette.js';
+import { salva, osservazione, ricetta, erroreStimato, riepilogo, classifica, quantita, esportaJSON, esportaCSV, importa, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta, TETTO } from '../app/ricette.js';
+import { unisciListe } from '../app/unione.js';
 import { calcola } from '../app/modello.js';
 
 const teglia = { tipo: 'teglia', lievito: 'fresco', impasto: 1000, idratazione: 80, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 5 };
@@ -60,8 +61,9 @@ test('osservazioni e ricette non valide si scartano', () => {
 });
 
 test('CSV: intestazione, una riga per osservazione, virgolette', () => {
-  const l = salva([], 'Teglia, "la mia"', teglia);
-  l[0].osservazioni.push(osservazione({ esito: 'troppo', voto: 3, scartoOre: -2, farina: 'Petra 5', note: 'bolle,\ngrandi' }), osservazione({ esito: 'giusto' }));
+  let l = salva([], 'Teglia, "la mia"', teglia);
+  l = aggiungiOsservazione(l, l[0].id, { esito: 'troppo', voto: 3, scartoOre: -2, farina: 'Petra 5', note: 'bolle,\ngrandi' }, new Date('2026-11-01'));
+  l = aggiungiOsservazione(l, l[0].id, { esito: 'giusto' }, new Date('2026-11-02'));
   const csv = esportaCSV(l);
   assert.ok(csv.startsWith('﻿ricetta,tipo,'));
   const righe = csv.slice(1).trim().split('\r\n');
@@ -73,16 +75,16 @@ test('CSV: intestazione, una riga per osservazione, virgolette', () => {
 });
 
 test('importazione: nuove, unione senza duplicati, ingressi più recenti, file non valido', () => {
-  const a = salva([], 'Sabato', teglia, new Date('2026-11-01'));
-  a[0].osservazioni.push(osservazione({ esito: 'giusto' }));
+  let a = salva([], 'Sabato', teglia, new Date('2026-11-01'));
+  a = aggiungiOsservazione(a, a[0].id, { esito: 'giusto' }, new Date('2026-11-02'));
   const file = esportaJSON(a);
   const r1 = importa([], file);
   assert.deepEqual([r1.nuove, r1.aggiornate, r1.scartate, r1.lista.length], [1, 0, 0, 1]);
   assert.deepEqual(r1.lista[0].quantita, a[0].quantita);
   const r2 = importa(r1.lista, file);
   assert.deepEqual([r2.nuove, r2.aggiornate, r2.lista[0].osservazioni.length], [0, 0, 1]);
-  const b = salva(r1.lista.map((r) => ({ ...r, osservazioni: [...r.osservazioni] })), 'Sabato', { ...teglia, oreFrigo: 40 }, new Date('2026-11-20'));
-  b[0].osservazioni.push(osservazione({ esito: 'troppo' }));
+  let b = salva(r1.lista, 'Sabato', { ...teglia, oreFrigo: 40 }, new Date('2026-11-20'));
+  b = aggiungiOsservazione(b, b[0].id, { esito: 'troppo' }, new Date('2026-11-21'));
   const dati = JSON.parse(esportaJSON(b));
   dati.ricette.push({ nome: 'rotta', ingressi: { tipo: 'x' } });
   const r3 = importa(a, JSON.stringify(dati));
@@ -91,4 +93,58 @@ test('importazione: nuove, unione senza duplicati, ingressi più recenti, file n
   assert.equal(r3.lista[0].osservazioni.length, 2);
   assert.throws(() => importa(a, 'non json'), /JSON/);
   assert.throws(() => importa(a, '{"formato":"altro","ricette":[]}'), /esportazione/);
+});
+
+test('C8: dati salvati prima di C8 (senza id) si leggono e si uniscono per nome', () => {
+  const vecchia = { nome: 'Sabato', ingressi: teglia, salvata: '2026-10-01T10:00:00.000Z', osservazioni: [{ id: 'v1', esito: 'giusto', data: '2026-10-02T12:00:00.000Z' }] };
+  const r = ricetta(vecchia);
+  assert.equal(r.id, 'nome:Sabato');
+  assert.equal(r.nomeIl, vecchia.salvata);
+  assert.deepEqual(r.osservazioni.map((o) => o.id), ['v1']);
+  assert.deepEqual(elenco([r]).map((x) => x.nome), ['Sabato']);
+});
+
+test('C8: cancellazioni con data (D18): ricetta e osservazione non tornano unendo dati vecchi', () => {
+  let l = salva([], 'Sabato', teglia, new Date('2026-11-01'));
+  const id = l[0].id;
+  l = aggiungiOsservazione(l, id, { id: 'a', esito: 'giusto' }, new Date('2026-11-02'));
+  l = aggiungiOsservazione(l, id, { id: 'b', esito: 'troppo' }, new Date('2026-11-03'));
+  const vecchia = structuredClone(l);
+  l = eliminaOsservazione(l, id, 'a', new Date('2026-11-04'));
+  assert.deepEqual(unisciListe(l, vecchia).find((r) => r.id === id).osservazioni.map((o) => o.id), ['b']);
+  l = eliminaRicetta(l, id, new Date('2026-11-05'));
+  assert.equal(elenco(unisciListe(l, vecchia)).length, 0);
+  assert.equal(elenco(l).length, 0);
+  // risalvare con lo stesso nome la fa rivivere, senza le osservazioni di prima
+  l = salva(l, 'Sabato', { ...teglia, oreFrigo: 48 }, new Date('2026-11-06'));
+  assert.equal(l.length, 1);
+  assert.equal(elenco(l)[0].id, id);
+  assert.deepEqual(elenco(l)[0].osservazioni, []);
+  assert.equal(elenco(l)[0].ingressi.oreFrigo, 48);
+});
+
+test('C8: importare un backup riporta ricette e osservazioni cancellate; reimportare non cambia nulla', () => {
+  let l = salva([], 'Sabato', teglia, new Date('2026-11-01'));
+  const id = l[0].id;
+  l = aggiungiOsservazione(l, id, { id: 'a', esito: 'giusto' }, new Date('2026-11-02'));
+  const backup = esportaJSON(l);
+  assert.ok(!backup.includes('eliminate'), 'il file per l\'utente non ha i segni di cancellazione');
+  l = eliminaRicetta(l, id, new Date('2026-11-05'));
+  const r = importa(l, backup, new Date('2026-11-06'));
+  assert.deepEqual([r.nuove, r.aggiornate], [1, 0]);
+  assert.deepEqual(elenco(r.lista)[0].osservazioni.map((o) => o.id), ['a']);
+  const r2 = importa(r.lista, backup, new Date('2026-11-07'));
+  assert.deepEqual([r2.nuove, r2.aggiornate], [0, 0]);
+  // osservazione cancellata e poi reimportata: torna
+  const l3 = eliminaOsservazione(r2.lista, id, 'a', new Date('2026-11-08'));
+  const r3 = importa(l3, backup, new Date('2026-11-09'));
+  assert.deepEqual([r3.nuove, r3.aggiornate], [0, 1]);
+  assert.deepEqual(elenco(r3.lista)[0].osservazioni.map((o) => o.id), ['a']);
+});
+
+test('C8: tetto della ricetta (30 KB)', () => {
+  let l = salva([], 'Piena', teglia, new Date('2026-11-01'));
+  const id = l[0].id;
+  assert.throws(() => { for (let k = 0; k < 200; k++) l = aggiungiOsservazione(l, id, { esito: 'giusto', note: 'n'.repeat(500) }, new Date(Date.UTC(2026, 10, 2, 0, k))); }, /Ricetta piena/);
+  assert.ok(new TextEncoder().encode(JSON.stringify(l[0])).length <= TETTO);
 });

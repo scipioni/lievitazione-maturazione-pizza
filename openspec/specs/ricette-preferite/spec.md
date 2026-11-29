@@ -15,7 +15,7 @@ La pagina SHALL ripristinare all'apertura gli ultimi ingressi usati, salvati nel
 - **THEN** il modulo mostra 48 h di frigo
 
 ### Requirement: Salvare una preferita
-L'utente SHALL poter salvare gli ingressi correnti come ricetta preferita con un nome; la ricetta ricorda il tipo di lievito scelto e le quantità in grammi calcolate al salvataggio; un nome già usato sostituisce ingressi e quantità e conserva le osservazioni.
+L'utente SHALL poter salvare gli ingressi correnti come ricetta preferita con un nome; la ricetta ha un id stabile e ricorda il tipo di lievito scelto e le quantità in grammi calcolate al salvataggio; un nome già usato da una ricetta visibile ne sostituisce ingressi e quantità e conserva le osservazioni; il nome di una ricetta cancellata la fa rivivere senza le osservazioni di prima.
 
 #### Scenario: Nuova preferita
 - **WHEN** l'utente salva la ricetta come «Sabato teglia»
@@ -29,8 +29,16 @@ L'utente SHALL poter salvare gli ingressi correnti come ricetta preferita con un
 - **WHEN** una ricetta con due osservazioni viene risalvata con lo stesso nome e ore diverse
 - **THEN** la ricetta ha le ore nuove e ancora le due osservazioni
 
+#### Scenario: Nome di una ricetta cancellata
+- **WHEN** l'utente cancella «Sabato» e poi salva una ricetta con lo stesso nome
+- **THEN** «Sabato» torna con lo stesso id, gli ingressi nuovi e nessuna osservazione
+
+#### Scenario: Ricette salvate prima degli id
+- **WHEN** il browser contiene ricette salvate senza id
+- **THEN** l'elenco le mostra con le loro osservazioni, con id «nome:<nome>»
+
 ### Requirement: Caricare ed eliminare
-L'utente SHALL poter caricare una preferita nel modulo ed eliminarla.
+L'utente SHALL poter caricare una preferita nel modulo ed eliminarla; l'eliminazione lascia nel browser solo il segno di cancellazione con la data, senza osservazioni.
 
 #### Scenario: Caricamento
 - **WHEN** l'utente tocca una preferita
@@ -38,7 +46,11 @@ L'utente SHALL poter caricare una preferita nel modulo ed eliminarla.
 
 #### Scenario: Eliminazione
 - **WHEN** l'utente elimina una preferita
-- **THEN** sparisce dall'elenco e dal browser
+- **THEN** sparisce dall'elenco e dalle esportazioni; nel browser resta il segno di cancellazione
+
+#### Scenario: Dati vecchi non la fanno tornare
+- **WHEN** a una ricetta cancellata si unisce una copia precedente alla cancellazione
+- **THEN** la ricetta resta cancellata
 
 ### Requirement: Solo nel browser
 Le ricette e gli ultimi valori MUST restare nel localStorage del dispositivo; se lo storage non è disponibile la pagina SHALL funzionare comunque, senza salvataggio.

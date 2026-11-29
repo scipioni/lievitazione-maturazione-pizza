@@ -173,3 +173,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 ## 2026-11-29 · evento · R04 confermata, U9, U10, U11 decise
 - Tocca: LCA di I1, IOC del prodotto base, LCA 4 di I2 (D16, D17)
 - Aggiornati: U9, U10, U11 confermate; riga U11 in «Rischi accettati»; I1 · LCA sì, IOC base sì; LCA 1–4 di I2 sì: scritta R05 «proposta LCA di I2», ciclo fermo fino alla conferma
+
+## 2026-11-29 · evento · R05 confermata, LCA di I2; change C8 ricette-con-id archiviata
+- Tocca: D18, ricette-preferite, registro-osservazioni, scambio-dati
+- Aggiornati: LCA di I2 sì (R05); piano: C8 divisa in C8 `ricette-con-id` (D18, archiviata) e C9 `account-telegram` (D16, D17, Q25–Q27, da fare); specifica bozza 31 (§3 archivio locale, D18 con la regola dell'importazione); 38 test verdi
+- Comportamento cambiato: una ricetta eliminata lascia nel browser il segno di cancellazione (nome e ingressi, senza osservazioni); un backup importato la riporta

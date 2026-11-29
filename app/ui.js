@@ -1,5 +1,5 @@
 import { calcola, TIPI } from './modello.js';
-import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI } from './ricette.js';
+import {ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta } from './ricette.js';
 
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'oreFrigo', 'oreAmbiente', 'tAmbiente', 'tFrigo'];
@@ -121,8 +121,9 @@ function rendi() {
 }
 
 // --- ricette, osservazioni e analisi (C2, C4) ---
+/** Tutte le ricette salvate, cancellate comprese (D18); l'elenco mostra solo le visibili. */
 function preferite() { return leggi(K_PREF, []).map(ricetta).filter(Boolean); }
-let aperta = null; // nome della ricetta con il pannello delle osservazioni aperto
+let aperta = null; // id della ricetta con il pannello delle osservazioni aperto
 
 const pct = (e) => { const v = Math.round(100 * e); return (v > 0 ? '+' : '') + num(v === 0 ? 0 : v) + '%'; };
 const COLORE_ESITO = { poco: 'bg-sky-100 text-sky-800', giusto: 'bg-basilico-500/15 text-basilico-600', troppo: 'bg-pomodoro-100 text-pomodoro-700' };
@@ -199,7 +200,7 @@ function pannello(r, k) {
 }
 
 function rendiPreferite() {
-  const lista = preferite();
+  const lista = elenco(preferite());
   $('#preferite').innerHTML = lista.length ? lista.map((r, k) => `
     <li class="overflow-hidden rounded-2xl bg-farina-50 ring-1 ring-farina-200" data-ricetta="${k}">
       <div class="flex items-center gap-1 p-1">
@@ -208,12 +209,12 @@ function rendiPreferite() {
           <span class="text-xs text-stone-500">${esc(TIPI[r.ingressi.tipo].nome)} · ${num(r.ingressi.impasto)} g · ${num1(r.ingressi.oreFrigo)}+${num1(r.ingressi.oreAmbiente)} h · ${num(r.quantita.lievito, 1)} g ${esc(LIEVITI[r.ingressi.lievito].toLowerCase())}</span>
           <span class="text-xs font-medium text-basilico-600" data-riepilogo>${esc(testoRiepilogo(r))}</span>
         </button>
-        <button type="button" data-osserva="${k}" aria-expanded="${aperta === r.nome}" aria-label="Osservazioni di ${esc(r.nome)}" class="flex size-12 shrink-0 items-center justify-center rounded-xl text-lg transition hover:bg-farina-100 ${aperta === r.nome ? 'bg-farina-100' : ''}">📝</button>
+        <button type="button" data-osserva="${k}" aria-expanded="${aperta === r.id}" aria-label="Osservazioni di ${esc(r.nome)}" class="flex size-12 shrink-0 items-center justify-center rounded-xl text-lg transition hover:bg-farina-100 ${aperta === r.id ? 'bg-farina-100' : ''}">📝</button>
         <button type="button" data-elimina="${k}" aria-label="Elimina ${esc(r.nome)}" class="flex size-12 shrink-0 items-center justify-center rounded-xl text-stone-400 transition hover:bg-pomodoro-50 hover:text-pomodoro-600">✕</button>
       </div>
-      ${aperta === r.nome ? pannello(r, k) : ''}
+      ${aperta === r.id ? pannello(r, k) : ''}
     </li>`).join('') : '<li class="text-sm text-stone-400">Nessuna ricetta salvata.</li>';
-  rendiAnalisi(lista);
+  rendiAnalisi();
 }
 
 function rendiAnalisi(lista = preferite()) {
@@ -242,14 +243,13 @@ $('#salva').addEventListener('submit', (ev) => {
 $('#preferite').addEventListener('click', (ev) => {
   const b = ev.target.closest('button');
   if (!b || b.type === 'submit') return;
-  const lista = preferite();
-  if (b.dataset.carica != null) { imposta(lista[+b.dataset.carica].ingressi); rendi(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  if (b.dataset.osserva != null) { const n = lista[+b.dataset.osserva].nome; aperta = aperta === n ? null : n; rendiPreferite(); }
-  if (b.dataset.elimina != null) { const [r] = lista.splice(+b.dataset.elimina, 1); if (aperta === r.nome) aperta = null; scrivi(K_PREF, lista); rendiPreferite(); }
+  const tutte = preferite(), vis = elenco(tutte);
+  if (b.dataset.carica != null) { imposta(vis[+b.dataset.carica].ingressi); rendi(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (b.dataset.osserva != null) { const id = vis[+b.dataset.osserva].id; aperta = aperta === id ? null : id; rendiPreferite(); }
+  if (b.dataset.elimina != null) { const id = vis[+b.dataset.elimina].id; if (aperta === id) aperta = null; scrivi(K_PREF, eliminaRicetta(tutte, id)); rendiPreferite(); }
   if (b.dataset.eliminaO != null) {
-    const [k, id] = b.dataset.eliminaO.split(':');
-    lista[+k].osservazioni = lista[+k].osservazioni.filter((s) => s.id !== id);
-    scrivi(K_PREF, lista); rendiPreferite();
+    const [k, oid] = b.dataset.eliminaO.split(':');
+    scrivi(K_PREF, eliminaOsservazione(tutte, vis[+k].id, oid)); rendiPreferite();
   }
 });
 $('#preferite').addEventListener('submit', (ev) => {
@@ -263,14 +263,13 @@ $('#preferite').addEventListener('submit', (ev) => {
   const s = osservazione({
     esito: d.get('esito'), voto: d.get('voto'), data: d.get('data') ? d.get('data') + 'T12:00:00' : undefined,
     // valore lasciato com'era = quantità della ricetta (senza l'arrotondamento del campo)
-    lievitoGrammi: n('lievitoGrammi') === f.querySelector('[name="lievitoGrammi"]').dataset.predefinito && d.get('lievitoTipo') === preferite()[+f.dataset.osservaForm].ingressi.lievito ? null : n('lievitoGrammi'),
+    lievitoGrammi: n('lievitoGrammi') === f.querySelector('[name="lievitoGrammi"]').dataset.predefinito && d.get('lievitoTipo') === elenco(preferite())[+f.dataset.osservaForm].ingressi.lievito ? null : n('lievitoGrammi'),
     lievitoTipo: d.get('lievitoTipo'), scartoOre, tReale: n('tReale'),
     farina: String(d.get('farina') ?? ''), note: String(d.get('note') ?? '').trim(),
   });
   if (!s) return;
-  const lista = preferite();
-  lista[+f.dataset.osservaForm].osservazioni.push(s);
-  scrivi(K_PREF, lista);
+  const tutte = preferite();
+  try { scrivi(K_PREF, aggiungiOsservazione(tutte, elenco(tutte)[+f.dataset.osservaForm].id, s)); } catch (e) { messaggio(e.message, true); return; }
   rendiPreferite();
 });
 document.querySelectorAll('input[name="filtro"]').forEach((el) => el.addEventListener('change', () => rendiAnalisi()));
@@ -288,12 +287,12 @@ function scarica(nome, contenuto, tipoMime) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 $('#esporta-json').addEventListener('click', () => {
-  const l = preferite();
+  const l = elenco(preferite());
   scarica('impasto-ricette-' + oggiISO() + '.json', esportaJSON(l), 'application/json');
   messaggio('Esportate ' + l.length + (l.length === 1 ? ' ricetta.' : ' ricette.'));
 });
 $('#esporta-csv').addEventListener('click', () => {
-  const l = preferite();
+  const l = elenco(preferite());
   scarica('impasto-osservazioni-' + oggiISO() + '.csv', esportaCSV(l), 'text/csv;charset=utf-8');
   messaggio('Esportate ' + l.reduce((n, r) => n + r.osservazioni.length, 0) + ' osservazioni.');
 });

@@ -5,8 +5,8 @@
 - Ultimo prototipo: P-012
 - Prossima revisione di coerenza: dopo l'iterazione 21 o alla terza change
   archiviata dall'ultima, se arriva prima
-- Revisione d'impegno in attesa: R05, proposta LCA di I2
-- Ultima revisione d'impegno confermata: R04 (dall'utente, 2026-11-29)
+- Revisione d'impegno in attesa: —
+- Ultima revisione d'impegno confermata: R05, proposta LCA di I2 (dall'utente, 2026-11-29): **LCA di I2 raggiunto**
 
 Metodo Spirale 1.2 dal 2026-11-29: i traguardi sono rivalutati con i criteri
 nuovi. Voci chiuse e domande decise in `stato-archivio.md`.
@@ -25,7 +25,7 @@ nuovi. Voci chiuse e domande decise in `stato-archivio.md`.
 | I1 · LCO | scopo allargato a quaderno di esperienze e analisi (§0) | sì: decisione dell'utente, 2026-11-29 |
 | I1 · LCA | «nessuna voce A o B» (localStorage, file), confermato dall'utente | sì: U9 confermata il 2026-11-29; C4 archiviata |
 | I2 · LCO | account facoltativo con Telegram, Cloudflare Functions + D1; P1, P2 riformulati (§0, §1) | sì: scelta dell'utente e U6, 2026-11-29 |
-| I2 · LCA | criteri LCA limitati alle voci di I2 | 1–4 sì (4 con rischio accettato, U11); 5 in attesa di R05 «proposta LCA di I2» |
+| I2 · LCA | criteri LCA limitati alle voci di I2 | **sì**: 1–4 (4 con rischio accettato U11), 5 R05 confermata il 2026-11-29 |
 
 ## Backlog
 
@@ -62,7 +62,8 @@ motivo. Stati: `da fare`, `in corso`, `archiviata`, `rinviata`.
 | C5 | `ora-inizio-e-fine`: 12 h di frigo predefinite, ora d'inizio attuale, stima della fine sotto l'ora d'inizio (richiesta dell'utente) | D12; §8 | C2 | archiviata |
 | C6 | `aggiornamento-immediato`: con la rete la versione pubblicata subito, copia locale solo offline (segnalazione dell'utente) | D7 | C3 | archiviata |
 | C7 | `temperatura-forno`: temperatura e modo di cottura per tipo, accensione del forno nel programma (richiesta dell'utente) | D15 | C1, C2 | archiviata |
-| C8 | `account-telegram` (I2): Functions e migrazioni D1, accesso con Telegram, sincronizzazione, uscita e cancellazione dell'account con informativa, test; dopo LCA di I2 | D16, D17, D18; Q25, Q26, Q27; difetti annotati in P-012 | C4 | da fare |
+| C8 | `ricette-con-id` (I2): modello di D18 nell'app (id, cancellazioni con data, tetto), migrazione dei dati salvati, importazione con ripristino, `app/unione.js` condiviso | D18 | C4 | archiviata |
+| C9 | `account-telegram` (I2): Functions e migrazioni D1, accesso con Telegram, sincronizzazione D17, uscita e cancellazione dell'account con informativa, difetti annotati in P-011 e P-012; misura della CPU, prova vera dal telefono | D16, D17; Q25, Q26, Q27 | C8 | da fare |
 
 ## Dopo LCA
 
