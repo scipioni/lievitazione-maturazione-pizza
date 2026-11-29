@@ -148,3 +148,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Traguardi con i criteri 1.2: LCA 4 non più soddisfatto senza U8 o U3; LCA di I1 da confermare (U9); IOC da confermare (U10)
 - Stato riscritto nel formato nuovo; voci chiuse e U1–U7 in `stato-archivio.md`; R04 scritta
 - Prossima voce: Q23
+
+## 2026-11-29 · evento · U8 decisa: rischio accettato su LCA 4
+- Tocca: LCA 4 (P-008), §5–§6
+- Aggiornati: `stato.md`: U8 decisa, riga in «Rischi accettati», LCA 4 «sì con rischio accettato» fino all'impasto reale (U3)
+- Registrato dalla sessione del metodo (spirale-39) su indicazione dell'utente; U9, U10 e R04 restano in attesa; la specifica non cambia

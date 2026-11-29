@@ -19,7 +19,7 @@ nuovi. Voci chiuse e domande decise in `stato-archivio.md`.
 | LCA 1 | nessuna voce aperta di priorità A | sì per il prodotto base (Q23 è di I2) |
 | LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q23–Q25) |
 | LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente; una D nata in una change, dai test della change archiviata | sì: D1–D17 coperte (D15 dai test di C7, D16–D17 da P-010) |
-| LCA 4 | prova dall'inizio alla fine, `confermata` o `parziale` con i punti falliti tra i rischi accettati; verifica su dati non usati per tarare o prova reale, oppure rischio accettato | no con i criteri 1.2: P-008 è `parziale` e in campione; serve U8 o l'impasto reale (U3). Raggiunto con i criteri 1.0 (R03) |
+| LCA 4 | prova dall'inizio alla fine, `confermata` o `parziale` con i punti falliti tra i rischi accettati; verifica su dati non usati per tarare o prova reale, oppure rischio accettato | sì con rischio accettato (U8, 2026-11-29): P-008 è `parziale` e in campione, il punto 3 fallito e l'assenza di verifica esterna stanno tra i rischi accettati fino all'impasto reale (U3) |
 | LCA 5 | ultima revisione d'impegno confermata | R03 sì; R04 in attesa |
 | IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | C1–C7 archiviate, prova ripetuta (`test/offline.test.mjs`); manca la conferma (U10) |
 | I1 · LCO | scopo allargato a quaderno di esperienze e analisi (§0) | sì: decisione dell'utente, 2026-11-29 |
@@ -88,7 +88,7 @@ raccomandazione e scelta provvisoria adottata nel frattempo.
 
 | # | Domanda | Raccomandazione | Scelta provvisoria | Dal |
 |---|---|---|---|---|
-| U8 | Rischio da accettare (LCA 4, metodo 1.2): il modello è verificato solo in campione (tabelle-formula, P-008 `parziale`) finché manca l'impasto reale (U3) | accettarlo fino a U3 | in attesa | 2026-11-29 |
+| U8 | Rischio da accettare (LCA 4, metodo 1.2): il modello è verificato solo in campione (tabelle-formula, P-008 `parziale`) finché manca l'impasto reale (U3) | accettarlo fino a U3 | **decisa dall'utente** (2026-11-29): accettato fino a U3, riga in «Rischi accettati» | 2026-11-29 |
 | U9 | Confermare LCA di I1 («nessuna voce A o B»: localStorage e file, tecnica nota), dichiarato senza conferma | confermare | in attesa | 2026-11-29 |
 | U10 | Confermare IOC del prodotto base: C1–C7 archiviate, prova dall'inizio alla fine ripetuta sul prodotto | confermare; Q17 e U3 restano aperti | in attesa | 2026-11-29 |
 
@@ -100,3 +100,4 @@ revisione non basta.
 
 | Rischio | Tocca | Accettato dall'utente il |
 |---|---|---|
+| Dose del lievito verificata solo in campione, contro tabelle che sono a loro volta formule; P-008 `parziale` (punto 3: un controllo min–max fuori, letto con U5). Vale fino alla prova con l'impasto reale (U3) | LCA 4; P-008, §5–§6 | 2026-11-29 (U8) |
