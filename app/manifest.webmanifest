@@ -1,0 +1,34 @@
+{
+  "name": "Impasto · calcolatore per pizza",
+  "short_name": "Impasto",
+  "description": "Dosi e orari per pizza tonda e in teglia, offline.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f3",
+  "theme_color": "#d9472b",
+  "icons": [
+    {
+      "src": "icone/icona-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icone/icona-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icone/icona-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icone/icona.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

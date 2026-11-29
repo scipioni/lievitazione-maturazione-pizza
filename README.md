@@ -10,10 +10,11 @@ Web app per smartphone, offline, senza server né raccolta di dati.
 
 ## Stato
 
-Specifica pronta per l'implementazione (proposta LCA), **prodotto non ancora
-implementato**. Il modello della dose riproduce la tabella De Santis entro
-il 12,6%, ma non è ancora validato su impasti reali; la dose della teglia è
-provvisoria.
+**Online: https://impasto-pizza.pages.dev** — si installa sulla schermata
+home e funziona offline. Le ricette preferite restano nel browser.
+
+Il modello della dose riproduce la tabella De Santis entro il 12,6%, ma non
+è ancora validato su impasti reali; la dose della teglia è provvisoria.
 
 ## Come funziona il calcolo
 
@@ -29,19 +30,24 @@ Dettagli, fonti e decisioni in [`docs/architettura.md`](docs/architettura.md).
 
 | Percorso | Contenuto |
 |---|---|
+| `app/` | la web app: `modello.js` (calcolo), `ui.js`, `index.html`, `sw.js` |
+| `test/` | test del modello, dell'interfaccia e offline |
+| `openspec/` | specifiche di comportamento e change archiviate |
 | `docs/architettura.md` | specifica: scopo, principi, modello, decisioni |
 | `docs/affinamento/` | stato, backlog, diario e revisioni del metodo Spirale |
 | `prototipi/NNN-*/` | prove con codice, misure ed `ESITO.md` |
-| `prototipi/008-prova-completa/app/` | prototipo della PWA |
 | `prototipi/009-foglio-registrazione/` | foglio per registrare un impasto reale |
 
-## Provare il prototipo
+## Sviluppo
 
 ```sh
-python3 -m http.server 8000 -d prototipi/008-prova-completa/app
-# poi http://localhost:8000
-prototipi/008-prova-completa/run.sh     # prova offline sul banco (Node, Chromium)
+npm ci
+npm run build          # CSS con Tailwind
+npm test               # modello, interfaccia e offline (Chromium di sistema)
+npx serve app          # oppure qualunque server statico
 ```
+
+Ogni push su `main` esegue i test e pubblica `app/` su Cloudflare Pages.
 
 ## Metodo
 

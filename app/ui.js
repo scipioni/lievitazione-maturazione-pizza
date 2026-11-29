@@ -64,6 +64,7 @@ function rendi() {
   $('#errore').classList.add('hidden');
   $('#risultati').classList.remove('hidden');
   const g = r.grammi, p = r.percentuali;
+  document.body.dataset.lievito = p.lievito;
   const riga = (nome, val, pct) => `
     <div class="flex items-baseline justify-between py-2.5">
       <dt class="text-stone-600">${nome} <span class="text-xs text-stone-400">${pct}</span></dt>
@@ -141,3 +142,5 @@ const ultimi = leggi(K_ULTIMI, null);
 if (ultimi) imposta(ultimi, ultimi.inizio);
 rendi();
 rendiPreferite();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

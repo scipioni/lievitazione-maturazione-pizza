@@ -17,7 +17,7 @@
 | LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente | sì: D9, D10 decisioni dell'utente; D1 da P1/P2, D2 e D3 decisioni dell'utente, D4 da P-002, D5 da P-003, D6 da P-004, D7 da P-007, D8 da P-008 |
 | LCA 4 | prova dall'inizio alla fine con il modello di produzione | sì: P-008, con la lettura del min–max confermata in U5 |
 | LCA 5 | ultima revisione d'impegno confermata | sì: R03 confermata il 2026-11-29 |
-| IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | no: piano scritto, nessuna change archiviata |
+| IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | no: C1–C3 archiviate e prova dall'inizio alla fine ripetuta sul prodotto (test/offline.test.mjs); restano C4 (da fare o rinviare) e la conferma dell'utente |
 
 ## Backlog
 
@@ -59,7 +59,7 @@ motivo. Stati: `da fare`, `in corso`, `archiviata`, `rinviata`.
 |---|---|---|---|---|
 | C1 | `modello-calcolo`: modulo JS puro `app/modello.js` (ingressi §4 → dosi, conversioni, sequenza oraria, avvisi §5–§7), test `node:test` con il banco di P-008 | D2, D3, D4, D5, D6, D8, D11; Q4 (avvisi testuali), Q5 (correzioni: nessuna finché non verificate), Q10 (nessun ingresso W; avviso eventuale), Q16 (fuori ambito per D2: solo avviso) | — | archiviata |
 | C2 | `interfaccia-mobile`: `app/index.html` + Tailwind mobile-first (§8): modulo, piano, avvisi, ora di inizio, arrotondamento delle dosi, ultimi valori e ricette preferite in localStorage | D3, D9 (interfaccia), D11, D12; Q9, Q12 | C1 | archiviata |
-| C3 | `pwa-pubblicazione`: service worker con cache versionata e pulizia, manifest, icone PNG (anche `apple-touch-icon`), workflow che genera il CSS e pubblica `app/` invece del prototipo, prova dall'inizio alla fine di P-008 ripetuta sul prodotto (IOC), prova su telefono vero | D1, D7, D9 (serverless), D10, D11; Q17 | C2 | da fare |
+| C3 | `pwa-pubblicazione`: service worker con cache versionata e pulizia, manifest, icone PNG (anche `apple-touch-icon`), workflow che genera il CSS e pubblica `app/` invece del prototipo, prova dall'inizio alla fine di P-008 ripetuta sul prodotto (IOC), prova su telefono vero | D1, D7, D9 (serverless), D10, D11; Q17 | C2 | archiviata |
 | C4 | `registro-impasto`: registrazione dell'impasto reale nella PWA (foglio di P-009) e calcolo dell'errore su dose e ora | D11; Q20 | C1, C2 | da fare (dopo C3; rinviabile dall'utente) |
 
 ## Dopo LCA

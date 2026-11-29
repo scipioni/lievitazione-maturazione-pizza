@@ -1,7 +1,7 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 20**, 2026-11-29. **Traguardo LCA raggiunto** (R03); nulla è ancora implementato,
-> piano delle change in `docs/affinamento/stato.md`. I punti marcati
+> Stato: **bozza 21**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> C1–C3 (piano in `docs/affinamento/stato.md`), app online. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
 > fuori ambito sono confermati dall'utente (2026-11-28, traguardo LCO).
@@ -94,7 +94,8 @@ Due tipi di pizza, con regole diverse:
   worker; nessuna funzione lato server, nessun database (D9). Hosting:
   Cloudflare Pages, piano gratuito, pubblicato da GitHub Actions
   (`cloudflare/wrangler-action@v4`) a ogni push su `main` (decisione
-  dell'utente, 2026-11-29; D10).
+  dell'utente, 2026-11-29; D10). Pubblicato all'indirizzo
+  https://impasto-pizza.pages.dev dopo build e test (C3).
 - **Archivio locale** (D12): ultimi valori inseriti e **ricette preferite**
   salvate dall'utente con un nome, nel localStorage del browser; nessun
   invio altrove (P2). Si perdono se l'utente cancella i dati del sito.
