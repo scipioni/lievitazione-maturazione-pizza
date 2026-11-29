@@ -98,3 +98,11 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Specifica: §0 verifica sull'impasto reale con il foglio e la formula dell'errore di P-009; §11 foglio pronto, nuova Q20
 - R03 (proposta LCA) ancora in attesa: LCA 1–4 restano soddisfatti, il ciclo si ferma
 - Prossima voce: dopo la conferma di R03, il piano delle change
+
+## 2026-11-29 · iterazione 14 · piano delle change
+- Tipo / verdetto: piano delle change / —
+- Utente: confermata R03, **LCA raggiunto**; hosting Cloudflare Pages via GitHub Actions (D10, Q19 chiusa) nel commit precedente
+- Specifica: §3 struttura del prodotto in `app/` (D11); intestazione con LCA raggiunto
+- Piano: C1 modello-calcolo → C2 interfaccia-mobile → C3 pwa-pubblicazione (IOC: prova ripetuta sul prodotto) → C4 registro-impasto; ogni D1–D11 coperta, ogni Q aperta assegnata (Q4, Q5, Q10, Q16 → C1; Q9, Q12 → C2; Q17 → C3; Q20 → C4)
+- `openspec/config.yaml` compilato dal modello della skill
+- Prossima voce: proporre C1 con OpenSpec

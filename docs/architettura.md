@@ -1,6 +1,7 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 18**, 2026-11-29. Nulla è ancora implementato. I punti marcati
+> Stato: **bozza 19**, 2026-11-29. **Traguardo LCA raggiunto** (R03); nulla è ancora implementato,
+> piano delle change in `docs/affinamento/stato.md`. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
 > fuori ambito sono confermati dall'utente (2026-11-28, traguardo LCO).
@@ -73,7 +74,11 @@ Due tipi di pizza, con regole diverse:
 ## 3. Architettura generale
 
 - **Modello di calcolo**: una libreria pura, senza dipendenze, che da
-  ingressi di §4 restituisce dosi e orari.
+  ingressi di §4 restituisce dosi e orari: modulo ES `app/modello.js`,
+  provato con `node:test` sul banco di P-008 (D11).
+- **Struttura del prodotto** (D11): file statici in `app/` (pagina,
+  modello, service worker, manifest, icone), nessun passo di build; test in
+  `test/`. I prototipi restano evidenze e non si importano.
 - **Interfaccia**: applicazione web statica installabile come PWA, con
   service worker cache-first e manifest; dopo la prima visita calcola senza
   rete, 2,3 KB nel prototipo, nessun host esterno
@@ -203,6 +208,7 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 | D8 | Tonda: staglio all'uscita dal frigo, senza frigo dopo 30 min; tolta la regola A − 6 h | la regola A − 6 h sbagliava 15 righe De Santis su 21; la nuova sta entro 1 h in 27 casi su 28, ricavata sugli stessi dati (P-004, P-008) |
 | D9 | Interfaccia web per smartphone, mobile-first, distribuita come file statici senza server applicativo | decisione dell'utente, 2026-11-29; coerente con P1, D1, D7 |
 | D10 | Hosting su Cloudflare Pages (gratuito, HTTPS), deploy con GitHub Actions e wrangler-action v4 | decisione dell'utente, 2026-11-29; procedura dalla documentazione Cloudflare (direct upload con CI, consultata il 2026-11-29) |
+| D11 | Prodotto in `app/` come file statici senza build: `modello.js` (modulo ES puro), `index.html`, `sw.js`, manifest, icone; test in `test/` con `node:test` e Playwright | nessun componente in più (criteri, D7); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
 
 ## 11. Questioni aperte
 

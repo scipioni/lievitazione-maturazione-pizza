@@ -7,10 +7,13 @@ napoletana e teglia): dosi di farina, acqua, sale, olio, lievito e orari di
 staglio/stesura per il programma impasto → frigo → ambiente → forno.
 Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
 
-**Fatto** (13 iterazioni, specifica `docs/architettura.md` bozza 17):
+**Fatto** (14 iterazioni, specifica `docs/architettura.md` bozza 19):
 - LCO raggiunto: scopo, principi, fuori ambito, condizioni di successo
   confermati dall'utente; R01, R02 confermate; U1–U5 confermate;
-- **LCA 1–4 soddisfatti**: proposta LCA in `docs/affinamento/revisioni/R03.md`;
+- **LCA raggiunto** (R03 confermata il 2026-11-29); piano delle change C1–C4 in
+  `docs/affinamento/stato.md`; `openspec/config.yaml` compilato;
+- prototipo online su https://impasto-pizza.pages.dev (Cloudflare Pages, deploy
+  da GitHub Actions a ogni push su `main`, D10);
 - interfaccia web per smartphone, serverless (D9, decisione dell'utente);
 - modello della dose per la tonda (tempo equivalente Craig/Gänzle +
   C · t_eq^−1,19): entro il 12,6% sulla tabella De Santis (P-002, P-003) —
@@ -35,12 +38,12 @@ arrotondamento dosi (Q9); localStorage (Q12).
 - Remoto pubblico `origin` = https://github.com/scipioni/lievitazione-maturazione-pizza
 - `main` pushato: le 13 iterazioni e il README uniti in un solo commit
   (scelta dell'utente).
-- `affinamento` ricreato da `main` per le prossime iterazioni, non pushato.
+- `affinamento`: un commit avanti a `main` (piano delle change), non pushato.
 - `affinamento-pre-squash`: storia per iterazione, solo locale (backup).
 
 ## 3. In esecuzione
 
-Niente. Ciclo `/loop /spirale` fermo: R03 (proposta LCA) in attesa di conferma.
+Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
 
 ## 4. File locali non versionati
 
@@ -50,12 +53,11 @@ Niente. Ciclo `/loop /spirale` fermo: R03 (proposta LCA) in attesa di conferma.
 
 ## 5. Prossimi passi
 
-1. Confermare R03 (`docs/affinamento/revisioni/R03.md`).
-2. Rilanciare `/loop /spirale` (o `/spirale`): scrive il piano delle change
-   OpenSpec in `stato.md`.
-3. Implementazione per change con OpenSpec.
-4. In parallelo: impasto reale di teglia (U3) stampando
-   `prototipi/009-foglio-registrazione/foglio.md`.
+1. Proporre la change C1 `modello-calcolo` con OpenSpec (`/openspec-propose`).
+2. Poi C2 interfaccia-mobile, C3 pwa-pubblicazione (prova ripetuta sul
+   prodotto, telefono vero), C4 registro-impasto.
+3. Prova su telefono vero del prototipo online (Q17).
+4. Impasto reale di teglia con `prototipi/009-foglio-registrazione/foglio.md` (U3).
 
 ## 6. Decisioni prese
 
@@ -67,6 +69,8 @@ Niente. Ciclo `/loop /spirale` fermo: R03 (proposta LCA) in attesa di conferma.
   tonda all'uscita (senza frigo dopo 30 min), tolta la regola A − 6 h che
   sbagliava 15 righe De Santis su 21.
 - D9 interfaccia web per smartphone, file statici senza server (utente).
+- D10 Cloudflare Pages via GitHub Actions; D11 prodotto statico in `app/`,
+  senza build, test con `node:test` e Playwright.
 - U5: il controllo min–max delle fonti usa la tolleranza ±25% (utente).
 
 ## 7. Problemi aperti esterni
