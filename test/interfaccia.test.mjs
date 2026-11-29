@@ -212,6 +212,12 @@ test('osservazioni multiple, stima della dose e classifica', async () => {
   await ctx.close();
 });
 
+// l'importazione legge il file in modo asincrono: aspetta il messaggio invece di leggerlo subito
+const messaggio = async (p, re) => {
+  await p.waitForFunction((s) => new RegExp(s).test(document.querySelector('#msg-scambio').textContent), re.source, { timeout: 5000 }).catch(() => {});
+  return p.textContent('#msg-scambio');
+};
+
 test('esportazione JSON e CSV, reimportazione senza duplicati', async () => {
   const { p, ctx } = await pagina();
   await salvaRicetta(p, 'Da esportare');
@@ -227,14 +233,14 @@ test('esportazione JSON e CSV, reimportazione senza duplicati', async () => {
   assert.equal(csv.trim().split('\r\n').length, 2);
   // reimportazione nello stesso browser: nessun duplicato
   await p.setInputFiles('#importa', percorso);
-  assert.match(await p.textContent('#msg-scambio'), /0 nuove, 0 aggiornate/);
+  assert.match(await messaggio(p, /0 nuove, 0 aggiornate/), /0 nuove, 0 aggiornate/);
   // importazione in un browser vuoto
   const altro = await pagina();
   await altro.p.setInputFiles('#importa', percorso);
-  assert.match(await altro.p.textContent('#msg-scambio'), /1 nuove/);
+  assert.match(await messaggio(altro.p, /1 nuove/), /1 nuove/);
   assert.equal(await altro.p.locator('[data-classifica]').count(), 1);
   await altro.p.setInputFiles('#importa', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
-  assert.match(await altro.p.textContent('#msg-scambio'), /non è un'esportazione/);
+  assert.match(await messaggio(altro.p, /non è un'esportazione/), /non è un'esportazione/);
   await altro.ctx.close();
   await ctx.close();
 });
