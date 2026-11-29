@@ -1,13 +1,13 @@
 # HANDOFF — lievitazione-maturazione-pizza
 
-## 1. Stato al 2026-11-29
+## 1. Stato al 2026-11-29 (sera)
 
 **Obiettivo**: calcolatore domestico offline per impasti da pizza (tonda
 napoletana e teglia): dosi di farina, acqua, sale, olio, lievito e orari di
 staglio/stesura per il programma impasto → frigo → ambiente → forno.
 Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
 
-**Fatto** (15 iterazioni, specifica `docs/architettura.md` bozza 27):
+**Fatto** (18 iterazioni, specifica `docs/architettura.md` bozza 30, metodo Spirale 1.2):
 - LCO raggiunto: scopo, principi, fuori ambito, condizioni di successo
   confermati dall'utente; R01, R02 confermate; U1–U5 confermate;
 - **LCA raggiunto** (R03 confermata il 2026-11-29); piano delle change C1–C4 in
@@ -32,14 +32,14 @@ Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
 - foglio di registrazione per l'impasto reale pronto:
   `prototipi/009-foglio-registrazione/foglio.md` + `confronto.py` (P-009).
 
-- **incremento I2 (account facoltativo)**: scelti dall'utente Cloudflare
-  Functions + D1 e login con Telegram; P-010 confermata in locale con un
-  finto Telegram (OIDC codice + PKCE, sessioni, sincronizzazione con
-  `importa()`); **non ancora nell'app**. Aperte Q23 (cancellazioni, A) e
-  Q24; U6 confermata (chiunque con Telegram, solo le proprie ricette, cancellazione
-  di account e dati con informativa); U7 fatta: bot Telegram in modalità OIDC, `TG_CLIENT_ID` e `TG_CLIENT_SECRET`
-  nel progetto Pages, D1 `impasto` (WEUR, id `82d234ac-7372-41ec-b581-2428fa70fc59`)
-  legato come `DB` in Production, senza tabelle (arriveranno con le migrazioni).
+- **incremento I2 (account facoltativo)**: Cloudflare Functions + D1 e login
+  Telegram OIDC (scelta dell'utente, U6 confermata); bot, segreti e D1
+  `impasto` pronti (U7). Prototipi: P-010 login e sessioni (`confermata`),
+  P-011 identità e cancellazioni (`smentita` sull'invio unico, regole D18
+  verificate), P-012 trasporto a pezzi (`parziale`: CPU per richiesta da
+  misurare su Workers, Q27). **Non ancora nell'app**: manca la change C8.
+- revisione di coerenza (iterazione 16) e R04 scritta; U8 (rischio su LCA 4
+  del prodotto base) decisa dall'utente in un'altra sessione.
 
 **Non fatto**: impasto reale (U3, prima teglia); prova su telefono vero (Q17,
 rinviata all'utente); correzioni sale/idratazione/olio
@@ -67,14 +67,18 @@ Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
 
 ## 5. Prossimi passi
 
-1. `/spirale`: revisione di coerenza (iterazione 16), poi Q23 cancellazioni.
-2. Prova su telefono vero con `docs/prova-telefono.md` (Q17).
-3. Usare le osservazioni sugli impasti veri; esportare il JSON ogni tanto
+1. Utente: confermare R04 (U9, U10) e decidere U11 (prova di I2 con il
+   Telegram vero solo nella change C8). Il ciclo Spirale è fermo su questo.
+2. Proposta LCA di I2, poi change C8 `account-telegram` con i difetti
+   annotati in `prototipi/012-trasporto-sync/ESITO.md`; prima prova vera di
+   login dal telefono (Q25) e misura della CPU (Q27).
+3. Prova su telefono vero con `docs/prova-telefono.md` (Q17).
+4. Usare le osservazioni sugli impasti veri; esportare il JSON ogni tanto
    (i dati stanno solo nel browser).
-4. Impasto reale di teglia con `prototipi/009-foglio-registrazione/foglio.md` (U3):
+5. Impasto reale di teglia con `prototipi/009-foglio-registrazione/foglio.md` (U3):
    se la dose sbaglia oltre il 25%, correggere il fattore in `app/modello.js`.
-5. Valutare quali proposte M1–M14 portare nel repository di Spirale.
-6. Conferma dell'utente per IOC.
+6. Valutare quali proposte M1–M14 portare nel repository di Spirale.
+7. Conferma dell'utente per IOC.
 
 ## 6. Decisioni prese
 
@@ -90,8 +94,9 @@ Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
   senza build, test con `node:test` e Playwright.
 - D15 temperatura del forno fissa per tipo, solo testo (tonda al massimo
   250–300 °C, teglia 250 °C): pratica comune, da confermare con U3.
-- D16 login Telegram OpenID Connect (il widget con hash è legacy), D17
-  sincronizzazione con l'esportazione D13 unita da `importa()` (P-010).
+- D16 login Telegram OpenID Connect (il widget con hash è legacy); D17
+  sincronizzazione a pezzi con cursore ed epoca (P-012); D18 id stabile,
+  registri «vince l'ultimo», date di cancellazione (P-011).
 - U5: il controllo min–max delle fonti usa la tolleranza ±25% (utente).
 
 ## 7. Problemi aperti esterni
@@ -107,5 +112,8 @@ cat docs/affinamento/stato.md
 cat docs/affinamento/revisioni/R03.md
 prototipi/008-prova-completa/run.sh      # prova completa offline
 prototipi/010-login-telegram-d1/run.sh   # login Telegram finto + D1 locale
+prototipi/011-cancellazioni-sync/run.sh  # regole di unione (D18)
+prototipi/012-trasporto-sync/run.sh      # trasporto a pezzi (D17)
+python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 11
 claude   # poi: /loop /spirale
 ```

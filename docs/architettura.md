@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 29**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> Stato: **bozza 30**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C7 (piano in `docs/affinamento/stato.md`), app online; incremento I1
 > implementato, incremento I2 (account) in affinamento. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
@@ -266,12 +266,19 @@ Solo per chi accede: l'app senza accesso non lo usa (P1).
   che torna, compatibile con `importa()` sul formato attuale
   **[verificato: P-011]**. Nomi doppi e riconciliazione per nome delle
   ricette nel formato attuale **[da verificare]** (Q26).
-- **Sincronizzazione** (D17): il server unisce con le regole di D18 e
-  scrive solo le ricette cambiate **[verificato: P-010, P-011]**; l'intera
-  lista in un solo invio non regge (2,2 MB con 200 ricette e note lunghe,
-  P-011 `smentita`): invio a pezzi o solo le ricette cambiate dall'ultima
-  sincronizzazione, con date in UTC e pulizia dei segni di cancellazione
-  **[da verificare]** (Q24).
+- **Sincronizzazione** (D17): il telefono manda a pezzi (≤ 128 KB) solo le
+  ricette cambiate; il server unisce con D18 entro un budget di lettura
+  (≤ 256 KB tra richiesta e righe esistenti, il resto «riprova»), scrive
+  con versione per utente nello stesso `batch` e condizionata alla
+  versione letta (`RETURNING id`, rilettura fino a 3 volte), rifiuta la
+  singola ricetta non valida, troppo grande (riga ≤ 64 KB; tetto di 30 KB
+  sul telefono) o con date oltre 24 h nel futuro, e risponde a pagine
+  (≤ 128 KB) con le ricette dopo il cursore, l'epoca del database e l'ora
+  del server. Il telefono corregge l'orologio con l'ora del server e dà a
+  ogni modifica una data successiva a tutte quelle viste; date in UTC.
+  Convergenza senza perdite con orologi sfasati di ±24 h, risposte perse e
+  richieste concorrenti **[verificato: P-012]**; CPU per richiesta sul piano
+  gratuito (10 ms) **[da verificare]** (Q27).
 - **Cancellazione dell'account** (U6): elimina utente, sessioni e ricette;
   i dati nel browser restano.
 
@@ -295,7 +302,7 @@ Solo per chi accede: l'app senza accesso non lo usa (P1).
 | D14 | Classifica per voto medio ponderato con 2 voti fittizi da 3; errore della dose stimato con P-009 dal lievito realmente usato | una sola prova non deve vincere; il lievito usato può differire dalla ricetta |
 | D15 | Temperatura del forno e preriscaldo fissi per tipo, come indicazione testuale, senza campo nel modulo | richiesta dell'utente (2026-11-29); la dose non dipende dalla temperatura del forno, e il forno di casa ha poco margine (250–300 °C) |
 | D16 | Account facoltativo con login Telegram OpenID Connect (codice + PKCE, segreto solo nella Function, verifica RS256 via JWKS), sessioni opache con hash in D1 | scelta dell'utente (Cloudflare Functions + D1, Telegram), 2026-11-29; il widget con hash è archiviato come legacy; P-010 |
-| D17 | Sincronizzazione: il server unisce con le regole di D18 e restituisce l'unione; trasporto a pezzi o per differenze, non l'intera lista in un invio | P-010 (unione sul server); P-011 `smentita` sull'invio unico: 2,2 MB con note lunghe |
+| D17 | Sincronizzazione: pezzi delle sole ricette cambiate, unione D18 sul server con budget, versione per utente e scrittura condizionata in un `batch`, rifiuti per ricetta, pagine dopo un cursore con epoca, orologio corretto con l'ora del server e logico | P-010; P-011 `smentita` sull'invio unico; P-012 `parziale`: punti 1–6 sì, CPU da misurare su Workers (Q27) |
 | D18 | Identità e cancellazioni: id stabile; nome, contenuto ed esistenza «vince l'ultimo»; date di cancellazione della ricetta e delle osservazioni; rinomina come cambio del nome; ripristino da file come salvataggio | P-011: unione convergente e senza cancellazioni che tornano in 400 simulazioni, 3 revisori |
 
 ## 11. Questioni aperte

@@ -1,8 +1,8 @@
 # Stato dell'affinamento
 
-- Iterazioni eseguite: 17
+- Iterazioni eseguite: 18
 - Iterazioni consecutive senza progressi: 0
-- Ultimo prototipo: P-011
+- Ultimo prototipo: P-012
 - Prossima revisione di coerenza: dopo l'iterazione 21 o alla terza change
   archiviata dall'ultima, se arriva prima
 - Revisione d'impegno in attesa: R04
@@ -17,15 +17,15 @@ nuovi. Voci chiuse e domande decise in `stato-archivio.md`.
 |---|---|---|
 | LCO | scopo, principi, fuori ambito e condizioni di successo confermati dall'utente | sì: 2026-11-28 (U1) |
 | LCA 1 | nessuna voce aperta di priorità A | sì per il prodotto base (Q23 è di I2) |
-| LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q24–Q26) |
-| LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente; una D nata in una change, dai test della change archiviata | sì: D1–D18 coperte (D15 dai test di C7, D16 da P-010, D17 e D18 da P-010 e P-011) |
+| LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q25–Q27) |
+| LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente; una D nata in una change, dai test della change archiviata | sì: D1–D18 coperte (D15 dai test di C7, D16 da P-010, D17 da P-010–P-012, D18 da P-011) |
 | LCA 4 | prova dall'inizio alla fine, `confermata` o `parziale` con i punti falliti tra i rischi accettati; verifica su dati non usati per tarare o prova reale, oppure rischio accettato | sì con rischio accettato (U8, 2026-11-29): P-008 è `parziale` e in campione, il punto 3 fallito e l'assenza di verifica esterna stanno tra i rischi accettati fino all'impasto reale (U3) |
 | LCA 5 | ultima revisione d'impegno confermata | R03 sì; R04 in attesa |
 | IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | C1–C7 archiviate, prova ripetuta (`test/offline.test.mjs`); manca la conferma (U10) |
 | I1 · LCO | scopo allargato a quaderno di esperienze e analisi (§0) | sì: decisione dell'utente, 2026-11-29 |
 | I1 · LCA | «nessuna voce A o B» (localStorage, file), confermato dall'utente | in attesa di U9; C4 già archiviata |
 | I2 · LCO | account facoltativo con Telegram, Cloudflare Functions + D1; P1, P2 riformulati (§0, §1) | sì: scelta dell'utente e U6, 2026-11-29 |
-| I2 · LCA | criteri LCA limitati alle voci di I2 | no: Q24 aperta (A); P-010 `confermata`, P-011 `smentita` sull'invio unico |
+| I2 · LCA | criteri LCA limitati alle voci di I2 | 1 sì (nessuna A aperta); 2 sì (Q25–Q27); 3 sì (D16–D18 da P-010–P-012); 4 da decidere: prova con finto Telegram e D1 simulato, il Telegram vero solo in C8 (U11); 5 R04 in attesa |
 
 ## Backlog
 
@@ -42,7 +42,8 @@ A ogni revisione di coerenza le voci chiuse e le domande decise passano in
 | Q5 | Correzioni della velocità per sale, idratazione e olio (§6) | Prototipo | 2 | 2 | 4 | B | U3 | rinviata | a U3: nessuna correzione senza errore sistematico |
 | Q17 | PWA su telefono vero, Android e iOS: offline, installazione, uso con una mano (§3, §8) | Prototipo | 2 | 1 | 2 | C | — | rinviata | all'utente, `docs/prova-telefono.md` |
 | Q23 | (I2) Cancellazioni e rinomine tra dispositivi (§9). Tocca: D13, D17 | Prototipo | 2 | 2 | 4 | A | — | chiusa | P-011 smentita sull'invio unico; regole D18 verificate |
-| Q24 | (I2) Trasporto a pezzi o per differenze, orologio del client, UTC, pulizia delle cancellazioni (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | A | — | aperta | blocca LCA di I2 |
+| Q24 | (I2) Trasporto a pezzi, orologio, UTC, pulizia (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | A | — | chiusa | P-012 parziale: punti 1–6 sì; CPU in Q27 |
+| Q27 | (I2) CPU reale delle Functions (10 ms) con i pezzi di D17; budget anche in osservazioni (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | B | — | aperta | da misurare nella change C8 |
 | Q26 | (I2) Nomi doppi (creazioni concorrenti, rinomina su nome esistente) e riconciliazione per nome delle ricette vecchie (§9). Tocca: D18 | Ricerca | 2 | 1 | 2 | C | — | aperta | nella change C8 |
 | Q25 | (I2) Accesso con il Telegram vero e interfaccia dell'account sul telefono (§8, §9). Tocca: D16 | Prototipo | 2 | 1 | 2 | C | — | aperta | si prova nella change C8 |
 
@@ -61,7 +62,7 @@ motivo. Stati: `da fare`, `in corso`, `archiviata`, `rinviata`.
 | C5 | `ora-inizio-e-fine`: 12 h di frigo predefinite, ora d'inizio attuale, stima della fine sotto l'ora d'inizio (richiesta dell'utente) | D12; §8 | C2 | archiviata |
 | C6 | `aggiornamento-immediato`: con la rete la versione pubblicata subito, copia locale solo offline (segnalazione dell'utente) | D7 | C3 | archiviata |
 | C7 | `temperatura-forno`: temperatura e modo di cottura per tipo, accensione del forno nel programma (richiesta dell'utente) | D15 | C1, C2 | archiviata |
-| C8 | `account-telegram` (I2): Functions e migrazioni D1, accesso con Telegram, sincronizzazione, uscita e cancellazione dell'account con informativa, test; dopo LCA di I2 | D16, D17, D18; Q24, Q25, Q26 | C4 | da fare |
+| C8 | `account-telegram` (I2): Functions e migrazioni D1, accesso con Telegram, sincronizzazione, uscita e cancellazione dell'account con informativa, test; dopo LCA di I2 | D16, D17, D18; Q25, Q26, Q27; difetti annotati in P-012 | C4 | da fare |
 
 ## Dopo LCA
 
@@ -79,7 +80,8 @@ Account facoltativo (§0 punto 3, §9): tocca P1 e P2. Voci nel backlog sopra.
 | # | Questione | Tipo | Pri. | Stato |
 |---|---|---|---|---|
 | Q23 | Cancellazioni e rinomine tra dispositivi | Prototipo | A | chiusa (P-011) |
-| Q24 | Trasporto a pezzi o per differenze e robustezza | Prototipo | A | aperta |
+| Q24 | Trasporto a pezzi o per differenze e robustezza | Prototipo | A | chiusa (P-012) |
+| Q27 | CPU reale delle Functions | Prototipo | B | aperta |
 | Q26 | Nomi doppi e riconciliazione per nome | Ricerca | C | aperta |
 | Q25 | Telegram vero e interfaccia dell'account | Prototipo | C | aperta |
 
@@ -93,6 +95,7 @@ raccomandazione e scelta provvisoria adottata nel frattempo.
 | U8 | Rischio da accettare (LCA 4, metodo 1.2): il modello è verificato solo in campione (tabelle-formula, P-008 `parziale`) finché manca l'impasto reale (U3) | accettarlo fino a U3 | **decisa dall'utente** (2026-11-29): accettato fino a U3, riga in «Rischi accettati» | 2026-11-29 |
 | U9 | Confermare LCA di I1 («nessuna voce A o B»: localStorage e file, tecnica nota), dichiarato senza conferma | confermare | in attesa | 2026-11-29 |
 | U10 | Confermare IOC del prodotto base: C1–C7 archiviate, prova dall'inizio alla fine ripetuta sul prodotto | confermare; Q17 e U3 restano aperti | in attesa | 2026-11-29 |
+| U11 | (I2, LCA 4) Accettare come prova dall'inizio alla fine di I2 i prototipi con finto Telegram e D1 simulato (P-010–P-012), con il Telegram vero e D1 vero provati solo nella change C8 (Q25, Q27)? | sì: bot, segreti e D1 sono pronti, la prova vera è il primo passo di C8 | in attesa | 2026-11-29 |
 
 ## Rischi accettati
 

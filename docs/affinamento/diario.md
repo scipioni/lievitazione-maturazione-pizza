@@ -160,3 +160,12 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Specifica: §9 identità e cancellazioni (D18), sincronizzazione (D17 rivista: non più un invio unico); D13 rivista (id, segni di cancellazione solo nella sincronizzazione)
 - Nuove voci: Q24 rivista e portata ad A (trasporto a pezzi o per differenze); Q26 nomi doppi (C)
 - Prossima voce: Q24
+
+## 2026-11-29 · iterazione 18 · P-012 trasporto della sincronizzazione
+- Tipo / verdetto: ricerca e prototipo / parziale (punti 1–6 sì; punto 7, CPU per richiesta, no nel caso peggiore; nella lettura più severa `smentita`)
+- Ricerca: limiti del piano gratuito (50 query per invocazione, `batch` = 1, 10 ms di CPU, corpo fino a 100 MB)
+- Verifica indipendente: tre revisori; approcci 1 e 2 portati a `parziale` da controesempi (perdita silenziosa dopo le riletture, telefono avanti bloccato, ricetta grande bloccante, CPU del telefono indietro); approccio 3 con budget, rifiuti per ricetta, epoca, tetto locale
+- Specifica: §9 sincronizzazione con il protocollo; D17 rivista
+- Nuove voci: Q24 chiusa, Q27 CPU reale (B); U11 per LCA 4 di I2; difetti annotati per C8
+- Traguardi: LCA di I2 1–3 sì, 4 in attesa di U11, 5 R04 in attesa con U9, U10: ciclo fermo
+- Prossima voce: conferma di R04 e U11, poi proposta LCA di I2 e change C8
