@@ -120,3 +120,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Specifica: §0 scopo e condizioni di successo riformulati (I1), §3 archivio e analisi, nuove D13 (formato di scambio) e D14 (classifica, errore con il lievito usato)
 - C4 registro-impasto allargata e archiviata; Q20 chiusa; 33 test verdi
 - Nessuna iterazione Spirale: nessuna incertezza tecnica nuova (localStorage, file), regola M8 del bilancio applicata di fatto
+
+## 2026-11-29 · C7 temperatura del forno (fuori iterazione)
+- Utente: aggiungere la temperatura da impostare sul forno
+- Specifica: §7 forno di casa, nuova D15; valori di pratica comune, non verificati (da confermare con U3)
+- C7 temperatura-forno archiviata; evento «Accendi il forno» nel programma; 33 test verdi

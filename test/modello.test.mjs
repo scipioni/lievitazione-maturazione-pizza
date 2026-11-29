@@ -46,6 +46,11 @@ test('sequenza oraria', () => {
   assert.deepEqual([ore(t, 'staglio'), ore(t, 'forno'), ore(t, 'stesura')], [24, 30, undefined]);
   const g = calcola({ ...base, tipo: 'teglia', oreAmbiente: 5 });
   assert.deepEqual([ore(g, 'staglio'), ore(g, 'stesura'), ore(g, 'forno')], [24, 28, 29]);
+  // forno di casa: accensione prima del forno, temperatura per tipo
+  assert.deepEqual([ore(t, 'accensione'), ore(g, 'accensione')], [29.25, 28.5]);
+  assert.match(t.forno.gradi, /massimo/);
+  assert.match(g.forno.gradi, /250 °C/);
+  assert.match(g.eventi.at(-1).nome, /250 °C/);
   assert.equal(ore(calcola({ ...base, oreFrigo: 0, oreAmbiente: 8 }), 'staglio'), 0.5);
   const e = calcola(base).eventi.map((x) => x.ore);
   assert.deepEqual(e, [...e].sort((a, b) => a - b));

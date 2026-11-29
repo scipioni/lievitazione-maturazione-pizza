@@ -3,8 +3,8 @@
 Calcolatore domestico per impasti da pizza, **tonda napoletana** e **in
 teglia**. Dati il peso dell'impasto, l'idratazione, la temperatura ambiente,
 le ore in frigo e quelle a temperatura ambiente, indica farina, acqua, sale,
-olio e lievito (fresco, secco attivo, istantaneo), e gli orari di staglio e
-stesura. Programma fisso: impasto → frigo subito → ambiente → forno.
+olio e lievito (fresco, secco attivo, istantaneo), gli orari di staglio e
+stesura, la temperatura del forno e quando accenderlo. Programma fisso: impasto → frigo subito → ambiente → forno.
 
 Web app per smartphone, offline, senza server né raccolta di dati.
 

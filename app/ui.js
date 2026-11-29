@@ -67,7 +67,7 @@ function orario(ore) {
   return hm + (giorni ? ` <span class="text-xs font-medium text-pomodoro-600">+${giorni} g</span>` : '');
 }
 
-const ICONE = { impasto: '🥣', uscita: '❄️', staglio: '✂️', stesura: '🫓', forno: '🔥' };
+const ICONE = { impasto: '🥣', uscita: '❄️', staglio: '✂️', stesura: '🫓', accensione: '🌡️', forno: '🔥' };
 
 function rendi() {
   const i = ingressi();
@@ -75,6 +75,7 @@ function rendi() {
   let r;
   try { r = calcola(i); } catch (e) {
     $('#fine').textContent = '—';
+    $('#temp-forno').textContent = '';
     $('#errore').textContent = e.message;
     $('#errore').classList.remove('hidden');
     $('#risultati').classList.add('hidden');
@@ -83,6 +84,7 @@ function rendi() {
   $('#errore').classList.add('hidden');
   $('#risultati').classList.remove('hidden');
   $('#fine').textContent = fine(r.eventi[r.eventi.length - 1].ore);
+  $('#temp-forno').textContent = 'Forno ' + r.forno.gradi;
   const g = r.grammi, p = r.percentuali;
   document.body.dataset.lievito = p.lievito;
   const riga = (nome, val, pct) => `
@@ -109,6 +111,7 @@ function rendi() {
       <div class="pt-1">
         <p class="font-semibold text-stone-900">${esc(e.nome)}</p>
         <p class="text-sm tabular-nums text-stone-500">${orario(e.ore)}</p>
+        ${e.dettaglio ? `<p class="mt-0.5 text-xs text-stone-500">${esc(e.dettaglio)}</p>` : ''}
       </div>
     </li>`).join('');
   $('#avvisi').innerHTML = r.avvisi.map((a) => `

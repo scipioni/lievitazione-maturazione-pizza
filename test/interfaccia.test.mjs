@@ -91,6 +91,11 @@ test('orari assoluti con il giorno', async () => {
   const forno = await p.textContent('[data-ev="forno"]');
   assert.match(forno, /02:00/);
   assert.match(forno, /\+2 g/);
+  assert.match(await p.textContent('[data-ev="accensione"]'), /01:15/);
+  assert.match(await p.textContent('#temp-forno'), /Forno al massimo/);
+  await p.click('text=Teglia');
+  assert.match(await p.textContent('#temp-forno'), /Forno a 250 °C/);
+  assert.match(await p.textContent('[data-ev="forno"]'), /ripiano basso/);
   await ctx.close();
 });
 

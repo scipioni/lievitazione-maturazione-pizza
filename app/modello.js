@@ -24,8 +24,10 @@ export const C = Math.exp(
 
 /** Valori predefiniti per tipo (§5, P-001) e fattore della teglia (P-006, provvisorio). */
 export const TIPI = {
-  tonda: { nome: 'Tonda napoletana', sale: 2.8, olio: 0, idratazione: 65, fattore: 1, ambienteMinimo: 3 },
-  teglia: { nome: 'Teglia', sale: 2.2, olio: 3, idratazione: 80, fattore: 3.6, ambienteMinimo: 2 },
+  tonda: { nome: 'Tonda napoletana', sale: 2.8, olio: 0, idratazione: 65, fattore: 1, ambienteMinimo: 3,
+    forno: { gradi: 'al massimo (250–300 °C)', modo: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min', preriscaldo: 0.75 } },
+  teglia: { nome: 'Teglia', sale: 2.2, olio: 3, idratazione: 80, fattore: 3.6, ambienteMinimo: 2,
+    forno: { gradi: 'a 250 °C', modo: 'statico, teglia sul fondo per i primi 5 min, poi sul ripiano basso; cottura 15–20 min', preriscaldo: 0.5 } },
 };
 
 /** Fresco : secco attivo : istantaneo (P-001). */
@@ -64,7 +66,9 @@ export function calcola(ingressi) {
   if (i.oreFrigo > 0) eventi.push({ codice: 'uscita', nome: 'Uscita dal frigo', ore: uscita });
   eventi.push({ codice: 'staglio', nome: i.tipo === 'tonda' ? 'Staglio dei panielli' : 'Staglio in panetti', ore: staglio });
   if (i.tipo === 'teglia') eventi.push({ codice: 'stesura', nome: 'Stesura in teglia', ore: Math.max(staglio, forno - 1) });
-  eventi.push({ codice: 'forno', nome: 'In forno', ore: forno });
+  // forno di casa: temperatura e preriscaldo per tipo (§7, D15, pratica comune)
+  eventi.push({ codice: 'accensione', nome: 'Accendi il forno ' + t.forno.gradi, ore: Math.max(0, forno - t.forno.preriscaldo) });
+  eventi.push({ codice: 'forno', nome: 'In forno ' + t.forno.gradi, ore: forno, dettaglio: t.forno.modo });
   eventi.sort((a, b) => a.ore - b.ore);
   if (i.oreFrigo === 0) eventi[0].nome = 'Impasto';
 
@@ -93,6 +97,7 @@ export function calcola(ingressi) {
       secco: fresco * CONVERSIONI.secco,
       istantaneo: fresco * CONVERSIONI.istantaneo,
     },
+    forno: { ...t.forno },
     eventi,
     avvisi,
   };

@@ -7,13 +7,13 @@ napoletana e teglia): dosi di farina, acqua, sale, olio, lievito e orari di
 staglio/stesura per il programma impasto → frigo → ambiente → forno.
 Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
 
-**Fatto** (14 iterazioni, specifica `docs/architettura.md` bozza 19):
+**Fatto** (14 iterazioni, specifica `docs/architettura.md` bozza 26):
 - LCO raggiunto: scopo, principi, fuori ambito, condizioni di successo
   confermati dall'utente; R01, R02 confermate; U1–U5 confermate;
 - **LCA raggiunto** (R03 confermata il 2026-11-29); piano delle change C1–C4 in
   `docs/affinamento/stato.md`; `openspec/config.yaml` compilato;
-- **app implementata e online** su https://impasto-pizza.pages.dev: change C1–C6
-  archiviate; incremento I1 (quaderno di esperienze): ricette con lievito e
+- **app implementata e online** su https://impasto-pizza.pages.dev: change C1–C7
+  archiviate (C7: temperatura del forno e accensione nel programma); incremento I1 (quaderno di esperienze): ricette con lievito e
   quantità, osservazioni multiple, Analisi con classifica, esportazione JSON/CSV
   e importazione; 33 test verdi; ogni push su `main` esegue test e deploy;
 - bilancio del metodo Spirale con proposte M1–M14 e valutazione di Fable in
@@ -77,6 +77,8 @@ Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
 - D9 interfaccia web per smartphone, file statici senza server (utente).
 - D10 Cloudflare Pages via GitHub Actions; D11 prodotto statico in `app/`,
   senza build, test con `node:test` e Playwright.
+- D15 temperatura del forno fissa per tipo, solo testo (tonda al massimo
+  250–300 °C, teglia 250 °C): pratica comune, da confermare con U3.
 - U5: il controllo min–max delle fonti usa la tolleranza ±25% (utente).
 
 ## 7. Problemi aperti esterni

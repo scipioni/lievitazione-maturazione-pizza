@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 25**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> Stato: **bozza 26**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C3 (piano in `docs/affinamento/stato.md`), app online. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
@@ -201,6 +201,11 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 - **Avvisi**: A sotto 3 h per la tonda o sotto 2 h per la teglia è più corto
   di ogni fonte; l'impasto deve essere a 15–19 °C al cuore prima di stesura
   o forno **[documentato: P-004]** (tempo di riscaldamento: Q4).
+- **Forno di casa** (richiesta dell'utente, 2026-11-29; D15): tonda al
+  massimo (250–300 °C) su pietra o acciaio preriscaldati 45 min, 6–8 min;
+  teglia a 250 °C statico, sul fondo poi sul ripiano basso, 15–20 min,
+  preriscaldo 30 min. Il programma indica quando accendere il forno.
+  Valori di pratica comune, da confermare con l'impasto reale (U3).
 
 ## 8. Interfaccia
 
@@ -237,6 +242,7 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 | D12 | Ricette preferite e ultimi valori nel localStorage del browser | richiesta dell'utente, 2026-11-29; coerente con P1, P2 |
 | D13 | Formato di scambio: JSON `{formato: "impasto-pizza", versione, esportato, ricette}` reimportabile con unione per nome e per id delle osservazioni; CSV UTF-8 con BOM, una riga per osservazione | richiesta dell'utente (2026-11-29): analisi esterna e passaggio tra dispositivi senza server (P1, P2) |
 | D14 | Classifica per voto medio ponderato con 2 voti fittizi da 3; errore della dose stimato con P-009 dal lievito realmente usato | una sola prova non deve vincere; il lievito usato può differire dalla ricetta |
+| D15 | Temperatura del forno e preriscaldo fissi per tipo, come indicazione testuale, senza campo nel modulo | richiesta dell'utente (2026-11-29); la dose non dipende dalla temperatura del forno, e il forno di casa ha poco margine (250–300 °C) |
 
 ## 11. Questioni aperte
 
