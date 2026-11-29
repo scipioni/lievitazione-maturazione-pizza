@@ -169,3 +169,7 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Nuove voci: Q24 chiusa, Q27 CPU reale (B); U11 per LCA 4 di I2; difetti annotati per C8
 - Traguardi: LCA di I2 1–3 sì, 4 in attesa di U11, 5 R04 in attesa con U9, U10: ciclo fermo
 - Prossima voce: conferma di R04 e U11, poi proposta LCA di I2 e change C8
+
+## 2026-11-29 · evento · R04 confermata, U9, U10, U11 decise
+- Tocca: LCA di I1, IOC del prodotto base, LCA 4 di I2 (D16, D17)
+- Aggiornati: U9, U10, U11 confermate; riga U11 in «Rischi accettati»; I1 · LCA sì, IOC base sì; LCA 1–4 di I2 sì: scritta R05 «proposta LCA di I2», ciclo fermo fino alla conferma

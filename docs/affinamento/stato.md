@@ -5,8 +5,8 @@
 - Ultimo prototipo: P-012
 - Prossima revisione di coerenza: dopo l'iterazione 21 o alla terza change
   archiviata dall'ultima, se arriva prima
-- Revisione d'impegno in attesa: R04
-- Ultima revisione d'impegno confermata: R03, proposta LCA (dall'utente, 2026-11-29)
+- Revisione d'impegno in attesa: R05, proposta LCA di I2
+- Ultima revisione d'impegno confermata: R04 (dall'utente, 2026-11-29)
 
 Metodo Spirale 1.2 dal 2026-11-29: i traguardi sono rivalutati con i criteri
 nuovi. Voci chiuse e domande decise in `stato-archivio.md`.
@@ -20,12 +20,12 @@ nuovi. Voci chiuse e domande decise in `stato-archivio.md`.
 | LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q25–Q27) |
 | LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente; una D nata in una change, dai test della change archiviata | sì: D1–D18 coperte (D15 dai test di C7, D16 da P-010, D17 da P-010–P-012, D18 da P-011) |
 | LCA 4 | prova dall'inizio alla fine, `confermata` o `parziale` con i punti falliti tra i rischi accettati; verifica su dati non usati per tarare o prova reale, oppure rischio accettato | sì con rischio accettato (U8, 2026-11-29): P-008 è `parziale` e in campione, il punto 3 fallito e l'assenza di verifica esterna stanno tra i rischi accettati fino all'impasto reale (U3) |
-| LCA 5 | ultima revisione d'impegno confermata | R03 sì; R04 in attesa |
-| IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | C1–C7 archiviate, prova ripetuta (`test/offline.test.mjs`); manca la conferma (U10) |
+| LCA 5 | ultima revisione d'impegno confermata | sì: R04 confermata il 2026-11-29 |
+| IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | **sì per il prodotto base** (C1–C7, U10 confermata il 2026-11-29); C8 appartiene a I2 |
 | I1 · LCO | scopo allargato a quaderno di esperienze e analisi (§0) | sì: decisione dell'utente, 2026-11-29 |
-| I1 · LCA | «nessuna voce A o B» (localStorage, file), confermato dall'utente | in attesa di U9; C4 già archiviata |
+| I1 · LCA | «nessuna voce A o B» (localStorage, file), confermato dall'utente | sì: U9 confermata il 2026-11-29; C4 archiviata |
 | I2 · LCO | account facoltativo con Telegram, Cloudflare Functions + D1; P1, P2 riformulati (§0, §1) | sì: scelta dell'utente e U6, 2026-11-29 |
-| I2 · LCA | criteri LCA limitati alle voci di I2 | 1 sì (nessuna A aperta); 2 sì (Q25–Q27); 3 sì (D16–D18 da P-010–P-012); 4 da decidere: prova con finto Telegram e D1 simulato, il Telegram vero solo in C8 (U11); 5 R04 in attesa |
+| I2 · LCA | criteri LCA limitati alle voci di I2 | 1–4 sì (4 con rischio accettato, U11); 5 in attesa di R05 «proposta LCA di I2» |
 
 ## Backlog
 
@@ -106,3 +106,4 @@ revisione non basta.
 | Rischio | Tocca | Accettato dall'utente il |
 |---|---|---|
 | Dose del lievito verificata solo in campione, contro tabelle che sono a loro volta formule; P-008 `parziale` (punto 3: un controllo min–max fuori, letto con U5). Vale fino alla prova con l'impasto reale (U3) | LCA 4; P-008, §5–§6 | 2026-11-29 (U8) |
+| Prova dall'inizio alla fine di I2 solo con finto Telegram e D1 simulato (P-010–P-012); Telegram vero, D1 vero e CPU reale provati nella change C8 (Q25, Q27) | LCA 4 di I2; D16, D17 | 2026-11-29 (U11) |
