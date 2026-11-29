@@ -11,7 +11,11 @@ Web app per smartphone, offline, senza server né raccolta di dati.
 ## Stato
 
 **Online: https://impasto-pizza.pages.dev** — si installa sulla schermata
-home e funziona offline. Le ricette preferite restano nel browser.
+home e funziona offline. Le ricette si salvano con lievito e quantità; per
+ogni impasto fatto si registra un'osservazione (voto, esito, lievito usato,
+anticipo o ritardo) e la sezione **Analisi** mostra le ricette migliori e di
+quanto il calcolo sbaglia la dose. Dati solo nel browser, esportabili in
+JSON (reimportabile) e CSV.
 
 Il modello della dose riproduce la tabella De Santis entro il 12,6%, ma non
 è ancora validato su impasti reali; la dose della teglia è provvisoria.
@@ -30,7 +34,7 @@ Dettagli, fonti e decisioni in [`docs/architettura.md`](docs/architettura.md).
 
 | Percorso | Contenuto |
 |---|---|
-| `app/` | la web app: `modello.js` (calcolo), `ui.js`, `index.html`, `sw.js` |
+| `app/` | la web app: `modello.js` (calcolo), `ricette.js` (ricette, osservazioni, analisi, scambio), `ui.js`, `index.html`, `sw.js` |
 | `test/` | test del modello, dell'interfaccia e offline |
 | `openspec/` | specifiche di comportamento e change archiviate |
 | `docs/architettura.md` | specifica: scopo, principi, modello, decisioni |

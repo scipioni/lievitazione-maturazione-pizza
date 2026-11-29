@@ -18,6 +18,8 @@
 | LCA 4 | prova dall'inizio alla fine con il modello di produzione | sì: P-008, con la lettura del min–max confermata in U5 |
 | LCA 5 | ultima revisione d'impegno confermata | sì: R03 confermata il 2026-11-29 |
 | IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | no: C1–C3 archiviate e prova dall'inizio alla fine ripetuta sul prodotto (test/offline.test.mjs); restano C4 (da fare o rinviare) e la conferma dell'utente |
+| I1 · LCO | scopo allargato a quaderno di esperienze e analisi (§0) | sì: decisione dell'utente, 2026-11-29 |
+| I1 · LCA | nessuna voce A aperta; tecnica nota (localStorage, file), nessuna nuova incertezza | sì: proseguito direttamente con la change C4 |
 
 ## Backlog
 
@@ -47,7 +49,7 @@ entrambi da 1 a 3). Priorità: A se blocca altre voci o un criterio LCA, oppure 
 | Q17 | PWA su telefono vero (Android e iOS Safari): avvio a freddo offline, installazione, apple-touch-icon, uso con una mano (layout mobile-first, tastierino numerico, aree di tocco, §8) (§3) | Prototipo | 2 | 1 | 2 | C | Q11 | rinviata | rinviata all'utente: prova manuale su Android e iPhone con la lista di controllo di C3; i test automatici coprono Chromium |
 | Q12 | Archivio degli ultimi valori e delle ricette preferite in localStorage (§3, D12) | Ricerca | 1 | 1 | 1 | C | — | chiusa | deciso dall'utente: ultimi valori e ricette preferite in localStorage (D12) |
 | Q19 | Hosting statico con HTTPS per la PWA, senza funzioni lato server (D9): servizio, costo, dominio, aggiornamento della cache (§3) | Ricerca | 1 | 1 | 1 | C | — | chiusa | decisione dell'utente: Cloudflare Pages via GitHub Actions (D10) |
-| Q20 | Registrazione dell'impasto reale nella PWA (orari, temperature, errore calcolato), senza conversione a mano (P-009) | Ricerca | 1 | 1 | 1 | C | — | aperta | |
+| Q20 | Registrazione dell'impasto reale nella PWA (orari, temperature, errore calcolato), senza conversione a mano (P-009) | Ricerca | 1 | 1 | 1 | C | — | chiusa | C4: osservazioni nella PWA con stima dell'errore (P-009) |
 
 ## Implementazione
 
@@ -60,7 +62,7 @@ motivo. Stati: `da fare`, `in corso`, `archiviata`, `rinviata`.
 | C1 | `modello-calcolo`: modulo JS puro `app/modello.js` (ingressi §4 → dosi, conversioni, sequenza oraria, avvisi §5–§7), test `node:test` con il banco di P-008 | D2, D3, D4, D5, D6, D8, D11; Q4 (avvisi testuali), Q5 (correzioni: nessuna finché non verificate), Q10 (nessun ingresso W; avviso eventuale), Q16 (fuori ambito per D2: solo avviso) | — | archiviata |
 | C2 | `interfaccia-mobile`: `app/index.html` + Tailwind mobile-first (§8): modulo, piano, avvisi, ora di inizio, arrotondamento delle dosi, ultimi valori e ricette preferite in localStorage | D3, D9 (interfaccia), D11, D12; Q9, Q12 | C1 | archiviata |
 | C3 | `pwa-pubblicazione`: service worker con cache versionata e pulizia, manifest, icone PNG (anche `apple-touch-icon`), workflow che genera il CSS e pubblica `app/` invece del prototipo, prova dall'inizio alla fine di P-008 ripetuta sul prodotto (IOC), prova su telefono vero | D1, D7, D9 (serverless), D10, D11; Q17 | C2 | archiviata |
-| C4 | `registro-impasto`: registrazione dell'impasto reale nella PWA (foglio di P-009) e calcolo dell'errore su dose e ora | D11; Q20 | C1, C2 | da fare (dopo C3; rinviabile dall'utente) |
+| C4 | `registro-impasto` (allargata da I1): ricette con lievito e quantità, osservazioni multiple, stima dell'errore della dose, classifica, esportazione JSON e CSV, importazione | D11, D12, D13, D14; Q20 | C1, C2 | archiviata |
 | C5 | `ora-inizio-e-fine`: 12 h di frigo predefinite, ora d'inizio attuale, stima della fine sotto l'ora d'inizio (richiesta dell'utente) | D12; §8 | C2 | archiviata |
 | C6 | `aggiornamento-immediato`: con la rete la versione pubblicata subito, copia locale solo offline (segnalazione dell'utente) | D7 | C3 | archiviata |
 

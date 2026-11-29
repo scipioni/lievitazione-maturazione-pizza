@@ -1,10 +1,11 @@
 import { calcola, TIPI } from './modello.js';
+import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI } from './ricette.js';
 
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'oreFrigo', 'oreAmbiente', 'tAmbiente', 'tFrigo'];
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
-const PREDEFINITI = { tipo: 'tonda', impasto: 1000, idratazione: 65, oreFrigo: 12, oreAmbiente: 6, tAmbiente: 20, tFrigo: 4 };
+const PREDEFINITI = { tipo: 'tonda', lievito: 'fresco', impasto: 1000, idratazione: 65, oreFrigo: 12, oreAmbiente: 6, tAmbiente: 20, tFrigo: 4 };
 const adesso = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 
 // --- storage con ripiego in memoria (D12) ---
@@ -26,8 +27,10 @@ const num = (x, d = 0) => x.toLocaleString('it-IT', { minimumFractionDigits: d, 
 
 function tipo() { return document.querySelector('input[name="tipo"]:checked').value; }
 
+const lievitoScelto = () => document.querySelector('input[name="lievito"]:checked').value;
+
 function ingressi() {
-  const i = { tipo: tipo() };
+  const i = { tipo: tipo(), lievito: lievitoScelto() };
   for (const c of CAMPI) i[c] = parseFloat(String($('#' + c).value).replace(',', '.'));
   return i;
 }
@@ -35,6 +38,8 @@ function ingressi() {
 function imposta(i) {
   document.querySelector(`input[name="tipo"][value="${i.tipo}"]`).checked = true;
   for (const c of CAMPI) if (i[c] != null) $('#' + c).value = i[c];
+  const l = document.querySelector(`input[name="lievito"][value="${i.lievito ?? 'fresco'}"]`);
+  if (l) l.checked = true;
 }
 
 function fine(ore) {
@@ -90,8 +95,9 @@ function rendi() {
     riga('Acqua', num(g.acqua) + ' g', num(p.idratazione) + '%') +
     riga('Sale', num(g.sale, 1) + ' g', num(p.sale, 1) + '%') +
     (g.olio > 0 ? riga('Olio', num(g.olio, 1) + ' g', num(p.olio, 1) + '%') : '');
+  const scelto = lievitoScelto();
   const lv = (nome, val, id) => `
-    <div class="rounded-xl bg-white/80 px-1 py-2">
+    <div class="rounded-xl px-1 py-2 ${({ 'l-fresco': 'fresco', 'l-secco': 'secco', 'l-ist': 'istantaneo' })[id] === scelto ? 'bg-white ring-2 ring-basilico-500' : 'bg-white/60'}">
       <dt class="text-[11px] font-medium text-stone-500">${nome}</dt>
       <dd class="text-lg font-bold tabular-nums text-basilico-600" id="${id}">${num(val, 1)} g</dd>
     </div>`;
@@ -111,36 +117,193 @@ function rendi() {
     </li>`).join('');
 }
 
-// --- preferite ---
-function preferite() { return leggi(K_PREF, []); }
+// --- ricette, osservazioni e analisi (C2, C4) ---
+function preferite() { return leggi(K_PREF, []).map(ricetta).filter(Boolean); }
+let aperta = null; // nome della ricetta con il pannello delle osservazioni aperto
+
+const pct = (e) => { const v = Math.round(100 * e); return (v > 0 ? '+' : '') + num(v === 0 ? 0 : v) + '%'; };
+const COLORE_ESITO = { poco: 'bg-sky-100 text-sky-800', giusto: 'bg-basilico-500/15 text-basilico-600', troppo: 'bg-pomodoro-100 text-pomodoro-700' };
+const dataBreve = (iso) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: '2-digit' }).format(new Date(iso));
+const oggiISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const stelle = (v) => '<span class="text-amber-500" aria-label="' + num1(v) + ' su 5">' + '★'.repeat(Math.round(v)) + '<span class="text-stone-300">' + '★'.repeat(5 - Math.round(v)) + '</span></span>';
+const descrDose = (e) => (e > 0.05 ? 'il calcolo dava ' + pct(e) + ' di lievito: prova ' + pct(-e / (1 + e)) : e < -0.05 ? 'il calcolo dava ' + pct(e) + ' di lievito: prova ' + pct(-e / (1 + e)) : 'dose del calcolo giusta (' + pct(e) + ')');
+
+function testoRiepilogo(r) {
+  const s = riepilogo(r);
+  if (!s.numero) return 'Nessuna osservazione';
+  return s.numero + (s.numero === 1 ? ' osservazione' : ' osservazioni')
+    + (s.votoMedio != null ? ' · ' + num1(s.votoMedio) + '★' : '')
+    + ' · ultima: ' + ESITI[s.ultimoEsito].toLowerCase();
+}
+
+function pannello(r, k) {
+  const storia = [...r.osservazioni].sort((a, b) => b.data.localeCompare(a.data)).map((s) => {
+    const e = erroreStimato(r, s);
+    const dettagli = [
+      s.lievitoGrammi ? num(s.lievitoGrammi, 1) + ' g ' + LIEVITI[s.lievitoTipo ?? r.ingressi.lievito].toLowerCase() : null,
+      s.scartoOre == null ? null : s.scartoOre === 0 ? 'pronta in orario' : (s.scartoOre < 0 ? 'pronta ' + num1(-s.scartoOre) + ' h prima' : 'pronta ' + num1(s.scartoOre) + ' h dopo'),
+      s.tReale == null ? null : num1(s.tReale) + ' °C',
+      s.farina || null,
+    ].filter(Boolean).join(' · ');
+    return `
+      <li class="rounded-xl bg-white p-3 ring-1 ring-farina-200" data-osservazione="${esc(s.id)}">
+        <div class="flex items-center gap-2">
+          <span class="rounded-full px-2 py-0.5 text-xs font-semibold ${COLORE_ESITO[s.esito]}">${ESITI[s.esito]}</span>
+          <span class="text-xs text-stone-500">${dataBreve(s.data)}</span>
+          ${s.voto ? '<span class="text-xs">' + stelle(s.voto) + '</span>' : ''}
+          <button type="button" data-elimina-o="${k}:${esc(s.id)}" aria-label="Elimina osservazione" class="ml-auto flex size-9 items-center justify-center rounded-lg text-stone-400 hover:bg-pomodoro-50 hover:text-pomodoro-600">✕</button>
+        </div>
+        ${dettagli ? '<p class="mt-1 text-xs text-stone-600">' + esc(dettagli) + '</p>' : ''}
+        ${e != null ? '<p class="mt-1 text-xs font-medium text-basilico-600">' + esc(descrDose(e)) + '</p>' : ''}
+        ${s.note ? '<p class="mt-1 text-sm text-stone-700">' + esc(s.note) + '</p>' : ''}
+      </li>`;
+  }).join('');
+  const campo = 'h-11 w-full rounded-xl border border-farina-200 bg-white px-3 text-base outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100';
+  const esiti = Object.entries(ESITI).map(([v, t]) => '<label class="cursor-pointer"><input type="radio" name="esito" value="' + v + '" class="peer sr-only"' + (v === 'giusto' ? ' checked' : '') + '><span class="flex h-10 items-center justify-center rounded-lg text-center text-xs font-semibold leading-tight text-stone-600 peer-checked:bg-white peer-checked:text-pomodoro-600 peer-checked:shadow-sm">' + t + '</span></label>').join('');
+  const voti = [5, 4, 3, 2, 1].map((v) => '<option value="' + v + '">' + '★'.repeat(v) + '</option>').join('');
+  const tipi = Object.entries(LIEVITI).map(([v, t]) => '<option value="' + v + '"' + (v === r.ingressi.lievito ? ' selected' : '') + '>' + t + '</option>').join('');
+  return `
+    <div class="space-y-3 border-t border-farina-200 p-3" data-pannello="${k}">
+      <p class="text-xs text-stone-500">Ricetta: farina ${num(r.quantita.farina)} g, acqua ${num(r.quantita.acqua)} g, sale ${num(r.quantita.sale, 1)} g${r.quantita.olio ? ', olio ' + num(r.quantita.olio, 1) + ' g' : ''}, lievito ${esc(LIEVITI[r.ingressi.lievito].toLowerCase())} ${num(r.quantita.lievito, 1)} g · ${num1(r.ingressi.oreFrigo)} h a ${num1(r.ingressi.tFrigo)} °C + ${num1(r.ingressi.oreAmbiente)} h a ${num1(r.ingressi.tAmbiente)} °C</p>
+      <form class="space-y-3" data-osserva-form="${k}">
+        <fieldset>
+          <legend class="text-xs font-medium uppercase tracking-wide text-stone-500">Nuova osservazione: com'è venuta?</legend>
+          <div class="mt-1 grid grid-cols-3 gap-1 rounded-xl bg-farina-100 p-1">${esiti}</div>
+        </fieldset>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block"><span class="text-xs text-stone-500">Voto</span>
+            <select name="voto" class="${campo}"><option value="">–</option>${voti}</select></label>
+          <label class="block"><span class="text-xs text-stone-500">Data</span>
+            <input name="data" type="date" value="${oggiISO()}" class="${campo}"></label>
+          <label class="block"><span class="text-xs text-stone-500">Lievito usato (g)</span>
+            <input name="lievitoGrammi" type="number" inputmode="decimal" min="0" step="0.1" value="${r.quantita.lievito.toFixed(1)}" data-predefinito="${r.quantita.lievito.toFixed(1)}" class="${campo}"></label>
+          <label class="block"><span class="text-xs text-stone-500">Tipo</span>
+            <select name="lievitoTipo" class="${campo}">${tipi}</select></label>
+          <label class="block"><span class="text-xs text-stone-500">Pronta</span>
+            <select name="quando" class="${campo}"><option value="">non so</option><option value="0">in orario</option><option value="-1">prima</option><option value="1">dopo</option></select></label>
+          <label class="block"><span class="text-xs text-stone-500">di quante ore</span>
+            <input name="ore" type="number" inputmode="decimal" min="0" step="0.5" placeholder="es. 1,5" class="${campo}"></label>
+          <label class="block"><span class="text-xs text-stone-500">T ambiente reale °C</span>
+            <input name="tReale" type="number" inputmode="decimal" step="0.5" placeholder="${esc(num1(r.ingressi.tAmbiente))}" class="${campo}"></label>
+          <label class="block"><span class="text-xs text-stone-500">Farina usata</span>
+            <input name="farina" type="text" maxlength="60" placeholder="marca, W" class="${campo}"></label>
+        </div>
+        <textarea name="note" rows="2" maxlength="500" placeholder="Note: sapore, alveolatura, lavorabilità…" class="w-full rounded-xl border border-farina-200 bg-white px-3 py-2 text-base outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100"></textarea>
+        <button type="submit" class="h-11 w-full rounded-xl bg-basilico-500 text-sm font-semibold text-white shadow-sm transition hover:bg-basilico-600 active:scale-[0.99]">Registra osservazione</button>
+      </form>
+      ${storia ? '<ul class="space-y-2">' + storia + '</ul>' : ''}
+    </div>`;
+}
+
 function rendiPreferite() {
   const lista = preferite();
   $('#preferite').innerHTML = lista.length ? lista.map((r, k) => `
-    <li class="flex items-center gap-2">
-      <button type="button" data-carica="${k}" class="flex min-h-12 flex-1 flex-col items-start justify-center rounded-xl bg-farina-50 px-4 py-2 text-left ring-1 ring-farina-200 transition hover:bg-farina-100 active:scale-[0.99]">
-        <span class="font-semibold text-stone-800">${esc(r.nome)}</span>
-        <span class="text-xs text-stone-500">${esc(TIPI[r.ingressi.tipo]?.nome ?? '')} · ${num(r.ingressi.impasto)} g · ${num1(r.ingressi.oreFrigo)} h frigo + ${num1(r.ingressi.oreAmbiente)} h</span>
-      </button>
-      <button type="button" data-elimina="${k}" aria-label="Elimina ${esc(r.nome)}" class="flex size-12 shrink-0 items-center justify-center rounded-xl text-stone-400 transition hover:bg-pomodoro-50 hover:text-pomodoro-600">✕</button>
+    <li class="overflow-hidden rounded-2xl bg-farina-50 ring-1 ring-farina-200" data-ricetta="${k}">
+      <div class="flex items-center gap-1 p-1">
+        <button type="button" data-carica="${k}" class="flex min-h-12 min-w-0 flex-1 flex-col items-start justify-center rounded-xl px-3 py-2 text-left transition hover:bg-farina-100 active:scale-[0.99]">
+          <span class="font-semibold text-stone-800">${esc(r.nome)}</span>
+          <span class="text-xs text-stone-500">${esc(TIPI[r.ingressi.tipo].nome)} · ${num(r.ingressi.impasto)} g · ${num1(r.ingressi.oreFrigo)}+${num1(r.ingressi.oreAmbiente)} h · ${num(r.quantita.lievito, 1)} g ${esc(LIEVITI[r.ingressi.lievito].toLowerCase())}</span>
+          <span class="text-xs font-medium text-basilico-600" data-riepilogo>${esc(testoRiepilogo(r))}</span>
+        </button>
+        <button type="button" data-osserva="${k}" aria-expanded="${aperta === r.nome}" aria-label="Osservazioni di ${esc(r.nome)}" class="flex size-12 shrink-0 items-center justify-center rounded-xl text-lg transition hover:bg-farina-100 ${aperta === r.nome ? 'bg-farina-100' : ''}">📝</button>
+        <button type="button" data-elimina="${k}" aria-label="Elimina ${esc(r.nome)}" class="flex size-12 shrink-0 items-center justify-center rounded-xl text-stone-400 transition hover:bg-pomodoro-50 hover:text-pomodoro-600">✕</button>
+      </div>
+      ${aperta === r.nome ? pannello(r, k) : ''}
     </li>`).join('') : '<li class="text-sm text-stone-400">Nessuna ricetta salvata.</li>';
+  rendiAnalisi(lista);
+}
+
+function rendiAnalisi(lista = preferite()) {
+  const filtro = document.querySelector('input[name="filtro"]:checked').value || null;
+  const cl = classifica(lista, filtro);
+  $('#classifica').innerHTML = cl.length ? cl.map((x, n) => `
+    <li class="flex items-start gap-3 rounded-2xl p-3 ring-1 ${n === 0 ? 'bg-amber-50 ring-amber-200' : 'bg-farina-50 ring-farina-200'}" data-classifica="${esc(x.ricetta.nome)}">
+      <span class="flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${n === 0 ? 'bg-amber-400 text-white' : 'bg-farina-200 text-stone-600'}">${n === 0 ? '🏆' : n + 1}</span>
+      <div class="min-w-0 flex-1">
+        <p class="font-semibold text-stone-900">${esc(x.ricetta.nome)} <span class="text-xs font-normal text-stone-500">${esc(TIPI[x.ricetta.ingressi.tipo].nome)}</span></p>
+        <p class="text-sm">${stelle(x.votoMedio)} <span class="text-xs text-stone-500">${num1(x.votoMedio)} su ${x.voti} ${x.voti === 1 ? 'voto' : 'voti'}</span></p>
+        <p class="text-xs text-stone-500">${num1(x.ricetta.ingressi.idratazione)}% · ${num1(x.ricetta.ingressi.oreFrigo)} h frigo + ${num1(x.ricetta.ingressi.oreAmbiente)} h · ${num(x.ricetta.quantita.lievito, 1)} g ${esc(LIEVITI[x.ricetta.ingressi.lievito].toLowerCase())} · esiti ${x.esiti.poco}/${x.esiti.giusto}/${x.esiti.troppo} (poco/giusta/troppo)</p>
+        ${x.erroreMedio != null ? '<p class="text-xs font-medium text-basilico-600">Dose: ' + esc(descrDose(x.erroreMedio)) + '</p>' : ''}
+      </div>
+    </li>`).join('') : '<li class="text-sm text-stone-400">Nessuna ricetta con voti: registra le osservazioni con un voto per vedere la classifica.</li>';
 }
 
 $('#salva').addEventListener('submit', (ev) => {
   ev.preventDefault();
-  const nome = $('#nome').value.trim();
+  const nome = $('#nome').value.trim().slice(0, 40);
   if (!nome) { $('#nome').focus(); return; }
-  const lista = preferite().filter((r) => r.nome !== nome);
-  lista.unshift({ nome, ingressi: ingressi(), salvata: new Date().toISOString() });
-  scrivi(K_PREF, lista);
+  try { scrivi(K_PREF, salva(preferite(), nome, ingressi())); } catch (e) { messaggio(e.message, true); return; }
   $('#nome').value = '';
   rendiPreferite();
 });
 $('#preferite').addEventListener('click', (ev) => {
   const b = ev.target.closest('button');
-  if (!b) return;
+  if (!b || b.type === 'submit') return;
   const lista = preferite();
-  if (b.dataset.carica != null) { const r = lista[+b.dataset.carica]; imposta(r.ingressi); rendi(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  if (b.dataset.elimina != null) { lista.splice(+b.dataset.elimina, 1); scrivi(K_PREF, lista); rendiPreferite(); }
+  if (b.dataset.carica != null) { imposta(lista[+b.dataset.carica].ingressi); rendi(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (b.dataset.osserva != null) { const n = lista[+b.dataset.osserva].nome; aperta = aperta === n ? null : n; rendiPreferite(); }
+  if (b.dataset.elimina != null) { const [r] = lista.splice(+b.dataset.elimina, 1); if (aperta === r.nome) aperta = null; scrivi(K_PREF, lista); rendiPreferite(); }
+  if (b.dataset.eliminaO != null) {
+    const [k, id] = b.dataset.eliminaO.split(':');
+    lista[+k].osservazioni = lista[+k].osservazioni.filter((s) => s.id !== id);
+    scrivi(K_PREF, lista); rendiPreferite();
+  }
+});
+$('#preferite').addEventListener('submit', (ev) => {
+  const f = ev.target.closest('[data-osserva-form]');
+  if (!f) return;
+  ev.preventDefault();
+  const d = new FormData(f);
+  const n = (k) => String(d.get(k) ?? '').replace(',', '.');
+  const quando = d.get('quando'), ore = parseFloat(n('ore'));
+  const scartoOre = quando === '' ? null : quando === '0' ? 0 : Number.isFinite(ore) ? +quando * ore : null;
+  const s = osservazione({
+    esito: d.get('esito'), voto: d.get('voto'), data: d.get('data') ? d.get('data') + 'T12:00:00' : undefined,
+    // valore lasciato com'era = quantità della ricetta (senza l'arrotondamento del campo)
+    lievitoGrammi: n('lievitoGrammi') === f.querySelector('[name="lievitoGrammi"]').dataset.predefinito && d.get('lievitoTipo') === preferite()[+f.dataset.osservaForm].ingressi.lievito ? null : n('lievitoGrammi'),
+    lievitoTipo: d.get('lievitoTipo'), scartoOre, tReale: n('tReale'),
+    farina: String(d.get('farina') ?? ''), note: String(d.get('note') ?? '').trim(),
+  });
+  if (!s) return;
+  const lista = preferite();
+  lista[+f.dataset.osservaForm].osservazioni.push(s);
+  scrivi(K_PREF, lista);
+  rendiPreferite();
+});
+document.querySelectorAll('input[name="filtro"]').forEach((el) => el.addEventListener('change', () => rendiAnalisi()));
+
+// --- esportazione e importazione (C4, D13) ---
+function messaggio(t, errore = false) {
+  const m = $('#msg-scambio');
+  m.textContent = t;
+  m.className = 'mt-2 text-sm ' + (errore ? 'text-pomodoro-700' : 'text-basilico-600');
+}
+function scarica(nome, contenuto, tipoMime) {
+  const url = URL.createObjectURL(new Blob([contenuto], { type: tipoMime }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: nome });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('#esporta-json').addEventListener('click', () => {
+  const l = preferite();
+  scarica('impasto-ricette-' + oggiISO() + '.json', esportaJSON(l), 'application/json');
+  messaggio('Esportate ' + l.length + (l.length === 1 ? ' ricetta.' : ' ricette.'));
+});
+$('#esporta-csv').addEventListener('click', () => {
+  const l = preferite();
+  scarica('impasto-osservazioni-' + oggiISO() + '.csv', esportaCSV(l), 'text/csv;charset=utf-8');
+  messaggio('Esportate ' + l.reduce((n, r) => n + r.osservazioni.length, 0) + ' osservazioni.');
+});
+$('#importa').addEventListener('change', async (ev) => {
+  const f = ev.target.files?.[0];
+  ev.target.value = '';
+  if (!f) return;
+  try {
+    const r = importa(preferite(), await f.text());
+    scrivi(K_PREF, r.lista);
+    rendiPreferite();
+    messaggio('Importate: ' + r.nuove + ' nuove, ' + r.aggiornate + ' aggiornate' + (r.scartate ? ', ' + r.scartate + ' scartate perché non valide' : '') + '.');
+  } catch (e) { messaggio(e.message, true); }
 });
 
 document.querySelectorAll('input[name="tipo"]').forEach((el) => el.addEventListener('change', () => {
@@ -148,6 +311,7 @@ document.querySelectorAll('input[name="tipo"]').forEach((el) => el.addEventListe
   rendi();
 }));
 $('#modulo').addEventListener('input', rendi);
+$('#modulo').addEventListener('change', rendi);
 
 if (!storageOk) {
   $('#nota-storage').textContent = 'Il browser non permette di salvare: le ricette restano solo fino alla chiusura della pagina.';

@@ -2,6 +2,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { avvia } from './server.mjs';
+import { readFile } from 'node:fs/promises';
 
 let srv, browser;
 before(async () => {
@@ -156,5 +157,79 @@ test('storage bloccato: il calcolo funziona, salvataggio segnalato', async () =>
   assert.ok((await grammi(p, '#l-fresco')) > 0);
   assert.ok(await p.isVisible('#nota-storage'));
   assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+async function salvaRicetta(p, nome) {
+  await p.fill('#nome', nome);
+  await p.click('button:has-text("Salva")');
+}
+async function osserva(p, k, { esito = 'giusto', voto, quando, ore, grammi } = {}) {
+  if ((await p.locator('[data-pannello="' + k + '"]').count()) === 0) await p.click('[data-osserva="' + k + '"]');
+  const f = '[data-osserva-form="' + k + '"]';
+  await p.check(f + ' input[name="esito"][value="' + esito + '"]', { force: true });
+  if (voto) await p.selectOption(f + ' select[name="voto"]', String(voto));
+  if (quando) await p.selectOption(f + ' select[name="quando"]', quando);
+  if (ore != null) await p.fill(f + ' input[name="ore"]', String(ore));
+  if (grammi != null) await p.fill(f + ' input[name="lievitoGrammi"]', String(grammi));
+  await p.click(f + ' button[type="submit"]');
+}
+
+test('la ricetta ricorda il lievito scelto e le quantità', async () => {
+  const { p, ctx } = await pagina();
+  await p.check('input[name="lievito"][value="secco"]', { force: true });
+  const secco = await p.textContent('#l-secco');
+  await salvaRicetta(p, 'Secco');
+  const r = await p.evaluate(() => JSON.parse(localStorage.getItem('impasto:preferite'))[0]);
+  assert.equal(r.ingressi.lievito, 'secco');
+  assert.equal(r.quantita.lievito.toFixed(1).replace('.', ',') + ' g', secco);
+  assert.match(await p.textContent('[data-carica="0"]'), /secco attivo/);
+  await ctx.close();
+});
+
+test('osservazioni multiple, stima della dose e classifica', async () => {
+  const { p, ctx } = await pagina();
+  await p.click('text=Teglia');
+  await imposta(p, 'oreFrigo', 24); await imposta(p, 'oreAmbiente', 5);
+  await salvaRicetta(p, 'Teglia 24');
+  await osserva(p, 0, { esito: 'troppo', voto: 3, quando: '-1', ore: 2 });
+  await osserva(p, 0, { esito: 'giusto', voto: 5, quando: '0' });
+  assert.equal(await p.locator('[data-pannello="0"] [data-osservazione]').count(), 2);
+  assert.match(await p.textContent('[data-pannello="0"]'), /\+43%/);
+  await p.click('text=Tonda napoletana');
+  await salvaRicetta(p, 'Tonda 12');
+  await osserva(p, 0, { esito: 'poco', voto: 2 });
+  await p.reload();
+  const nomi = await p.locator('[data-classifica]').evaluateAll((els) => els.map((e) => e.dataset.classifica));
+  assert.deepEqual(nomi, ['Teglia 24', 'Tonda 12']);
+  await p.check('input[name="filtro"][value="tonda"]', { force: true });
+  assert.deepEqual(await p.locator('[data-classifica]').evaluateAll((els) => els.map((e) => e.dataset.classifica)), ['Tonda 12']);
+  await ctx.close();
+});
+
+test('esportazione JSON e CSV, reimportazione senza duplicati', async () => {
+  const { p, ctx } = await pagina();
+  await salvaRicetta(p, 'Da esportare');
+  await osserva(p, 0, { esito: 'giusto', voto: 4, grammi: 2.5 });
+  const [dj] = await Promise.all([p.waitForEvent('download'), p.click('#esporta-json')]);
+  assert.match(dj.suggestedFilename(), /^impasto-ricette-\d{4}-\d\d-\d\d\.json$/);
+  const percorso = await dj.path();
+  const dati = JSON.parse(await readFile(percorso, 'utf8'));
+  assert.equal(dati.formato, 'impasto-pizza');
+  assert.equal(dati.ricette[0].osservazioni[0].lievitoGrammi, 2.5);
+  const [dc] = await Promise.all([p.waitForEvent('download'), p.click('#esporta-csv')]);
+  const csv = await readFile(await dc.path(), 'utf8');
+  assert.equal(csv.trim().split('\r\n').length, 2);
+  // reimportazione nello stesso browser: nessun duplicato
+  await p.setInputFiles('#importa', percorso);
+  assert.match(await p.textContent('#msg-scambio'), /0 nuove, 0 aggiornate/);
+  // importazione in un browser vuoto
+  const altro = await pagina();
+  await altro.p.setInputFiles('#importa', percorso);
+  assert.match(await altro.p.textContent('#msg-scambio'), /1 nuove/);
+  assert.equal(await altro.p.locator('[data-classifica]').count(), 1);
+  await altro.p.setInputFiles('#importa', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
+  assert.match(await altro.p.textContent('#msg-scambio'), /non è un'esportazione/);
+  await altro.ctx.close();
   await ctx.close();
 });

@@ -12,10 +12,10 @@ Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
   confermati dall'utente; R01, R02 confermate; U1–U5 confermate;
 - **LCA raggiunto** (R03 confermata il 2026-11-29); piano delle change C1–C4 in
   `docs/affinamento/stato.md`; `openspec/config.yaml` compilato;
-- **app implementata e online** su https://impasto-pizza.pages.dev: change C1
-  modello-calcolo, C2 interfaccia-mobile (Tailwind, ricette preferite), C3
-  pwa-pubblicazione archiviate; 20 test verdi in locale e in CI; ogni push su
-  `main` esegue test e deploy (D10, D11, D12);
+- **app implementata e online** su https://impasto-pizza.pages.dev: change C1–C6
+  archiviate; incremento I1 (quaderno di esperienze): ricette con lievito e
+  quantità, osservazioni multiple, Analisi con classifica, esportazione JSON/CSV
+  e importazione; 33 test verdi; ogni push su `main` esegue test e deploy;
 - bilancio del metodo Spirale con proposte M1–M14 e valutazione di Fable in
   `docs/miglioramenti-spirale.md`;
 - interfaccia web per smartphone, serverless (D9, decisione dell'utente);
@@ -33,7 +33,7 @@ Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
   `prototipi/009-foglio-registrazione/foglio.md` + `confronto.py` (P-009).
 
 **Non fatto**: impasto reale (U3, prima teglia); prova su telefono vero (Q17,
-rinviata all'utente); C4 registro-impasto (Q20); correzioni sale/idratazione/olio
+rinviata all'utente); correzioni sale/idratazione/olio
 e riscaldamento dopo il frigo rinviate a U3 (Q5, Q4). IOC non raggiunto.
 
 ## 2. Git
@@ -58,7 +58,8 @@ Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
 ## 5. Prossimi passi
 
 1. Prova su telefono vero con `docs/prova-telefono.md` (Q17).
-2. Decidere C4 `registro-impasto` (registrare l'impasto nell'app): fare o rinviare.
+2. Usare le osservazioni sugli impasti veri; esportare il JSON ogni tanto
+   (i dati stanno solo nel browser).
 3. Impasto reale di teglia con `prototipi/009-foglio-registrazione/foglio.md` (U3):
    se la dose sbaglia oltre il 25%, correggere il fattore in `app/modello.js`.
 4. Valutare quali proposte M1–M14 portare nel repository di Spirale.

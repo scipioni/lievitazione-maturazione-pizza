@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 24**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> Stato: **bozza 25**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C3 (piano in `docs/affinamento/stato.md`), app online. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
@@ -8,10 +8,18 @@
 
 ## 0. Scopo
 
-Un calcolatore per chi fa la pizza in casa. Dati quanto impasto si vuole e
-come lo si vuole far lievitare, dice **quanta farina, acqua, sale, olio e
-lievito** usare (lievito di birra fresco in panetto, secco attivo,
-istantaneo) e **a che ora** fare staglio e, per la teglia, stesura.
+Un calcolatore e un **quaderno di esperienze** per chi fa la pizza in casa.
+
+1. **Calcolo**: dati quanto impasto si vuole e come lo si vuole far
+   lievitare, dice **quanta farina, acqua, sale, olio e lievito** usare
+   (lievito di birra fresco in panetto, secco attivo, istantaneo) e **a che
+   ora** fare staglio e, per la teglia, stesura.
+2. **Esperienza** (incremento I1, decisione dell'utente del 2026-11-29): le
+   ricette si salvano con le quantità e il lievito usato; per ogni impasto
+   fatto si registra un'osservazione (voto, esito, lievito realmente usato,
+   anticipo o ritardo); le osservazioni formano una **base di analisi** che
+   mostra le ricette migliori e quanto il calcolo sbaglia la dose, e si
+   esportano per analizzarle altrove.
 
 Il programma è sempre lo stesso: **impasto → frigo subito → temperatura
 ambiente → forno**. L'utente sceglie quante ore in frigo (maturazione) e
@@ -45,7 +53,11 @@ Due tipi di pizza, con regole diverse:
 - gli orari di staglio e stesura indicati corrispondono a quelli delle
   ricette di riferimento dello stesso tipo, entro un'ora;
 - almeno un impasto reale per tipo, fatto seguendo il piano, è pronto
-  entro un'ora dall'ora prevista.
+  entro un'ora dall'ora prevista;
+- (I1) con le osservazioni registrate l'utente vede, senza uscire dall'app,
+  quale ricetta ha il voto medio più alto per tipo e di quanto il calcolo
+  sbaglia la dose; con un file esporta tutto e lo reimporta su un altro
+  dispositivo senza perdite né duplicati.
 
 ## 1. Principi
 
@@ -97,8 +109,14 @@ Due tipi di pizza, con regole diverse:
   dell'utente, 2026-11-29; D10). Pubblicato all'indirizzo
   https://impasto-pizza.pages.dev dopo build e test (C3).
 - **Archivio locale** (D12): ultimi valori inseriti e **ricette preferite**
-  salvate dall'utente con un nome, nel localStorage del browser; nessun
-  invio altrove (P2). Si perdono se l'utente cancella i dati del sito.
+  salvate dall'utente con un nome, con lievito e quantità, e le loro
+  **osservazioni**, nel localStorage del browser; nessun invio altrove (P2).
+  Si perdono se l'utente cancella i dati del sito: per conservarle si
+  esportano.
+- **Analisi e scambio** (D13, D14): classifica delle ricette per voto medio
+  ponderato e stima dell'errore della dose (formula di P-009 con il lievito
+  usato), calcolate nel browser; esportazione JSON (reimportabile) e CSV
+  (una riga per osservazione).
 
 ## 4. Ingressi e uscite
 
@@ -217,6 +235,8 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 | D10 | Hosting su Cloudflare Pages (gratuito, HTTPS), deploy con GitHub Actions e wrangler-action v4 | decisione dell'utente, 2026-11-29; procedura dalla documentazione Cloudflare (direct upload con CI, consultata il 2026-11-29) |
 | D11 | Prodotto in `app/` come file statici; unico passo di build il CSS di Tailwind 4 (CLI, versione fissata in `package.json`), in locale e nella GitHub Action; `modello.js` modulo ES puro; test in `test/` con `node:test` e Playwright | scelta dell'utente per Tailwind (2026-11-29, rivede «senza build»); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
 | D12 | Ricette preferite e ultimi valori nel localStorage del browser | richiesta dell'utente, 2026-11-29; coerente con P1, P2 |
+| D13 | Formato di scambio: JSON `{formato: "impasto-pizza", versione, esportato, ricette}` reimportabile con unione per nome e per id delle osservazioni; CSV UTF-8 con BOM, una riga per osservazione | richiesta dell'utente (2026-11-29): analisi esterna e passaggio tra dispositivi senza server (P1, P2) |
+| D14 | Classifica per voto medio ponderato con 2 voti fittizi da 3; errore della dose stimato con P-009 dal lievito realmente usato | una sola prova non deve vincere; il lievito usato può differire dalla ricetta |
 
 ## 11. Questioni aperte
 

@@ -114,3 +114,9 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Difetto trovato da un test di C3: un service worker vecchio ricreava la cache eliminata; corretto
 - App online su https://impasto-pizza.pages.dev; IOC: manca C4 (da fare o rinviare) e la conferma dell'utente
 - Bilancio del metodo e proposte M1–M14 in `docs/miglioramenti-spirale.md`, valutate con Fable
+
+## 2026-11-29 · incremento I1: quaderno di esperienze e analisi (fuori iterazione)
+- Utente: la ricetta ricorda il lievito usato, più osservazioni per ricetta, base di analisi per trovare le ricette migliori, esportazione e importazione; procedere fino alla pubblicazione
+- Specifica: §0 scopo e condizioni di successo riformulati (I1), §3 archivio e analisi, nuove D13 (formato di scambio) e D14 (classifica, errore con il lievito usato)
+- C4 registro-impasto allargata e archiviata; Q20 chiusa; 33 test verdi
+- Nessuna iterazione Spirale: nessuna incertezza tecnica nuova (localStorage, file), regola M8 del bilancio applicata di fatto
