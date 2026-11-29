@@ -197,9 +197,9 @@ olio + lievito), poi ogni ingrediente come % della farina.
   all'uscita, e riproduce comunque la fonte primaria (P-003), che li
   contiene implicitamente; un termine esplicito serve solo se la prova reale
   lo richiede **[da verificare]** (Q4).
-- Sale, idratazione e olio correggono la velocità con fattori
-  moltiplicativi **[da verificare]**; se l'effetto sul banco è sotto la
-  tolleranza, si tolgono.
+- Sale, idratazione e olio non correggono la velocità: nessuna correzione
+  finché un impasto reale non mostra un errore sistematico
+  **[da verificare]** (Q5, rinviata a U3).
 - Conversioni tra lieviti: fresco : secco attivo : istantaneo
   ≈ 1 : 0,4 : 0,33 **[documentato: P-001]** (AVPN, Lesaffre, King Arthur;
   le ricette usano rapporti da 1:0,25 a 1:0,5).
