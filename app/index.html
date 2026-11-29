@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9472b">
+  <meta name="description" content="Dosi di farina, acqua, sale, olio e lievito e orari di staglio e stesura per pizza tonda e in teglia. Funziona offline.">
+  <title>Impasto · calcolatore per pizza</title>
+  <link rel="stylesheet" href="stile.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+</head>
+<body class="min-h-dvh bg-farina-50 font-sans text-stone-800 antialiased">
+  <header class="bg-gradient-to-br from-pomodoro-500 to-pomodoro-700 px-5 pb-12 pt-[max(1.5rem,env(safe-area-inset-top))] text-white">
+    <div class="mx-auto flex max-w-md items-center gap-3">
+      <img src="icone/icona.svg" alt="" class="size-11 rounded-2xl bg-white/15 p-1.5">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Impasto</h1>
+        <p class="text-sm text-pomodoro-100">Dosi e orari per la tua pizza</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto -mt-8 max-w-md space-y-4 px-4 pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <section class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-farina-200" aria-labelledby="t-pizza">
+      <h2 id="t-pizza" class="sr-only">La tua pizza</h2>
+      <div class="grid grid-cols-2 gap-1 rounded-2xl bg-farina-100 p-1" role="radiogroup" aria-label="Tipo di pizza">
+        <label class="cursor-pointer">
+          <input type="radio" name="tipo" value="tonda" class="peer sr-only" checked>
+          <span class="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-stone-600 transition peer-checked:bg-white peer-checked:text-pomodoro-600 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-pomodoro-500">Tonda napoletana</span>
+        </label>
+        <label class="cursor-pointer">
+          <input type="radio" name="tipo" value="teglia" class="peer sr-only">
+          <span class="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-stone-600 transition peer-checked:bg-white peer-checked:text-pomodoro-600 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-pomodoro-500">Teglia</span>
+        </label>
+      </div>
+      <form id="modulo" class="mt-4 grid grid-cols-2 gap-3" novalidate>
+        <label class="block">
+          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Impasto</span>
+          <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
+            <input id="impasto" type="number" inputmode="decimal" value="1000" min="1" step="10" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
+            <span class="pr-3 text-sm text-stone-500">g</span>
+          </span>
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Idratazione</span>
+          <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
+            <input id="idratazione" type="number" inputmode="decimal" value="65" min="40" max="120" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
+            <span class="pr-3 text-sm text-stone-500">%</span>
+          </span>
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Frigo</span>
+          <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
+            <input id="oreFrigo" type="number" inputmode="decimal" value="24" min="0" step="1" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
+            <span class="pr-3 text-sm text-stone-500">ore</span>
+          </span>
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Ambiente</span>
+          <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
+            <input id="oreAmbiente" type="number" inputmode="decimal" value="6" min="0" step="0.5" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
+            <span class="pr-3 text-sm text-stone-500">ore</span>
+          </span>
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">T ambiente</span>
+          <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
+            <input id="tAmbiente" type="number" inputmode="decimal" value="20" step="0.5" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
+            <span class="pr-3 text-sm text-stone-500">°C</span>
+          </span>
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">T frigo</span>
+          <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
+            <input id="tFrigo" type="number" inputmode="decimal" value="4" step="0.5" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
+            <span class="pr-3 text-sm text-stone-500">°C</span>
+          </span>
+        </label>
+        <label class="col-span-2 block">
+          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Ora d'inizio <span class="normal-case tracking-normal text-stone-400">(facoltativa)</span></span>
+          <input id="inizio" type="time" class="mt-1 h-12 w-full rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100">
+        </label>
+      </form>
+      <p class="mt-3 text-xs text-stone-500">L'impasto va in frigo subito dopo l'impastamento, poi a temperatura ambiente fino al forno.</p>
+    </section>
+
+    <div id="errore" class="hidden rounded-3xl bg-pomodoro-50 p-5 text-sm font-medium text-pomodoro-700 ring-1 ring-pomodoro-100" role="alert"></div>
+
+    <div id="risultati" class="space-y-4" aria-live="polite">
+      <section class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-farina-200">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-stone-500">Ingredienti</h2>
+        <dl id="ingredienti" class="mt-3 divide-y divide-farina-100"></dl>
+        <div class="mt-4 rounded-2xl bg-basilico-500/10 p-4">
+          <p class="text-xs font-semibold uppercase tracking-wide text-basilico-600">Lievito, scegline uno</p>
+          <dl id="lieviti" class="mt-2 grid grid-cols-3 gap-2 text-center"></dl>
+        </div>
+      </section>
+
+      <section class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-farina-200">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-stone-500">Programma</h2>
+        <ol id="programma" class="mt-4 space-y-0"></ol>
+      </section>
+
+      <ul id="avvisi" class="space-y-2"></ul>
+    </div>
+
+    <section class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-farina-200" aria-labelledby="t-pref">
+      <h2 id="t-pref" class="text-sm font-semibold uppercase tracking-wide text-stone-500">Ricette preferite</h2>
+      <form id="salva" class="mt-3 flex gap-2">
+        <input id="nome" type="text" maxlength="40" placeholder="Nome, es. Sabato teglia" autocomplete="off" class="h-12 min-w-0 flex-1 rounded-xl border border-farina-200 bg-farina-50 px-3 text-base outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100">
+        <button type="submit" class="h-12 shrink-0 rounded-xl bg-pomodoro-500 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-pomodoro-600 active:scale-95 disabled:opacity-50">Salva</button>
+      </form>
+      <p id="nota-storage" class="mt-2 hidden text-xs text-pomodoro-700"></p>
+      <ul id="preferite" class="mt-3 space-y-2"></ul>
+      <p class="mt-3 text-xs text-stone-400">Le ricette restano solo in questo browser.</p>
+    </section>
+
+    <footer class="px-2 pt-2 text-center text-xs leading-relaxed text-stone-400">
+      Modello: tempo equivalente a 20 °C (curva Gänzle/Craig) e dose ∝ ore<sup>−1,19</sup>, tarato sulla tabella De Santis.
+      Non ancora validato su impasti reali. <a class="underline decoration-dotted" href="https://github.com/scipioni/lievitazione-maturazione-pizza">Specifica e fonti</a>
+    </footer>
+  </main>
+  <script type="module" src="ui.js"></script>
+</body>
+</html>

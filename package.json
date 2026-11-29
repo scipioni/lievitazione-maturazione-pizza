@@ -3,6 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "build": "tailwindcss -i app/stile.src.css -o app/stile.css --minify",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "playwright-core": "1.65.1",
+    "tailwindcss": "4.3.5"
   }
 }
