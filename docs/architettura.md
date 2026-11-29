@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 26**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> Stato: **bozza 27**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C3 (piano in `docs/affinamento/stato.md`), app online. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
@@ -20,13 +20,21 @@ Un calcolatore e un **quaderno di esperienze** per chi fa la pizza in casa.
    anticipo o ritardo); le osservazioni formano una **base di analisi** che
    mostra le ricette migliori e quanto il calcolo sbaglia la dose, e si
    esportano per analizzarle altrove.
+3. **Account facoltativo** (incremento I2, decisione dell'utente del
+   2026-11-29): chi vuole accede con **Telegram** e le sue ricette con le
+   osservazioni si salvano anche su un server (Cloudflare Pages Functions +
+   D1), così le ritrova su un altro dispositivo. Senza accesso l'app resta
+   com'è: offline, dati solo nel browser. Accede chiunque abbia Telegram;
+   ognuno vede solo le sue ricette; dall'app si cancellano account e dati,
+   con una breve informativa (U6, confermata dall'utente il 2026-11-29).
 
 Il programma è sempre lo stesso: **impasto → frigo subito → temperatura
 ambiente → forno**. L'utente sceglie quante ore in frigo (maturazione) e
 quante a temperatura ambiente (lievitazione).
 
 Si usa dal **telefono**: un'interfaccia web pensata per lo smartphone,
-senza server applicativo (decisione dell'utente, 2026-11-29).
+servita come file statici; il server serve solo all'account facoltativo
+(I2).
 
 Due tipi di pizza, con regole diverse:
 
@@ -58,13 +66,16 @@ Due tipi di pizza, con regole diverse:
   quale ricetta ha il voto medio più alto per tipo e di quanto il calcolo
   sbaglia la dose; con un file esporta tutto e lo reimporta su un altro
   dispositivo senza perdite né duplicati.
+- (I2) dopo l'accesso con Telegram su due dispositivi, una ricetta o
+  un'osservazione registrata su uno compare sull'altro senza perdite né
+  duplicati; senza accesso nessun dato lascia il browser.
 
 ## 1. Principi
 
 | # | Principio | Conseguenza |
 |---|---|---|
-| P1 | Funziona offline, senza account né server | tutto il calcolo nel browser o sul dispositivo; nessun backend |
-| P2 | Nessun dato raccolto | nessuna telemetria; le impostazioni restano sul dispositivo |
+| P1 | Funziona offline e senza account | tutto il calcolo nel browser; il server (I2) serve solo a chi accede, e l'app non ne dipende |
+| P2 | Nessun dato raccolto oltre a quelli che l'utente sceglie di salvare | nessuna telemetria; senza accesso tutto resta sul dispositivo; con l'accesso solo identificativo Telegram, nome, ricette e osservazioni, cancellabili dall'utente (I2, U6) |
 | P3 | Modello trasparente e con fonti | ogni coefficiente cita la fonte o il prototipo che lo stima; il piano mostra le ipotesi usate |
 | P4 | Pochi ingressi | solo quelli di §4; tutto il resto ha un valore predefinito per tipo di pizza |
 | P5 | Unità metriche, in italiano | grammi, °C, ore; percentuali sul peso della farina |
@@ -103,7 +114,7 @@ Due tipi di pizza, con regole diverse:
   passa **[verificato: P-008]**, con la lettura del min–max di U5.
 - **Distribuzione serverless**: solo file statici (HTML, JS, manifest,
   service worker) su un hosting statico con HTTPS, necessario al service
-  worker; nessuna funzione lato server, nessun database (D9). Hosting:
+  worker (D9); con I2 anche le Pages Functions e D1 dello stesso progetto, usate solo dall'account. Hosting:
   Cloudflare Pages, piano gratuito, pubblicato da GitHub Actions
   (`cloudflare/wrangler-action@v4`) a ogni push su `main` (decisione
   dell'utente, 2026-11-29; D10). Pubblicato all'indirizzo
@@ -113,6 +124,15 @@ Due tipi di pizza, con regole diverse:
   **osservazioni**, nel localStorage del browser; nessun invio altrove (P2).
   Si perdono se l'utente cancella i dati del sito: per conservarle si
   esportano.
+- **Account e sincronizzazione** (I2; D16, D17): accesso con Telegram
+  (OpenID Connect, codice + PKCE, token RS256 verificato con le chiavi JWKS
+  di Telegram, `sub` come chiave dell'utente), sessione con cookie
+  `HttpOnly; Secure; SameSite=Lax` e solo il suo hash nel database;
+  Pages Functions in `functions/` e D1 con tabelle utenti, sessioni,
+  accessi in corso, ricette. La sincronizzazione manda l'esportazione D13 e
+  il server la unisce con `importa()` di `app/ricette.js`
+  **[verificato: P-010]** (con un finto Telegram; il vero richiede il bot,
+  U7). Cancellazioni da propagare (Q23).
 - **Analisi e scambio** (D13, D14): classifica delle ricette per voto medio
   ponderato e stima dell'errore della dose (formula di P-009 con il lievito
   usato), calcolate nel browser; esportazione JSON (reimportabile) e CSV
@@ -243,6 +263,8 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 | D13 | Formato di scambio: JSON `{formato: "impasto-pizza", versione, esportato, ricette}` reimportabile con unione per nome e per id delle osservazioni; CSV UTF-8 con BOM, una riga per osservazione | richiesta dell'utente (2026-11-29): analisi esterna e passaggio tra dispositivi senza server (P1, P2) |
 | D14 | Classifica per voto medio ponderato con 2 voti fittizi da 3; errore della dose stimato con P-009 dal lievito realmente usato | una sola prova non deve vincere; il lievito usato può differire dalla ricetta |
 | D15 | Temperatura del forno e preriscaldo fissi per tipo, come indicazione testuale, senza campo nel modulo | richiesta dell'utente (2026-11-29); la dose non dipende dalla temperatura del forno, e il forno di casa ha poco margine (250–300 °C) |
+| D16 | Account facoltativo con login Telegram OpenID Connect (codice + PKCE, segreto solo nella Function, verifica RS256 via JWKS), sessioni opache con hash in D1 | scelta dell'utente (Cloudflare Functions + D1, Telegram), 2026-11-29; il widget con hash è archiviato come legacy; P-010 |
+| D17 | Sincronizzazione: il client invia la sua esportazione D13, il server unisce con `importa()` e restituisce la lista unita; nessun formato nuovo | stesso algoritmo nel browser e sul server, idempotente (P-010) |
 
 ## 11. Questioni aperte
 

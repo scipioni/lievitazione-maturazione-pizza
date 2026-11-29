@@ -1,9 +1,9 @@
 # Stato dell'affinamento
 
-- Iterazioni eseguite: 14
+- Iterazioni eseguite: 15
 - Iterazioni consecutive senza progressi: 0
-- Ultimo prototipo: P-009
-- Prossima revisione di coerenza: dopo l'iterazione 15
+- Ultimo prototipo: P-010
+- Prossima revisione di coerenza: alla prossima iterazione (16)
 - Revisione d'impegno in attesa: —
 - Ultima revisione d'impegno confermata: R03, proposta LCA (dall'utente, 2026-11-29): **LCA raggiunto**
 
@@ -20,6 +20,8 @@
 | IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | no: C1–C3 archiviate e prova dall'inizio alla fine ripetuta sul prodotto (test/offline.test.mjs); restano C4 (da fare o rinviare) e la conferma dell'utente |
 | I1 · LCO | scopo allargato a quaderno di esperienze e analisi (§0) | sì: decisione dell'utente, 2026-11-29 |
 | I1 · LCA | nessuna voce A aperta; tecnica nota (localStorage, file), nessuna nuova incertezza | sì: proseguito direttamente con la change C4 |
+| I2 · LCO | account facoltativo con Telegram e ricette su Cloudflare Functions + D1 (§0, P1, P2 riformulati) | sì: tecnologia scelta dall'utente e U6 confermata (2026-11-29) |
+| I2 · LCA | nessuna voce A aperta dell'incremento; login e unione provati (P-010) | no: Q23 aperta; U7 per la prova con il Telegram vero |
 
 ## Backlog
 
@@ -49,6 +51,10 @@ entrambi da 1 a 3). Priorità: A se blocca altre voci o un criterio LCA, oppure 
 | Q17 | PWA su telefono vero (Android e iOS Safari): avvio a freddo offline, installazione, apple-touch-icon, uso con una mano (layout mobile-first, tastierino numerico, aree di tocco, §8) (§3) | Prototipo | 2 | 1 | 2 | C | Q11 | rinviata | rinviata all'utente: prova manuale su Android e iPhone con la lista di controllo di C3; i test automatici coprono Chromium |
 | Q12 | Archivio degli ultimi valori e delle ricette preferite in localStorage (§3, D12) | Ricerca | 1 | 1 | 1 | C | — | chiusa | deciso dall'utente: ultimi valori e ricette preferite in localStorage (D12) |
 | Q19 | Hosting statico con HTTPS per la PWA, senza funzioni lato server (D9): servizio, costo, dominio, aggiornamento della cache (§3) | Ricerca | 1 | 1 | 1 | C | — | chiusa | decisione dell'utente: Cloudflare Pages via GitHub Actions (D10) |
+| Q21 | (I2) Login con Telegram da Pages Functions: protocollo attuale, verifica del token, sessioni (§3). Tocca: P1, P2, D9 | Prototipo | 2 | 3 | 6 | A | — | chiusa | P-010 confermata: OIDC codice + PKCE, RS256 via JWKS, sessioni opache in D1; casi negativi rifiutati |
+| Q22 | (I2) Sincronizzazione delle ricette per utente su D1 riusando l'unione di `importa()` (§3). Tocca: D13 | Prototipo | 2 | 2 | 4 | B | Q21 | chiusa | P-010 confermata: idempotente, isolata per utente, unione da due dispositivi |
+| Q23 | (I2) Cancellazioni e rinomine sincronizzate: oggi l'unione somma soltanto, una ricetta eliminata ricompare dal dispositivo con dati vecchi (marcatori di cancellazione con data). Tocca: D13, D17 | Prototipo | 3 | 2 | 6 | A | Q22 | aperta | — |
+| Q24 | (I2) Robustezza: PUT concorrenti dello stesso utente, data `salvata` decisa dall'orologio del client, nomi troncati a 40 caratteri, limiti per utente e per invocazione D1 al primo invio di molte ricette. Tocca: D17 | Prototipo | 2 | 2 | 4 | B | Q22 | aperta | — |
 | Q20 | Registrazione dell'impasto reale nella PWA (orari, temperature, errore calcolato), senza conversione a mano (P-009) | Ricerca | 1 | 1 | 1 | C | — | chiusa | C4: osservazioni nella PWA con stima dell'errore (P-009) |
 
 ## Implementazione
@@ -88,3 +94,5 @@ raccomandazione e scelta provvisoria adottata nel frattempo.
 | U3 | Impasto reale per tipo seguendo il piano, annotando ore e temperature | sì, prima la teglia, con foglio di registrazione | **sì, confermata dall'utente** 2026-11-28; impasto da fare: serve il foglio di registrazione | 2026-11-28 |
 | U4 | Pratica di lavorazione | tonda: staglio dopo il frigo; teglia: panetto, stesura 1 h prima del forno | **confermata dall'utente** 2026-11-28 | 2026-11-28 |
 | U5 | Il controllo «dose dentro il min–max delle altre fonti complete» (U2) si applica con la stessa tolleranza ±25%? Senza, a 24 h @ 22 °C solo ambiente il modello dà 0,044% e il massimo è 0,04%, cioè proprio De Santis: il controllo è più stretto del ±25% quando la fonte primaria sta al bordo (P-008) | sì, allargare il min–max del ±25% | **confermata dall'utente** 2026-11-29 | 2026-11-28 |
+| U6 | (I2) Chi può accedere, condivisione e privacy: chiunque abbia Telegram o solo invitati? ognuno vede solo le sue ricette? cancellazione dell'account e dei dati dall'app? | chiunque abbia Telegram; solo le proprie ricette; pulsante «cancella account e dati»; informativa breve | **confermata dall'utente** 2026-11-29 | 2026-11-29 |
+| U7 | (I2) Azioni dell'utente per la produzione: bot con @BotFather, Login Widget → OpenID Connect con Allowed URL `https://impasto-pizza.pages.dev` e `…/api/auth/callback`, firma RS256; client id e segreto come segreti cifrati del progetto Pages; database D1 creato e legato al progetto (o permesso D1 al token API) | farle prima della change di I2: servono anche alla prova con il Telegram vero | **fatta** 2026-11-29: bot con OpenID Connect e redirect `/api/auth/callback`, RS256; `TG_CLIENT_ID` (testo) e `TG_CLIENT_SECRET` (cifrato) nel progetto Pages, Production; D1 `impasto` (WEUR, id 82d234ac-…) legato come `DB` in Production, ancora senza tabelle | 2026-11-29 |

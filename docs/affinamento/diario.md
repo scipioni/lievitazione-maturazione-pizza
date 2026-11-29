@@ -125,3 +125,13 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Utente: aggiungere la temperatura da impostare sul forno
 - Specifica: §7 forno di casa, nuova D15; valori di pratica comune, non verificati (da confermare con U3)
 - C7 temperatura-forno archiviata; evento «Accendi il forno» nel programma; 33 test verdi
+
+## 2026-11-29 · iterazione 15 · P-010 login Telegram e ricette su D1
+- Utente: account facoltativo con Cloudflare Functions + D1 e login con Telegram (incremento I2)
+- Ricerca: Telegram ha sostituito il widget con hash con OpenID Connect (codice + PKCE, token RS256, JWKS); il widget è archiviato come legacy
+- Tipo / verdetto: ricerca e prototipo / confermata; verifica indipendente concorde dopo tre controlli resi più stretti e due correzioni al codice
+- Specifica: §0 punto 3 e condizione di successo I2; P1, P2 riformulati; §3 account e sincronizzazione; D16, D17
+- Nuove voci: Q23 cancellazioni (A, blocca LCA di I2), Q24 robustezza (B); U6 accesso e privacy, U7 bot e segreti
+- Prossima voce: revisione di coerenza (iterazione 16), poi Q23
+- Utente (stessa giornata): U6 confermata come le scelte provvisorie; I2 · LCO raggiunto
+- U7 fatta: bot Telegram in OIDC e segreti dall'utente; D1 `impasto` creato (WEUR) e legato al progetto Pages come `DB`
