@@ -184,3 +184,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Aggiornati: specifica bozza 32 (§9 con i componenti, D11); piano: C9 in corso; 46 test verdi (7 di sincronizzazione client-server, 1 dall'inizio alla fine con wrangler, D1 locale e finto Telegram)
 - Difetti annotati dai revisori di P-012 corretti nel prodotto: database ripristinato, rifiuti con id nullo, conflitti, ricette più grandi del pezzo, validazione degli id
 - Restano: migrazioni sul D1 vero e deploy (autorizzazione dell'utente), prova con il Telegram vero (Q25), CPU reale (Q27)
+
+## 2026-11-29 · evento · C9 pubblicata
+- Tocca: D16, D17; Q25, Q27
+- Aggiornati: migrazione 0001 applicata al D1 `impasto` (autorizzazione dell'utente); push di `main`, Action verde; `/api/io` risponde 401, `/api/auth/login` porta alla pagina di autorizzazione di Telegram con il client del bot
+- In attesa: primo accesso vero dal telefono dell'utente (Q25), CPU nelle analitiche (Q27)

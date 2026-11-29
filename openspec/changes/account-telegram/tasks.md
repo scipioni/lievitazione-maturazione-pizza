@@ -17,7 +17,7 @@
 - [x] 3.3 Suite completa: 46 test verdi
 
 ## 4. Pubblicazione (su autorizzazione dell'utente)
-- [ ] 4.1 Migrazioni sul D1 vero (`wrangler d1 migrations apply impasto --remote`)
-- [ ] 4.2 Push su `main`: test e deploy dalla GitHub Action
+- [x] 4.1 Migrazioni sul D1 vero (`wrangler d1 migrations apply impasto --remote`)
+- [x] 4.2 Push su `main`: test e deploy dalla GitHub Action
 - [ ] 4.3 Prima prova con il Telegram vero dal telefono dell'utente (Q25)
 - [ ] 4.4 CPU per richiesta nelle analitiche di Cloudflare (Q27)

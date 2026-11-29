@@ -70,9 +70,7 @@ Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
 
 ## 5. Prossimi passi
 
-1. Con l'autorizzazione dell'utente: `npx wrangler d1 migrations apply impasto
-   --remote`, poi push di `main` (test e deploy dalla Action; controllare
-   che il token permetta il deploy con il binding D1 di `wrangler.toml`).
+1. Fatto: migrazioni sul D1 vero e deploy (2026-11-29), Action verde.
 2. Prova con il Telegram vero dal telefono (Q25), CPU nelle analitiche di
    Cloudflare (Q27); poi archiviare la change C9.
 3. Prova su telefono vero con `docs/prova-telefono.md` (Q17).
