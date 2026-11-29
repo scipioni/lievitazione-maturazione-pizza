@@ -1,61 +1,49 @@
 # Stato dell'affinamento
 
-- Iterazioni eseguite: 15
+- Iterazioni eseguite: 16
 - Iterazioni consecutive senza progressi: 0
 - Ultimo prototipo: P-010
-- Prossima revisione di coerenza: alla prossima iterazione (16)
-- Revisione d'impegno in attesa: —
-- Ultima revisione d'impegno confermata: R03, proposta LCA (dall'utente, 2026-11-29): **LCA raggiunto**
+- Prossima revisione di coerenza: dopo l'iterazione 21 o alla terza change
+  archiviata dall'ultima, se arriva prima
+- Revisione d'impegno in attesa: R04
+- Ultima revisione d'impegno confermata: R03, proposta LCA (dall'utente, 2026-11-29)
+
+Metodo Spirale 1.2 dal 2026-11-29: i traguardi sono rivalutati con i criteri
+nuovi. Voci chiuse e domande decise in `stato-archivio.md`.
 
 ## Traguardi
 
 | Traguardo | Criterio | Stato |
 |---|---|---|
-| LCO | scopo, principi, fuori ambito e condizioni di successo confermati dall'utente | sì: confermati dall'utente il 2026-11-28 (U1) |
-| LCA 1 | nessuna voce aperta di priorità A | sì: Q13 chiusa (P-008) |
-| LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ogni [da verificare] ha una voce |
-| LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente | sì: D9, D10 decisioni dell'utente; D1 da P1/P2, D2 e D3 decisioni dell'utente, D4 da P-002, D5 da P-003, D6 da P-004, D7 da P-007, D8 da P-008 |
-| LCA 4 | prova dall'inizio alla fine con il modello di produzione | sì: P-008, con la lettura del min–max confermata in U5 |
-| LCA 5 | ultima revisione d'impegno confermata | sì: R03 confermata il 2026-11-29 |
-| IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | no: C1–C3 archiviate e prova dall'inizio alla fine ripetuta sul prodotto (test/offline.test.mjs); restano C4 (da fare o rinviare) e la conferma dell'utente |
+| LCO | scopo, principi, fuori ambito e condizioni di successo confermati dall'utente | sì: 2026-11-28 (U1) |
+| LCA 1 | nessuna voce aperta di priorità A | sì per il prodotto base (Q23 è di I2) |
+| LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q23–Q25) |
+| LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente; una D nata in una change, dai test della change archiviata | sì: D1–D17 coperte (D15 dai test di C7, D16–D17 da P-010) |
+| LCA 4 | prova dall'inizio alla fine, `confermata` o `parziale` con i punti falliti tra i rischi accettati; verifica su dati non usati per tarare o prova reale, oppure rischio accettato | no con i criteri 1.2: P-008 è `parziale` e in campione; serve U8 o l'impasto reale (U3). Raggiunto con i criteri 1.0 (R03) |
+| LCA 5 | ultima revisione d'impegno confermata | R03 sì; R04 in attesa |
+| IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | C1–C7 archiviate, prova ripetuta (`test/offline.test.mjs`); manca la conferma (U10) |
 | I1 · LCO | scopo allargato a quaderno di esperienze e analisi (§0) | sì: decisione dell'utente, 2026-11-29 |
-| I1 · LCA | nessuna voce A aperta; tecnica nota (localStorage, file), nessuna nuova incertezza | sì: proseguito direttamente con la change C4 |
-| I2 · LCO | account facoltativo con Telegram e ricette su Cloudflare Functions + D1 (§0, P1, P2 riformulati) | sì: tecnologia scelta dall'utente e U6 confermata (2026-11-29) |
-| I2 · LCA | nessuna voce A aperta dell'incremento; login e unione provati (P-010) | no: Q23 aperta; U7 per la prova con il Telegram vero |
+| I1 · LCA | «nessuna voce A o B» (localStorage, file), confermato dall'utente | in attesa di U9; C4 già archiviata |
+| I2 · LCO | account facoltativo con Telegram, Cloudflare Functions + D1; P1, P2 riformulati (§0, §1) | sì: scelta dell'utente e U6, 2026-11-29 |
+| I2 · LCA | criteri LCA limitati alle voci di I2 | no: Q23 aperta (A); P-010 `confermata` |
 
 ## Backlog
 
-Stati: `aperta`, `in corso`, `chiusa`, `bloccata`, `non conclusa`.
+Stati: `aperta`, `in corso`, `chiusa`, `bloccata`, `non conclusa`, `rinviata`.
 `RE = P × I` (P probabilità che l'ipotesi sia falsa, I impatto sulla specifica,
 entrambi da 1 a 3). Priorità: A se blocca altre voci o un criterio LCA, oppure `RE ≥ 6`, B se `RE` 3–4, C se
-`RE ≤ 2`.
+`RE ≤ 2`. Una riga sta sotto i 200 caratteri: i dettagli stanno in `ESITO.md`.
+A ogni revisione di coerenza le voci chiuse e le domande decise passano in
+`stato-archivio.md`, con le stesse tabelle.
 
 | # | Questione | Tipo | P | I | RE | Pri. | Dipende da | Stato | Esito |
 |---|---|---|---|---|---|---|---|---|---|
-| Q1 | Banco di riferimento: tabelle e ricette pubblicate (tonda e teglia) con dose di lievito, temperature, ore di frigo e ambiente; quanto concordano tra loro (§11) | Ricerca | 3 | 3 | 9 | A | — | chiusa | P-001 parziale: tonda abbondante, teglia 1–2 punti; concordanza ≈ ×2 |
-| Q2 | Temperatura: legge Q10/Arrhenius e somma frigo + ambiente come tempo equivalente; regge i frigo lunghi 24–72 h? (§6); scegliere anche il k per i programmi lunghi (P-002) | Prototipo | 2 | 3 | 6 | A | Q1 | chiusa | P-003 confermata: tempo equivalente con curva Craig/Gänzle, errore max 12,6% sul frigo della fonte primaria |
-| Q3 | Legge di potenza dose × tempo^k ≈ costante a temperatura fissa; stima di k e della costante (§6) | Prototipo | 2 | 3 | 6 | A | Q1 | chiusa | P-002 parziale: k = 1,19 regge nella fonte primaria (5,9%), non si trasferisce ad AVPN/Craig |
-| Q8 | Regole per gli orari di staglio (tonda, teglia) e stesura (teglia): fonti e dipendenza dalle ore di frigo (§7) | Ricerca | 3 | 2 | 6 | A | Q1 | chiusa | P-004 parziale: staglio teglia all'uscita regge; tonda e stesura provvisorie, pratica in U4 |
-| Q15 | Banco della teglia: servono almeno 4 punti completi (temperature di tutte le fasi), da nuove fonti o da una prova reale dell'utente | Ricerca | 3 | 2 | 6 | A | — | chiusa | P-005 parziale: 3 ricette complete (con i commenti dell'autore), 1 col solo testo; verifica della teglia con impasto reale (U3) |
-| Q13 | Prova dall'inizio alla fine (LCA 4): modulo → piano, offline, entro le tolleranze su tutto il banco, per entrambi i tipi (tonda: De Santis ±25%; teglia: min–max delle 3 ricette complete, U2) | Prototipo | 2 | 3 | 6 | A | — | chiusa | P-008 parziale: offline, piano completo, teglia e orari passano (staglio tonda rivisto, D8); 24 h @ 22 °C fuori dal min–max per 10% (U5) |
-| Q18 | Foglio di registrazione per l'impasto reale (U3), prima la teglia: cosa annotare (temperature dell'impasto, del locale, del frigo, ore, volume, prontezza) e come confrontarlo col piano | Ricerca | 2 | 2 | 4 | B | — | chiusa | P-009 confermata: foglio A4 (59 righe) + confronto.py, errore = (t_eq prev / t_eq oss)^k − 1 |
-| Q14 | Fattore della dose per la teglia rispetto alla tonda a parità di tempi (osservato 1,4–2,9; De Santis dice ×2) (§5) | Ricerca | 2 | 2 | 4 | B | Q15 | chiusa | P-006 smentita: rapporti 2,1–5,7 sul modello della tonda; F = 3,6 provvisorio fino a U3 |
-| Q4 | Frigo: transitorio di raffreddamento all'ingresso e riscaldamento all'uscita; temperatura dell'impasto a fine impastamento (§6). Rivista in R01 (C) e in P-004 (di nuovo B): serve il tempo minimo perché il cuore arrivi a 15–19 °C | Prototipo | 2 | 2 | 4 | B | Q2 | rinviata | rinviata a U3: §7 dà già l'avviso sul cuore a 15–19 °C; un termine esplicito solo se l'impasto reale lo richiede |
-| Q16 | Fase a temperatura ambiente prima del frigo (impastamento, pieghe: 40 min–6 h nelle fonti): quanto pesa nel modello e se va contata come ambiente (§6, D2) | Prototipo | 2 | 2 | 4 | B | — | chiusa | fuori ambito per D2: il piano dice di mettere in frigo subito dopo l'impasto; nessun termine nel modello |
-| Q5 | Correzioni per sale, idratazione e olio sulla velocità; si tolgono se sotto la tolleranza (§6) | Prototipo | 2 | 2 | 4 | B | Q1, Q3 | rinviata | rinviata a U3: nessuna correzione nel modello finché un impasto reale non mostra un errore sistematico (Belz 2017 in P-001 non verificato) |
-| Q10 | Forza della farina (W): ingresso, avviso sui programmi lunghi o niente (§11) | Ricerca | 2 | 2 | 4 | B | Q1 | chiusa | avviso sui programmi oltre 48 h: farina forte (W ≈ 300 o più), dalle ricette lunghe del banco (A2, R3, T3, T4) [documentato: P-001] |
-| Q6 | Conversioni fresco : secco attivo : istantaneo ≈ 1 : 0,4 : 0,33 (§6) | Ricerca | 1 | 1 | 1 | C | — | chiusa | documentato in P-001 |
-| Q7 | Valori predefiniti per tipo: sale, olio, idratazione (§5) | Ricerca | 2 | 1 | 2 | C | — | chiusa | documentato in P-001 |
-| Q9 | Arrotondamento della dose di lievito: precisione delle bilance domestiche, come presentare dosi sotto 1 g (§4) | Ricerca | 2 | 1 | 2 | C | — | chiusa | lievito a 0,1 g; sotto 1 g di fresco (o 0,5 g di secco) avviso: bilancia da 0,01 g oppure sciogliere 1 g in 100 g d'acqua e usarne la parte indicata |
-| Q11 | PWA statica che funziona offline su telefono, senza backend (§3) | Prototipo | 1 | 2 | 2 | C | — | chiusa | P-007 confermata su Chromium: offline, 2,3 KB, installabile |
-| Q17 | PWA su telefono vero (Android e iOS Safari): avvio a freddo offline, installazione, apple-touch-icon, uso con una mano (layout mobile-first, tastierino numerico, aree di tocco, §8) (§3) | Prototipo | 2 | 1 | 2 | C | Q11 | rinviata | rinviata all'utente: prova manuale su Android e iPhone con la lista di controllo di C3; i test automatici coprono Chromium |
-| Q12 | Archivio degli ultimi valori e delle ricette preferite in localStorage (§3, D12) | Ricerca | 1 | 1 | 1 | C | — | chiusa | deciso dall'utente: ultimi valori e ricette preferite in localStorage (D12) |
-| Q19 | Hosting statico con HTTPS per la PWA, senza funzioni lato server (D9): servizio, costo, dominio, aggiornamento della cache (§3) | Ricerca | 1 | 1 | 1 | C | — | chiusa | decisione dell'utente: Cloudflare Pages via GitHub Actions (D10) |
-| Q21 | (I2) Login con Telegram da Pages Functions: protocollo attuale, verifica del token, sessioni (§3). Tocca: P1, P2, D9 | Prototipo | 2 | 3 | 6 | A | — | chiusa | P-010 confermata: OIDC codice + PKCE, RS256 via JWKS, sessioni opache in D1; casi negativi rifiutati |
-| Q22 | (I2) Sincronizzazione delle ricette per utente su D1 riusando l'unione di `importa()` (§3). Tocca: D13 | Prototipo | 2 | 2 | 4 | B | Q21 | chiusa | P-010 confermata: idempotente, isolata per utente, unione da due dispositivi |
-| Q23 | (I2) Cancellazioni e rinomine sincronizzate: oggi l'unione somma soltanto, una ricetta eliminata ricompare dal dispositivo con dati vecchi (marcatori di cancellazione con data). Tocca: D13, D17 | Prototipo | 3 | 2 | 6 | A | Q22 | aperta | — |
-| Q24 | (I2) Robustezza: PUT concorrenti dello stesso utente, data `salvata` decisa dall'orologio del client, nomi troncati a 40 caratteri, limiti per utente e per invocazione D1 al primo invio di molte ricette. Tocca: D17 | Prototipo | 2 | 2 | 4 | B | Q22 | aperta | — |
-| Q20 | Registrazione dell'impasto reale nella PWA (orari, temperature, errore calcolato), senza conversione a mano (P-009) | Ricerca | 1 | 1 | 1 | C | — | chiusa | C4: osservazioni nella PWA con stima dell'errore (P-009) |
+| Q4 | Raffreddamento e riscaldamento del panetto in frigo (§6, §7) | Prototipo | 2 | 2 | 4 | B | U3 | rinviata | a U3; per ora l'avviso sul cuore a 15–19 °C |
+| Q5 | Correzioni della velocità per sale, idratazione e olio (§6) | Prototipo | 2 | 2 | 4 | B | U3 | rinviata | a U3: nessuna correzione senza errore sistematico |
+| Q17 | PWA su telefono vero, Android e iOS: offline, installazione, uso con una mano (§3, §8) | Prototipo | 2 | 1 | 2 | C | — | rinviata | all'utente, `docs/prova-telefono.md` |
+| Q23 | (I2) Cancellazioni e rinomine tra dispositivi: oggi una ricetta eliminata ricompare (§9). Tocca: D13, D17 | Prototipo | 2 | 2 | 4 | A | — | aperta | blocca Q24 e LCA di I2 |
+| Q24 | (I2) Sincronizzazione: invii concorrenti, orologio del client, nomi troncati, limiti D1 (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | B | Q23 | aperta | — |
+| Q25 | (I2) Accesso con il Telegram vero e interfaccia dell'account sul telefono (§8, §9). Tocca: D16 | Prototipo | 2 | 1 | 2 | C | — | aperta | si prova nella change C8 |
 
 ## Implementazione
 
@@ -72,6 +60,7 @@ motivo. Stati: `da fare`, `in corso`, `archiviata`, `rinviata`.
 | C5 | `ora-inizio-e-fine`: 12 h di frigo predefinite, ora d'inizio attuale, stima della fine sotto l'ora d'inizio (richiesta dell'utente) | D12; §8 | C2 | archiviata |
 | C6 | `aggiornamento-immediato`: con la rete la versione pubblicata subito, copia locale solo offline (segnalazione dell'utente) | D7 | C3 | archiviata |
 | C7 | `temperatura-forno`: temperatura e modo di cottura per tipo, accensione del forno nel programma (richiesta dell'utente) | D15 | C1, C2 | archiviata |
+| C8 | `account-telegram` (I2): Functions e migrazioni D1, accesso con Telegram, sincronizzazione, uscita e cancellazione dell'account con informativa, test; dopo LCA di I2 | D16, D17; Q24, Q25 | C4 | da fare |
 
 ## Dopo LCA
 
@@ -82,6 +71,16 @@ contraddicono una vanno in un incremento, con i suoi traguardi in testa.
 | # | Questione | Tipo | Pri. | Stato |
 |---|---|---|---|---|
 
+## Incremento I2
+
+Account facoltativo (§0 punto 3, §9): tocca P1 e P2. Voci nel backlog sopra.
+
+| # | Questione | Tipo | Pri. | Stato |
+|---|---|---|---|---|
+| Q23 | Cancellazioni e rinomine tra dispositivi | Prototipo | A | aperta |
+| Q24 | Robustezza della sincronizzazione | Prototipo | B | aperta |
+| Q25 | Telegram vero e interfaccia dell'account | Prototipo | C | aperta |
+
 ## Domande per l'utente
 
 Decisioni di prodotto o requisiti che il ciclo non prende da solo. Ognuna con
@@ -89,10 +88,15 @@ raccomandazione e scelta provvisoria adottata nel frattempo.
 
 | # | Domanda | Raccomandazione | Scelta provvisoria | Dal |
 |---|---|---|---|---|
-| U1 | Principi P1–P6, fuori ambito e condizioni di successo | confermare come scritti | **confermata dall'utente** 2026-11-28 | 2026-11-28 |
-| U2 | Riferimento per il ±25% | tonda: tabella De Santis + min–max fonti complete; teglia: 3 ricette complete + impasto reale | **confermata dall'utente** 2026-11-28 | 2026-11-28 |
-| U3 | Impasto reale per tipo seguendo il piano, annotando ore e temperature | sì, prima la teglia, con foglio di registrazione | **sì, confermata dall'utente** 2026-11-28; impasto da fare: serve il foglio di registrazione | 2026-11-28 |
-| U4 | Pratica di lavorazione | tonda: staglio dopo il frigo; teglia: panetto, stesura 1 h prima del forno | **confermata dall'utente** 2026-11-28 | 2026-11-28 |
-| U5 | Il controllo «dose dentro il min–max delle altre fonti complete» (U2) si applica con la stessa tolleranza ±25%? Senza, a 24 h @ 22 °C solo ambiente il modello dà 0,044% e il massimo è 0,04%, cioè proprio De Santis: il controllo è più stretto del ±25% quando la fonte primaria sta al bordo (P-008) | sì, allargare il min–max del ±25% | **confermata dall'utente** 2026-11-29 | 2026-11-28 |
-| U6 | (I2) Chi può accedere, condivisione e privacy: chiunque abbia Telegram o solo invitati? ognuno vede solo le sue ricette? cancellazione dell'account e dei dati dall'app? | chiunque abbia Telegram; solo le proprie ricette; pulsante «cancella account e dati»; informativa breve | **confermata dall'utente** 2026-11-29 | 2026-11-29 |
-| U7 | (I2) Azioni dell'utente per la produzione: bot con @BotFather, Login Widget → OpenID Connect con Allowed URL `https://impasto-pizza.pages.dev` e `…/api/auth/callback`, firma RS256; client id e segreto come segreti cifrati del progetto Pages; database D1 creato e legato al progetto (o permesso D1 al token API) | farle prima della change di I2: servono anche alla prova con il Telegram vero | **fatta** 2026-11-29: bot con OpenID Connect e redirect `/api/auth/callback`, RS256; `TG_CLIENT_ID` (testo) e `TG_CLIENT_SECRET` (cifrato) nel progetto Pages, Production; D1 `impasto` (WEUR, id 82d234ac-…) legato come `DB` in Production, ancora senza tabelle | 2026-11-29 |
+| U8 | Rischio da accettare (LCA 4, metodo 1.2): il modello è verificato solo in campione (tabelle-formula, P-008 `parziale`) finché manca l'impasto reale (U3) | accettarlo fino a U3 | in attesa | 2026-11-29 |
+| U9 | Confermare LCA di I1 («nessuna voce A o B»: localStorage e file, tecnica nota), dichiarato senza conferma | confermare | in attesa | 2026-11-29 |
+| U10 | Confermare IOC del prodotto base: C1–C7 archiviate, prova dall'inizio alla fine ripetuta sul prodotto | confermare; Q17 e U3 restano aperti | in attesa | 2026-11-29 |
+
+## Rischi accettati
+
+Rischi che l'utente ha accettato al posto di una prova (criteri LCA 2 e 4).
+La riga si scrive solo dopo la risposta dell'utente: citare il rischio in una
+revisione non basta.
+
+| Rischio | Tocca | Accettato dall'utente il |
+|---|---|---|

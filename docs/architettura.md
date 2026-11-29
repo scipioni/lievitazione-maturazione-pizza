@@ -1,7 +1,8 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 27**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
-> C1–C3 (piano in `docs/affinamento/stato.md`), app online. I punti marcati
+> Stato: **bozza 28**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> C1–C7 (piano in `docs/affinamento/stato.md`), app online; incremento I1
+> implementato, incremento I2 (account) in affinamento. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
 > fuori ambito sono confermati dall'utente (2026-11-28, traguardo LCO).
@@ -124,15 +125,7 @@ Due tipi di pizza, con regole diverse:
   **osservazioni**, nel localStorage del browser; nessun invio altrove (P2).
   Si perdono se l'utente cancella i dati del sito: per conservarle si
   esportano.
-- **Account e sincronizzazione** (I2; D16, D17): accesso con Telegram
-  (OpenID Connect, codice + PKCE, token RS256 verificato con le chiavi JWKS
-  di Telegram, `sub` come chiave dell'utente), sessione con cookie
-  `HttpOnly; Secure; SameSite=Lax` e solo il suo hash nel database;
-  Pages Functions in `functions/` e D1 con tabelle utenti, sessioni,
-  accessi in corso, ricette. La sincronizzazione manda l'esportazione D13 e
-  il server la unisce con `importa()` di `app/ricette.js`
-  **[verificato: P-010]** (con un finto Telegram; il vero richiede il bot,
-  U7). Cancellazioni da propagare (Q23).
+- **Account e sincronizzazione** (I2): server descritto in §9.
 - **Analisi e scambio** (D13, D14): classifica delle ricette per voto medio
   ponderato e stima dell'errore della dose (formula di P-009 con il lievito
   usato), calcolate nel browser; esportazione JSON (reimportabile) e CSV
@@ -156,8 +149,9 @@ Ingressi (dall'utente):
 Uscite: farina, acqua, sale, olio, lievito in grammi (lievito con
 l'arrotondamento che si pesa in casa, con equivalenze tra i tipi), e una
 sequenza oraria: impasto, frigo, uscita dal frigo, staglio, stesura (solo
-teglia), forno. Se l'utente indica l'ora di inizio, orari assoluti;
-altrimenti relativi all'impasto.
+teglia), accensione del forno, forno, con la temperatura e il modo di
+cottura del forno di casa (D15). Se l'utente indica l'ora di inizio, orari
+assoluti; altrimenti relativi all'impasto.
 
 Ricavati dalle percentuali: farina = impasto / (1 + idratazione + sale +
 olio + lievito), poi ogni ingrediente come % della farina.
@@ -241,8 +235,32 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
   anche lo zoom automatico di iOS sui campi).
 - Installabile sulla schermata home (PWA, D7) e utilizzabile offline in
   cucina; da provare su telefono vero (Q17) **[da verificare]**.
+- Account (I2, U6): pulsante «Accedi con Telegram», facoltativo; da
+  collegato, sincronizzazione automatica delle ricette, nome dell'utente,
+  «Esci» e «Cancella account e dati» con una breve informativa su cosa si
+  salva **[da verificare]** (Q25).
 
-## 9. (da definire)
+## 9. Server dell'account (I2)
+
+Solo per chi accede: l'app senza accesso non lo usa (P1).
+
+- **Accesso** (D16): Telegram OpenID Connect, codice + PKCE, segreto solo
+  nella Function; `state` legato al browser con un cookie; token RS256
+  verificato con le chiavi JWKS di Telegram (`iss`, `aud` = id del bot,
+  `exp`); `sub` come chiave dell'utente **[verificato: P-010]** con un
+  finto Telegram; con il Telegram vero **[da verificare]** (Q25).
+- **Sessione**: cookie opaco `HttpOnly; Secure; SameSite=Lax`, 30 giorni,
+  nel database solo il suo hash **[verificato: P-010]**.
+- **Dati**: Pages Functions in `functions/`, D1 `impasto` (WEUR) con
+  tabelle utenti, sessioni, accessi in corso, ricette (una riga per ricetta,
+  JSON nel formato D13); schema con le migrazioni di D1.
+- **Sincronizzazione** (D17): il client manda la sua esportazione D13, il
+  server unisce con `importa()` di `app/ricette.js`, scrive solo le
+  ricette cambiate e restituisce la lista unita **[verificato: P-010]**.
+  Cancellazioni e rinomine **[da verificare]** (Q23); concorrenza, orologio
+  del client e limiti **[da verificare]** (Q24).
+- **Cancellazione dell'account** (U6): elimina utente, sessioni e ricette;
+  i dati nel browser restano.
 
 ## 10. Registro delle decisioni
 
@@ -271,18 +289,18 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 Il backlog completo, con il rischio di ciascuna voce, è in
 `docs/affinamento/stato.md`.
 
-- Quanto conta la fase a temperatura ambiente prima del frigo (impastamento,
-  pieghe), che quasi tutte le ricette fanno? (Q16)
-- Sale, idratazione e olio diversi da quelli della fonte primaria cambiano
-  la dose oltre la tolleranza? (Q5)
-- La forza della farina (W) serve come ingresso o basta un avviso sui
-  programmi lunghi? (Q10)
 - Il modello è verificato contro tabelle che sono a loro volta formule, e
   il banco della teglia ha solo 3 ricette complete (P-005): solo un impasto
-  reale lo valida davvero. L'utente lo farà, prima la teglia (U3), con il
-  foglio di P-009; registrarlo nella PWA è Q20.
+  reale lo valida davvero (U3), registrato nell'app con le osservazioni. Da
+  lì dipendono anche le correzioni per sale, idratazione e olio (Q5) e il
+  riscaldamento dopo il frigo (Q4).
 - La PWA funziona offline anche su un telefono vero, in particolare iOS, ed è
-  comoda da usare con una mano? (Q17)## 12. Fuori ambito (per ora)
+  comoda da usare con una mano? (Q17)
+- (I2) Come si propagano cancellazioni e rinomine tra dispositivi? (Q23)
+- (I2) Sincronizzazione robusta a invii concorrenti, orologi sbagliati e
+  molte ricette? (Q24)
+
+## 12. Fuori ambito (per ora)
 
 - Lievito madre, biga, poolish.
 - Programmi diversi da impasto → frigo → ambiente (per esempio ambiente
@@ -290,5 +308,6 @@ Il backlog completo, con il rischio di ciascuna voce, è in
 - Teglia stesa subito dopo il frigo con lunga lievitazione in teglia (U4).
 - Calcolo al contrario (dalla dose di lievito ai tempi).
 - Sensori, camere di lievitazione, integrazioni domotiche.
-- Uso professionale, account, sincronizzazione, condivisione.
+- Uso professionale; condivisione di ricette tra utenti (U6). Account e
+  sincronizzazione sono entrati con I2.
 - Altri prodotti da forno (pane, dolci).

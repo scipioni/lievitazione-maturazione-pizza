@@ -135,3 +135,16 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Prossima voce: revisione di coerenza (iterazione 16), poi Q23
 - Utente (stessa giornata): U6 confermata come le scelte provvisorie; I2 · LCO raggiunto
 - U7 fatta: bot Telegram in OIDC e segreti dall'utente; D1 `impasto` creato (WEUR) e legato al progetto Pages come `DB`
+
+## 2026-11-29 · evento · skill Spirale 1.2 e U7
+- Tocca: procedura del metodo, criteri LCA 3 e 4, formato di stato e diario
+- Aggiornati: skill da `/lab/spirale`, `progetto.md`; U7 fatta (bot, segreti, D1 legato come `DB`)
+
+## 2026-11-29 · iterazione 16 · revisione di coerenza
+- Tipo / verdetto: revisione di coerenza / —
+- Specifica: intestazione con C1–C7 e I2; §4 forno (D15); §8 interfaccia dell'account; nuova §9 server dell'account; §11 e §12 allineate; §6 allineata a Q5 (commit precedente)
+- Piano: nuova C8 `account-telegram` con D16, D17, Q24, Q25; script di controllo senza errori sul piano
+- Rischio: Q23 A perché blocca Q24 e LCA di I2 (RE 4); nuova Q25 (C)
+- Traguardi con i criteri 1.2: LCA 4 non più soddisfatto senza U8 o U3; LCA di I1 da confermare (U9); IOC da confermare (U10)
+- Stato riscritto nel formato nuovo; voci chiuse e U1–U7 in `stato-archivio.md`; R04 scritta
+- Prossima voce: Q23
