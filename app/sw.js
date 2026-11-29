@@ -1,5 +1,6 @@
-// Service worker: offline e aggiornamento in background (D7, C3)
-const VERSIONE = 'impasto-v1';
+// Service worker: rete prima, copia locale senza rete (D7, C3)
+const VERSIONE = 'impasto-v2';
+const ATTESA_RETE_MS = 4000;
 const FILE = [
   './', 'index.html', 'stile.css', 'ui.js', 'modello.js', 'manifest.webmanifest',
   'icone/icona.svg', 'icone/icona-192.png', 'icone/icona-512.png', 'icone/icona-maskable-512.png', 'icone/apple-touch-icon.png',
@@ -17,20 +18,25 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// Con la rete: sempre la versione pubblicata (e la copia locale si aggiorna).
+// Senza rete, o se la rete non risponde entro ATTESA_RETE_MS: la copia locale.
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   e.respondWith((async () => {
-    // match con cacheName non crea la cache: un worker vecchio non resuscita una cache eliminata
-    const inCache = await caches.match(req, { ignoreSearch: true, cacheName: VERSIONE });
-    const rete = fetch(req)
-      .then(async (r) => {
-        if (r.ok && (await caches.has(VERSIONE))) await (await caches.open(VERSIONE)).put(req, r.clone());
-        return r;
-      })
-      .catch(() => undefined);
-    if (inCache) { e.waitUntil(rete); return inCache; }
-    return (await rete) ?? (req.mode === 'navigate'
-      ? caches.match('index.html', { cacheName: VERSIONE }) : Response.error());
+    const locale = () => caches.match(req, { ignoreSearch: true, cacheName: VERSIONE })
+      .then((r) => r ?? (req.mode === 'navigate' ? caches.match('index.html', { cacheName: VERSIONE }) : undefined));
+    const rete = fetch(req, { cache: 'no-cache' }).then(async (r) => {
+      // match/has con cacheName non creano la cache: un worker vecchio non resuscita una cache eliminata
+      if (r.ok && (await caches.has(VERSIONE))) await (await caches.open(VERSIONE)).put(req, r.clone());
+      return r;
+    });
+    const scaduto = new Promise((_, no) => setTimeout(() => no(new Error('rete lenta')), ATTESA_RETE_MS));
+    try {
+      return await Promise.race([rete, scaduto]);
+    } catch {
+      e.waitUntil(rete.catch(() => {}));
+      return (await locale()) ?? Response.error();
+    }
   })());
 });

@@ -33,8 +33,8 @@ La pagina SHALL avere un manifest valido con nome, icone PNG 192 e 512 px, start
 - **THEN** non riporta errori di installabilità
 
 ### Requirement: Aggiornamento
-Quando è pubblicata una nuova versione, l'app SHALL usarla al più tardi alla seconda apertura con la rete e SHALL eliminare le cache delle versioni precedenti.
+Quando è pubblicata una nuova versione, l'app SHALL usarla alla prima apertura con la rete e SHALL eliminare le cache delle versioni precedenti; senza rete, o se la rete non risponde entro 4 s, SHALL usare la copia locale.
 
 #### Scenario: Nuova versione
 - **WHEN** un file cambia sul server e l'utente apre la pagina con la rete
-- **THEN** alla riapertura successiva la pagina mostra il file nuovo
+- **THEN** la pagina mostra subito il file nuovo

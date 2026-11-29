@@ -76,20 +76,18 @@ test('installabile: manifest senza errori, icone, nessun errore di installabilit
   await rm(profilo, { recursive: true, force: true });
 });
 
-test('aggiornamento: un file nuovo arriva alla seconda apertura, cache vecchie eliminate', async () => {
+test('aggiornamento: con la rete la versione nuova arriva subito, cache vecchie eliminate', async () => {
   const { ctx, p } = await online();
   const f = join(dir, 'index.html');
   const orig = await readFile(f, 'utf8');
   await writeFile(f, orig.replace('Dosi e orari per la tua pizza', 'Versione nuova'));
-  await p.reload();             // dalla cache; in background scarica la nuova
-  await p.waitForTimeout(300);
-  await p.reload();
+  await p.reload();             // con la rete: subito la versione pubblicata
   assert.match(await p.textContent('header'), /Versione nuova/);
   await writeFile(f, orig);
   // nuova versione del service worker: la cache vecchia sparisce
   const sw = join(dir, 'sw.js');
   const swOrig = await readFile(sw, 'utf8');
-  await writeFile(sw, swOrig.replace("'impasto-v1'", "'impasto-v2'"));
+  await writeFile(sw, swOrig.replace("'impasto-v2'", "'impasto-v3'"));
   const chiavi = await p.evaluate(async () => {
     const reg = await navigator.serviceWorker.getRegistration();
     const cambio = new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
@@ -101,6 +99,6 @@ test('aggiornamento: un file nuovo arriva alla seconda apertura, cache vecchie e
     return caches.keys();
   });
   await writeFile(sw, swOrig);
-  assert.deepEqual(chiavi, ['impasto-v2']);
+  assert.deepEqual(chiavi, ['impasto-v3']);
   await ctx.close();
 });
