@@ -153,3 +153,10 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: LCA 4 (P-008), §5–§6
 - Aggiornati: `stato.md`: U8 decisa, riga in «Rischi accettati», LCA 4 «sì con rischio accettato» fino all'impasto reale (U3)
 - Registrato dalla sessione del metodo (spirale-39) su indicazione dell'utente; U9, U10 e R04 restano in attesa; la specifica non cambia
+
+## 2026-11-29 · iterazione 17 · P-011 cancellazioni e rinomine
+- Tipo / verdetto: prototipo / smentita (punto 6: l'intera lista in un invio supera 1 MB con note lunghe, in tutti e 3 gli approcci); regole di unione verificate nei punti 1–5
+- Verifica indipendente: tre revisori, uno per approccio; approcci 1 e 2 portati a `parziale` da controesempi (cancellazione che torna, rinomina con il nome come chiave); approccio 3 con id stabile, correzione X3 dal terzo revisore
+- Specifica: §9 identità e cancellazioni (D18), sincronizzazione (D17 rivista: non più un invio unico); D13 rivista (id, segni di cancellazione solo nella sincronizzazione)
+- Nuove voci: Q24 rivista e portata ad A (trasporto a pezzi o per differenze); Q26 nomi doppi (C)
+- Prossima voce: Q24

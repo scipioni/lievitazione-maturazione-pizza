@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 28**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> Stato: **bozza 29**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C7 (piano in `docs/affinamento/stato.md`), app online; incremento I1
 > implementato, incremento I2 (account) in affinamento. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
@@ -254,11 +254,24 @@ Solo per chi accede: l'app senza accesso non lo usa (P1).
 - **Dati**: Pages Functions in `functions/`, D1 `impasto` (WEUR) con
   tabelle utenti, sessioni, accessi in corso, ricette (una riga per ricetta,
   JSON nel formato D13); schema con le migrazioni di D1.
-- **Sincronizzazione** (D17): il client manda la sua esportazione D13, il
-  server unisce con `importa()` di `app/ricette.js`, scrive solo le
-  ricette cambiate e restituisce la lista unita **[verificato: P-010]**.
-  Cancellazioni e rinomine **[da verificare]** (Q23); concorrenza, orologio
-  del client e limiti **[da verificare]** (Q24).
+- **Identità e cancellazioni** (D18): ogni ricetta ha un id stabile; nome,
+  contenuto (ingressi e quantità) ed esistenza sono tre valori «vince
+  l'ultimo», ciascuno con la sua data; la cancellazione della ricetta ha una
+  data che nasconde tutte le osservazioni registrate prima, anche su altri
+  dispositivi; ogni osservazione cancellata ha la sua data; un'osservazione
+  è visibile se aggiunta o ripristinata dopo entrambe. La rinomina cambia
+  solo il nome; salvare per nome aggiorna, o fa rivivere, la ricetta con
+  quel nome; il ripristino da file conta come un salvataggio. Unione
+  commutativa, associativa, idempotente, convergente, nessuna cancellazione
+  che torna, compatibile con `importa()` sul formato attuale
+  **[verificato: P-011]**. Nomi doppi e riconciliazione per nome delle
+  ricette nel formato attuale **[da verificare]** (Q26).
+- **Sincronizzazione** (D17): il server unisce con le regole di D18 e
+  scrive solo le ricette cambiate **[verificato: P-010, P-011]**; l'intera
+  lista in un solo invio non regge (2,2 MB con 200 ricette e note lunghe,
+  P-011 `smentita`): invio a pezzi o solo le ricette cambiate dall'ultima
+  sincronizzazione, con date in UTC e pulizia dei segni di cancellazione
+  **[da verificare]** (Q24).
 - **Cancellazione dell'account** (U6): elimina utente, sessioni e ricette;
   i dati nel browser restano.
 
@@ -278,11 +291,12 @@ Solo per chi accede: l'app senza accesso non lo usa (P1).
 | D10 | Hosting su Cloudflare Pages (gratuito, HTTPS), deploy con GitHub Actions e wrangler-action v4 | decisione dell'utente, 2026-11-29; procedura dalla documentazione Cloudflare (direct upload con CI, consultata il 2026-11-29) |
 | D11 | Prodotto in `app/` come file statici; unico passo di build il CSS di Tailwind 4 (CLI, versione fissata in `package.json`), in locale e nella GitHub Action; `modello.js` modulo ES puro; test in `test/` con `node:test` e Playwright | scelta dell'utente per Tailwind (2026-11-29, rivede «senza build»); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
 | D12 | Ricette preferite e ultimi valori nel localStorage del browser | richiesta dell'utente, 2026-11-29; coerente con P1, P2 |
-| D13 | Formato di scambio: JSON `{formato: "impasto-pizza", versione, esportato, ricette}` reimportabile con unione per nome e per id delle osservazioni; CSV UTF-8 con BOM, una riga per osservazione | richiesta dell'utente (2026-11-29): analisi esterna e passaggio tra dispositivi senza server (P1, P2) |
+| D13 | Formato di scambio: JSON `{formato: "impasto-pizza", versione, esportato, ricette}`; le ricette hanno id stabile e, nella sincronizzazione, i segni di cancellazione di D18; l'esportazione per l'utente ha solo ricette e osservazioni visibili; i file senza id si leggono con id `nome:<nome>` e si uniscono per nome come prima; CSV UTF-8 con BOM, una riga per osservazione | richiesta dell'utente (2026-11-29): analisi esterna e passaggio tra dispositivi senza server (P1, P2); rivista con P-011 |
 | D14 | Classifica per voto medio ponderato con 2 voti fittizi da 3; errore della dose stimato con P-009 dal lievito realmente usato | una sola prova non deve vincere; il lievito usato può differire dalla ricetta |
 | D15 | Temperatura del forno e preriscaldo fissi per tipo, come indicazione testuale, senza campo nel modulo | richiesta dell'utente (2026-11-29); la dose non dipende dalla temperatura del forno, e il forno di casa ha poco margine (250–300 °C) |
 | D16 | Account facoltativo con login Telegram OpenID Connect (codice + PKCE, segreto solo nella Function, verifica RS256 via JWKS), sessioni opache con hash in D1 | scelta dell'utente (Cloudflare Functions + D1, Telegram), 2026-11-29; il widget con hash è archiviato come legacy; P-010 |
-| D17 | Sincronizzazione: il client invia la sua esportazione D13, il server unisce con `importa()` e restituisce la lista unita; nessun formato nuovo | stesso algoritmo nel browser e sul server, idempotente (P-010) |
+| D17 | Sincronizzazione: il server unisce con le regole di D18 e restituisce l'unione; trasporto a pezzi o per differenze, non l'intera lista in un invio | P-010 (unione sul server); P-011 `smentita` sull'invio unico: 2,2 MB con note lunghe |
+| D18 | Identità e cancellazioni: id stabile; nome, contenuto ed esistenza «vince l'ultimo»; date di cancellazione della ricetta e delle osservazioni; rinomina come cambio del nome; ripristino da file come salvataggio | P-011: unione convergente e senza cancellazioni che tornano in 400 simulazioni, 3 revisori |
 
 ## 11. Questioni aperte
 
