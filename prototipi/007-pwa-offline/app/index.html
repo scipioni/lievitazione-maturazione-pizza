@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Impasto pizza</title></head>
+<body>
+<h1>Impasto pizza (prototipo)</h1>
+<form id="f">
+<label>Ore frigo <input id="hf" type="number" value="24"></label>
+<label>Ore ambiente <input id="ha" type="number" value="6"></label>
+<label>T ambiente °C <input id="ta" type="number" value="20"></label>
+<label>T frigo °C <input id="tf" type="number" value="4"></label>
+</form>
+<p>Lievito fresco: <output id="dose"></output> %</p>
+<script>
+// modello P-002/P-003: dose = C * t_eq^-K, t_eq a 20 °C con curva Craig/Gänzle
+const K = 1.189;
+const craig = T => { const x = 45 - T; return 0.02646 * x ** 2.037 * Math.exp(-0.19896 * x); };
+const r = T => craig(T) / craig(20);
+const AMB = [[18,6,.38],[18,24,.07],[20,6,.29],[20,8,.21],[20,12,.13],[20,24,.06],[22,8,.16],[22,12,.10],[22,24,.04],[26,6,.15],[26,8,.11],[26,24,.03]];
+const C = Math.exp(AMB.reduce((s,[T,h,d]) => s + Math.log(d) + K*Math.log(h*r(T)), 0) / AMB.length);
+const v = id => +document.getElementById(id).value;
+function calc() {
+  const teq = v('hf')*r(v('tf')) + v('ha')*r(v('ta'));
+  document.getElementById('dose').textContent = (C * teq ** -K).toFixed(3);
+}
+document.getElementById('f').addEventListener('input', calc); calc();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script></body></html>

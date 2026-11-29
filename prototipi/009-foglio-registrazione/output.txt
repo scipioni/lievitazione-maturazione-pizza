@@ -1,0 +1,4 @@
+esempi/a-teglia-puntuale.json {"stato": "pronto", "t_eq_previsto": 7.725, "t_eq_osservato": 7.725, "errore_dose_%": 0.0, "errore_ora_h": 0, "entro_25%": true, "entro_1h": true}
+esempi/b-teglia-anticipo.json {"stato": "pronto", "t_eq_previsto": 7.725, "t_eq_osservato": 5.725, "errore_dose_%": 42.8, "errore_ora_h": -2, "entro_25%": false, "entro_1h": false}
+esempi/c-tonda-non-pronta.json {"stato": "non pronto", "volume_al_forno": 1.5, "errore_dose": "negativo, non quantificabile senza l'ora del raddoppio"}
+foglio.md: 64 righe (approccio 1), 59 righe (approccio 2)

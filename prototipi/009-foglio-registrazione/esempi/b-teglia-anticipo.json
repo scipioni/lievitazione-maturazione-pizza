@@ -1,0 +1,19 @@
+{
+ "piano": {
+  "tipo": "teglia",
+  "ore_frigo": 24,
+  "T_frigo": 4,
+  "ore_ambiente": 5,
+  "T_ambiente": 20
+ },
+ "T_frigo_misurata": 4,
+ "uscita": 24,
+ "ambiente": [
+  [
+   24,
+   20
+  ]
+ ],
+ "raddoppio": 27,
+ "volume_al_forno": 2.6
+}

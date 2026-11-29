@@ -1,0 +1,28 @@
+== approccio 1 (regole di §7, bozza 13)
+1. offline: controllata dal service worker true
+3. tonda De Santis entro ±25%: 21/21 errore max 12.6%
+   24 h @ 22 °C: 0.044 ∈ 0,018–0,04 false | 8 h @ 23 °C: 0.143 ∈ 0,083–0,22 true
+4. teglia N1 dose 0.63% dentro 0,5–1,0
+4. teglia N2 dose 0.87% dentro 0,5–1,0
+4. teglia T4 dose 0.63% dentro 0,5–1,0
+5. staglio tonda: 12/28 43% < 80% — fuori: DS 20°/8h/frigo 0 (modello 2, fonte 0.5); DS 22°/8h/frigo 0 (modello 2, fonte 0.5); DS 26°/8h/frigo 0 (modello 2, fonte 0.5); DS 20°/12h/frigo 0 (modello 6, fonte 0.5); DS 22°/12h/frigo 0 (modello 6, fonte 0.5); DS 18°/24h/frigo 0 (modello 18, fonte 0.5); DS 20°/24h/frigo 0 (modello 18, fonte 0.5); DS 22°/24h/frigo 0 (modello 18, fonte 0.5); DS 26°/24h/frigo 0 (modello 18, fonte 0.5); DS 18°/8h/frigo 40 (modello 42, fonte 40); DS 20°/8h/frigo 40 (modello 42, fonte 40); DS 22°/8h/frigo 40 (modello 42, fonte 40); DS 18°/8h/frigo 64 (modello 66, fonte 64); DS 20°/8h/frigo 64 (modello 66, fonte 64); DS 22°/8h/frigo 64 (modello 66, fonte 64); N4 (modello 13, fonte 15)
+5. staglio teglia: 8/9 89% ≥ 80% — fuori: N24 (modello 36, fonte 39)
+5. stesura teglia: 7/7 100% ≥ 80% 
+2. piano completo: 49/49 casi
+1. offline: richieste fallite 0 | casi calcolati 49
+esempio (teglia N1): 538 g | 431 g | 11.8 g | 16.1 g | 3.4 g | 1.4 g | 1.1 g {"impasto e frigo":0,"uscita dal frigo":24,"staglio":24,"stesura":28,"forno":29} dose della teglia incerta (fattore 3,6 provvisorio, fonti da 2 a 6 volte)
+ESITO punti 1–5: NON tutti soddisfatti
+== approccio 2 (staglio tonda all'uscita dal frigo; senza frigo dopo 30 min)
+1. offline: controllata dal service worker true
+3. tonda De Santis entro ±25%: 21/21 errore max 12.6%
+   24 h @ 22 °C: 0.044 ∈ 0,018–0,04 false | 8 h @ 23 °C: 0.143 ∈ 0,083–0,22 true
+4. teglia N1 dose 0.63% dentro 0,5–1,0
+4. teglia N2 dose 0.87% dentro 0,5–1,0
+4. teglia T4 dose 0.63% dentro 0,5–1,0
+5. staglio tonda: 27/28 96% ≥ 80% — fuori: N4 (modello 12, fonte 15)
+5. staglio teglia: 8/9 89% ≥ 80% — fuori: N24 (modello 36, fonte 39)
+5. stesura teglia: 7/7 100% ≥ 80% 
+2. piano completo: 49/49 casi
+1. offline: richieste fallite 0 | casi calcolati 49
+esempio (teglia N1): 538 g | 431 g | 11.8 g | 16.1 g | 3.4 g | 1.4 g | 1.1 g {"impasto e frigo":0,"uscita dal frigo":24,"staglio":24,"stesura":28,"forno":29} dose della teglia incerta (fattore 3,6 provvisorio, fonti da 2 a 6 volte)
+ESITO punti 1–5: NON tutti soddisfatti

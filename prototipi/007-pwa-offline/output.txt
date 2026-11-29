@@ -1,0 +1,9 @@
+pagina controllata dal service worker: true
+dose online: 0.192
+dose offline: 0.192 (uguale)
+offline, frigo 48 h: 0.139
+manifest errori: [] url: manifest.webmanifest
+errori di installabilità: {"installabilityErrors":[{"errorId":"in-incognito","errorArguments":[]}]}
+host contattati: localhost:8765
+peso totale app/: 2302 byte
+errori di installabilità (profilo persistente): {"installabilityErrors":[]}

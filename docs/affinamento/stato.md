@@ -1,0 +1,81 @@
+# Stato dell'affinamento
+
+- Iterazioni eseguite: 13
+- Iterazioni consecutive senza progressi: 0
+- Ultimo prototipo: P-009
+- Prossima revisione di coerenza: dopo l'iterazione 15
+- Revisione d'impegno in attesa: R03 (proposta LCA)
+- Ultima revisione d'impegno confermata: R02 (dall'utente, 2026-11-29)
+
+## Traguardi
+
+| Traguardo | Criterio | Stato |
+|---|---|---|
+| LCO | scopo, principi, fuori ambito e condizioni di successo confermati dall'utente | sì: confermati dall'utente il 2026-11-28 (U1) |
+| LCA 1 | nessuna voce aperta di priorità A | sì: Q13 chiusa (P-008) |
+| LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ogni [da verificare] ha una voce |
+| LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente | sì: D9 decisione dell'utente; D1 da P1/P2, D2 e D3 decisioni dell'utente, D4 da P-002, D5 da P-003, D6 da P-004, D7 da P-007, D8 da P-008 |
+| LCA 4 | prova dall'inizio alla fine con il modello di produzione | sì: P-008, con la lettura del min–max confermata in U5 |
+| LCA 5 | ultima revisione d'impegno confermata | R02 confermata; R03 «proposta LCA» in attesa |
+| IOC | ogni change del piano archiviata o rinviata dall'utente; prova dall'inizio alla fine ripetuta sul prodotto; conferma dell'utente | — |
+
+## Backlog
+
+Stati: `aperta`, `in corso`, `chiusa`, `bloccata`, `non conclusa`.
+`RE = P × I` (P probabilità che l'ipotesi sia falsa, I impatto sulla specifica,
+entrambi da 1 a 3). Priorità: A se blocca altre voci o un criterio LCA, oppure `RE ≥ 6`, B se `RE` 3–4, C se
+`RE ≤ 2`.
+
+| # | Questione | Tipo | P | I | RE | Pri. | Dipende da | Stato | Esito |
+|---|---|---|---|---|---|---|---|---|---|
+| Q1 | Banco di riferimento: tabelle e ricette pubblicate (tonda e teglia) con dose di lievito, temperature, ore di frigo e ambiente; quanto concordano tra loro (§11) | Ricerca | 3 | 3 | 9 | A | — | chiusa | P-001 parziale: tonda abbondante, teglia 1–2 punti; concordanza ≈ ×2 |
+| Q2 | Temperatura: legge Q10/Arrhenius e somma frigo + ambiente come tempo equivalente; regge i frigo lunghi 24–72 h? (§6); scegliere anche il k per i programmi lunghi (P-002) | Prototipo | 2 | 3 | 6 | A | Q1 | chiusa | P-003 confermata: tempo equivalente con curva Craig/Gänzle, errore max 12,6% sul frigo della fonte primaria |
+| Q3 | Legge di potenza dose × tempo^k ≈ costante a temperatura fissa; stima di k e della costante (§6) | Prototipo | 2 | 3 | 6 | A | Q1 | chiusa | P-002 parziale: k = 1,19 regge nella fonte primaria (5,9%), non si trasferisce ad AVPN/Craig |
+| Q8 | Regole per gli orari di staglio (tonda, teglia) e stesura (teglia): fonti e dipendenza dalle ore di frigo (§7) | Ricerca | 3 | 2 | 6 | A | Q1 | chiusa | P-004 parziale: staglio teglia all'uscita regge; tonda e stesura provvisorie, pratica in U4 |
+| Q15 | Banco della teglia: servono almeno 4 punti completi (temperature di tutte le fasi), da nuove fonti o da una prova reale dell'utente | Ricerca | 3 | 2 | 6 | A | — | chiusa | P-005 parziale: 3 ricette complete (con i commenti dell'autore), 1 col solo testo; verifica della teglia con impasto reale (U3) |
+| Q13 | Prova dall'inizio alla fine (LCA 4): modulo → piano, offline, entro le tolleranze su tutto il banco, per entrambi i tipi (tonda: De Santis ±25%; teglia: min–max delle 3 ricette complete, U2) | Prototipo | 2 | 3 | 6 | A | — | chiusa | P-008 parziale: offline, piano completo, teglia e orari passano (staglio tonda rivisto, D8); 24 h @ 22 °C fuori dal min–max per 10% (U5) |
+| Q18 | Foglio di registrazione per l'impasto reale (U3), prima la teglia: cosa annotare (temperature dell'impasto, del locale, del frigo, ore, volume, prontezza) e come confrontarlo col piano | Ricerca | 2 | 2 | 4 | B | — | chiusa | P-009 confermata: foglio A4 (59 righe) + confronto.py, errore = (t_eq prev / t_eq oss)^k − 1 |
+| Q14 | Fattore della dose per la teglia rispetto alla tonda a parità di tempi (osservato 1,4–2,9; De Santis dice ×2) (§5) | Ricerca | 2 | 2 | 4 | B | Q15 | chiusa | P-006 smentita: rapporti 2,1–5,7 sul modello della tonda; F = 3,6 provvisorio fino a U3 |
+| Q4 | Frigo: transitorio di raffreddamento all'ingresso e riscaldamento all'uscita; temperatura dell'impasto a fine impastamento (§6). Rivista in R01 (C) e in P-004 (di nuovo B): serve il tempo minimo perché il cuore arrivi a 15–19 °C | Prototipo | 2 | 2 | 4 | B | Q2 | aperta | |
+| Q16 | Fase a temperatura ambiente prima del frigo (impastamento, pieghe: 40 min–6 h nelle fonti): quanto pesa nel modello e se va contata come ambiente (§6, D2) | Prototipo | 2 | 2 | 4 | B | — | aperta | |
+| Q5 | Correzioni per sale, idratazione e olio sulla velocità; si tolgono se sotto la tolleranza (§6) | Prototipo | 2 | 2 | 4 | B | Q1, Q3 | aperta | |
+| Q10 | Forza della farina (W): ingresso, avviso sui programmi lunghi o niente (§11) | Ricerca | 2 | 2 | 4 | B | Q1 | aperta | |
+| Q6 | Conversioni fresco : secco attivo : istantaneo ≈ 1 : 0,4 : 0,33 (§6) | Ricerca | 1 | 1 | 1 | C | — | chiusa | documentato in P-001 |
+| Q7 | Valori predefiniti per tipo: sale, olio, idratazione (§5) | Ricerca | 2 | 1 | 2 | C | — | chiusa | documentato in P-001 |
+| Q9 | Arrotondamento della dose di lievito: precisione delle bilance domestiche, come presentare dosi sotto 1 g (§4) | Ricerca | 2 | 1 | 2 | C | — | aperta | |
+| Q11 | PWA statica che funziona offline su telefono, senza backend (§3) | Prototipo | 1 | 2 | 2 | C | — | chiusa | P-007 confermata su Chromium: offline, 2,3 KB, installabile |
+| Q17 | PWA su telefono vero (Android e iOS Safari): avvio a freddo offline, installazione, apple-touch-icon, uso con una mano (layout mobile-first, tastierino numerico, aree di tocco, §8) (§3) | Prototipo | 2 | 1 | 2 | C | Q11 | aperta | |
+| Q12 | Archivio degli ultimi valori in localStorage (§3) | Ricerca | 1 | 1 | 1 | C | — | aperta | |
+| Q19 | Hosting statico con HTTPS per la PWA, senza funzioni lato server (D9): servizio, costo, dominio, aggiornamento della cache (§3) | Ricerca | 1 | 1 | 1 | C | — | aperta | |
+| Q20 | Registrazione dell'impasto reale nella PWA (orari, temperature, errore calcolato), senza conversione a mano (P-009) | Ricerca | 1 | 1 | 1 | C | — | aperta | |
+
+## Implementazione
+
+Dopo LCA: il piano delle change di OpenSpec (`openspec/changes/`), in ordine
+di dipendenza. Ogni decisione D sta in almeno una change o è rinviata con il
+motivo. Stati: `da fare`, `in corso`, `archiviata`, `rinviata`.
+
+| # | Change | Copre (D, Q) | Dipende da | Stato |
+|---|---|---|---|---|
+
+## Dopo LCA
+
+Questioni emerse dopo il traguardo LCA: non bloccano l'implementazione.
+Ogni voce dichiara quali P, D o prove tocca («Tocca: …»); quelle che ne
+contraddicono una vanno in un incremento, con i suoi traguardi in testa.
+
+| # | Questione | Tipo | Pri. | Stato |
+|---|---|---|---|---|
+
+## Domande per l'utente
+
+Decisioni di prodotto o requisiti che il ciclo non prende da solo. Ognuna con
+raccomandazione e scelta provvisoria adottata nel frattempo.
+
+| # | Domanda | Raccomandazione | Scelta provvisoria | Dal |
+|---|---|---|---|---|
+| U1 | Principi P1–P6, fuori ambito e condizioni di successo | confermare come scritti | **confermata dall'utente** 2026-11-28 | 2026-11-28 |
+| U2 | Riferimento per il ±25% | tonda: tabella De Santis + min–max fonti complete; teglia: 3 ricette complete + impasto reale | **confermata dall'utente** 2026-11-28 | 2026-11-28 |
+| U3 | Impasto reale per tipo seguendo il piano, annotando ore e temperature | sì, prima la teglia, con foglio di registrazione | **sì, confermata dall'utente** 2026-11-28; impasto da fare: serve il foglio di registrazione | 2026-11-28 |
+| U4 | Pratica di lavorazione | tonda: staglio dopo il frigo; teglia: panetto, stesura 1 h prima del forno | **confermata dall'utente** 2026-11-28 | 2026-11-28 |
+| U5 | Il controllo «dose dentro il min–max delle altre fonti complete» (U2) si applica con la stessa tolleranza ±25%? Senza, a 24 h @ 22 °C solo ambiente il modello dà 0,044% e il massimo è 0,04%, cioè proprio De Santis: il controllo è più stretto del ±25% quando la fonte primaria sta al bordo (P-008) | sì, allargare il min–max del ±25% | **confermata dall'utente** 2026-11-29 | 2026-11-28 |

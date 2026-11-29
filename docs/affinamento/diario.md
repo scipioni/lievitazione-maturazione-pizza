@@ -1,0 +1,100 @@
+# Diario dell'affinamento
+
+Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
+
+<!-- Formato:
+## AAAA-MM-GG · iterazione N · P-NNN <questione>
+- Tipo / verdetto:
+- Specifica: <sezione → modifica>, una riga ciascuna
+- Prossima voce consigliata:
+-->
+
+## 2026-11-28 · iterazione 1 · inizializzazione
+- Tipo / verdetto: inizializzazione / —
+- Specifica: invariata (bozza 3); ogni [da verificare] e ogni questione aperta di §11 ha ora una voce nel backlog (Q1–Q13)
+- LCO parziale: scopo, ingressi, soglia ±25% confermati dall'utente; principi, fuori ambito e altre condizioni di successo in U1
+- Nessun riferimento da replicare: parita.md creato vuoto, nessuna voce di inventario
+- Prossima voce consigliata: Q1 (banco di riferimento), che sblocca Q2, Q3, Q8
+
+## 2026-11-28 · iterazione 2 · P-001 banco di riferimento
+- Tipo / verdetto: ricerca / parziale (verifica indipendente concorde)
+- Specifica: §0 soglia del lievito riferita a una fonte primaria, provvisoria (U2)
+- Specifica: §5 sale, olio, idratazione per tipo documentati; dose teglia 1,4–2,9 × tonda (Q14)
+- Specifica: §6 Q10 2–4, esponente sul tempo 1,1–1,6, conversioni dei lieviti documentati
+- Specifica: §11 nuove questioni Q14, Q15; Q1, Q6, Q7 chiuse
+- Prossima voce consigliata: Q3 (legge di potenza, dati abbondanti in banco.md) o Q2
+
+## 2026-11-28 · iterazione 3 · P-002 legge di potenza dose/tempo
+- Tipo / verdetto: prototipo / parziale (verifica indipendente concorde)
+- Specifica: §6 legge di potenza con k = 1,19 verificata sulla fonte primaria; k non trasferibile tra fonti
+- Specifica: §10 nuova D4
+- Q2 estesa alla scelta del k per i programmi lunghi
+- Prossima voce consigliata: Q2 (temperatura e frigo lungo), dati in banco.md righe M7–M9, K2–K3
+
+## 2026-11-28 · iterazione 4 · P-003 temperatura e frigo
+- Tipo / verdetto: prototipo / confermata (verifica indipendente concorde, portata limitata alla fonte primaria)
+- Specifica: §6 tempo equivalente a 20 °C con curva Craig/Gänzle; Q10 unico scartato
+- Specifica: §10 nuova D5; §11 tolta la questione sui frigo lunghi
+- Prossima voce: iterazione 5 = revisione di coerenza e revisione d'impegno R01
+
+## 2026-11-28 · iterazione 5 · revisione di coerenza
+- Tipo / verdetto: revisione di coerenza / —
+- Specifica: §5 scelti i valori predefiniti dentro gli intervalli documentati
+- Specifica: §6 tolto il rimando a Q2 chiusa; transitorio del frigo ridimensionato (Q4 → C)
+- Specifica: §11 collegata al backlog, aggiunto il limite «tabelle = formule»
+- Rischio: Q4 RE 4 → 2; Q13 ora dipende da Q8, Q11, Q15; nuova domanda U3 (impasto reale)
+- Revisione d'impegno R01 scritta, in attesa di conferma
+- Prossima voce consigliata: Q8
+
+## 2026-11-28 · iterazione 6 · P-004 orari di staglio e stesura
+- Tipo / verdetto: ricerca / parziale (verifica indipendente concorde)
+- Specifica: §7 riscritto: staglio teglia all'uscita (D6), staglio tonda e stesura teglia provvisori (U4), avvisi su A minimo e temperatura al cuore
+- Specifica: §10 nuova D6; §11 U4 e Q16
+- Rischio: Q4 di nuovo B; nuova Q16 (fase ambiente prima del frigo)
+- Prossima voce consigliata: Q15 (banco della teglia)
+
+## 2026-11-28 · iterazione 7 · P-005 banco della teglia
+- Tipo / verdetto: ricerca / parziale (smentita contando solo il testo delle ricette)
+- Specifica: §0 riferimento della teglia = 3 ricette complete + impasto reale (U2, U3)
+- Specifica: §5 dose della teglia nelle fonti complete 0,5–1,0% di fresco
+- Specifica: §11 banco della teglia chiuso a 3 ricette
+- Prossima voce consigliata: Q14 (fattore teglia/tonda) con il modello su N1, N2, T4
+
+## 2026-11-28 · iterazione 8 · P-006 fattore teglia/tonda
+- Tipo / verdetto: prototipo / smentita
+- Specifica: §5 dose della teglia = modello tonda × 3,6 provvisorio (rapporti 2,1–5,7); incertezza dichiarata fino a U3
+- Prossima voce consigliata: Q5 (correzioni sale/idratazione/olio) o Q11 (PWA offline)
+
+## 2026-11-28 · iterazione 9 · P-007 PWA offline
+- Tipo / verdetto: prototipo / confermata su Chromium (verifica indipendente concorde)
+- Specifica: §3 PWA verificata, note per l'implementazione; §10 nuova D7; §11 Q17 (telefono vero)
+- Prossima voce: iterazione 10 = revisione di coerenza; R01 non è confermata, quindi il ciclo si ferma
+
+## 2026-11-28 · iterazione 10 · revisione di coerenza
+- Tipo / verdetto: revisione di coerenza / —
+- Utente: confermate R01 e U1–U4; LCO raggiunto, LCA 5 per R01
+- Specifica: intestazione e §0 confermati; §6 k legato alla fonte De Santis (U2); §7 pratiche dell'utente (U4), tolta la variante di teglia stesa subito
+- Specifica: §11 tolta Q14 chiusa, unite le voci sull'impasto reale; §12 aggiunta la teglia stesa subito dopo il frigo
+- Rischio: Q13 senza dipendenze aperte; nuova Q18 (foglio di registrazione, B)
+- Revisione d'impegno R02 scritta, in attesa di conferma
+- Prossima voce consigliata: Q13
+
+## 2026-11-28 · iterazione 11 · P-008 prova dall'inizio alla fine
+- Tipo / verdetto: prototipo / parziale (verifica indipendente concorde)
+- Specifica: §3 prova dall'inizio alla fine offline verificata (49 casi); §7 staglio tonda all'uscita, senza frigo dopo 30 min (D8, tolta A − 6 h)
+- Specifica: §0 controllo min–max allargato del ±25%, provvisorio (U5); §10 nuova D8; §11 U5
+- Traguardi: LCA 1 sì; LCA 4 passa con la scelta provvisoria di U5; LCA 1–4 soddisfatti in via provvisoria
+- Prossima voce: proposta LCA (revisione d'impegno R03), ma R02 non è confermata: il ciclo si ferma
+
+## 2026-11-29 · iterazione 12 · proposta LCA
+- Tipo / verdetto: revisione d'impegno / —
+- Utente: aggiunta D9 (interfaccia web per smartphone, serverless) con Q19; confermate R02 e U5
+- Specifica: §0 min–max allargato del ±25% confermato (U5); §3 e §8 smartphone e distribuzione statica (D9); §11 tolta U5
+- Traguardi: LCA 1–4 soddisfatti; R03 «proposta LCA» scritta, in attesa di conferma
+- Prossima voce: dopo la conferma di R03, il piano delle change; il ciclo si ferma
+
+## 2026-11-29 · iterazione 13 · P-009 foglio di registrazione
+- Tipo / verdetto: ricerca / confermata (verifica indipendente non richiesta)
+- Specifica: §0 verifica sull'impasto reale con il foglio e la formula dell'errore di P-009; §11 foglio pronto, nuova Q20
+- R03 (proposta LCA) ancora in attesa: LCA 1–4 restano soddisfatti, il ciclo si ferma
+- Prossima voce: dopo la conferma di R03, il piano delle change

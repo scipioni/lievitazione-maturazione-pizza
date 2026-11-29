@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Impasto pizza</title>
+<style>body{font:16px system-ui;margin:1em;max-width:32em}label{display:block;margin:.3em 0}input,select{width:6em}td{padding:0 .6em}</style>
+</head><body>
+<h1>Impasto pizza</h1>
+<form id="f">
+<label>Tipo <select id="tipo"><option value="tonda">tonda napoletana</option><option value="teglia">teglia</option></select></label>
+<label>Impasto (g) <input id="g" type="number" value="1000"></label>
+<label>Idratazione (%) <input id="idr" type="number" value="65"></label>
+<label>Temperatura ambiente (°C) <input id="ta" type="number" value="20"></label>
+<label>Ore in frigo <input id="hf" type="number" value="24"></label>
+<label>Temperatura frigo (°C) <input id="tf" type="number" value="4"></label>
+<label>Ore a temperatura ambiente <input id="ha" type="number" value="6"></label>
+<label>Ora di inizio <input id="ora" type="time"></label>
+</form>
+<h2>Ingredienti</h2>
+<table>
+<tr><td>Farina</td><td id="o-farina"></td></tr>
+<tr><td>Acqua</td><td id="o-acqua"></td></tr>
+<tr><td>Sale</td><td id="o-sale"></td></tr>
+<tr><td>Olio</td><td id="o-olio"></td></tr>
+<tr><td>Lievito fresco</td><td id="o-fresco"></td></tr>
+<tr><td>oppure secco attivo</td><td id="o-secco"></td></tr>
+<tr><td>oppure istantaneo</td><td id="o-ist"></td></tr>
+</table>
+<h2>Programma</h2>
+<ol id="o-piano"></ol>
+<ul id="o-avvisi"></ul>
+<script>
+// Modello: specifica bozza 13, §5–§7
+const K = 1.189;                                        // D4, P-002
+const craig = T => { const x = 45 - T; return 0.02646 * x ** 2.037 * Math.exp(-0.19896 * x); };
+const r = T => craig(T) / craig(20);                    // D5, P-003
+const AMB = [[18,6,.38],[18,24,.07],[20,6,.29],[20,8,.21],[20,12,.13],[20,24,.06],[22,8,.16],[22,12,.10],[22,24,.04],[26,6,.15],[26,8,.11],[26,24,.03]];
+const C = Math.exp(AMB.reduce((s,[T,h,d]) => s + Math.log(d) + K*Math.log(h*r(T)), 0) / AMB.length);
+const TIPI = { tonda: { sale: 2.8, olio: 0, F: 1 }, teglia: { sale: 2.2, olio: 3, F: 3.6 } };   // §5
+const CONV = { secco: 0.4, ist: 0.33 };                 // P-001
+
+function piano(i) {
+  const t = TIPI[i.tipo];
+  const teq = i.hf * r(i.tf) + i.ha * r(i.ta);
+  const lf = C * teq ** -K * t.F;                       // % fresco sulla farina
+  const farina = i.g / (1 + (i.idr + t.sale + t.olio + lf) / 100);
+  const ev = [['impasto e frigo', 0], ['uscita dal frigo', i.hf]];
+  // §7 regole
+  if (i.tipo === 'tonda') ev.push(['staglio', i.hf > 0 ? i.hf : Math.min(0.5, i.ha)]);   // approccio 2
+  else { ev.push(['staglio', i.hf]); ev.push(['stesura', i.hf + i.ha - 1]); }
+  ev.push(['forno', i.hf + i.ha]);
+  ev.sort((a, b) => a[1] - b[1]);
+  const avvisi = [];
+  if (i.ha < (i.tipo === 'tonda' ? 3 : 2)) avvisi.push('fase a temperatura ambiente più corta di ogni ricetta di riferimento');
+  if (i.hf > 72 || i.ha > 24 || i.ta < 18 || i.ta > 26) avvisi.push('fuori dall\'intervallo verificato: dose indicativa');
+  if (i.tipo === 'teglia') avvisi.push('dose della teglia incerta (fattore 3,6 provvisorio, fonti da 2 a 6 volte)');
+  return { farina, acqua: farina * i.idr / 100, sale: farina * t.sale / 100, olio: farina * t.olio / 100,
+    fresco: farina * lf / 100, lf, ev, avvisi };
+}
+const $ = id => document.getElementById(id);
+const g1 = x => x.toFixed(1) + ' g', g0 = x => Math.round(x) + ' g';
+function ora(h) {
+  const v = $('ora').value; if (!v) return '+' + (Math.round(h * 4) / 4).toString().replace('.', ',') + ' h';
+  const [hh, mm] = v.split(':').map(Number); const m = hh * 60 + mm + Math.round(h * 60);
+  const d = Math.floor(m / 1440); const mi = m % 1440;
+  return String(Math.floor(mi / 60)).padStart(2, '0') + ':' + String(mi % 60).padStart(2, '0') + (d ? ' (+' + d + ' g)' : '');
+}
+function calc() {
+  const i = { tipo: $('tipo').value }; for (const k of ['g','idr','ta','hf','tf','ha']) i[k] = +$(k).value;
+  const p = piano(i);
+  $('o-farina').textContent = g0(p.farina); $('o-acqua').textContent = g0(p.acqua);
+  $('o-sale').textContent = g1(p.sale); $('o-olio').textContent = g1(p.olio);
+  $('o-fresco').textContent = g1(p.fresco); $('o-secco').textContent = g1(p.fresco * CONV.secco);
+  $('o-ist').textContent = g1(p.fresco * CONV.ist);
+  $('o-piano').innerHTML = p.ev.map(([n, h]) => '<li data-ev="' + n + '" data-h="' + h + '">' + ora(h) + ' ' + n + '</li>').join('');
+  $('o-avvisi').innerHTML = p.avvisi.map(a => '<li>' + a + '</li>').join('');
+  document.body.dataset.lf = p.lf; document.body.dataset.somma = p.farina + p.acqua + p.sale + p.olio + p.fresco;
+}
+$('tipo').addEventListener('change', () => { $('idr').value = $('tipo').value === 'tonda' ? 65 : 80; calc(); });
+$('f').addEventListener('input', calc); calc();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script></body></html>

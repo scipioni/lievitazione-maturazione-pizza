@@ -1,0 +1,19 @@
+{
+ "piano": {
+  "tipo": "tonda",
+  "ore_frigo": 24,
+  "T_frigo": 4,
+  "ore_ambiente": 6,
+  "T_ambiente": 20
+ },
+ "T_frigo_misurata": 4,
+ "uscita": 24,
+ "ambiente": [
+  [
+   24,
+   20
+  ]
+ ],
+ "raddoppio": null,
+ "volume_al_forno": 1.5
+}

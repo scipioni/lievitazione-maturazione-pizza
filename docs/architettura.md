@@ -1,10 +1,9 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 3**, 2026-11-28. Nulla è ancora implementato. I punti marcati
+> Stato: **bozza 17**, 2026-11-29. Nulla è ancora implementato. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
-> sono in `prototipi/`. Scopo e ingressi vengono dall'utente; principi,
-> condizioni di successo e fuori ambito sono una **proposta da confermare**
-> (traguardo LCO).
+> sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
+> fuori ambito sono confermati dall'utente (2026-11-28, traguardo LCO).
 
 ## 0. Scopo
 
@@ -17,16 +16,29 @@ Il programma è sempre lo stesso: **impasto → frigo subito → temperatura
 ambiente → forno**. L'utente sceglie quante ore in frigo (maturazione) e
 quante a temperatura ambiente (lievitazione).
 
+Si usa dal **telefono**: un'interfaccia web pensata per lo smartphone,
+senza server applicativo (decisione dell'utente, 2026-11-29).
+
 Due tipi di pizza, con regole diverse:
 
 - **tonda, alla napoletana**, in forno: staglio in panielli;
 - **in teglia**: staglio e stesura in teglia.
 
-**Condizioni di successo** (proposta):
+**Condizioni di successo** (confermate dall'utente, 2026-11-28):
 
-- la dose di lievito calcolata sta entro **±25%** dai valori delle tabelle e
-  ricette di riferimento del banco di prova, per frigo da 0 a 72 ore e
-  ambiente da 2 a 24 ore [soglia confermata dall'utente, 2026-11-28];
+- la dose di lievito calcolata sta entro **±25%** (soglia confermata
+  dall'utente, 2026-11-28) per frigo da 0 a 72 ore e ambiente da 2 a 24 ore.
+  Le fonti pubblicate concordano tra loro solo entro un fattore ≈ 2
+  [documentato: P-001], quindi il riferimento è una **fonte primaria**: la
+  tabella De Santis per la tonda (stesso schema frigo 4 °C → ambiente), con
+  il risultato dentro l'intervallo min–max delle altre fonti complete, allargato
+  della stessa tolleranza ±25% (U5, confermata dall'utente il 2026-11-29:
+  senza allargamento 24 h @ 22 °C esce 0,044% contro 0,04%, P-008); per la
+  teglia l'intervallo delle tre sole ricette complete trovate (P-005) e, come
+  verifica definitiva, un impasto reale fatto dall'utente, prima la teglia
+  (U2, U3 confermate; impasto non ancora fatto). Si registra con il foglio
+  di P-009 (barattolo a pareti dritte, «pronto» = volume doppio) e l'errore
+  sulla dose è (t_eq previsto / t_eq osservato)^k − 1 [documentato: P-009];
 - il piano si ottiene in meno di un minuto dal telefono, senza rete e senza
   registrarsi;
 - gli orari di staglio e stesura indicati corrispondono a quelli delle
@@ -62,8 +74,18 @@ Due tipi di pizza, con regole diverse:
 
 - **Modello di calcolo**: una libreria pura, senza dipendenze, che da
   ingressi di §4 restituisce dosi e orari.
-- **Interfaccia**: applicazione web statica installabile come PWA, che
-  funziona offline **[da verificare]**; un unico bundle senza backend (P1).
+- **Interfaccia**: applicazione web statica installabile come PWA, con
+  service worker cache-first e manifest; dopo la prima visita calcola senza
+  rete, 2,3 KB nel prototipo, nessun host esterno
+  **[verificato: P-007]** su Chromium. Da provare su telefono vero, Android e
+  iOS (Q17). Per l'implementazione: nome della cache versionato e pulizia
+  delle cache vecchie; icona PNG `apple-touch-icon` per iOS. La prova
+  dall'inizio alla fine (modulo completo → piano, offline, 49 casi del banco)
+  passa **[verificato: P-008]**, con la lettura del min–max di U5.
+- **Distribuzione serverless**: solo file statici (HTML, JS, manifest,
+  service worker) su un hosting statico con HTTPS, necessario al service
+  worker; nessuna funzione lato server, nessun database (D9). Servizio di
+  hosting **[da verificare]** (Q19).
 - **Archivio locale**: ultimi valori inseriti nel browser (localStorage)
   **[da verificare]**.
 
@@ -95,43 +117,73 @@ olio + lievito), poi ogni ingrediente come % della farina.
 
 | Parametro | Tonda napoletana | Teglia |
 |---|---|---|
-| Sale (% farina) | 2,5–3 **[da verificare]** | 2–2,5 **[da verificare]** |
-| Olio (% farina) | 0 **[da verificare]** | 2–3 **[da verificare]** |
-| Idratazione predefinita | 60–65% **[da verificare]** | 70–80% **[da verificare]** |
+| Sale (% farina) | predefinito 2,8 (fonti 2,5–3,3) **[documentato: P-001]** | predefinito 2,2 (fonti 1,9–2,5) **[documentato: P-001]** |
+| Olio (% farina) | 0 **[documentato: P-001]** | predefinito 3 (fonti 2–4) **[documentato: P-001]** |
+| Idratazione predefinita | 65% (fonti 60–70%) **[documentato: P-001]** | 80% (fonti 75–85%) **[documentato: P-001]** |
+| Dose di lievito | riferimento | modello della tonda × **3,6**, provvisorio fino all'impasto reale (U3). Le tre ricette complete (0,5–1,0% di fresco, P-005) stanno da 2,1 a 5,7 volte il modello della tonda: un fattore unico non regge (P-006, smentita); 3,6 è la loro media geometrica. Il piano dichiara l'incertezza (P6) |
 | Staglio | regola in §7 | regola in §7 |
 | Stesura | — | regola in §7 |
 
 ## 6. Modello di lievitazione
 
-- La velocità di lievitazione dipende dalla temperatura con una legge di
-  tipo Q10 o Arrhenius; frigo e ambiente si sommano come tempo equivalente
-  a una temperatura di riferimento **[da verificare]**.
+- Frigo e ambiente si sommano come **tempo equivalente a 20 °C**:
+  t_eq = Σ ore_i · r(T_i) / r(20), e la dose è C · t_eq^−k. La velocità
+  relativa r(T) segue la curva di Gänzle 1998 nella forma di Craig
+  (r = a·x^b·e^(c·x), x = 45 − T; r(4)/r(20) ≈ 0,11, r(26)/r(20) ≈ 1,9).
+  Senza tarare nulla sulle righe con frigo, predice la fonte primaria entro
+  il 12,6% su programmi 18–64 h @ 4 °C + 6–8 h @ 18–22 °C
+  **[verificato: P-003]**. Un Q10 unico non va bene: estrapolato a 4 °C
+  sopravvaluta il frigo di 2 volte (errore fino al 49%).
 - A temperatura fissa, dose di lievito e tempo sono legati da una legge di
-  potenza (dose × tempo^k ≈ costante) **[da verificare]**; `k` e la costante
-  si stimano dalle tabelle pubblicate.
-- La temperatura del frigo è un ingresso (predefinita 4 °C); conta anche il
-  tempo che l'impasto impiega a raffreddarsi entrando e a scaldarsi uscendo
-  **[da verificare]**.
+  potenza dose × tempo^k ≈ costante, con **k = 1,19** dalla fonte primaria
+  (errore massimo 5,9% su 12 punti da 6 a 24 h, 18–26 °C)
+  **[verificato: P-002]**. Altre fonti hanno k 1,44–1,62: il k non si
+  trasferisce tra fonti, quindi vale quello della fonte primaria (De Santis,
+  U2 confermata). Con il
+  tempo equivalente di D5 lo stesso k regge anche sui programmi con frigo
+  fino a 64 h della fonte primaria [verificato: P-003]; con un'altra fonte
+  primaria a 72 h la dose cambierebbe di ≈ 1,6 volte.
+- La temperatura del frigo è un ingresso (predefinita 4 °C). Il modello non
+  simula il raffreddamento del panetto in frigo né il riscaldamento
+  all'uscita, e riproduce comunque la fonte primaria (P-003), che li
+  contiene implicitamente; un termine esplicito serve solo se la prova reale
+  lo richiede **[da verificare]** (Q4).
 - Sale, idratazione e olio correggono la velocità con fattori
   moltiplicativi **[da verificare]**; se l'effetto sul banco è sotto la
   tolleranza, si tolgono.
 - Conversioni tra lieviti: fresco : secco attivo : istantaneo
-  ≈ 1 : 0,4 : 0,33 **[da verificare]**.
+  ≈ 1 : 0,4 : 0,33 **[documentato: P-001]** (AVPN, Lesaffre, King Arthur;
+  le ricette usano rapporti da 1:0,25 a 1:0,5).
 
 ## 7. Orari di staglio e stesura
 
-- **Tonda**: staglio dopo l'uscita dal frigo, quando l'impasto è tornato
-  lavorabile, lasciando ai panielli un appretto di durata minima prima del
-  forno **[da verificare]**.
-- **Teglia**: staglio all'uscita dal frigo o poco dopo; stesura in teglia a
-  un tempo fisso prima del forno, con l'ultima lievitazione in teglia
-  **[da verificare]**.
-- Se le ore a temperatura ambiente sono troppo poche per staglio e appretto,
-  il piano lo segnala e propone il minimo.
+A = ore a temperatura ambiente dopo il frigo. Regole da 41 ricette
+pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
+
+- **Tonda**: staglio all'uscita dal frigo, appretto dei panielli per tutta
+  la fase ambiente (pratica dell'utente, U4; 10 fonti su 17); senza frigo,
+  staglio 30 min dopo l'impasto. Entro 1 h in 27 casi su 28 (De Santis e
+  P-004) **[verificato: P-008]** (D8).
+- **Teglia, staglio**: all'uscita dal frigo; niente staglio se l'impasto è
+  per una sola teglia **[documentato: P-004]**.
+- **Teglia, stesura**: panetto con appretto, stesura **1 h** prima del
+  forno (pratica dell'utente, U4; le fonti dicono 0–1 h). La variante con
+  l'impasto messo in teglia subito dopo il frigo non è supportata.
+- **Avvisi**: A sotto 3 h per la tonda o sotto 2 h per la teglia è più corto
+  di ogni fonte; l'impasto deve essere a 15–19 °C al cuore prima di stesura
+  o forno **[documentato: P-004]** (tempo di riscaldamento: Q4).
 
 ## 8. Interfaccia
 
+- Web per **smartphone**, mobile-first (D9): una colonna, larghezza da
+  360 px, utilizzabile con una mano; il layout regge anche su desktop ma non
+  è progettato per esso.
 - Una pagina: modulo in alto, piano sotto, aggiornato a ogni modifica.
+- Campi numerici con tastierino numerico (`inputmode="decimal"`), aree di
+  tocco di almeno 44 px, testo leggibile senza zoom (≥ 16 px, che evita
+  anche lo zoom automatico di iOS sui campi).
+- Installabile sulla schermata home (PWA, D7) e utilizzabile offline in
+  cucina; da provare su telefono vero (Q17) **[da verificare]**.
 
 ## 9. (da definire)
 
@@ -142,25 +194,37 @@ olio + lievito), poi ogni ingrediente come % della farina.
 | D1 | Nessun backend | P1, P2 |
 | D2 | Programma fisso: impasto → frigo → ambiente → forno | scelta dell'utente, 2026-11-28 |
 | D3 | Quantità di impasto come totale in grammi; temperatura frigo impostabile, predefinita 4 °C | scelta dell'utente, 2026-11-28 |
+| D4 | Dose ∝ ore^−k a temperatura fissa, k = 1,19 dalla fonte primaria | regge entro il 5,9% sulla fonte primaria; il k delle altre fonti non è trasferibile (P-002) |
+| D5 | Tempo equivalente a 20 °C con r(T) di Craig/Gänzle, applicato a t_eq nella legge di D4 | predice le righe con frigo della fonte primaria entro il 12,6% senza tarature; un Q10 unico sbaglia fino al 49% (P-003) |
+| D6 | Teglia: staglio all'uscita dal frigo | 8 fonti su 9 con il dato, entro 1 h (P-004) |
+| D7 | Interfaccia: PWA statica (un HTML, service worker cache-first, manifest), nessun framework | funziona offline e risulta installabile su Chromium con 2,3 KB (P-007); criteri: nessun componente in più |
+| D8 | Tonda: staglio all'uscita dal frigo, senza frigo dopo 30 min; tolta la regola A − 6 h | la regola A − 6 h sbagliava 15 righe De Santis su 21; la nuova sta entro 1 h in 27 casi su 28, ricavata sugli stessi dati (P-004, P-008) |
+| D9 | Interfaccia web per smartphone, mobile-first, distribuita come file statici senza server applicativo | decisione dell'utente, 2026-11-29; coerente con P1, D1, D7 |
 
 ## 11. Questioni aperte
 
-- Quali tabelle e ricette pubblicate formano il banco di riferimento, per
-  ciascun tipo, e quanto concordano tra loro?
-- Il modello a tempo equivalente regge i frigo lunghi (24–72 h)?
-- Quanto pesano la temperatura dell'impasto all'ingresso in frigo e il
-  tempo di raffreddamento?
-- Regole di staglio e stesura: da quali fonti, e dipendono dalle ore di
-  frigo?
-- La forza della farina (W) serve come ingresso o basta un avviso sui
-  programmi lunghi?
-- PWA statica o app nativa? (ipotesi: PWA)
+Il backlog completo, con il rischio di ciascuna voce, è in
+`docs/affinamento/stato.md`.
 
+- Quanto conta la fase a temperatura ambiente prima del frigo (impastamento,
+  pieghe), che quasi tutte le ricette fanno? (Q16)
+- Sale, idratazione e olio diversi da quelli della fonte primaria cambiano
+  la dose oltre la tolleranza? (Q5)
+- La forza della farina (W) serve come ingresso o basta un avviso sui
+  programmi lunghi? (Q10)
+- Il modello è verificato contro tabelle che sono a loro volta formule, e
+  il banco della teglia ha solo 3 ricette complete (P-005): solo un impasto
+  reale lo valida davvero. L'utente lo farà, prima la teglia (U3), con il
+  foglio di P-009; registrarlo nella PWA è Q20.
+- La PWA funziona offline anche su un telefono vero, in particolare iOS, ed è
+  comoda da usare con una mano? (Q17)
+- Quale hosting statico con HTTPS, gratuito e senza funzioni lato server? (Q19)
 ## 12. Fuori ambito (per ora)
 
 - Lievito madre, biga, poolish.
 - Programmi diversi da impasto → frigo → ambiente (per esempio ambiente
   prima del frigo, più fasi).
+- Teglia stesa subito dopo il frigo con lunga lievitazione in teglia (U4).
 - Calcolo al contrario (dalla dose di lievito ai tempi).
 - Sensori, camere di lievitazione, integrazioni domotiche.
 - Uso professionale, account, sincronizzazione, condivisione.

@@ -1,0 +1,7 @@
+N1 Trezzi: fasi centrali [(22.0, 2.5), (5.0, 24.0), (22.0, 5.0)] → t_eq 12.6 h, modello tonda 0.124%, osservato 0.71%, rapporto 5.72 (estremi 2.61–12.05)
+N2 PizzaeFocaccia: fasi centrali [(4.0, 24.0), (21.0, 4.0)] → t_eq 7.2 h, modello tonda 0.240%, osservato 0.5%, rapporto 2.08 (estremi 1.21–3.03)
+T4 APITER: fasi centrali [(22.0, 1.0), (4.0, 44.0), (22.0, 3.5)] → t_eq 10.6 h, modello tonda 0.151%, osservato 0.58%, rapporto 3.83 (estremi 2.95–5.00)
+max/min rapporti centrali = 2.75; F (media geometrica) = 3.57
+  N1 Trezzi: con F, errore -38%
+  N2 PizzaeFocaccia: con F, errore +72%
+  T4 APITER: con F, errore -7%
