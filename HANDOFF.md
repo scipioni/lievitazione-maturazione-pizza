@@ -12,8 +12,12 @@ Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
   confermati dall'utente; R01, R02 confermate; U1–U5 confermate;
 - **LCA raggiunto** (R03 confermata il 2026-11-29); piano delle change C1–C4 in
   `docs/affinamento/stato.md`; `openspec/config.yaml` compilato;
-- prototipo online su https://impasto-pizza.pages.dev (Cloudflare Pages, deploy
-  da GitHub Actions a ogni push su `main`, D10);
+- **app implementata e online** su https://impasto-pizza.pages.dev: change C1
+  modello-calcolo, C2 interfaccia-mobile (Tailwind, ricette preferite), C3
+  pwa-pubblicazione archiviate; 20 test verdi in locale e in CI; ogni push su
+  `main` esegue test e deploy (D10, D11, D12);
+- bilancio del metodo Spirale con proposte M1–M14 e valutazione di Fable in
+  `docs/miglioramenti-spirale.md`;
 - interfaccia web per smartphone, serverless (D9, decisione dell'utente);
 - modello della dose per la tonda (tempo equivalente Craig/Gänzle +
   C · t_eq^−1,19): entro il 12,6% sulla tabella De Santis (P-002, P-003) —
@@ -28,22 +32,22 @@ Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
 - foglio di registrazione per l'impasto reale pronto:
   `prototipi/009-foglio-registrazione/foglio.md` + `confronto.py` (P-009).
 
-**Non fatto**: impasto reale (U3, prima teglia);
-correzioni sale/idratazione/olio (Q5); fase ambiente prima del frigo (Q16);
-riscaldamento dopo il frigo (Q4); W (Q10); telefono vero (Q17);
-arrotondamento dosi (Q9); localStorage (Q12).
+**Non fatto**: impasto reale (U3, prima teglia); prova su telefono vero (Q17,
+rinviata all'utente); C4 registro-impasto (Q20); correzioni sale/idratazione/olio
+e riscaldamento dopo il frigo rinviate a U3 (Q5, Q4). IOC non raggiunto.
 
 ## 2. Git
 
 - Remoto pubblico `origin` = https://github.com/scipioni/lievitazione-maturazione-pizza
 - `main` pushato: le 13 iterazioni e il README uniti in un solo commit
   (scelta dell'utente).
-- `affinamento`: un commit avanti a `main` (piano delle change), non pushato.
+- `affinamento` e `main` allineati dopo C3; `main` pushato.
 - `affinamento-pre-squash`: storia per iterazione, solo locale (backup).
 
 ## 3. In esecuzione
 
 Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
+- `node_modules/` (in `.gitignore`), `app/stile.css` generato da `npm run build`.
 
 ## 4. File locali non versionati
 
@@ -53,11 +57,12 @@ Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
 
 ## 5. Prossimi passi
 
-1. Proporre la change C1 `modello-calcolo` con OpenSpec (`/openspec-propose`).
-2. Poi C2 interfaccia-mobile, C3 pwa-pubblicazione (prova ripetuta sul
-   prodotto, telefono vero), C4 registro-impasto.
-3. Prova su telefono vero del prototipo online (Q17).
-4. Impasto reale di teglia con `prototipi/009-foglio-registrazione/foglio.md` (U3).
+1. Prova su telefono vero con `docs/prova-telefono.md` (Q17).
+2. Decidere C4 `registro-impasto` (registrare l'impasto nell'app): fare o rinviare.
+3. Impasto reale di teglia con `prototipi/009-foglio-registrazione/foglio.md` (U3):
+   se la dose sbaglia oltre il 25%, correggere il fattore in `app/modello.js`.
+4. Valutare quali proposte M1–M14 portare nel repository di Spirale.
+5. Conferma dell'utente per IOC.
 
 ## 6. Decisioni prese
 

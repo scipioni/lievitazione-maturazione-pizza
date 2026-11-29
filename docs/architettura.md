@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 21**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> Stato: **bozza 22**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C3 (piano in `docs/affinamento/stato.md`), app online. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
@@ -82,7 +82,7 @@ Due tipi di pizza, con regole diverse:
   nella GitHub Action prima del deploy; test in `test/`. I prototipi restano
   evidenze e non si importano.
 - **Interfaccia**: applicazione web statica installabile come PWA, con
-  service worker cache-first e manifest; dopo la prima visita calcola senza
+  service worker (risposta dalla cache e aggiornamento in background, C3) e manifest; dopo la prima visita calcola senza
   rete, 2,3 KB nel prototipo, nessun host esterno
   **[verificato: P-007]** su Chromium. Da provare su telefono vero, Android e
   iOS (Q17). Per l'implementazione: nome della cache versionato e pulizia
@@ -208,7 +208,7 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 | D4 | Dose ∝ ore^−k a temperatura fissa, k = 1,19 dalla fonte primaria | regge entro il 5,9% sulla fonte primaria; il k delle altre fonti non è trasferibile (P-002) |
 | D5 | Tempo equivalente a 20 °C con r(T) di Craig/Gänzle, applicato a t_eq nella legge di D4 | predice le righe con frigo della fonte primaria entro il 12,6% senza tarature; un Q10 unico sbaglia fino al 49% (P-003) |
 | D6 | Teglia: staglio all'uscita dal frigo | 8 fonti su 9 con il dato, entro 1 h (P-004) |
-| D7 | Interfaccia: PWA statica (un HTML, service worker cache-first, manifest), nessun framework | funziona offline e risulta installabile su Chromium con 2,3 KB (P-007); criteri: nessun componente in più |
+| D7 | Interfaccia: PWA statica (un HTML, service worker con risposta dalla cache e aggiornamento in background, manifest), nessun framework | funziona offline e risulta installabile su Chromium con 2,3 KB (P-007); criteri: nessun componente in più |
 | D8 | Tonda: staglio all'uscita dal frigo, senza frigo dopo 30 min; tolta la regola A − 6 h | la regola A − 6 h sbagliava 15 righe De Santis su 21; la nuova sta entro 1 h in 27 casi su 28, ricavata sugli stessi dati (P-004, P-008) |
 | D9 | Interfaccia web per smartphone, mobile-first, distribuita come file statici senza server applicativo | decisione dell'utente, 2026-11-29; coerente con P1, D1, D7 |
 | D10 | Hosting su Cloudflare Pages (gratuito, HTTPS), deploy con GitHub Actions e wrangler-action v4 | decisione dell'utente, 2026-11-29; procedura dalla documentazione Cloudflare (direct upload con CI, consultata il 2026-11-29) |

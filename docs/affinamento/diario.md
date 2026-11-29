@@ -106,3 +106,11 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Piano: C1 modello-calcolo → C2 interfaccia-mobile → C3 pwa-pubblicazione (IOC: prova ripetuta sul prodotto) → C4 registro-impasto; ogni D1–D11 coperta, ogni Q aperta assegnata (Q4, Q5, Q10, Q16 → C1; Q9, Q12 → C2; Q17 → C3; Q20 → C4)
 - `openspec/config.yaml` compilato dal modello della skill
 - Prossima voce: proporre C1 con OpenSpec
+
+## 2026-11-29 · implementazione C1–C3 (fuori iterazione)
+- Utente: Tailwind per la grafica (D11 rivista: un passo di build per il CSS), ricette preferite nel localStorage (D12), procedere fino alla pubblicazione
+- Prima delle proposte: Q4, Q5, Q17 rinviate; Q9, Q10, Q12, Q16 chiuse con annotazione (regola della proposta)
+- C1 modello-calcolo, C2 interfaccia-mobile, C3 pwa-pubblicazione archiviate; 20 test (modello, interfaccia, offline sul prodotto) verdi in locale e in CI
+- Difetto trovato da un test di C3: un service worker vecchio ricreava la cache eliminata; corretto
+- App online su https://impasto-pizza.pages.dev; IOC: manca C4 (da fare o rinviare) e la conferma dell'utente
+- Bilancio del metodo e proposte M1–M14 in `docs/miglioramenti-spirale.md`, valutate con Fable
