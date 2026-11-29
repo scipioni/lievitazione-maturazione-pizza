@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 19**, 2026-11-29. **Traguardo LCA raggiunto** (R03); nulla è ancora implementato,
+> Stato: **bozza 20**, 2026-11-29. **Traguardo LCA raggiunto** (R03); nulla è ancora implementato,
 > piano delle change in `docs/affinamento/stato.md`. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
@@ -77,8 +77,10 @@ Due tipi di pizza, con regole diverse:
   ingressi di §4 restituisce dosi e orari: modulo ES `app/modello.js`,
   provato con `node:test` sul banco di P-008 (D11).
 - **Struttura del prodotto** (D11): file statici in `app/` (pagina,
-  modello, service worker, manifest, icone), nessun passo di build; test in
-  `test/`. I prototipi restano evidenze e non si importano.
+  modello, service worker, manifest, icone); un solo passo di build, il CSS
+  generato da Tailwind (scelta dell'utente, 2026-11-29), eseguito in locale e
+  nella GitHub Action prima del deploy; test in `test/`. I prototipi restano
+  evidenze e non si importano.
 - **Interfaccia**: applicazione web statica installabile come PWA, con
   service worker cache-first e manifest; dopo la prima visita calcola senza
   rete, 2,3 KB nel prototipo, nessun host esterno
@@ -93,8 +95,9 @@ Due tipi di pizza, con regole diverse:
   Cloudflare Pages, piano gratuito, pubblicato da GitHub Actions
   (`cloudflare/wrangler-action@v4`) a ogni push su `main` (decisione
   dell'utente, 2026-11-29; D10).
-- **Archivio locale**: ultimi valori inseriti nel browser (localStorage)
-  **[da verificare]**.
+- **Archivio locale** (D12): ultimi valori inseriti e **ricette preferite**
+  salvate dall'utente con un nome, nel localStorage del browser; nessun
+  invio altrove (P2). Si perdono se l'utente cancella i dati del sito.
 
 ## 4. Ingressi e uscite
 
@@ -208,7 +211,8 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 | D8 | Tonda: staglio all'uscita dal frigo, senza frigo dopo 30 min; tolta la regola A − 6 h | la regola A − 6 h sbagliava 15 righe De Santis su 21; la nuova sta entro 1 h in 27 casi su 28, ricavata sugli stessi dati (P-004, P-008) |
 | D9 | Interfaccia web per smartphone, mobile-first, distribuita come file statici senza server applicativo | decisione dell'utente, 2026-11-29; coerente con P1, D1, D7 |
 | D10 | Hosting su Cloudflare Pages (gratuito, HTTPS), deploy con GitHub Actions e wrangler-action v4 | decisione dell'utente, 2026-11-29; procedura dalla documentazione Cloudflare (direct upload con CI, consultata il 2026-11-29) |
-| D11 | Prodotto in `app/` come file statici senza build: `modello.js` (modulo ES puro), `index.html`, `sw.js`, manifest, icone; test in `test/` con `node:test` e Playwright | nessun componente in più (criteri, D7); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
+| D11 | Prodotto in `app/` come file statici; unico passo di build il CSS di Tailwind 4 (CLI, versione fissata in `package.json`), in locale e nella GitHub Action; `modello.js` modulo ES puro; test in `test/` con `node:test` e Playwright | scelta dell'utente per Tailwind (2026-11-29, rivede «senza build»); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
+| D12 | Ricette preferite e ultimi valori nel localStorage del browser | richiesta dell'utente, 2026-11-29; coerente con P1, P2 |
 
 ## 11. Questioni aperte
 

@@ -1,0 +1,73 @@
+# calcolo-impasto Specification
+
+## Purpose
+
+Calcolare, per un impasto da pizza tonda o in teglia con programma frigo →
+ambiente, le dosi degli ingredienti, il lievito nei tre tipi, gli orari di
+staglio e stesura e gli avvisi sui limiti del modello.
+
+## Requirements
+
+### Requirement: Dosi degli ingredienti
+Il calcolo SHALL restituire farina, acqua, sale, olio e lievito fresco in grammi, con farina = impasto / (1 + idratazione + sale + olio + lievito) in percentuali sulla farina, e la somma degli ingredienti uguale al peso dell'impasto richiesto.
+
+#### Scenario: Somma uguale all'impasto
+- **WHEN** l'utente chiede 1000 g di impasto tonda al 65%, 24 h in frigo a 4 °C e 6 h a 20 °C
+- **THEN** farina + acqua + sale + olio + lievito fresco differiscono da 1000 g di meno di 0,01 g
+
+#### Scenario: Valori predefiniti per tipo
+- **WHEN** il tipo è tonda
+- **THEN** sale 2,8% e olio 0%
+- **WHEN** il tipo è teglia
+- **THEN** sale 2,2% e olio 3%
+
+### Requirement: Dose di lievito
+La dose di lievito fresco SHALL essere C · t_eq^−1,189 in percentuale sulla farina, con t_eq la somma delle ore di frigo e di ambiente pesate dalla velocità relativa a 20 °C della curva Craig/Gänzle, e C tarata sulle righe solo ambiente della tabella De Santis; per la teglia moltiplicata per 3,6.
+
+#### Scenario: Tabella De Santis
+- **WHEN** si calcolano le 21 righe De Santis del banco (solo ambiente e frigo 18–64 h)
+- **THEN** ogni dose sta entro ±25% dal valore della tabella
+
+#### Scenario: Teglia
+- **WHEN** si calcolano le ricette di teglia N1, N2, T4 senza la fase prima del frigo
+- **THEN** ogni dose sta tra 0,5% e 1,0% di fresco
+
+### Requirement: Conversioni tra lieviti
+Il calcolo SHALL dare anche il lievito secco attivo (0,4 × fresco) e istantaneo (0,33 × fresco).
+
+#### Scenario: Equivalenze
+- **WHEN** il lievito fresco è 3,0 g
+- **THEN** secco attivo 1,2 g e istantaneo 0,99 g
+
+### Requirement: Sequenza oraria
+Il calcolo SHALL restituire in ore dall'impasto: ingresso in frigo (0), uscita dal frigo, staglio, stesura (solo teglia) e forno. Staglio all'uscita dal frigo; senza frigo 30 min dopo l'impasto (tonda) o subito (teglia); stesura 1 h prima del forno; forno alla fine delle ore di ambiente.
+
+#### Scenario: Tonda con frigo
+- **WHEN** tonda, 24 h di frigo e 6 h di ambiente
+- **THEN** staglio a 24 h e forno a 30 h, senza stesura
+
+#### Scenario: Teglia
+- **WHEN** teglia, 24 h di frigo e 5 h di ambiente
+- **THEN** staglio a 24 h, stesura a 28 h e forno a 29 h
+
+#### Scenario: Tonda senza frigo
+- **WHEN** tonda, 0 h di frigo e 8 h di ambiente
+- **THEN** staglio a 0,5 h
+
+### Requirement: Avvisi
+Il calcolo SHALL restituire avvisi testuali quando: la fase ambiente è sotto 3 h (tonda) o 2 h (teglia); i valori escono dall'intervallo verificato (frigo oltre 72 h, ambiente oltre 24 h, temperatura ambiente fuori 18–26 °C, frigo fuori 2–8 °C); il tipo è teglia (dose provvisoria); il programma supera 48 h (farina forte); il lievito fresco è sotto 1 g.
+
+#### Scenario: Ambiente troppo corto
+- **WHEN** tonda con 2 h di ambiente
+- **THEN** c'è un avviso sulla fase ambiente più corta delle ricette di riferimento
+
+#### Scenario: Nessun avviso nel caso tipico
+- **WHEN** tonda, 1000 g, 24 h a 4 °C e 6 h a 20 °C
+- **THEN** non c'è nessun avviso
+
+### Requirement: Ingressi non validi
+Il calcolo MUST rifiutare con un errore descrittivo: impasto non positivo, ore negative, ore totali pesate nulle, idratazione fuori 40–120%, tipo sconosciuto.
+
+#### Scenario: Nessuna ora
+- **WHEN** ore di frigo e di ambiente sono entrambe 0
+- **THEN** il calcolo dà un errore e nessuna dose
