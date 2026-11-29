@@ -1,8 +1,8 @@
 // Service worker: rete prima, copia locale senza rete (D7, C3)
-const VERSIONE = 'impasto-v4';
+const VERSIONE = 'impasto-v5';
 const ATTESA_RETE_MS = 4000;
 const FILE = [
-  './', 'index.html', 'stile.css', 'ui.js', 'modello.js', 'ricette.js', 'unione.js', 'manifest.webmanifest',
+  './', 'index.html', 'stile.css', 'ui.js', 'modello.js', 'ricette.js', 'unione.js', 'sincronia.js', 'manifest.webmanifest',
   'icone/icona.svg', 'icone/icona-192.png', 'icone/icona-512.png', 'icone/icona-maskable-512.png', 'icone/apple-touch-icon.png',
 ];
 
@@ -22,7 +22,9 @@ self.addEventListener('activate', (e) => {
 // Senza rete, o se la rete non risponde entro ATTESA_RETE_MS: la copia locale.
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  // il server dell'account (C9) non passa mai dalla cache
+  if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
   e.respondWith((async () => {
     const locale = () => caches.match(req, { ignoreSearch: true, cacheName: VERSIONE })
       .then((r) => r ?? (req.mode === 'navigate' ? caches.match('index.html', { cacheName: VERSIONE }) : undefined));

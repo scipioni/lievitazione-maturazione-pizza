@@ -37,7 +37,10 @@ Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
   `impasto` pronti (U7). Prototipi: P-010 login e sessioni (`confermata`),
   P-011 identità e cancellazioni (`smentita` sull'invio unico, regole D18
   verificate), P-012 trasporto a pezzi (`parziale`: CPU per richiesta da
-  misurare su Workers, Q27). **Non ancora nell'app**: manca la change C8.
+  misurare su Workers, Q27). LCA di I2 confermato (R05). Change C8
+  `ricette-con-id` archiviata; **C9 `account-telegram` implementata e
+  provata in locale (46 test), non pubblicata**: mancano le migrazioni sul
+  D1 vero, il deploy e la prova con il Telegram vero.
 - revisione di coerenza (iterazione 16) e R04 scritta; U8 (rischio su LCA 4
   del prodotto base) decisa dall'utente in un'altra sessione.
 
@@ -67,11 +70,11 @@ Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
 
 ## 5. Prossimi passi
 
-1. Utente: confermare R04 (U9, U10) e decidere U11 (prova di I2 con il
-   Telegram vero solo nella change C8). Il ciclo Spirale è fermo su questo.
-2. Proposta LCA di I2, poi change C8 `account-telegram` con i difetti
-   annotati in `prototipi/012-trasporto-sync/ESITO.md`; prima prova vera di
-   login dal telefono (Q25) e misura della CPU (Q27).
+1. Con l'autorizzazione dell'utente: `npx wrangler d1 migrations apply impasto
+   --remote`, poi push di `main` (test e deploy dalla Action; controllare
+   che il token permetta il deploy con il binding D1 di `wrangler.toml`).
+2. Prova con il Telegram vero dal telefono (Q25), CPU nelle analitiche di
+   Cloudflare (Q27); poi archiviare la change C9.
 3. Prova su telefono vero con `docs/prova-telefono.md` (Q17).
 4. Usare le osservazioni sugli impasti veri; esportare il JSON ogni tanto
    (i dati stanno solo nel browser).

@@ -1,2 +1,4 @@
 node_modules/
 app/stile.css
+.wrangler/
+.dev.vars

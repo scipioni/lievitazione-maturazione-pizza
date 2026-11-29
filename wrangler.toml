@@ -1,0 +1,14 @@
+# Progetto Cloudflare Pages (D10) con le Functions e D1 dell'account (I2, C9).
+# Il segreto TG_CLIENT_SECRET sta nelle variabili cifrate del progetto, non qui.
+name = "impasto-pizza"
+pages_build_output_dir = "./app"
+compatibility_date = "2026-11-01"
+
+[vars]
+TG_CLIENT_ID = "9272600196"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "impasto"
+database_id = "82d234ac-7372-41ec-b581-2428fa70fc59"
+migrations_dir = "migrations"

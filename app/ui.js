@@ -1,10 +1,13 @@
 import { calcola, TIPI } from './modello.js';
-import {ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta } from './ricette.js';
+import { Sincronia } from './sincronia.js';
+import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta } from './ricette.js';
 
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'oreFrigo', 'oreAmbiente', 'tAmbiente', 'tFrigo'];
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
+const K_SYNC = 'impasto:sync';
+const K_ACCOUNT = 'impasto:account';
 const PREDEFINITI = { tipo: 'tonda', lievito: 'fresco', impasto: 1000, idratazione: 65, oreFrigo: 12, oreAmbiente: 6, tAmbiente: 20, tFrigo: 4 };
 const adesso = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 
@@ -118,6 +121,25 @@ function rendi() {
     <li class="flex gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200" data-avviso="${a.codice}">
       <span aria-hidden="true">⚠️</span><span>${esc(a.testo)}</span>
     </li>`).join('');
+}
+
+// --- sincronizzazione (C9, D17): ogni modifica passa dall'orologio e segna le ricette da inviare ---
+const sync = new Sincronia({
+  stato: leggi(K_SYNC, null), salvaStato: (s) => scrivi(K_SYNC, s),
+  lista: () => preferite(), salvaLista: (l) => scrivi(K_PREF, l),
+  invia: async (corpo) => {
+    const r = await fetch('api/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corpo, credentials: 'same-origin', cache: 'no-store' });
+    return { status: r.status, testo: await r.text() };
+  },
+});
+/** Applica una modifica alle ricette con la data dell'orologio di sincronizzazione. */
+function cambia(fn) {
+  const prima = preferite();
+  const dopo = fn(prima, sync.orologio());
+  scrivi(K_PREF, dopo);
+  sync.segnaCambiate(prima, dopo);
+  pianifica();
+  return dopo;
 }
 
 // --- ricette, osservazioni e analisi (C2, C4) ---
@@ -236,7 +258,7 @@ $('#salva').addEventListener('submit', (ev) => {
   ev.preventDefault();
   const nome = $('#nome').value.trim().slice(0, 40);
   if (!nome) { $('#nome').focus(); return; }
-  try { scrivi(K_PREF, salva(preferite(), nome, ingressi())); } catch (e) { messaggio(e.message, true); return; }
+  try { cambia((l, ora) => salva(l, nome, ingressi(), ora)); } catch (e) { messaggio(e.message, true); return; }
   $('#nome').value = '';
   rendiPreferite();
 });
@@ -246,10 +268,10 @@ $('#preferite').addEventListener('click', (ev) => {
   const tutte = preferite(), vis = elenco(tutte);
   if (b.dataset.carica != null) { imposta(vis[+b.dataset.carica].ingressi); rendi(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   if (b.dataset.osserva != null) { const id = vis[+b.dataset.osserva].id; aperta = aperta === id ? null : id; rendiPreferite(); }
-  if (b.dataset.elimina != null) { const id = vis[+b.dataset.elimina].id; if (aperta === id) aperta = null; scrivi(K_PREF, eliminaRicetta(tutte, id)); rendiPreferite(); }
+  if (b.dataset.elimina != null) { const id = vis[+b.dataset.elimina].id; if (aperta === id) aperta = null; cambia((l, ora) => eliminaRicetta(l, id, ora)); rendiPreferite(); }
   if (b.dataset.eliminaO != null) {
     const [k, oid] = b.dataset.eliminaO.split(':');
-    scrivi(K_PREF, eliminaOsservazione(tutte, vis[+k].id, oid)); rendiPreferite();
+    cambia((l, ora) => eliminaOsservazione(l, vis[+k].id, oid, ora)); rendiPreferite();
   }
 });
 $('#preferite').addEventListener('submit', (ev) => {
@@ -269,7 +291,8 @@ $('#preferite').addEventListener('submit', (ev) => {
   });
   if (!s) return;
   const tutte = preferite();
-  try { scrivi(K_PREF, aggiungiOsservazione(tutte, elenco(tutte)[+f.dataset.osservaForm].id, s)); } catch (e) { messaggio(e.message, true); return; }
+  const id = elenco(tutte)[+f.dataset.osservaForm].id;
+  try { cambia((l, ora) => aggiungiOsservazione(l, id, s, ora)); } catch (e) { messaggio(e.message, true); return; }
   rendiPreferite();
 });
 document.querySelectorAll('input[name="filtro"]').forEach((el) => el.addEventListener('change', () => rendiAnalisi()));
@@ -301,8 +324,9 @@ $('#importa').addEventListener('change', async (ev) => {
   ev.target.value = '';
   if (!f) return;
   try {
-    const r = importa(preferite(), await f.text());
-    scrivi(K_PREF, r.lista);
+    const testoFile = await f.text();
+    let r;
+    cambia((l, ora) => (r = importa(l, testoFile, ora)).lista);
     rendiPreferite();
     messaggio('Importate: ' + r.nuove + ' nuove, ' + r.aggiornate + ' aggiornate' + (r.scartate ? ', ' + r.scartate + ' scartate perché non valide' : '') + '.');
   } catch (e) { messaggio(e.message, true); }
@@ -324,5 +348,71 @@ imposta(leggi(K_ULTIMI, null) ?? PREDEFINITI);
 $('#inizio').value = adesso();
 rendi();
 rendiPreferite();
+
+// --- account facoltativo con Telegram (I2, C9, U6) ---
+let utente = leggi(K_ACCOUNT, null);   // {nome, username} se collegato; resta noto anche offline
+let serverPresente = false, statoSync = '', inCorso = false, timer = null;
+const oraBreve = (ms) => new Date(ms).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+
+async function controllaAccount() {
+  try {
+    const r = await fetch('api/io', { cache: 'no-store', credentials: 'same-origin' });
+    if (r.status === 200) { utente = await r.json(); serverPresente = true; }
+    else if (r.status === 401) { serverPresente = true; if (utente) { utente = null; sync.azzera(); } }
+    else serverPresente = false;   // pagina statica, senza server
+  } catch { /* offline: resta lo stato noto */ }
+  scrivi(K_ACCOUNT, utente);
+  rendiAccount();
+  if (utente) sincronizzaOra();
+}
+async function sincronizzaOra() {
+  if (!utente || inCorso) return;
+  inCorso = true; statoSync = 'Sincronizzazione…'; rendiAccount();
+  try {
+    const r = await sync.sincronizza();
+    statoSync = 'Sincronizzato alle ' + oraBreve(Date.now()) + (r.daInviare ? ' · ' + r.daInviare + ' da inviare' : '');
+    rendiPreferite();
+  } catch (e) {
+    if (e.accesso) { utente = null; scrivi(K_ACCOUNT, null); sync.azzera(); }
+    statoSync = navigator.onLine === false ? 'Offline: sincronizzerò quando torna la rete.' : e.message;
+  }
+  inCorso = false; rendiAccount();
+}
+function pianifica() { if (!utente) return; clearTimeout(timer); timer = setTimeout(sincronizzaOra, 1500); }
+const btn = 'h-11 rounded-xl px-4 text-sm font-semibold transition active:scale-[0.99]';
+function rendiAccount() {
+  const el = $('#account');
+  if (!serverPresente && !utente) { el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  const conflitti = Object.keys(sync.stato.conflitti).length;
+  $('#account-corpo').innerHTML = utente ? `
+    <p class="text-stone-800">Collegato come <strong data-utente>${esc(utente.nome ?? utente.username ?? 'utente Telegram')}</strong></p>
+    <p class="mt-1 text-sm text-stone-500" data-stato-sync>${esc(statoSync)}</p>
+    ${conflitti ? '<p class="mt-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">' + conflitti + (conflitti === 1 ? ' ricetta è troppo grande' : ' ricette sono troppo grandi') + ' per il server: resta solo in questo browser.</p>' : ''}
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button type="button" data-azione="sincronizza" class="${btn} bg-basilico-500 text-white hover:bg-basilico-600">Sincronizza ora</button>
+      <button type="button" data-azione="esci" class="${btn} bg-farina-100 text-stone-700 hover:bg-farina-200">Esci</button>
+      <button type="button" data-azione="cancella" class="${btn} text-pomodoro-700 underline decoration-dotted">Cancella account e dati</button>
+    </div>` : `
+    <p class="text-sm text-stone-600">Accedi con Telegram per salvare ricette e osservazioni anche online e ritrovarle sugli altri dispositivi. Senza accesso l'app funziona come sempre.</p>
+    <a href="api/auth/login" data-accedi class="${btn} mt-3 inline-flex items-center gap-2 bg-[#2AABEE] text-white hover:brightness-95">Accedi con Telegram</a>`;
+  $('#account-corpo').insertAdjacentHTML('beforeend', '<p class="mt-3 text-xs leading-relaxed text-stone-400" data-informativa>Con l\'accesso salviamo sul server (Cloudflare, database in Europa) solo il tuo identificativo Telegram, il nome, le ricette e le osservazioni, per sincronizzarle tra i tuoi dispositivi. Niente pubblicità né statistiche. Puoi cancellare tutto da qui; le ricette restano comunque in questo browser.</p>');
+}
+$('#account').addEventListener('click', async (ev) => {
+  const a = ev.target.closest('[data-azione]')?.dataset.azione;
+  if (!a) return;
+  if (a === 'sincronizza') return sincronizzaOra();
+  if (a === 'cancella' && !confirm('Cancellare account, ricette e osservazioni dal server? In questo browser restano.')) return;
+  try {
+    const r = await fetch(a === 'esci' ? 'api/auth/esci' : 'api/io', { method: a === 'esci' ? 'POST' : 'DELETE', credentials: 'same-origin' });
+    if (!r.ok && r.status !== 401) throw new Error('Operazione non riuscita (' + r.status + ')');
+    utente = null; scrivi(K_ACCOUNT, null); sync.azzera();
+    statoSync = a === 'esci' ? '' : 'Account e dati cancellati dal server.';
+  } catch (e) { statoSync = e.message; }
+  rendiAccount();
+});
+window.addEventListener('online', () => sincronizzaOra());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizzaOra(); });
+controllaAccount();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

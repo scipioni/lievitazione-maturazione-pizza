@@ -15,7 +15,9 @@ home e funziona offline. Le ricette si salvano con lievito e quantità; per
 ogni impasto fatto si registra un'osservazione (voto, esito, lievito usato,
 anticipo o ritardo) e la sezione **Analisi** mostra le ricette migliori e di
 quanto il calcolo sbaglia la dose. Dati solo nel browser, esportabili in
-JSON (reimportabile) e CSV.
+JSON (reimportabile) e CSV. Chi vuole accede con **Telegram** e ritrova ricette
+e osservazioni sugli altri dispositivi (Cloudflare Pages Functions + D1);
+senza accesso nulla lascia il browser.
 
 Il modello della dose riproduce la tabella De Santis entro il 12,6%, ma non
 è ancora validato su impasti reali; la dose della teglia è provvisoria.
@@ -34,8 +36,9 @@ Dettagli, fonti e decisioni in [`docs/architettura.md`](docs/architettura.md).
 
 | Percorso | Contenuto |
 |---|---|
-| `app/` | la web app: `modello.js` (calcolo), `ricette.js` (ricette, osservazioni, analisi, scambio), `ui.js`, `index.html`, `sw.js` |
-| `test/` | test del modello, dell'interfaccia e offline |
+| `app/` | la web app: `modello.js` (calcolo), `ricette.js` (ricette, osservazioni, analisi, scambio), `unione.js` (identità e cancellazioni), `sincronia.js` (sincronizzazione), `ui.js`, `index.html`, `sw.js` |
+| `server/`, `functions/`, `migrations/` | account facoltativo: accesso con Telegram, sincronizzazione, schema D1 (`wrangler.toml`) |
+| `test/` | test del modello, delle ricette, dell'interfaccia, offline, della sincronizzazione e dell'account (wrangler) |
 | `openspec/` | specifiche di comportamento e change archiviate |
 | `docs/architettura.md` | specifica: scopo, principi, modello, decisioni |
 | `docs/affinamento/` | stato, backlog, diario e revisioni del metodo Spirale |
@@ -47,8 +50,9 @@ Dettagli, fonti e decisioni in [`docs/architettura.md`](docs/architettura.md).
 ```sh
 npm ci
 npm run build          # CSS con Tailwind
-npm test               # modello, interfaccia e offline (Chromium di sistema)
-npx serve app          # oppure qualunque server statico
+npm test               # tutti i test (Chromium di sistema, wrangler per l'account)
+npx serve app          # solo l'app statica, senza account
+npx wrangler pages dev # app con le Functions (serve .dev.vars con TG_CLIENT_SECRET)
 ```
 
 Ogni push su `main` esegue i test e pubblica `app/` su Cloudflare Pages.

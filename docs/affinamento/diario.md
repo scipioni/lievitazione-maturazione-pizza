@@ -178,3 +178,9 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: D18, ricette-preferite, registro-osservazioni, scambio-dati
 - Aggiornati: LCA di I2 sì (R05); piano: C8 divisa in C8 `ricette-con-id` (D18, archiviata) e C9 `account-telegram` (D16, D17, Q25–Q27, da fare); specifica bozza 31 (§3 archivio locale, D18 con la regola dell'importazione); 38 test verdi
 - Comportamento cambiato: una ricetta eliminata lascia nel browser il segno di cancellazione (nome e ingressi, senza osservazioni); un backup importato la riporta
+
+## 2026-11-29 · evento · change C9 account-telegram implementata (non archiviata)
+- Tocca: D16, D17, D18; Q25, Q26, Q27
+- Aggiornati: specifica bozza 32 (§9 con i componenti, D11); piano: C9 in corso; 46 test verdi (7 di sincronizzazione client-server, 1 dall'inizio alla fine con wrangler, D1 locale e finto Telegram)
+- Difetti annotati dai revisori di P-012 corretti nel prodotto: database ripristinato, rifiuti con id nullo, conflitti, ricette più grandi del pezzo, validazione degli id
+- Restano: migrazioni sul D1 vero e deploy (autorizzazione dell'utente), prova con il Telegram vero (Q25), CPU reale (Q27)

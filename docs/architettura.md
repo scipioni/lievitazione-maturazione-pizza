@@ -1,8 +1,8 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 31**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> Stato: **bozza 32**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C8 (piano in `docs/affinamento/stato.md`), app online; incremento I1
-> implementato, incremento I2 (account): LCA raggiunto (R05), C8 implementata, C9 da fare. I punti marcati
+> implementato, incremento I2 (account): LCA raggiunto (R05), C8 implementata, C9 implementata e provata in locale, da pubblicare. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
 > fuori ambito sono confermati dall'utente (2026-11-28, traguardo LCO).
@@ -242,7 +242,12 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 
 ## 9. Server dell'account (I2)
 
-Solo per chi accede: l'app senza accesso non lo usa (P1).
+Solo per chi accede: l'app senza accesso non lo usa (P1). Implementato in
+C9 `account-telegram`: `server/` (accesso e sincronizzazione),
+`functions/api/` (rotte), `migrations/` (schema D1), `wrangler.toml`
+(binding `DB`, id del client Telegram), `app/sincronia.js` (lato
+telefono); provato dall'inizio alla fine con `wrangler pages dev`, D1
+locale e un finto Telegram (`test/account.test.mjs`).
 
 - **Accesso** (D16): Telegram OpenID Connect, codice + PKCE, segreto solo
   nella Function; `state` legato al browser con un cookie; token RS256
@@ -300,7 +305,7 @@ Solo per chi accede: l'app senza accesso non lo usa (P1).
 | D8 | Tonda: staglio all'uscita dal frigo, senza frigo dopo 30 min; tolta la regola A − 6 h | la regola A − 6 h sbagliava 15 righe De Santis su 21; la nuova sta entro 1 h in 27 casi su 28, ricavata sugli stessi dati (P-004, P-008) |
 | D9 | Interfaccia web per smartphone, mobile-first, distribuita come file statici senza server applicativo | decisione dell'utente, 2026-11-29; coerente con P1, D1, D7 |
 | D10 | Hosting su Cloudflare Pages (gratuito, HTTPS), deploy con GitHub Actions e wrangler-action v4 | decisione dell'utente, 2026-11-29; procedura dalla documentazione Cloudflare (direct upload con CI, consultata il 2026-11-29) |
-| D11 | Prodotto in `app/` come file statici; unico passo di build il CSS di Tailwind 4 (CLI, versione fissata in `package.json`), in locale e nella GitHub Action; `modello.js` modulo ES puro; test in `test/` con `node:test` e Playwright | scelta dell'utente per Tailwind (2026-11-29, rivede «senza build»); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
+| D11 | Prodotto in `app/` come file statici; unico passo di build il CSS di Tailwind 4 (CLI, versione fissata in `package.json`), in locale e nella GitHub Action; `modello.js` modulo ES puro; test in `test/` con `node:test` e Playwright ; con I2 anche `server/`, `functions/`, `migrations/` e test con `wrangler pages dev` (C9) | scelta dell'utente per Tailwind (2026-11-29, rivede «senza build»); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
 | D12 | Ricette preferite e ultimi valori nel localStorage del browser | richiesta dell'utente, 2026-11-29; coerente con P1, P2 |
 | D13 | Formato di scambio: JSON `{formato: "impasto-pizza", versione, esportato, ricette}`; le ricette hanno id stabile e, nella sincronizzazione, i segni di cancellazione di D18; l'esportazione per l'utente ha solo ricette e osservazioni visibili; i file senza id si leggono con id `nome:<nome>` e si uniscono per nome come prima; CSV UTF-8 con BOM, una riga per osservazione | richiesta dell'utente (2026-11-29): analisi esterna e passaggio tra dispositivi senza server (P1, P2); rivista con P-011 |
 | D14 | Classifica per voto medio ponderato con 2 voti fittizi da 3; errore della dose stimato con P-009 dal lievito realmente usato | una sola prova non deve vincere; il lievito usato può differire dalla ricetta |
