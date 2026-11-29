@@ -4,6 +4,8 @@ const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'oreFrigo', 'oreAmbiente', 'tAmbiente', 'tFrigo'];
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
+const PREDEFINITI = { tipo: 'tonda', impasto: 1000, idratazione: 65, oreFrigo: 12, oreAmbiente: 6, tAmbiente: 20, tFrigo: 4 };
+const adesso = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 
 // --- storage con ripiego in memoria (D12) ---
 const memoria = {};
@@ -30,10 +32,21 @@ function ingressi() {
   return i;
 }
 
-function imposta(i, inizio) {
+function imposta(i) {
   document.querySelector(`input[name="tipo"][value="${i.tipo}"]`).checked = true;
   for (const c of CAMPI) if (i[c] != null) $('#' + c).value = i[c];
-  if (inizio !== undefined) $('#inizio').value = inizio || '';
+}
+
+function fine(ore) {
+  const v = $('#inizio').value;
+  if (!v) return 'dopo ' + num1(ore) + ' h';
+  const [hh, mm] = v.split(':').map(Number);
+  const d = new Date(); d.setHours(hh, mm, 0, 0); d.setMinutes(d.getMinutes() + Math.round(ore * 60));
+  const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+  const g = Math.round((new Date(d).setHours(0, 0, 0, 0) - oggi) / 86400000);
+  const giorno = g === 0 ? 'oggi' : g === 1 ? 'domani' : g === 2 ? 'dopodomani'
+    : new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'short' }).format(d);
+  return giorno + ' alle ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
 
 function orario(ore) {
@@ -53,9 +66,10 @@ const ICONE = { impasto: '🥣', uscita: '❄️', staglio: '✂️', stesura: '
 
 function rendi() {
   const i = ingressi();
-  scrivi(K_ULTIMI, { ...i, inizio: $('#inizio').value });
+  scrivi(K_ULTIMI, i);
   let r;
   try { r = calcola(i); } catch (e) {
+    $('#fine').textContent = '—';
     $('#errore').textContent = e.message;
     $('#errore').classList.remove('hidden');
     $('#risultati').classList.add('hidden');
@@ -63,6 +77,7 @@ function rendi() {
   }
   $('#errore').classList.add('hidden');
   $('#risultati').classList.remove('hidden');
+  $('#fine').textContent = fine(r.eventi[r.eventi.length - 1].ore);
   const g = r.grammi, p = r.percentuali;
   document.body.dataset.lievito = p.lievito;
   const riga = (nome, val, pct) => `
@@ -115,7 +130,7 @@ $('#salva').addEventListener('submit', (ev) => {
   const nome = $('#nome').value.trim();
   if (!nome) { $('#nome').focus(); return; }
   const lista = preferite().filter((r) => r.nome !== nome);
-  lista.unshift({ nome, ingressi: ingressi(), inizio: $('#inizio').value, salvata: new Date().toISOString() });
+  lista.unshift({ nome, ingressi: ingressi(), salvata: new Date().toISOString() });
   scrivi(K_PREF, lista);
   $('#nome').value = '';
   rendiPreferite();
@@ -124,7 +139,7 @@ $('#preferite').addEventListener('click', (ev) => {
   const b = ev.target.closest('button');
   if (!b) return;
   const lista = preferite();
-  if (b.dataset.carica != null) { const r = lista[+b.dataset.carica]; imposta(r.ingressi, r.inizio); rendi(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (b.dataset.carica != null) { const r = lista[+b.dataset.carica]; imposta(r.ingressi); rendi(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   if (b.dataset.elimina != null) { lista.splice(+b.dataset.elimina, 1); scrivi(K_PREF, lista); rendiPreferite(); }
 });
 
@@ -138,8 +153,9 @@ if (!storageOk) {
   $('#nota-storage').textContent = 'Il browser non permette di salvare: le ricette restano solo fino alla chiusura della pagina.';
   $('#nota-storage').classList.remove('hidden');
 }
-const ultimi = leggi(K_ULTIMI, null);
-if (ultimi) imposta(ultimi, ultimi.inizio);
+$('#predefiniti').addEventListener('click', () => { imposta(PREDEFINITI); rendi(); });
+imposta(leggi(K_ULTIMI, null) ?? PREDEFINITI);
+$('#inizio').value = adesso();
 rendi();
 rendiPreferite();
 

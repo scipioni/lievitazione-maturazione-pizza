@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 22**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> Stato: **bozza 23**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C3 (piano in `docs/affinamento/stato.md`), app online. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
@@ -190,6 +190,9 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
   360 px, utilizzabile con una mano; il layout regge anche su desktop ma non
   è progettato per esso.
 - Una pagina: modulo in alto, piano sotto, aggiornato a ogni modifica.
+- Valori predefiniti: tonda, 1000 g, 65%, 12 h di frigo a 4 °C, 6 h a 20 °C,
+  ripristinabili; ora d'inizio = ora attuale all'apertura, con sotto la
+  stima di quando l'impasto va in forno (richiesta dell'utente, 2026-11-29).
 - Campi numerici con tastierino numerico (`inputmode="decimal"`), aree di
   tocco di almeno 44 px, testo leggibile senza zoom (≥ 16 px, che evita
   anche lo zoom automatico di iOS sui campi).

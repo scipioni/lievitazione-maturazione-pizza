@@ -53,7 +53,7 @@
         <label class="block">
           <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Frigo</span>
           <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
-            <input id="oreFrigo" type="number" inputmode="decimal" value="24" min="0" step="1" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
+            <input id="oreFrigo" type="number" inputmode="decimal" value="12" min="0" step="1" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
             <span class="pr-3 text-sm text-stone-500">ore</span>
           </span>
         </label>
@@ -82,7 +82,12 @@
           <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Ora d'inizio <span class="normal-case tracking-normal text-stone-400">(facoltativa)</span></span>
           <input id="inizio" type="time" class="mt-1 h-12 w-full rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100">
         </label>
+        <div class="col-span-2 flex items-center gap-3 rounded-2xl bg-pomodoro-50 px-4 py-3 ring-1 ring-pomodoro-100">
+          <span class="text-xl" aria-hidden="true">🔥</span>
+          <p class="text-sm text-stone-600">In forno <strong id="fine" class="block text-lg font-bold text-pomodoro-700"></strong></p>
+        </div>
       </form>
+      <button id="predefiniti" type="button" class="mt-3 min-h-11 text-sm font-medium text-pomodoro-600 underline decoration-dotted underline-offset-4">Valori predefiniti</button>
       <p class="mt-3 text-xs text-stone-500">L'impasto va in frigo subito dopo l'impastamento, poi a temperatura ambiente fino al forno.</p>
     </section>
 

@@ -30,6 +30,42 @@ test('il piano si aggiorna a ogni modifica', async () => {
   await ctx.close();
 });
 
+test('prima apertura: 12 h di frigo, ora d\'inizio attuale, fine sotto l\'ora', async () => {
+  const { p, ctx, errori } = await pagina();
+  assert.equal(await p.inputValue('#oreFrigo'), '12');
+  const [ora, adesso] = await p.evaluate(() => {
+    const d = new Date();
+    return [document.querySelector('#inizio').value, String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')];
+  });
+  assert.equal(ora.slice(0, 2), adesso.slice(0, 2));
+  assert.match(await p.textContent('#fine'), /alle \d\d:\d\d/);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('stima della fine: 20:00 + 24 h + 6 h = dopodomani alle 02:00', async () => {
+  const { p, ctx } = await pagina();
+  await imposta(p, 'oreFrigo', 24);
+  await imposta(p, 'oreAmbiente', 6);
+  await imposta(p, 'inizio', '20:00');
+  assert.equal(await p.textContent('#fine'), 'dopodomani alle 02:00');
+  await imposta(p, 'oreFrigo', 72);
+  assert.match(await p.textContent('#fine'), /^[a-zì]+ \d+ [a-z]+\.? alle 02:00$/);
+  await ctx.close();
+});
+
+test('ora d\'inizio non ripristinata, valori predefiniti con il pulsante', async () => {
+  const { p, ctx } = await pagina();
+  await imposta(p, 'inizio', '03:07');
+  await imposta(p, 'oreFrigo', 48);
+  await p.reload();
+  assert.notEqual(await p.inputValue('#inizio'), '03:07');
+  assert.equal(await p.inputValue('#oreFrigo'), '48');
+  await p.click('#predefiniti');
+  assert.equal(await p.inputValue('#oreFrigo'), '12');
+  await ctx.close();
+});
+
 test('passaggio a teglia: idratazione 80% e stesura', async () => {
   const { p, ctx } = await pagina();
   await p.click('text=Teglia');
@@ -49,6 +85,7 @@ test('arrotondamento e avviso della dose piccola', async () => {
 
 test('orari assoluti con il giorno', async () => {
   const { p, ctx } = await pagina();
+  await imposta(p, 'oreFrigo', 24);
   await imposta(p, 'inizio', '20:00');
   const forno = await p.textContent('[data-ev="forno"]');
   assert.match(forno, /02:00/);
