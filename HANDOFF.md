@@ -1,120 +1,86 @@
 # HANDOFF — lievitazione-maturazione-pizza
 
-## 1. Stato al 2026-11-29 (sera)
+## 1. Stato al 2026-11-30
 
-**Obiettivo**: calcolatore domestico offline per impasti da pizza (tonda
-napoletana e teglia): dosi di farina, acqua, sale, olio, lievito e orari di
-staglio/stesura per il programma impasto → frigo → ambiente → forno.
-Specifica affinata con il metodo Spirale (`.claude/skills/spirale/`).
+**Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia),
+offline sul telefono, con quaderno di esperienze (I1) e account facoltativo
+con Telegram per ritrovare le ricette su più dispositivi (I2). Specifica con
+il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
+`docs/affinamento/stato.md`, diario in `docs/affinamento/diario.md`.
 
-**Fatto** (18 iterazioni, specifica `docs/architettura.md` bozza 30, metodo Spirale 1.2):
-- LCO raggiunto: scopo, principi, fuori ambito, condizioni di successo
-  confermati dall'utente; R01, R02 confermate; U1–U5 confermate;
-- **LCA raggiunto** (R03 confermata il 2026-11-29); piano delle change C1–C4 in
-  `docs/affinamento/stato.md`; `openspec/config.yaml` compilato;
-- **app implementata e online** su https://impasto-pizza.pages.dev: change C1–C7
-  archiviate (C7: temperatura del forno e accensione nel programma); incremento I1 (quaderno di esperienze): ricette con lievito e
-  quantità, osservazioni multiple, Analisi con classifica, esportazione JSON/CSV
-  e importazione; 33 test verdi; ogni push su `main` esegue test e deploy;
-- bilancio del metodo Spirale con proposte M1–M14 e valutazione di Fable in
-  `docs/miglioramenti-spirale.md`;
-- interfaccia web per smartphone, serverless (D9, decisione dell'utente);
-- modello della dose per la tonda (tempo equivalente Craig/Gänzle +
-  C · t_eq^−1,19): entro il 12,6% sulla tabella De Santis (P-002, P-003) —
-  **tabella che è a sua volta una formula, non impasti reali**;
-- teglia: modello tonda × 3,6 provvisorio (P-005, P-006);
-- orari: staglio tonda e teglia all'uscita dal frigo (tonda senza frigo: dopo
-  30 min, D8), stesura teglia 1 h prima del forno;
-- PWA statica offline (P-007) e **prova dall'inizio alla fine** (P-008,
-  parziale): 49 casi del banco calcolati offline nella PWA su Chromium, tutto
-  entro le tolleranze con il min–max allargato del ±25% (U5). Prova in buona parte sugli stessi dati usati per tarare.
+**Fatto e verificato**
+- Online su https://impasto-pizza.pages.dev: calcolo, forno, ricette con id e
+  cancellazioni con data (C8), osservazioni, analisi, JSON/CSV, PWA offline.
+- Traguardi: LCA e IOC del prodotto base (rischio accettato U8 fino
+  all'impasto reale); LCA di I1; LCA di I2 (R05, rischio accettato U11).
+- Prototipi I2: P-010 login (`confermata`), P-011 cancellazioni
+  (`smentita` sull'invio unico, regole D18 ok), P-012 trasporto
+  (`parziale`: CPU per richiesta, Q27).
+- C9 `account-telegram` pubblicata il 2026-11-29: migrazione 0001 applicata
+  al D1 `impasto`, Action verde (46 test, compresa la prova con wrangler,
+  D1 locale e finto Telegram). Dall'esterno: `/api/io` → 401,
+  `/api/auth/login` → pagina «Telegram Authorization» del bot.
 
-- foglio di registrazione per l'impasto reale pronto:
-  `prototipi/009-foglio-registrazione/foglio.md` + `confronto.py` (P-009).
-
-- **incremento I2 (account facoltativo)**: Cloudflare Functions + D1 e login
-  Telegram OIDC (scelta dell'utente, U6 confermata); bot, segreti e D1
-  `impasto` pronti (U7). Prototipi: P-010 login e sessioni (`confermata`),
-  P-011 identità e cancellazioni (`smentita` sull'invio unico, regole D18
-  verificate), P-012 trasporto a pezzi (`parziale`: CPU per richiesta da
-  misurare su Workers, Q27). LCA di I2 confermato (R05). Change C8
-  `ricette-con-id` archiviata; **C9 `account-telegram` implementata e
-  provata in locale (46 test), non pubblicata**: mancano le migrazioni sul
-  D1 vero, il deploy e la prova con il Telegram vero.
-- revisione di coerenza (iterazione 16) e R04 scritta; U8 (rischio su LCA 4
-  del prodotto base) decisa dall'utente in un'altra sessione.
-
-**Non fatto**: impasto reale (U3, prima teglia); prova su telefono vero (Q17,
-rinviata all'utente); correzioni sale/idratazione/olio
-e riscaldamento dopo il frigo rinviate a U3 (Q5, Q4). IOC non raggiunto.
+**Non fatto / non verificato**
+- Primo accesso con il Telegram vero dal telefono (Q25): non provato.
+  Se fallisce dopo la conferma su Telegram, prima ipotesi: il Client Secret
+  su Cloudflare.
+- CPU reale delle Functions sul piano gratuito (Q27): non misurata.
+- Change C9 non archiviata (tasks 4.3, 4.4 aperti).
+- Telefono vero (Q17), impasto reale di teglia (U3, da cui Q4, Q5).
 
 ## 2. Git
 
-- Remoto pubblico `origin` = https://github.com/scipioni/lievitazione-maturazione-pizza
-- `main` pushato: le 13 iterazioni e il README uniti in un solo commit
-  (scelta dell'utente).
-- `affinamento` e `main` allineati dopo C3; `main` pushato.
-- `affinamento-pre-squash`: storia per iterazione, solo locale (backup).
+- `affinamento`: 1 commit non pushato (3f23406, diario e task di C9) più
+  questa nota. `main` = `origin/main` = 1613306 (C9).
+- `affinamento-pre-squash`: backup locale della storia per iterazione.
 
 ## 3. In esecuzione
 
-Niente. Niente in locale. Il sito su Cloudflare Pages è statico.
-- `node_modules/` (in `.gitignore`), `app/stile.css` generato da `npm run build`.
+- Nulla in locale (nessun wrangler o finto Telegram attivo; i container Docker
+  della macchina appartengono ad altri progetti).
+- Online: Cloudflare Pages `impasto-pizza` con Functions e D1 `impasto` (WEUR).
 
-## 4. File locali non versionati
+## 4. File locali non versionati e segreti
 
-- `.claude/scheduled_tasks.lock` (escluso in `.git/info/exclude`).
-- `prototipi/007-pwa-offline/node_modules/` (in `.gitignore`; usato anche da P-008).
-- Nessun segreto nel repository. Wrangler è autenticato su questa macchina
-  (OAuth, `~/.config/.wrangler/`): `npx wrangler logout` per revocarlo.
+- Segreti: `TG_CLIENT_SECRET` solo tra le variabili cifrate del progetto
+  Pages; token Cloudflare nei secret di GitHub. Nulla nel repository.
+- Wrangler autenticato via OAuth su questa macchina (`~/.config/.wrangler/`,
+  permessi ampi sull'account): `npx wrangler logout` quando non serve più.
+- `.wrangler/`, `.dev.vars`, `node_modules/`, `app/stile.css`: ignorati.
 
 ## 5. Prossimi passi
 
-1. Fatto: migrazioni sul D1 vero e deploy (2026-11-29), Action verde.
-2. Prova con il Telegram vero dal telefono (Q25), CPU nelle analitiche di
-   Cloudflare (Q27); poi archiviare la change C9.
-3. Prova su telefono vero con `docs/prova-telefono.md` (Q17).
-4. Usare le osservazioni sugli impasti veri; esportare il JSON ogni tanto
-   (i dati stanno solo nel browser).
-5. Impasto reale di teglia con `prototipi/009-foglio-registrazione/foglio.md` (U3):
-   se la dose sbaglia oltre il 25%, correggere il fattore in `app/modello.js`.
-6. Valutare quali proposte M1–M14 portare nel repository di Spirale.
-7. Conferma dell'utente per IOC.
+1. Utente: accesso con Telegram dal telefono, poi da un secondo dispositivo;
+   controllare che ricette e cancellazioni si sincronizzino (Q25).
+2. CPU delle Functions nelle analitiche Cloudflare (Q27); se oltre 10 ms,
+   ridurre pezzi e budget in `server/sync.js` e `app/sincronia.js`.
+3. Archiviare la change C9 (`openspec archive account-telegram -y`) e
+   aggiornare `stato.md`; poi push di `affinamento` su `main`.
+4. Telefono vero con `docs/prova-telefono.md` (Q17); impasto reale di teglia
+   (U3) con il foglio di `prototipi/009-foglio-registrazione/`.
 
 ## 6. Decisioni prese
 
-- D1 nessun backend; D2 programma fisso (utente); D3 impasto in grammi
-  totali, frigo 4 °C impostabile (utente); soglia ±25% (utente).
-- D4 k = 1,19 e D5 tempo equivalente Craig/Gänzle, dalla fonte primaria De
-  Santis (U2 confermata).
-- D6 staglio teglia all'uscita; D7 PWA statica senza framework; D8 staglio
-  tonda all'uscita (senza frigo dopo 30 min), tolta la regola A − 6 h che
-  sbagliava 15 righe De Santis su 21.
-- D9 interfaccia web per smartphone, file statici senza server (utente).
-- D10 Cloudflare Pages via GitHub Actions; D11 prodotto statico in `app/`,
-  senza build, test con `node:test` e Playwright.
-- D15 temperatura del forno fissa per tipo, solo testo (tonda al massimo
-  250–300 °C, teglia 250 °C): pratica comune, da confermare con U3.
-- D16 login Telegram OpenID Connect (il widget con hash è legacy); D17
-  sincronizzazione a pezzi con cursore ed epoca (P-012); D18 id stabile,
-  registri «vince l'ultimo», date di cancellazione (P-011).
-- U5: il controllo min–max delle fonti usa la tolleranza ±25% (utente).
+Registro completo in `docs/architettura.md` §10 (D1–D18). Le ultime:
+- D16 login Telegram OpenID Connect (codice + PKCE); il widget con hash è legacy.
+- D17 sincronizzazione a pezzi (128 KB) con cursore ed epoca, budget di unione,
+  orologio corretto dal server e logico.
+- D18 id stabile; nome, contenuto ed esistenza «vince l'ultimo»; date di
+  cancellazione; un backup importato ripristina ciò che contiene.
+- C8 e C9 separate (piano in `stato.md`); `wrangler.toml` è la
+  configurazione del progetto Pages (binding `DB`, `TG_CLIENT_ID`).
 
 ## 7. Problemi aperti esterni
 
-- Nessuno; in attesa della conferma di R03.
+- Nessuno noto. Nessun'altra sessione attiva sul progetto (ListAgents).
 
 ## 8. Comandi per riprendere
 
 ```sh
-cd /lab/lievitazione-maturazione-pizza
-git switch affinamento
-cat docs/affinamento/stato.md
-cat docs/affinamento/revisioni/R03.md
-prototipi/008-prova-completa/run.sh      # prova completa offline
-prototipi/010-login-telegram-d1/run.sh   # login Telegram finto + D1 locale
-prototipi/011-cancellazioni-sync/run.sh  # regole di unione (D18)
-prototipi/012-trasporto-sync/run.sh      # trasporto a pezzi (D17)
+cd /lab/lievitazione-maturazione-pizza && git switch affinamento
+npm test                                    # 46 test (Chromium, wrangler)
 python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 11
-claude   # poi: /loop /spirale
+npx wrangler d1 execute impasto --remote --command "SELECT count(*) FROM utenti"
+gh run list -L3                             # deploy
 ```
