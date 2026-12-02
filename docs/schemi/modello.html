@@ -1,0 +1,247 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<title>Impasto pizza — come Spirale ha guidato la progettazione</title>
+<style>
+@page { size: A3 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+html { height: 297mm; overflow: hidden; }
+body { width: 420mm; height: 296mm; padding: 7mm 10mm 5mm; font-family: "Noto Sans", sans-serif;
+  color: #1f2937; font-size: 7.6pt; line-height: 1.28; display: flex; flex-direction: column; gap: 2.6mm; overflow: hidden; }
+header { display: flex; align-items: baseline; gap: 6mm; border-bottom: 1px solid #d1d5db; padding-bottom: 2mm; }
+header h1 { margin: 0; font-size: 21pt; color: #111827; white-space: nowrap; }
+header .sub { color: #6b7280; font-size: 9.5pt; flex: 1; }
+header .meta { color: #6b7280; font-size: 8pt; text-align: right; white-space: nowrap; }
+.m { color: #6b7280; } b { color: #111827; }
+code { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 7.1pt; }
+h3 { margin: 0 0 1.4mm; font-size: 8.6pt; letter-spacing: .06em; text-transform: uppercase; }
+p { margin: 0 0 1.2mm; } ul, ol { margin: 0 0 1.2mm; padding-left: 3.8mm; } li { margin: 0 0 .6mm; }
+.e { display: inline-block; font-size: 6.6pt; font-weight: 700; color: #0f766e; background: #ccfbf1; border-radius: 1mm; padding: 0 1mm; white-space: nowrap; }
+.e.u { color: #92400e; background: #fef3c7; }
+
+/* linea del tempo */
+.tempo { display: flex; gap: 1mm; align-items: stretch; }
+.it { flex: 1; min-width: 0; border-radius: 1.2mm; padding: .8mm 1.4mm 1mm; display: flex; flex-direction: column; line-height: 1.18; background: #f3f4f6; border-top: 3px solid #9ca3af; }
+.it .n { font-size: 6.4pt; color: #6b7280; } .it b, .it .m { white-space: nowrap; overflow: hidden; }
+.it .m { font-size: 6.6pt; }
+.it.v-ok { background: #ccfbf1; border-top-color: #14b8a6; } .it.v-par { background: #fef3c7; border-top-color: #f59e0b; }
+.it.v-no { background: #fee2e2; border-top-color: #dc2626; } .it.rev { background: #ede9fe; border-top-color: #8b5cf6; }
+.it.impl { flex: 1.9; background: #0f766e; border-top-color: #0f766e; } .it.impl b, .it.impl .n, .it.impl .m { color: #fff; }
+.tr, .giorno { flex: none; width: 5.4mm; border-radius: 1.2mm; display: flex; align-items: center; justify-content: center; }
+.tr { background: #111827; } .giorno { width: 4.6mm; border: 1px dashed #9ca3af; }
+.tr span, .giorno span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 6.2pt; font-weight: 700; white-space: nowrap; }
+.tr span { color: #fff; } .giorno span { color: #6b7280; font-weight: 400; font-size: 5.6pt; }
+.leg { display: flex; gap: 4mm; align-items: center; color: #6b7280; font-size: 7pt; margin-top: -1.2mm; }
+.leg i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: .6mm; margin-right: 1mm; vertical-align: -.3mm; }
+
+.corpo { display: grid; grid-template-columns: 268mm 1fr; gap: 4.5mm; flex: 1; min-height: 0; }
+.sx, .dx { display: flex; flex-direction: column; gap: 2.4mm; min-height: 0; }
+.dx { justify-content: space-between; }
+
+/* architettura */
+.arch { display: grid; grid-template-columns: 1.52fr 19mm 1fr; gap: 0; }
+.zona { border-radius: 2.4mm; padding: 1.6mm 2.2mm 2.2mm; border: 1.2px solid; }
+.zona > .tit { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.4mm; font-size: 7pt; }
+.zona > .tit b { font-size: 8.6pt; letter-spacing: .08em; }
+.tel { background: #f0fdfa; border-color: #14b8a6; } .tel > .tit, .tel > .tit b { color: #0f766e; }
+.cf { background: #faf5ff; border-color: #8b5cf6; } .cf > .tit, .cf > .tit b { color: #6d28d9; }
+.tel .box { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; }
+.cf .box { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; } .cf .w2 { grid-column: span 2; }
+.c { background: #fff; border: 1px solid #94a3b8; border-radius: 1.6mm; padding: 1mm 1.8mm 1.2mm; line-height: 1.22; }
+.tel .c { border-color: #0f766e; } .cf .c { border-color: #6d28d9; } .c.tratt { border-style: dashed; border-color: #94a3b8; }
+.c .t { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+.c .t b { font-family: "Noto Sans Mono", monospace; font-size: 7.6pt; } .c .t span { font-size: 6.6pt; color: #6b7280; white-space: nowrap; }
+.c .ev { margin-top: .5mm; font-size: 7pt; color: #374151; }
+.ponte { display: flex; flex-direction: column; justify-content: space-around; align-items: center; text-align: center; font-size: 6.4pt; color: #374151; font-style: italic; line-height: 1.15; padding: 6mm 0 2mm; }
+.ponte .f { font-style: normal; font-size: 13pt; line-height: 1; color: #374151; }
+
+/* catena delle evidenze */
+.catena { border: 1px solid #e5e7eb; border-top: 3px solid #374151; border-radius: 2mm; padding: 1.6mm 2.6mm 1.4mm; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.catena .tit { display: flex; align-items: baseline; gap: 3mm; margin-bottom: .8mm; } .catena h3 { margin: 0; color: #374151; }
+.righe { display: grid; grid-template-columns: 33mm 1.12fr 1fr .74fr; flex: 1; align-content: space-between; }
+.righe .r, .righe .h { display: contents; }
+.righe .h > div { font-weight: 700; color: #374151; font-size: 7pt; letter-spacing: .04em; text-transform: uppercase; padding: 0 2mm .6mm; border-bottom: 1px solid #d1d5db; }
+.righe .r > div { padding: .7mm 2mm .7mm; border-bottom: 1px solid #f1f5f9; position: relative; }
+.righe .r > div.q { border-left: 3px solid; padding-left: 1.6mm; line-height: 1.16; }
+.righe .r > div.fr::before { content: "→"; position: absolute; left: -1.2mm; top: .5mm; color: #9ca3af; font-size: 8pt; }
+.q .pill { display: inline-block; margin-left: 1.2mm; font-size: 6.2pt; font-weight: 700; border-radius: 1mm; padding: 0 1mm; }
+.q .m { display: block; font-size: 6.5pt; }
+.v-ok > .q { border-left-color: #14b8a6; } .v-ok .pill { background: #ccfbf1; color: #0f766e; }
+.v-par > .q { border-left-color: #f59e0b; } .v-par .pill { background: #fef3c7; color: #92400e; }
+.v-no > .q { border-left-color: #dc2626; } .v-no .pill { background: #fee2e2; color: #b91c1c; }
+
+/* schede a destra */
+.card { border: 1px solid #e5e7eb; border-radius: 2mm; padding: 1.8mm 2.8mm; background: #fff; overflow: hidden; }
+.card > :last-child { margin-bottom: 0; }
+.c-met { border-top: 3px solid #8b5cf6; } .c-met h3 { color: #6d28d9; }
+.c-num { border-top: 3px solid #374151; } .c-num h3 { color: #374151; }
+.c-ok { border-top: 3px solid #14b8a6; } .c-ok h3 { color: #0f766e; }
+.c-ut { border-top: 3px solid #f59e0b; } .c-ut h3 { color: #b45309; }
+.c-lim { border-top: 3px solid #dc2626; } .c-lim h3 { color: #b91c1c; }
+.passi { display: grid; grid-template-columns: 4.6mm 1fr; gap: .5mm 1mm; margin-bottom: 1.2mm; }
+.passi > span:nth-child(odd) { font-weight: 700; color: #6d28d9; }
+.num { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2mm 2mm; }
+.num div { line-height: 1.15; } .num b { display: block; font-size: 15pt; line-height: 1.05; }
+.num span { font-size: 6.7pt; color: #6b7280; }
+footer { display: flex; justify-content: space-between; white-space: nowrap; gap: 4mm; color: #6b7280; font-size: 7.4pt; border-top: 1px solid #e5e7eb; padding-top: 1.4mm; }
+</style></head><body>
+
+<header>
+  <h1>Impasto pizza — come Spirale ha guidato la progettazione</h1>
+  <div class="sub">Calcolatore di dosi, lievito e orari per la pizza fatta in casa, offline sul telefono. Ogni parte dell'app risale a una questione, a una prova e a una decisione.</div>
+  <div class="meta"><b>specifica bozza @@bozza@@</b> · @@data@@<br>@@iterazioni@@ iterazioni · @@n_proto@@ prototipi · @@n_arch@@ change su @@n_change@@ archiviate</div>
+</header>
+
+<div class="tempo">
+@@tempo@@
+</div>
+<div class="leg"><b style="color:#374151">Due giorni di affinamento, un'iterazione per casella.</b>
+  <span><i style="background:#ccfbf1;border-top:2px solid #14b8a6"></i>ipotesi confermata</span>
+  <span><i style="background:#fef3c7;border-top:2px solid #f59e0b"></i>parziale</span>
+  <span><i style="background:#fee2e2;border-top:2px solid #dc2626"></i>smentita</span>
+  <span><i style="background:#ede9fe;border-top:2px solid #8b5cf6"></i>revisione di coerenza o d'impegno (R), piano</span>
+  <span><i style="background:#111827"></i>traguardo confermato dall'utente</span>
+  <span><i style="background:#0f766e"></i>implementazione con OpenSpec, fuori dal ciclo</span></div>
+
+<div class="corpo">
+<div class="sx">
+
+  <div class="arch">
+    <div class="zona tel">
+      <div class="tit"><b>TELEFONO · PWA</b><span>offline e senza account; senza accesso nessun dato lascia il browser · P1 P2</span></div>
+      <div class="box">
+        <div class="c"><div class="t"><b>modello.js</b><span>C1</span></div>
+          <div>dosi, tempo equivalente, orari, avvisi; modulo puro</div>
+          <div class="ev"><span class="e">D4 ← P-002</span> <span class="e">D5 ← P-003</span> <span class="e">D6 D8 ← P-004 P-008</span> teglia ×3,6 provvisorio <span class="e">P-006</span></div></div>
+        <div class="c"><div class="t"><b>index.html · ui.js</b><span>C2 C5 C7</span></div>
+          <div>una colonna da 360 px: modulo, piano, ora d'inizio e di fine, forno</div>
+          <div class="ev"><span class="e u">D9 D12 D15 ← utente</span> nessun prototipo d'interfaccia</div></div>
+        <div class="c"><div class="t"><b>sw.js · manifest</b><span>C3 C6</span></div>
+          <div>con la rete la versione pubblicata, senza rete la copia locale</div>
+          <div class="ev"><span class="e">D7 ← P-007</span> 2,3 KB, installabile; un test di C3 trova un difetto della cache</div></div>
+        <div class="c"><div class="t"><b>ricette.js · localStorage</b><span>C4</span></div>
+          <div>ricette, osservazioni, classifica, errore della dose, JSON e CSV</div>
+          <div class="ev"><span class="e">D14 ← P-009</span> <span class="e u">D12 D13 ← utente</span> incremento I1 senza iterazioni</div></div>
+        <div class="c"><div class="t"><b>unione.js</b><span>C8</span></div>
+          <div>id stabile, «vince l'ultimo», cancellazioni con data</div>
+          <div class="ev"><span class="e">D18 ← P-011</span> la stessa unione gira sul server</div></div>
+        <div class="c"><div class="t"><b>sincronia.js</b><span>C9</span></div>
+          <div>pezzi ≤ 128 KB delle sole ricette cambiate, cursore, epoca, orologio corretto</div>
+          <div class="ev"><span class="e">D17 ← P-012</span> dopo la smentita dell'invio unico <span class="e">P-011</span></div></div>
+      </div>
+    </div>
+    <div class="ponte">
+      <div><div class="f">←</div>file statici<br>alla prima visita</div>
+      <div><div class="f">⇄</div>accesso con<br>Telegram</div>
+      <div><div class="f">⇄</div>ricette, solo<br>dopo l'accesso</div>
+    </div>
+    <div class="zona cf">
+      <div class="tit"><b>CLOUDFLARE</b><span>piano gratuito · il server serve solo a chi accede (I2)</span></div>
+      <div class="box">
+        <div class="c w2"><div class="t"><b>Pages</b><span>C3</span></div>
+          <div><code>app/</code> pubblicata da GitHub Actions a ogni push su <code>main</code>, dopo build e test</div>
+          <div class="ev"><span class="e u">D10 ← utente</span> HTTPS, richiesto dal service worker</div></div>
+        <div class="c w2"><div class="t"><b>/api/auth/*</b><span>C9</span></div>
+          <div>OpenID Connect: codice + PKCE, token RS256 via JWKS, sessione opaca</div>
+          <div class="ev"><span class="e">D16 ← P-010</span> la ricerca scarta il widget con hash, ormai legacy</div></div>
+        <div class="c w2"><div class="t"><b>/api/sync · /api/io</b><span>C9</span></div>
+          <div>unione entro un budget, scrittura condizionata alla versione, risposta a pagine</div>
+          <div class="ev"><span class="e">D17 D18 ← P-011 P-012</span> CPU di 10 ms da misurare (Q27)</div></div>
+        <div class="c"><div class="t"><b>D1 impasto</b><span>C9</span></div>
+          <div>utenti, sessioni, accessi in corso, ricette</div></div>
+        <div class="c tratt"><div class="t"><b>Telegram</b><span>esterno</span></div>
+          <div>accesso vero dal telefono non ancora provato (Q25)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="catena">
+    <div class="tit"><h3>Dalla questione al codice</h3><span class="m">una riga per prototipo · RE = probabilità che l'ipotesi sia falsa × impatto sulla specifica (1–9); il ciclo affronta per prima la voce col RE più alto</span></div>
+    <div class="righe">
+      <div class="h"><div>Prova</div><div>Che cosa ha misurato</div><div>Che cosa ha cambiato nella specifica</div><div>Dove sta nel prodotto</div></div>
+@@catena@@
+    </div>
+  </div>
+</div>
+
+<div class="dx">
+  <div class="card c-met">
+    <h3>Il ciclo Spirale</h3>
+    <div class="passi">
+      <span>1</span><span>Sceglie la questione aperta <b>a rischio più alto</b> (RE), non la più comoda.</span>
+      <span>2</span><span>Scrive ipotesi e <b>criterio di successo prima</b> dei risultati.</span>
+      <span>3</span><span>Cerca le fonti o costruisce un <b>prototipo piccolo</b> e misura (<code>prototipi/NNN/ESITO.md</code>).</span>
+      <span>4</span><span>Dà un verdetto, <b>confermata · parziale · smentita</b>, riletto da un revisore indipendente.</span>
+      <span>5</span><span>Porta l'evidenza nella specifica: decisione D, nuove questioni, diario.</span>
+      <span>6</span><span>Ogni 5 iterazioni rilegge tutto (coerenza) e chiede all'utente di confermare (revisione d'impegno).</span>
+    </div>
+    <p><b>Traguardi</b>: LCO obiettivi → LCA architettura → IOC prodotto funzionante. Solo dopo LCA si scrive il prodotto, per change OpenSpec che citano le D che implementano.</p>
+  </div>
+
+  <div class="card c-num">
+    <h3>In numeri</h3>
+    <div class="num">
+      <div><b>@@iterazioni@@</b><span>iterazioni in due giorni</span></div>
+      <div><b>@@n_proto@@</b><span>prototipi e ricerche: @@v_ok@@ confermate, @@v_par@@ parziali, @@v_no@@ smentite</span></div>
+      <div><b>@@n_q@@</b><span>questioni: @@q_chiuse@@ chiuse, @@q_aperte@@ aperte, @@q_rinviate@@ rinviate</span></div>
+      <div><b>@@n_dec@@</b><span>decisioni nel registro (D)</span></div>
+      <div><b>@@n_dom@@</b><span>domande portate all'utente (U)</span></div>
+      <div><b>@@n_rev@@</b><span>revisioni d'impegno (R)</span></div>
+      <div><b>@@n_change@@</b><span>change OpenSpec, @@n_arch@@ archiviate</span></div>
+      <div><b>@@n_test@@</b><span>test del prodotto</span></div>
+    </div>
+  </div>
+
+  <div class="card c-ok">
+    <h3>Corretto prima di scrivere il prodotto</h3>
+    <ul>
+      <li><b>«Doppio ogni 10 °C»</b> per il frigo: errore fino al 49%. Sostituito dalla curva di Gänzle/Craig <span class="e">P-003</span></li>
+      <li><b>Fattore unico teglia/tonda</b>: smentito. Il 3,6 resta, ma dichiarato provvisorio nel piano <span class="e">P-006</span></li>
+      <li><b>Regola «A − 6 h»</b> per lo staglio, introdotta dal ciclo stesso e tolta dalla prova completa <span class="e">P-004 → P-008</span></li>
+      <li><b>Criterio min–max</b> più stretto del ±25% proprio sulla fonte primaria: torna all'utente <span class="e u">U5</span></li>
+      <li><b>Widget Telegram con hash</b>: superato, si parte da OpenID Connect <span class="e">P-010</span></li>
+      <li><b>Ricette inviate tutte insieme, nome come chiave</b>: oltre 1 MB, e le cancellazioni tornano <span class="e">P-011</span></li>
+      <li><b>Sincronizzazione</b>: 2 approcci su 3 cadono sui controesempi dei revisori <span class="e">P-012</span></li>
+    </ul>
+    <p>Poi C1–C3 senza riaprire decisioni di architettura; i difetti annotati in P-011 e P-012 sono corretti in C9.</p>
+  </div>
+
+  <div class="card c-ut">
+    <h3>Deciso dall'utente, non dal ciclo</h3>
+    <p>Spirale porta le scelte di prodotto all'utente e le registra: non le prende.</p>
+    <ul>
+      <li>programma fisso impasto → frigo → ambiente → forno, soglia ±25%, pratica di staglio e stesura <span class="e u">D2 D3 U2 U4</span></li>
+      <li>smartphone, Cloudflare Pages, Tailwind, ricette preferite, temperatura del forno <span class="e u">D9–D12 D15</span></li>
+      <li>quaderno di esperienze (I1) e account con Telegram su D1 (I2): due incrementi, con i loro traguardi <span class="e u">U6 U9 U11</span></li>
+    </ul>
+  </div>
+
+  <div class="card c-lim">
+    <h3>Che cosa Spirale non ha validato</h3>
+    <ul>
+      <li><b>La dose non è provata su un impasto vero</b>: è verificata contro tabelle che sono a loro volta formule, in parte sugli stessi dati usati per tararla. Rischio accettato <span class="e u">U8</span> fino all'impasto reale di teglia (U3, da cui Q4, Q5).</li>
+      <li><b>Account provato solo con un finto Telegram e D1 locale</b> <span class="e u">U11</span>: mancano l'accesso vero (Q25) e la CPU reale (Q27).</li>
+      <li>Telefono vero, Android e iOS (Q17); nomi doppi (Q26).</li>
+      <li>L'interfaccia è nata in implementazione; i revisori erano modelli della stessa famiglia.</li>
+    </ul>
+    <p class="m">Bilancio del metodo e 14 proposte: <code>docs/miglioramenti-spirale.md</code>.</p>
+  </div>
+</div>
+</div>
+
+<footer><span>Fonti: docs/architettura.md (bozza @@bozza@@), docs/affinamento/ (stato, diario, revisioni), prototipi/*/ESITO.md · <b>Sigle</b>: Q questioni · P-NNN prototipi · D decisioni · U domande all'utente · R revisioni d'impegno · C change · I incrementi · <b>Metodo</b>: github.com/scipioni/spirale</span><span>impasto-pizza.pages.dev · bozza @@bozza@@</span></footer>
+<script>
+// controllo dei troncamenti, letto da schemi.sh con --dump-dom
+addEventListener("load", () => {
+  const tagli = [...document.querySelectorAll(".card, .catena, .it b, .it .m")]
+    .filter(c => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1)
+    .map(c => (c.querySelector("h3") || c).textContent.trim().slice(0, 40) + " (+" + (c.scrollHeight - c.clientHeight) + "×" + (c.scrollWidth - c.clientWidth) + "px)");
+  const f = document.querySelector("footer").getBoundingClientRect();
+  for (const s of [".sx", ".dx"]) {
+    const u = document.querySelector(s).lastElementChild.getBoundingClientRect();
+    if (u.bottom > f.top + 0.5) tagli.push(s + " sotto il piè di pagina (+" + Math.round(u.bottom - f.top) + "px)");
+  }
+  if (f.bottom > document.body.getBoundingClientRect().bottom + 0.5) tagli.push("piè di pagina fuori dal foglio");
+  document.body.dataset.troncamenti = tagli.join("; ");
+});
+</script>
+</body></html>

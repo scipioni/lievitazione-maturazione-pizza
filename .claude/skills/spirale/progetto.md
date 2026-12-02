@@ -14,6 +14,7 @@ progetto.
 | Prototipi | `prototipi/NNN-slug/` |
 | Banco di riferimento | `prototipi/001-banco-riferimento/banco.md` (tabelle in Markdown, non un CSV unico); i test del prodotto ne riportano i valori in `test/` |
 | Implementazione dopo LCA (OpenSpec) | `openspec/`, configurato da `modelli/openspec-config.yaml` |
+| Tavola A3 del metodo sul progetto | `docs/schemi/` (`schemi.sh` rigenera il PDF; testi a mano in `a3.py` e `modello.html`) |
 | Nota di passaggio | `HANDOFF.md` |
 
 Ramo di lavoro: `affinamento`, da `main`. Nessun push se non lo chiede

@@ -42,6 +42,7 @@ Dettagli, fonti e decisioni in [`docs/architettura.md`](docs/architettura.md).
 | `openspec/` | specifiche di comportamento e change archiviate |
 | `docs/architettura.md` | specifica: scopo, principi, modello, decisioni |
 | `docs/affinamento/` | stato, backlog, diario e revisioni del metodo Spirale |
+| `docs/schemi/` | tavola A3: come Spirale ha guidato la progettazione |
 | `prototipi/NNN-*/` | prove con codice, misure ed `ESITO.md` |
 | `prototipi/009-foglio-registrazione/` | foglio per registrare un impasto reale |
 
@@ -61,4 +62,8 @@ Ogni push su `main` esegue i test e pubblica `app/` su Cloudflare Pages.
 
 Specifica affinata con [Spirale](https://github.com/scipioni/spirale): una
 questione per iterazione, la più rischiosa, chiusa con un prototipo o una
-fonte.
+fonte. La tavola A3
+[`docs/schemi/impasto-pizza-spirale-A3.pdf`](docs/schemi/impasto-pizza-spirale-A3.pdf)
+mostra quale prova e quale decisione stanno dietro ogni parte dell'app; si
+rigenera con `docs/schemi/schemi.sh` (servono `python3`, `chromium` e
+`pdfinfo`).
