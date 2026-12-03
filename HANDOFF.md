@@ -40,8 +40,8 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
 ## 2. Git
 
 - `main` = `origin/main` = 3b0a784 (iterazione 19 e C10 in un commit, pushato
-  il 2026-12-03). `affinamento`: in più solo il commit locale con la nota
-  della pubblicazione (diario, questa nota), non pushato.
+  il 2026-12-03). `affinamento`: in più due commit locali non pushati: la nota
+  della pubblicazione e la revisione di coerenza (iterazione 20, R06).
 - `affinamento-pre-squash`: backup locale della storia per iterazione.
 
 ## 3. In esecuzione
@@ -66,8 +66,8 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
    ridurre pezzi e budget in `server/sync.js` e `app/sincronia.js`.
 3. Archiviare la change C9 (`openspec archive account-telegram -y`) e
    aggiornare `stato.md`; poi push di `affinamento` su `main`.
-4. Revisione di coerenza (`/spirale revisione di coerenza`): dovuta prima
-   della prossima change; applica anche i criteri 1.3–1.5 rimandati.
+4. Rispondere a R06 (`docs/affinamento/revisioni/R06.md`): U14, U15, U16.
+   Revisione di coerenza fatta (iterazione 20, bozza 38).
 5. Telefono vero con `docs/prova-telefono.md` (Q17); impasto reale di teglia
    (U3) con il foglio di `prototipi/009-foglio-registrazione/`.
 

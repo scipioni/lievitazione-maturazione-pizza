@@ -1,11 +1,14 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 37**, 2026-12-03. **Traguardo LCA raggiunto** (R03); implementate le change
-> C1–C8 (piano in `docs/affinamento/stato.md`), app online; incremento I1
-> implementato, incremento I2 (account): LCA raggiunto (R05), C8 implementata, C9 implementata e provata in locale, da pubblicare; incremento I3 (W della farina e miscela): affinato con P-013, LCA raggiunto con rischio accettato (U12, U13), C10 implementata, archiviata e pubblicata il 2026-12-03. I punti marcati
-> **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
-> sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
-> fuori ambito sono confermati dall'utente (2026-11-28, traguardo LCO).
+> Stato: **bozza 38**, 2026-12-03, dopo la revisione di coerenza dell'iterazione 20
+> (R06). Traguardi, piano delle change (C1–C11), backlog e domande in
+> `docs/affinamento/stato.md`; il comportamento del prodotto in
+> `openspec/specs/`; le evidenze in `prototipi/`. Online su
+> https://impasto-pizza.pages.dev con C1–C10. I punti marcati
+> **[da verificare]** sono ipotesi non ancora provate, ognuna con la sua voce.
+> Scopo, principi, condizioni di successo e fuori ambito sono confermati
+> dall'utente (LCO, 2026-11-28; incrementi I1 e I2 il 2026-11-29, I3 il
+> 2026-12-03).
 
 ## 0. Scopo
 
@@ -47,34 +50,29 @@ Due tipi di pizza, con regole diverse:
 - **tonda, alla napoletana**, in forno: staglio in panielli;
 - **in teglia**: staglio e stesura in teglia.
 
-**Condizioni di successo** (confermate dall'utente, 2026-11-28):
+**Condizioni di successo** (confermate dall'utente il 2026-11-28, CS5 e CS6
+con gli incrementi; numerate alla revisione dell'iterazione 20, testo
+invariato). Lo stakeholder è chi impasta a casa.
 
-- la dose di lievito calcolata sta entro **±25%** (soglia confermata
-  dall'utente, 2026-11-28) per frigo da 0 a 72 ore e ambiente da 2 a 24 ore.
-  Le fonti pubblicate concordano tra loro solo entro un fattore ≈ 2
-  [documentato: P-001], quindi il riferimento è una **fonte primaria**: la
-  tabella De Santis per la tonda (stesso schema frigo 4 °C → ambiente), con
-  il risultato dentro l'intervallo min–max delle altre fonti complete, allargato
-  della stessa tolleranza ±25% (U5, confermata dall'utente il 2026-11-29:
-  senza allargamento 24 h @ 22 °C esce 0,044% contro 0,04%, P-008); per la
-  teglia l'intervallo delle tre sole ricette complete trovate (P-005) e, come
-  verifica definitiva, un impasto reale fatto dall'utente, prima la teglia
-  (U2, U3 confermate; impasto non ancora fatto). Si registra con il foglio
-  di P-009 (barattolo a pareti dritte, «pronto» = volume doppio) e l'errore
-  sulla dose è (t_eq previsto / t_eq osservato)^k − 1 [documentato: P-009];
-- il piano si ottiene in meno di un minuto dal telefono, senza rete e senza
-  registrarsi;
-- gli orari di staglio e stesura indicati corrispondono a quelli delle
-  ricette di riferimento dello stesso tipo, entro un'ora;
-- almeno un impasto reale per tipo, fatto seguendo il piano, è pronto
-  entro un'ora dall'ora prevista;
-- (I1) con le osservazioni registrate l'utente vede, senza uscire dall'app,
-  quale ricetta ha il voto medio più alto per tipo e di quanto il calcolo
-  sbaglia la dose; con un file esporta tutto e lo reimporta su un altro
-  dispositivo senza perdite né duplicati.
-- (I2) dopo l'accesso con Telegram su due dispositivi, una ricetta o
-  un'osservazione registrata su uno compare sull'altro senza perdite né
-  duplicati; senza accesso nessun dato lascia il browser.
+| # | Per chi | Condizione | Misura (test, banco, prova P-NNN) o rischio accettato |
+|---|---|---|---|
+| CS1 | chi impasta | la dose di lievito calcolata sta entro **±25%** del riferimento, per frigo da 0 a 72 ore e ambiente da 2 a 24 ore | banco De Santis e teglia in `test/modello.test.mjs` (`modello-calcolo`), P-008 `parziale` e in campione: rischio accettato U8 fino all'impasto reale (`prova-impasto-reale`, Q30) |
+| CS2 | chi impasta | il piano si ottiene in meno di un minuto dal telefono, senza rete e senza registrarsi | `test/offline.test.mjs` su Chromium (`pwa-pubblicazione`), P-008; sul telefono vero Q17 |
+| CS3 | chi impasta | gli orari di staglio e stesura corrispondono a quelli delle ricette di riferimento dello stesso tipo, entro un'ora | P-008 (27 casi su 28), sequenza oraria in `test/modello.test.mjs` (`modello-calcolo`) |
+| CS4 | chi impasta | almeno un impasto reale per tipo, fatto seguendo il piano, è pronto entro un'ora dall'ora prevista | non misurata: `prova-impasto-reale` (Q30), impasto dell'utente (U3) con il foglio di P-009 o le osservazioni dell'app; rischio da accettare in U14 |
+| CS5 | chi impasta (I1) | con le osservazioni registrate vede, senza uscire dall'app, la ricetta con il voto medio più alto per tipo e di quanto il calcolo sbaglia la dose; con un file esporta tutto e lo reimporta su un altro dispositivo senza perdite né duplicati | `test/ricette.test.mjs` e `test/interfaccia.test.mjs` (`registro-impasto`) |
+| CS6 | chi impasta (I2) | dopo l'accesso con Telegram su due dispositivi, una ricetta o un'osservazione registrata su uno compare sull'altro senza perdite né duplicati; senza accesso nessun dato lascia il browser | `test/sync.test.mjs` e `test/account.test.mjs` con finto Telegram e D1 locale (`account-telegram`): rischio accettato U11 fino al Telegram vero (Q25) |
+
+Riferimento di CS1: le fonti pubblicate concordano tra loro solo entro un
+fattore ≈ 2 [documentato: P-001], quindi vale una **fonte primaria**: per la
+tonda la tabella De Santis (stesso schema frigo 4 °C → ambiente), con il
+risultato dentro l'intervallo min–max delle altre fonti complete allargato
+della stessa tolleranza ±25% (U5: senza allargamento 24 h @ 22 °C esce
+0,044% contro 0,04%, P-008); per la teglia l'intervallo delle tre sole
+ricette complete trovate (P-005). La verifica definitiva è un impasto reale
+dell'utente, prima la teglia (U2, U3; non ancora fatto): barattolo a pareti
+dritte, «pronto» = volume doppio, errore sulla dose
+(t_eq previsto / t_eq osservato)^k − 1 [documentato: P-009].
 
 ## 1. Principi
 
@@ -103,7 +101,7 @@ Due tipi di pizza, con regole diverse:
 ## 3. Architettura generale
 
 - **Modello di calcolo**: una libreria pura, senza dipendenze, che da
-  ingressi di §4 restituisce dosi e orari: modulo ES `app/modello.js`,
+  ingressi di §4 restituisce dosi, orari, W consigliato e miscela: modulo ES `app/modello.js`,
   provato con `node:test` sul banco di P-008 (D11).
 - **Struttura del prodotto** (D11): file statici in `app/` (pagina,
   modello, service worker, manifest, icone); un solo passo di build, il CSS
@@ -214,8 +212,8 @@ olio + lievito), poi ogni ingrediente come % della farina.
   ambiente (per il lievito, D5, circa un nono): le schede dei mulini danno
   per la stessa farina ore diverse nei due casi. Costanti stimate su 20
   fasce (Dallagiovanna, Casillo, Molino Vigevano, AVPN 2022, tre ricette
-  lunghe del banco), scarto quadratico medio 23,5 W. Esempi al 65%: 8 h
-  ambiente → 259–309; 24 h frigo + 6 h → 300–350; 48 h + 6 h → 333–383.
+  lunghe del banco), scarto quadratico medio 23,5 W (esempi e casi limite in
+  `openspec/specs/calcolo-impasto`).
   È **indicativo**: le fonti si scostano dalla regola fino a 31 W, e sul
   banco 5 ricette su 7 mai usate per la stima stanno entro 20 W (massimo 22),
   con la regola più prudente delle ricette **[verificato: P-013, parziale]**.
@@ -234,8 +232,8 @@ olio + lievito), poi ogni ingrediente come % della farina.
   (W obiettivo − W2) / (W1 − W2), con obiettivo il centro dell'intervallo
   consigliato, grammi arrotondati al grammo. Se l'obiettivo sta fuori dai
   due W non si estrapola: tutta la farina più vicina, con il W che si
-  ottiene. I W si accettano tra 90 e 450, solo in coppia, e non cambiano
-  dosi né orari. La linearità di W è indicata da una fonte tecnica (corso IAOM
+  ottiene. I W inseriti non cambiano dosi né orari
+  (limiti e casi in `openspec/specs/calcolo-impasto`). La linearità di W è indicata da una fonte tecnica (corso IAOM
   2023) e da tre guide; due la chiamano una stima, e vale per le farine 0 e
   00, non per le integrali **[documentato: P-013]**.
 
@@ -264,27 +262,24 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 
 ## 8. Interfaccia
 
-- Web per **smartphone**, mobile-first (D9): una colonna, larghezza da
-  360 px, utilizzabile con una mano; il layout regge anche su desktop ma non
-  è progettato per esso.
+Il comportamento della pagina è definito dalle specifiche di
+`openspec/specs/` (`interfaccia-calcolatore`, `ricette-preferite`,
+`registro-osservazioni`, `analisi-ricette`, `scambio-dati`,
+`uso-offline`); qui restano le scelte che le vincolano.
+
+- Web per **smartphone**, mobile-first (D9): una colonna da 360 px,
+  utilizzabile con una mano, aree di tocco di almeno 44 px, testo di almeno
+  16 px; il layout regge su desktop ma non è progettato per esso.
 - Una pagina: modulo in alto, piano sotto, aggiornato a ogni modifica.
-- Valori predefiniti: tonda, 1000 g, 65%, 12 h di frigo a 4 °C, 6 h a 20 °C,
-  ripristinabili; ora d'inizio = ora attuale all'apertura, con sotto la
-  stima di quando l'impasto va in forno (richiesta dell'utente, 2026-11-29).
-- Campi numerici con tastierino numerico (`inputmode="decimal"`), aree di
-  tocco di almeno 44 px, testo leggibile senza zoom (≥ 16 px, che evita
-  anche lo zoom automatico di iOS sui campi).
 - Installabile sulla schermata home (PWA, D7) e utilizzabile offline in
   cucina; da provare su telefono vero (Q17) **[da verificare]**.
+- Farina (I3, U12): W consigliato accanto ai grammi di farina; sezione
+  richiudibile «Ho due farine»; i due W stanno tra gli ultimi valori (D12)
+  e nella ricetta salvata (D20).
 - Account (I2, U6): pulsante «Accedi con Telegram», facoltativo; da
   collegato, sincronizzazione automatica delle ricette, nome dell'utente,
   «Esci» e «Cancella account e dati» con una breve informativa su cosa si
   salva **[da verificare]** (Q25).
-- Farina (I3): nel piano, accanto ai grammi di farina, il W consigliato
-  come intervallo («W 300–350, indicativo»); sotto, una sezione richiudibile
-  «Ho due farine» con due campi W e i grammi di ciascuna; i due W restano
-  tra gli ultimi valori (D12) e si salvano con la ricetta, che caricandola
-  li ripropone (U12, decisa dall'utente il 2026-12-03).
 
 ## 9. Server dell'account (I2)
 
@@ -341,7 +336,7 @@ locale e un finto Telegram (`test/account.test.mjs`).
 
 | # | Decisione | Perché |
 |---|---|---|
-| D1 | Nessun backend | P1, P2 |
+| D1 | Nessun backend per il calcolo, le ricette e le osservazioni; il solo server è quello dell'account facoltativo (D16), da cui l'app non dipende | P1, P2; riformulata con I2 (revisione dell'iterazione 20: prima diceva «nessun backend») |
 | D2 | Programma fisso: impasto → frigo → ambiente → forno | scelta dell'utente, 2026-11-28 |
 | D3 | Quantità di impasto come totale in grammi; temperatura frigo impostabile, predefinita 4 °C | scelta dell'utente, 2026-11-28 |
 | D4 | Dose ∝ ore^−k a temperatura fissa, k = 1,19 dalla fonte primaria | regge entro il 5,9% sulla fonte primaria; il k delle altre fonti non è trasferibile (P-002) |
@@ -349,7 +344,7 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D6 | Teglia: staglio all'uscita dal frigo | 8 fonti su 9 con il dato, entro 1 h (P-004) |
 | D7 | Interfaccia: PWA statica (un HTML, service worker: con la rete la versione pubblicata, senza rete o dopo 4 s la copia locale; manifest), nessun framework | funziona offline e risulta installabile su Chromium con 2,3 KB (P-007); criteri: nessun componente in più |
 | D8 | Tonda: staglio all'uscita dal frigo, senza frigo dopo 30 min; tolta la regola A − 6 h | la regola A − 6 h sbagliava 15 righe De Santis su 21; la nuova sta entro 1 h in 27 casi su 28, ricavata sugli stessi dati (P-004, P-008) |
-| D9 | Interfaccia web per smartphone, mobile-first, distribuita come file statici senza server applicativo | decisione dell'utente, 2026-11-29; coerente con P1, D1, D7 |
+| D9 | Interfaccia web per smartphone, mobile-first, distribuita come file statici; nessun server applicativo oltre alle Functions dell'account (D16) | decisione dell'utente, 2026-11-29; coerente con P1, D1, D7 |
 | D10 | Hosting su Cloudflare Pages (gratuito, HTTPS), deploy con GitHub Actions e wrangler-action v4 | decisione dell'utente, 2026-11-29; procedura dalla documentazione Cloudflare (direct upload con CI, consultata il 2026-11-29) |
 | D11 | Prodotto in `app/` come file statici; unico passo di build il CSS di Tailwind 4 (CLI, versione fissata in `package.json`), in locale e nella GitHub Action; `modello.js` modulo ES puro; test in `test/` con `node:test` e Playwright ; con I2 anche `server/`, `functions/`, `migrations/` e test con `wrangler pages dev` (C9) | scelta dell'utente per Tailwind (2026-11-29, rivede «senza build»); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
 | D12 | Ricette preferite e ultimi valori nel localStorage del browser | richiesta dell'utente, 2026-11-29; coerente con P1, P2 |
@@ -369,17 +364,14 @@ Il backlog completo, con il rischio di ciascuna voce, è in
 
 - Il modello è verificato contro tabelle che sono a loro volta formule, e
   il banco della teglia ha solo 3 ricette complete (P-005): solo un impasto
-  reale lo valida davvero (U3), registrato nell'app con le osservazioni. Da
-  lì dipendono anche le correzioni per sale, idratazione e olio (Q5) e il
-  riscaldamento dopo il frigo (Q4).
+  reale per tipo lo valida (U3, Q30, change `prova-impasto-reale`), ed è
+  anche l'unica misura di CS4. Da lì dipendono le correzioni per sale,
+  idratazione e olio (Q5), il riscaldamento dopo il frigo (Q4) e la taratura
+  del W consigliato, che oggi viene dalle schede dei mulini (Q29).
 - La PWA funziona offline anche su un telefono vero, in particolare iOS, ed è
   comoda da usare con una mano? (Q17)
-- (I2) Come si propagano cancellazioni e rinomine tra dispositivi? (Q23)
-- (I2) Sincronizzazione robusta a invii concorrenti, orologi sbagliati e
-  molte ricette? (Q24)
-- (I3) Il W consigliato viene dalle schede dei mulini, che discordano di
-  ±25–30 W, e nessun impasto lo ha provato: regge sugli impasti
-  dell'utente, anche per idratazioni alte e temperature diverse? (Q29)
+- (I2) L'accesso con il Telegram vero, la CPU reale delle Functions sul
+  piano gratuito e i nomi doppi tra dispositivi (Q25, Q27, Q26).
 
 ## 12. Fuori ambito (per ora)
 

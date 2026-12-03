@@ -2,7 +2,8 @@
 
 Voci chiuse e domande decise, tolte da `stato.md` alla revisione di
 coerenza dell'iterazione 16 (2026-11-29) e all'archiviazione della change C10
-(2026-12-03: Q28, U12, U13). Le righe sono quelle originali.
+(2026-12-03: Q28, U12, U13), e alla revisione dell'iterazione 20 (2026-12-03:
+Q23, Q24, U8–U11). Le righe sono quelle originali.
 
 ## Backlog
 
@@ -28,6 +29,8 @@ coerenza dell'iterazione 16 (2026-11-29) e all'archiviazione della change C10
 | Q22 | (I2) Sincronizzazione delle ricette per utente su D1 riusando l'unione di `importa()` (§3). Tocca: D13 | Prototipo | 2 | 2 | 4 | B | Q21 | chiusa | P-010 confermata: idempotente, isolata per utente, unione da due dispositivi |
 | Q20 | Registrazione dell'impasto reale nella PWA (orari, temperature, errore calcolato), senza conversione a mano (P-009) | Ricerca | 1 | 1 | 1 | C | — | chiusa | C4: osservazioni nella PWA con stima dell'errore (P-009) |
 | Q28 | (I3) W consigliato dal programma e miscela di due farine (§4, §6, §8). Tocca: P4, esito di Q10 | Ricerca | 2 | 2 | 4 | B | — | chiusa | P-013 parziale: regola ±25 W, miscela sì; fonti discordi (Q29) |
+| Q23 | (I2) Cancellazioni e rinomine tra dispositivi (§9). Tocca: D13, D17 | Prototipo | 2 | 2 | 4 | A | — | chiusa | P-011 smentita sull'invio unico; regole D18 verificate |
+| Q24 | (I2) Trasporto a pezzi, orologio, UTC, pulizia (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | A | — | chiusa | P-012 parziale: punti 1–6 sì; CPU in Q27 |
 
 ## Domande per l'utente
 
@@ -42,3 +45,7 @@ coerenza dell'iterazione 16 (2026-11-29) e all'archiviazione della change C10
 | U7 | (I2) Azioni dell'utente per la produzione: bot con @BotFather, Login Widget → OpenID Connect con Allowed URL `https://impasto-pizza.pages.dev` e `…/api/auth/callback`, firma RS256; client id e segreto come segreti cifrati del progetto Pages; database D1 creato e legato al progetto (o permesso D1 al token API) | farle prima della change di I2: servono anche alla prova con il Telegram vero | **fatta** 2026-11-29: bot con OpenID Connect e redirect `/api/auth/callback`, RS256; `TG_CLIENT_ID` (testo) e `TG_CLIENT_SECRET` (cifrato) nel progetto Pages, Production; D1 `impasto` (WEUR, id 82d234ac-…) legato come `DB` in Production, ancora senza tabelle | 2026-11-29 |
 | U12 | (I3, LCO) Confermare lo scopo allargato: W consigliato nel piano come intervallo indicativo; miscela come sezione facoltativa con due campi W (P4: gli ingressi del piano non cambiano); la ricetta salvata non ricorda i W | confermare; in alternativa salvare i W nella ricetta | **decisa dall'utente** (2026-12-03): scopo confermato, e i due W si salvano con la ricetta | 2026-12-03 |
 | U13 | (I3, LCA 4) Accettare come rischio che la regola del W sia `parziale` (mulini discordi fino a 31 W, 5 ricette su 7 entro 20 W, nessun impasto reale) e che la prova nell'app si faccia nella change C10 (Q29)? | sì: il piano lo presenta come indicativo, e le osservazioni lo correggeranno | **decisa dall'utente** (2026-12-03): accettato, riga in «Rischi accettati» | 2026-12-03 |
+| U8 | Rischio da accettare (LCA 4, metodo 1.2): il modello è verificato solo in campione (tabelle-formula, P-008 `parziale`) finché manca l'impasto reale (U3) | accettarlo fino a U3 | **decisa dall'utente** (2026-11-29): accettato fino a U3, riga in «Rischi accettati» | 2026-11-29 |
+| U9 | Confermare LCA di I1 («nessuna voce A o B»: localStorage e file, tecnica nota), dichiarato senza conferma | confermare | **confermata dall'utente** 2026-11-29 | 2026-11-29 |
+| U10 | Confermare IOC del prodotto base: C1–C7 archiviate, prova dall'inizio alla fine ripetuta sul prodotto | confermare; Q17 e U3 restano aperti | **confermata dall'utente** 2026-11-29 | 2026-11-29 |
+| U11 | (I2, LCA 4) Accettare come prova dall'inizio alla fine di I2 i prototipi con finto Telegram e D1 simulato (P-010–P-012), con il Telegram vero e D1 vero provati solo nella change C8 (Q25, Q27)? | sì: bot, segreti e D1 sono pronti, la prova vera è il primo passo di C8 | **confermata dall'utente** 2026-11-29: riga in «Rischi accettati» | 2026-11-29 |

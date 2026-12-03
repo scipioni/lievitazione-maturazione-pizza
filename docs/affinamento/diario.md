@@ -233,3 +233,13 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: D19, D20; D10 (pubblicazione)
 - Aggiornati: i commit dell'iterazione 19 e di C10 uniti in uno (3b0a784) su richiesta dell'utente; `main` portato a quel commit e pushato; Action verde (build, test, deploy); su https://impasto-pizza.pages.dev il service worker è `impasto-v6`, la pagina ha la sezione «Ho due farine» e `modello.js` la regola del W
 - Non verificato: l'uso dal telefono vero (Q17) e la sincronizzazione dei W con il Telegram vero (Q25)
+
+## 2026-12-03 · iterazione 20 · revisione di coerenza
+- Tipo / verdetto: revisione di coerenza / —
+- Specifica: bozza 38; intestazione riscritta; §0 condizioni di successo numerate CS1–CS6 con la misura (testo invariato); D1 e D9 riconciliate con l'account (D1 diceva ancora «nessun backend»); §6 e §8 senza ciò che le specifiche di comportamento già definiscono (esempi e limiti del W, valori predefiniti, tastierino), con il rimando; §11 senza Q23 e Q24, con Q30
+- Piano: colonna «Copre» con le condizioni di successo (C1: CS1, CS3; C3: CS2; C4: CS5; C9: CS6); C9 «pubblicata, restano 4.3 e 4.4»; nuova C11 `prova-impasto-reale`, sola prova, per CS4 e per la verifica fuori campione di CS1; Q25–Q27 riportate a C9 (dicevano C8)
+- Rischio: priorità invariate; nuova Q30 impasto reale (B, bloccata: serve l'utente); Q23, Q24 e U8–U11 in `stato-archivio.md`
+- Traguardi con i criteri 1.5: LCO e LCA invariati; IOC del prodotto base valido con i criteri 1.2, con i nuovi resta scoperta CS4 (C11 o rischio U14); righe nuove I2 · IOC (no: C9 da archiviare) e I3 · IOC (in attesa di U16); contatore delle change archiviate azzerato
+- Non applicato: riga «Portata» in P-011 e P-012 (restano nel formato di allora, fuori dal controllo)
+- Nuove domande: U14 (rischio su CS4), U15 (condizione di successo per I3), U16 (IOC di I3); R06 scritta, in attesa
+- Prossima voce consigliata: risposte a R06; poi Q25 e Q27 per archiviare C9
