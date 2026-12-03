@@ -7,7 +7,11 @@
 solo nella specifica (bozza 33, D19, D20), nulla nell'app. U12 e U13 decise (i W si salvano con
 la ricetta; rischio della regola accettato): LCA di I3, bozza 35. Change C10
 `farina-w-miscela` implementata, archiviata e pubblicata (Action verde, sito
-con cache `impasto-v6` e sezione «Ho due farine»); non provata dal telefono. Lo stato del prodotto
+con cache `impasto-v6` e sezione «Ho due farine»); non provata dal telefono.
+Change C12 `miscela-sempre-grammi` archiviata (segnalazione dell'utente: la
+miscela «non funziona», non riprodotta online): grammi di entrambe le farine
+sempre visibili, invito con un solo W, versione in fondo alla pagina (cache
+`impasto-v7`); 58 test verdi. I W che l'utente aveva inserito restano ignoti. Lo stato del prodotto
 qui sotto è quello del 30 novembre, non riverificato.
 
 **Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia),
@@ -39,9 +43,10 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
 
 ## 2. Git
 
-- `main` = `origin/main` = 3b0a784 (iterazione 19 e C10 in un commit, pushato
-  il 2026-12-03). `affinamento`: in più due commit locali non pushati: la nota
-  della pubblicazione e la revisione di coerenza (iterazione 20, R06).
+- `affinamento`: sopra 3b0a784 (C10) i commit della nota di pubblicazione,
+  della revisione di coerenza (iterazione 20, R06) e di C12. `main` si porta
+  su `affinamento` a ogni pubblicazione: controllare con `git status -sb` e
+  `gh run list -L1` se l'ultimo push è arrivato e l'Action è verde.
 - `affinamento-pre-squash`: backup locale della storia per iterazione.
 
 ## 3. In esecuzione
@@ -90,7 +95,7 @@ Registro completo in `docs/architettura.md` §10 (D1–D18). Le ultime:
 
 ```sh
 cd /lab/lievitazione-maturazione-pizza && git switch affinamento
-npm test                                    # 57 test (Chromium, wrangler)
+npm test                                    # 58 test (Chromium, wrangler)
 python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30
 prototipi/013-w-consigliato-miscela/run.sh  # regola del W e miscela (P-013)
 npx wrangler d1 execute impasto --remote --command "SELECT count(*) FROM utenti"

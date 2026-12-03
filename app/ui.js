@@ -5,6 +5,7 @@ import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esp
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'oreFrigo', 'oreAmbiente', 'tAmbiente', 'tFrigo'];
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
+const VERSIONE = { n: 7, data: '2026-12-03' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
@@ -123,10 +124,15 @@ function rendi() {
     </li>`).join('');
   const m = r.miscela, wErr = r.avvisi.find((a) => a.codice === 'w-non-valido');
   const fw = r.farinaW, wTondo = m ? Math.round(m.w) : 0;
+  const unSolo = CAMPI_W.filter((c) => $('#' + c).value.trim() !== '').length === 1;
+  const dentro = wTondo >= fw.min && wTondo <= fw.max;
+  const nota = !m || m.raggiunto ? ''
+    : dentro ? `Usa solo la farina W ${wTondo}: è già nell'intervallo consigliato ${fw.min}–${fw.max}.`
+    : `Il W consigliato ${fw.min}–${fw.max} non si raggiunge con queste due farine: la più vicina è la W ${wTondo}.`;
   $('#miscela').innerHTML = wErr ? `<span class="font-medium text-pomodoro-700" data-w-errore>${esc(wErr.testo)}</span>`
-    : !m ? ''
-    : m.raggiunto ? `Farina W ${r.ingressi.w1 | 0}: <strong class="tabular-nums" data-g1>${num(m.g1)} g</strong> · Farina W ${r.ingressi.w2 | 0}: <strong class="tabular-nums" data-g2>${num(m.g2)} g</strong> · W ottenuto ≈ <span data-w-ottenuto>${wTondo}</span>`
-    : `<span data-solo>Usa solo la farina W ${wTondo} (${num(m.g1 + m.g2)} g): ${wTondo >= fw.min && wTondo <= fw.max ? 'è già nell\'intervallo consigliato' : 'il W consigliato ' + fw.min + '–' + fw.max + ' non si raggiunge con queste due farine'}.</span>`;
+    : !m ? (unSolo ? '<span class="text-stone-500" data-manca>Inserisci anche il W dell\'altra farina.</span>' : '')
+    : `Farina W ${r.ingressi.w1 | 0}: <strong class="tabular-nums" data-g1>${num(m.g1)} g</strong> · Farina W ${r.ingressi.w2 | 0}: <strong class="tabular-nums" data-g2>${num(m.g2)} g</strong> · W ottenuto ≈ <span data-w-ottenuto>${wTondo}</span>`
+      + (nota ? `<span class="mt-1 block text-stone-600" data-solo>${nota}</span>` : '');
   $('#avvisi').innerHTML = r.avvisi.filter((a) => a.codice !== 'w-non-valido').map((a) => `
     <li class="flex gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200" data-avviso="${a.codice}">
       <span aria-hidden="true">⚠️</span><span>${esc(a.testo)}</span>
@@ -426,4 +432,5 @@ window.addEventListener('online', () => sincronizzaOra());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizzaOra(); });
 controllaAccount();
 
+$('#versione').textContent = `versione ${VERSIONE.n} · ${new Date(VERSIONE.data + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

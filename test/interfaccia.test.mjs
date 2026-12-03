@@ -300,10 +300,19 @@ test('C10: «Ho due farine»: grammi di ciascuna, farine troppo deboli, valore n
   const g1 = await grammi(p, '[data-g1]'), g2 = await grammi(p, '[data-g2]');
   assert.equal(g1 + g2, await grammi(p, '[data-ing="farina"]'));
   assert.ok(g1 > 0 && g2 > 0 && Math.abs(+(await p.textContent('[data-w-ottenuto]')) - 325) <= 1);
+  assert.equal(await p.locator('[data-solo]').count(), 0);
+  // obiettivo fuori dai due W: i grammi di entrambe restano, con la spiegazione sotto
+  const tutta = await grammi(p, '[data-ing="farina"]');
   await farine(p, 200, 260);
-  assert.match(await p.textContent('[data-solo]'), /solo la farina W 260 .*non si raggiunge/);
+  assert.deepEqual([await grammi(p, '[data-g1]'), await grammi(p, '[data-g2]')], [0, tutta]);
+  assert.match(await p.textContent('[data-solo]'), /non si raggiunge.*W 260/);
   await farine(p, 330, 400);
-  assert.match(await p.textContent('[data-solo]'), /solo la farina W 330 .*già nell'intervallo/);
+  assert.deepEqual([await grammi(p, '[data-g1]'), await grammi(p, '[data-g2]')], [tutta, 0]);
+  assert.match(await p.textContent('[data-solo]'), /solo la farina W 330.*già nell'intervallo/);
+  // un solo campo: invito a inserire l'altro
+  await farine(p, 330, '');
+  assert.match(await p.textContent('[data-manca]'), /anche il W dell'altra/);
+  assert.equal(await p.locator('[data-g1]').count(), 0);
   await farine(p, 40, 400);
   assert.match(await p.textContent('[data-w-errore]'), /tra 90 e 450/);
   assert.equal(await p.locator('[data-avviso]').count(), 0);
@@ -348,6 +357,14 @@ test('C10: i W restano alla riapertura e si salvano con la ricetta', async () =>
   // «Valori predefiniti» svuota i W
   await p.click('#predefiniti');
   assert.deepEqual([await p.inputValue('#w1'), await p.inputValue('#w2')], ['', '']);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C12: versione visibile in fondo alla pagina, uguale a quella della cache', async () => {
+  const { p, ctx, errori } = await pagina();
+  const sw = (await import('node:fs')).readFileSync(new URL('../app/sw.js', import.meta.url), 'utf8').match(/'impasto-v(\d+)'/)[1];
+  assert.match(await p.textContent('#versione'), new RegExp('^versione ' + sw + ' · \\d{1,2} \\S+ \\d{4}$'));
   assert.deepEqual(errori, []);
   await ctx.close();
 });

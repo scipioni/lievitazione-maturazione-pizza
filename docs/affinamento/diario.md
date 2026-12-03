@@ -243,3 +243,16 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Non applicato: riga «Portata» in P-011 e P-012 (restano nel formato di allora, fuori dal controllo)
 - Nuove domande: U14 (rischio su CS4), U15 (condizione di successo per I3), U16 (IOC di I3); R06 scritta, in attesa
 - Prossima voce consigliata: risposte a R06; poi Q25 e Q27 per archiviare C9
+
+## 2026-12-03 · evento · change C12 miscela-sempre-grammi implementata (non archiviata)
+- Tocca: D20 (invariata); specifica di comportamento interfaccia-calcolatore
+- Origine: segnalazione dell'utente («la miscelazione delle 2 farine non funziona»); sul sito pubblicato il guasto non si riproduce (180/350 → 175 g e 420 g), ma con l'obiettivo fuori dai due W la pagina non dava i grammi e con un solo campo restava vuota
+- Aggiornati: piano: nuova C12 in corso (dopo C10; in tabella prima di C11, che dipende dal prodotto fermo); `app/ui.js` (grammi di entrambe sempre, spiegazione sotto, invito con un solo campo), cache `impasto-v7`; 57 test verdi
+- Non verificato: che fosse questo il caso visto dall'utente (W inseriti non noti)
+- Restano: archiviazione e pubblicazione su richiesta dell'utente
+
+## 2026-12-03 · evento · change 12 `miscela-sempre-grammi` archiviata
+- Tocca: D20 (invariata); specifica di comportamento interfaccia-calcolatore (requisito «Miscela di due farine nella pagina» modificato, nuovo «Versione visibile»)
+- Aggiornati: aggiunta alla change, su richiesta dell'utente, la versione in fondo alla pagina («versione 7 · 3 dic 2026», costante in `app/ui.js` confrontata da un test con la cache di `app/sw.js`); piano: C12 archiviata; contatore delle change archiviate a 1; 58 test verdi
+- Provvisorie implementate: nessuna
+- Restano: pubblicazione richiesta dall'utente (push di `main`); i W inseriti dall'utente quando la miscela «non funzionava» restano ignoti
