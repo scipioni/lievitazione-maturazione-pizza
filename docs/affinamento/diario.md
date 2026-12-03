@@ -256,3 +256,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Aggiornati: aggiunta alla change, su richiesta dell'utente, la versione in fondo alla pagina («versione 7 · 3 dic 2026», costante in `app/ui.js` confrontata da un test con la cache di `app/sw.js`); piano: C12 archiviata; contatore delle change archiviate a 1; 58 test verdi
 - Provvisorie implementate: nessuna
 - Restano: pubblicazione richiesta dall'utente (push di `main`); i W inseriti dall'utente quando la miscela «non funzionava» restano ignoti
+
+## 2026-12-03 · evento · C12 pubblicata
+- Tocca: D10 (pubblicazione)
+- Aggiornati: `main` portato a 3ab70ab e pushato su richiesta dell'utente (con i commit della nota di C10 e della revisione di coerenza); Action verde; su https://impasto-pizza.pages.dev il piè di pagina dice «versione 7 · 3 dic 2026», il service worker è `impasto-v7` e con 260/280 la sezione mostra 0 g e 595 g con la spiegazione
+- Non verificato: l'uso dal telefono vero (Q17)
