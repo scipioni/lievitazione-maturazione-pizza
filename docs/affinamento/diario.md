@@ -195,3 +195,36 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Aggiornati: `SKILL.md` e `modelli/` da `/lab/spirale`; `progetto.md` (banco e soglia della prova, «Modelli per compito», script con `--prototipi-da 13 --diario-da 2026-11-30`); `openspec/config.yaml` con le regole del modello attuale
 - Non applicato, per la prossima revisione di coerenza: condizioni di successo numerate (CS-n) con la loro misura e nel piano; contatore «Change archiviate dall'ultima revisione di coerenza» in `stato.md`; riga «Portata» in P-011 e P-012 (esclusi dal controllo, non riscritti)
 - Registrato dalla sessione del metodo (spirale-20) su indicazione dell'utente; la specifica non cambia
+
+## 2026-12-03 · iterazione 19 · P-013 W consigliato e miscela di due farine
+- Utente: aggiungere il W consigliato e un calcolatore della miscela per chi ha due farine (incremento I3; tocca P4 e l'esito di Q10)
+- Tipo / verdetto: ricerca e prototipo / parziale (punti 3–5 sì; punto 1 no: 6 fasce delle fonti fuori, fino a 31 W; punto 2 no: 5 ricette su 7 entro 20 W, massimo 22)
+- Ricerca: i mulini danno per la stessa farina ore diverse a temperatura ambiente e in frigo, quindi la somma delle ore d'orologio non regge: ore equivalenti con il frigo diviso per 3; media pesata dei W indicata da una fonte tecnica (IAOM 2023) e tre guide
+- Verifica indipendente: concorde; corretti il conteggio delle fonti (5, non 7) e i casi della miscela (ordine, farine uguali); limiti di portata nella riga «Portata» (schede dei mulini, non impasti; minimo per l'idratazione mai attivo sui dati)
+- Specifica: bozza 33; §0 punto 4 e P4 (provvisori, U12); §4 ingresso facoltativo e uscite; §6 «Forza della farina (W) e miscela»; §8 farina nel piano; D19, D20; §11, §12
+- Piano: nuova C10 `farina-w-miscela` (D19, D20, Q29), dopo U12 e U13
+- Nuove voci: Q28 chiusa, Q29 (C); U12 scopo di I3, U13 rischio della regola parziale; traguardi I3 · LCO e I3 · LCA in attesa
+- Deleghe: ricerca su internet → intermedio: usata (quattro fonti ricontrollate, una diapositiva letta da me)
+- Prossima voce consigliata: risposta a U12 e U13, poi proposta della change C10; revisione di coerenza dopo l'iterazione 21
+
+## 2026-12-03 · evento · U12 decisa: i W si salvano con la ricetta
+- Tocca: P4, D12, D13, D20; scopo di I3 (§0 punto 4)
+- Aggiornati: U12 decisa (scopo di I3 confermato; a differenza della scelta provvisoria la ricetta salvata ricorda i due W); I3 · LCO sì; specifica bozza 34 (§0, P4, §4, §8, D20 senza marcatori provvisori); piano: C10 copre anche D13 e dipende da C8
+- In attesa: U13 (rischio della regola `parziale`), poi la change C10
+
+## 2026-12-03 · evento · U13 decisa: rischio accettato, LCA di I3
+- Tocca: LCA 4 di I3 (P-013), D19, §6
+- Aggiornati: U13 decisa, riga in «Rischi accettati»; I3 · LCA sì (criteri 1–3, 4 con rischio accettato, 5 con U12 e U13); specifica bozza 35 (solo l'intestazione)
+- Prossimo passo: proposta della change C10 `farina-w-miscela`
+
+## 2026-12-03 · evento · change C10 farina-w-miscela implementata (non archiviata)
+- Tocca: D19, D20, D13, D12; Q29
+- Aggiornati: specifica bozza 36 (§6: limiti 90–450 dei W, solo in coppia); piano: C10 in corso, Q29 rinviata a U3; 57 test verdi (11 nuovi: modello con le fasce di P-013, ricette, sincronizzazione, interfaccia)
+- Comportamento cambiato: l'avviso «oltre 48 h: farina forte» è sostituito dal W consigliato accanto alla farina e da un avviso solo oltre la scala (W 390); il CSV ha due colonne in più (`farina_w1`, `farina_w2`)
+- Restano: archiviazione della change, merge su `main` e push (pubblicazione) su richiesta dell'utente
+
+## 2026-12-03 · evento · change 10 `farina-w-miscela` archiviata
+- Tocca: D19, D20, D13, D12; specifiche di comportamento calcolo-impasto, interfaccia-calcolatore, ricette-preferite, scambio-dati
+- Aggiornati: piano: C10 archiviata; contatore delle change archiviate a 1 (più C8, registrata con il formato precedente); Q28, U12, U13 in `stato-archivio.md`; specifica bozza 37 (intestazione); D19, D20, D13 confrontate con il codice: nessuna differenza oltre i limiti 90–450 già riportati in §6
+- Provvisorie implementate: nessuna (U12 e U13 decise prima della change)
+- Restano: pubblicazione (merge su `main` e push) su richiesta dell'utente; Q29 rinviata a U3; alla prossima change archiviata la revisione di coerenza è dovuta

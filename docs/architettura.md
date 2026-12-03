@@ -1,8 +1,8 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 32**, 2026-11-29. **Traguardo LCA raggiunto** (R03); implementate le change
+> Stato: **bozza 37**, 2026-12-03. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C8 (piano in `docs/affinamento/stato.md`), app online; incremento I1
-> implementato, incremento I2 (account): LCA raggiunto (R05), C8 implementata, C9 implementata e provata in locale, da pubblicare. I punti marcati
+> implementato, incremento I2 (account): LCA raggiunto (R05), C8 implementata, C9 implementata e provata in locale, da pubblicare; incremento I3 (W della farina e miscela): affinato con P-013, LCA raggiunto con rischio accettato (U12, U13), C10 implementata e archiviata, da pubblicare. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
 > fuori ambito sono confermati dall'utente (2026-11-28, traguardo LCO).
@@ -28,6 +28,11 @@ Un calcolatore e un **quaderno di esperienze** per chi fa la pizza in casa.
    com'è: offline, dati solo nel browser. Accede chiunque abbia Telegram;
    ognuno vede solo le sue ricette; dall'app si cancellano account e dati,
    con una breve informativa (U6, confermata dall'utente il 2026-11-29).
+4. **Farina** (incremento I3, richiesta dell'utente del 2026-12-03): il piano
+   dice che **forza della farina (W)** conviene per quel programma, come
+   intervallo indicativo; chi ha **due farine** di W diverso indica i due W
+   e ottiene i grammi di ciascuna per avvicinarsi al W consigliato; la
+   ricetta salvata ricorda i due W (U12, decisa dall'utente il 2026-12-03).
 
 Il programma è sempre lo stesso: **impasto → frigo subito → temperatura
 ambiente → forno**. L'utente sceglie quante ore in frigo (maturazione) e
@@ -78,7 +83,7 @@ Due tipi di pizza, con regole diverse:
 | P1 | Funziona offline e senza account | tutto il calcolo nel browser; il server (I2) serve solo a chi accede, e l'app non ne dipende |
 | P2 | Nessun dato raccolto oltre a quelli che l'utente sceglie di salvare | nessuna telemetria; senza accesso tutto resta sul dispositivo; con l'accesso solo identificativo Telegram, nome, ricette e osservazioni, cancellabili dall'utente (I2, U6) |
 | P3 | Modello trasparente e con fonti | ogni coefficiente cita la fonte o il prototipo che lo stima; il piano mostra le ipotesi usate |
-| P4 | Pochi ingressi | solo quelli di §4; tutto il resto ha un valore predefinito per tipo di pizza |
+| P4 | Pochi ingressi | solo quelli di §4; tutto il resto ha un valore predefinito per tipo di pizza; i due W della miscela (I3) sono facoltativi e non cambiano dosi né orari (U12, decisa dall'utente il 2026-12-03) |
 | P5 | Unità metriche, in italiano | grammi, °C, ore; percentuali sul peso della farina |
 | P6 | Onesto sull'incertezza | fuori dall'intervallo coperto dal banco (temperature estreme, tempi lunghissimi) lo dice invece di dare un numero preciso |
 
@@ -145,13 +150,16 @@ Ingressi (dall'utente):
 | Ore a temperatura ambiente | h | dopo il frigo, fino al forno |
 | Tipo di pizza | tonda napoletana / teglia | |
 | Tipo di lievito | fresco, secco attivo, istantaneo | o tutti e tre in uscita |
+| W delle due farine a disposizione | W | facoltativi, solo per la miscela; salvati con la ricetta (I3, D20) |
 
 Uscite: farina, acqua, sale, olio, lievito in grammi (lievito con
 l'arrotondamento che si pesa in casa, con equivalenze tra i tipi), e una
 sequenza oraria: impasto, frigo, uscita dal frigo, staglio, stesura (solo
 teglia), accensione del forno, forno, con la temperatura e il modo di
 cottura del forno di casa (D15). Se l'utente indica l'ora di inizio, orari
-assoluti; altrimenti relativi all'impasto.
+assoluti; altrimenti relativi all'impasto. Con I3 anche il W consigliato
+(intervallo) e, se l'utente indica i W di due farine, i grammi di ciascuna
+(§6, D19, D20).
 
 Ricavati dalle percentuali: farina = impasto / (1 + idratazione + sale +
 olio + lievito), poi ogni ingrediente come % della farina.
@@ -198,6 +206,39 @@ olio + lievito), poi ogni ingrediente come % della farina.
   ≈ 1 : 0,4 : 0,33 **[documentato: P-001]** (AVPN, Lesaffre, King Arthur;
   le ricette usano rapporti da 1:0,25 a 1:0,5).
 
+### Forza della farina (W) e miscela (I3)
+
+- **W consigliato** (D19): un intervallo, W = 132 + 73·ln(h) ± 25, con
+  h = ore a temperatura ambiente + ore di frigo / 3, limitato a 180–400. Per
+  la farina un'ora di frigo pesa circa un terzo di un'ora a temperatura
+  ambiente (per il lievito, D5, circa un nono): le schede dei mulini danno
+  per la stessa farina ore diverse nei due casi. Costanti stimate su 20
+  fasce (Dallagiovanna, Casillo, Molino Vigevano, AVPN 2022, tre ricette
+  lunghe del banco), scarto quadratico medio 23,5 W. Esempi al 65%: 8 h
+  ambiente → 259–309; 24 h frigo + 6 h → 300–350; 48 h + 6 h → 333–383.
+  È **indicativo**: le fonti si scostano dalla regola fino a 31 W, e sul
+  banco 5 ricette su 7 mai usate per la stima stanno entro 20 W (massimo 22),
+  con la regola più prudente delle ricette **[verificato: P-013, parziale]**.
+  Il piano lo dice (P6) e non blocca chi usa una farina poco più debole.
+- **Oltre la scala**: quando la curva supera W 390 (la farina più forte
+  delle schede lette) l'intervallo resta 350–400 e il piano avvisa di
+  accorciare il programma o di usare la farina più forte disponibile.
+  Sostituisce l'avviso «oltre 48 h: farina forte» di Q10, che la regola
+  contiene (oltre 48 h il minimo è almeno 317) **[verificato: P-013]**.
+- **Idratazione alta**: il centro non scende sotto 250 al 70% e sotto 300
+  dall'80%; viene da una sola scheda e due ricette e non agisce su nessuna
+  riga con dati. Temperatura ambiente e tipo di pizza non entrano nella
+  regola **[da verificare]** (Q29).
+- **Miscela di due farine** (D20): il W di una miscela si stima con la media
+  pesata sulle masse; la quota della prima farina è
+  (W obiettivo − W2) / (W1 − W2), con obiettivo il centro dell'intervallo
+  consigliato, grammi arrotondati al grammo. Se l'obiettivo sta fuori dai
+  due W non si estrapola: tutta la farina più vicina, con il W che si
+  ottiene. I W si accettano tra 90 e 450, solo in coppia, e non cambiano
+  dosi né orari. La linearità di W è indicata da una fonte tecnica (corso IAOM
+  2023) e da tre guide; due la chiamano una stima, e vale per le farine 0 e
+  00, non per le integrali **[documentato: P-013]**.
+
 ## 7. Orari di staglio e stesura
 
 A = ore a temperatura ambiente dopo il frigo. Regole da 41 ricette
@@ -239,6 +280,11 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
   collegato, sincronizzazione automatica delle ricette, nome dell'utente,
   «Esci» e «Cancella account e dati» con una breve informativa su cosa si
   salva **[da verificare]** (Q25).
+- Farina (I3): nel piano, accanto ai grammi di farina, il W consigliato
+  come intervallo («W 300–350, indicativo»); sotto, una sezione richiudibile
+  «Ho due farine» con due campi W e i grammi di ciascuna; i due W restano
+  tra gli ultimi valori (D12) e si salvano con la ricetta, che caricandola
+  li ripropone (U12, decisa dall'utente il 2026-12-03).
 
 ## 9. Server dell'account (I2)
 
@@ -313,6 +359,8 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D16 | Account facoltativo con login Telegram OpenID Connect (codice + PKCE, segreto solo nella Function, verifica RS256 via JWKS), sessioni opache con hash in D1 | scelta dell'utente (Cloudflare Functions + D1, Telegram), 2026-11-29; il widget con hash è archiviato come legacy; P-010 |
 | D17 | Sincronizzazione: pezzi delle sole ricette cambiate, unione D18 sul server con budget, versione per utente e scrittura condizionata in un `batch`, rifiuti per ricetta, pagine dopo un cursore con epoca, orologio corretto con l'ora del server e logico | P-010; P-011 `smentita` sull'invio unico; P-012 `parziale`: punti 1–6 sì, CPU da misurare su Workers (Q27) |
 | D18 | Identità e cancellazioni: id stabile; nome, contenuto ed esistenza «vince l'ultimo»; date di cancellazione della ricetta e delle osservazioni; rinomina come cambio del nome; importazione che unisce le visibili e ripristina le cancellate | P-011: unione convergente e senza cancellazioni che tornano in 400 simulazioni, 3 revisori |
+| D19 | W consigliato come intervallo, dalle ore equivalenti per la farina (ambiente + frigo/3) con una curva logaritmica stimata sulle schede dei mulini, ±25 W, limitato a 180–400; sostituisce l'avviso oltre 48 h; calcolato in `app/modello.js` | richiesta dell'utente (2026-12-03); P-013 `parziale`: una somma semplice delle ore non regge le schede, le fonti discordano di ±25–30 W, quindi un intervallo e non un numero (Q29) |
+| D20 | Miscela di due farine con la media pesata dei W sulle masse, obiettivo il centro dell'intervallo di D19, senza estrapolare fuori dai due W; i due W sono ingressi facoltativi della ricetta salvata, quindi anche del formato D13 e della sincronizzazione (le ricette senza W restano valide) | richiesta dell'utente e U12 (2026-12-03); P-013: fonte tecnica (IAOM 2023) e tre guide, formula inversa provata su 1000 casi; nessun componente nuovo |
 
 ## 11. Questioni aperte
 
@@ -329,6 +377,9 @@ Il backlog completo, con il rischio di ciascuna voce, è in
 - (I2) Come si propagano cancellazioni e rinomine tra dispositivi? (Q23)
 - (I2) Sincronizzazione robusta a invii concorrenti, orologi sbagliati e
   molte ricette? (Q24)
+- (I3) Il W consigliato viene dalle schede dei mulini, che discordano di
+  ±25–30 W, e nessun impasto lo ha provato: regge sugli impasti
+  dell'utente, anche per idratazioni alte e temperature diverse? (Q29)
 
 ## 12. Fuori ambito (per ora)
 
@@ -341,3 +392,5 @@ Il backlog completo, con il rischio di ciascuna voce, è in
 - Uso professionale; condivisione di ricette tra utenti (U6). Account e
   sincronizzazione sono entrati con I2.
 - Altri prodotti da forno (pane, dolci).
+- Altri indici della farina (P/L, proteine, stabilità), farine integrali
+  nella miscela, miscele di tre o più farine (I3).

@@ -1,10 +1,11 @@
 # Stato dell'affinamento
 
-- Iterazioni eseguite: 18
+- Iterazioni eseguite: 19
 - Iterazioni consecutive senza progressi: 0
-- Ultimo prototipo: P-012
+- Ultimo prototipo: P-013
 - Prossima revisione di coerenza: dopo l'iterazione 21 o alla terza change
   archiviata dall'ultima, se arriva prima
+- Change archiviate dall'ultima revisione di coerenza: 1 (C10; più C8 del 2026-11-29, registrata con il formato di allora: alla prossima archiviazione la revisione è dovuta)
 - Revisione d'impegno in attesa: —
 - Ultima revisione d'impegno confermata: R05, proposta LCA di I2 (dall'utente, 2026-11-29): **LCA di I2 raggiunto**
 
@@ -27,6 +28,8 @@ delle versioni 1.3–1.5 si applicano dalla prossima revisione di coerenza. Voci
 | I1 · LCA | «nessuna voce A o B» (localStorage, file), confermato dall'utente | sì: U9 confermata il 2026-11-29; C4 archiviata |
 | I2 · LCO | account facoltativo con Telegram, Cloudflare Functions + D1; P1, P2 riformulati (§0, §1) | sì: scelta dell'utente e U6, 2026-11-29 |
 | I2 · LCA | criteri LCA limitati alle voci di I2 | **sì**: 1–4 (4 con rischio accettato U11), 5 R05 confermata il 2026-11-29 |
+| I3 · LCO | scopo allargato al W consigliato e alla miscela di due farine (§0 punto 4, P4) | sì: richiesta dell'utente e U12 decisa il 2026-12-03 (i W si salvano con la ricetta) |
+| I3 · LCA | criteri LCA limitati alle voci di I3 | **sì** (2026-12-03): 1 sì (Q28 chiusa, Q29 è C); 2 sì (Q29); 3 sì (D19, D20 da P-013); 4 con rischio accettato (U13): P-013 `parziale`, prova nell'app nella change C10; 5 U12 e U13 decise dall'utente |
 
 ## Backlog
 
@@ -47,6 +50,7 @@ A ogni revisione di coerenza le voci chiuse e le domande decise passano in
 | Q27 | (I2) CPU reale delle Functions (10 ms) con i pezzi di D17; budget anche in osservazioni (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | B | — | aperta | da misurare nella change C8 |
 | Q26 | (I2) Nomi doppi (creazioni concorrenti, rinomina su nome esistente) e riconciliazione per nome delle ricette vecchie (§9). Tocca: D18 | Ricerca | 2 | 1 | 2 | C | — | aperta | nella change C8 |
 | Q25 | (I2) Accesso con il Telegram vero e interfaccia dell'account sul telefono (§8, §9). Tocca: D16 | Prototipo | 2 | 1 | 2 | C | — | aperta | si prova nella change C8 |
+| Q29 | (I3) W consigliato sugli impasti dell'utente: fonti discordi, idratazione alta e temperatura non provate (§6). Tocca: D19 | Prototipo | 2 | 1 | 2 | C | U3 | rinviata | a U3: serve il W annotato negli impasti reali, dopo C10 |
 
 ## Implementazione
 
@@ -65,6 +69,7 @@ motivo. Stati: `da fare`, `in corso`, `archiviata`, `rinviata`.
 | C7 | `temperatura-forno`: temperatura e modo di cottura per tipo, accensione del forno nel programma (richiesta dell'utente) | D15 | C1, C2 | archiviata |
 | C8 | `ricette-con-id` (I2): modello di D18 nell'app (id, cancellazioni con data, tetto), migrazione dei dati salvati, importazione con ripristino, `app/unione.js` condiviso | D18 | C4 | archiviata |
 | C9 | `account-telegram` (I2): Functions e migrazioni D1, accesso con Telegram, sincronizzazione D17, uscita e cancellazione dell'account con informativa, difetti annotati in P-011 e P-012; misura della CPU, prova vera dal telefono | D16, D17; Q25, Q26, Q27 | C8 | in corso: implementata e provata in locale (46 test); da pubblicare e provare con il Telegram vero |
+| C10 | `farina-w-miscela` (I3): W consigliato nel piano al posto dell'avviso oltre 48 h, sezione facoltativa «Ho due farine» con i grammi di ciascuna, i due W salvati con la ricetta (campo facoltativo di D13, anche in sincronizzazione ed esportazione); funzioni in `app/modello.js`, test con `prototipi/013-w-consigliato-miscela/fonti.csv`; | D19, D20, D13; Q29 | C1, C2, C8 | archiviata |
 
 ## Dopo LCA
 
@@ -86,6 +91,15 @@ Account facoltativo (§0 punto 3, §9): tocca P1 e P2. Voci nel backlog sopra.
 | Q27 | CPU reale delle Functions | Prototipo | B | aperta |
 | Q26 | Nomi doppi e riconciliazione per nome | Ricerca | C | aperta |
 | Q25 | Telegram vero e interfaccia dell'account | Prototipo | C | aperta |
+
+## Incremento I3
+
+W consigliato e miscela di due farine (§0 punto 4, §6): tocca P4 e l'esito
+di Q10. Voci nel backlog sopra; Q28 (chiusa da P-013) è in archivio.
+
+| # | Questione | Tipo | Pri. | Stato |
+|---|---|---|---|---|
+| Q29 | W consigliato sugli impasti dell'utente | Prototipo | C | rinviata |
 
 ## Domande per l'utente
 
@@ -109,3 +123,4 @@ revisione non basta.
 |---|---|---|
 | Dose del lievito verificata solo in campione, contro tabelle che sono a loro volta formule; P-008 `parziale` (punto 3: un controllo min–max fuori, letto con U5). Vale fino alla prova con l'impasto reale (U3) | LCA 4; P-008, §5–§6 | 2026-11-29 (U8) |
 | Prova dall'inizio alla fine di I2 solo con finto Telegram e D1 simulato (P-010–P-012); Telegram vero, D1 vero e CPU reale provati nella change C8 (Q25, Q27) | LCA 4 di I2; D16, D17 | 2026-11-29 (U11) |
+| Regola del W consigliato `parziale` (P-013 punti 1 e 2: mulini discordi fino a 31 W, 5 ricette su 7 entro 20 W, nessun impasto reale); prova nell'app solo nella change C10. Vale finché Q29 non la tara sugli impasti dell'utente | LCA 4 di I3; P-013, D19, §6 | 2026-12-03 (U13) |

@@ -1,0 +1,59 @@
+taratura: 20 punti; a = 132.2, b = 73.4, rho = 3.0, scarto quadratico medio = 23.5 W
+regola arrotondata: W = 132 + 73·ln(ambiente + frigo/3) ± 25; pavimento 250 (70%) → 300 (dall'80% di idratazione)
+  esempio frigo 0 h + ambiente 6 h, 65%: W 238–288
+  esempio frigo 0 h + ambiente 8 h, 65%: W 259–309
+  esempio frigo 12 h + ambiente 6 h, 65%: W 275–325
+  esempio frigo 24 h + ambiente 6 h, 65%: W 300–350
+  esempio frigo 48 h + ambiente 6 h, 65%: W 333–383
+  esempio frigo 72 h + ambiente 8 h, 65%: W 350–400
+  esempio frigo 0 h + ambiente 24 h, 65%: W 339–389
+
+Punto 1 — fasce delle fonti (in campione)
+  DG1  amb           frigo    0 amb    3  fonte W 200–200  regola 187–237  distanza 0
+  DG2  amb           frigo    0 amb  6.5  fonte W 250–250  regola 244–294  distanza 0
+  DG3  amb           frigo    0 amb   10  fonte W 290–290  regola 275–325  distanza 0
+  DG4  amb           frigo    0 amb   12  fonte W 340–340  regola 288–338  distanza 2  FUORI
+  DG5  amb           frigo    0 amb   16  fonte W 390–390  regola 309–359  distanza 31  FUORI
+  DG6  frigo         frigo    8 amb    0  fonte W 200–200  regola 180–230  distanza 0
+  DG7  frigo         frigo   12 amb    0  fonte W 250–250  regola 208–258  distanza 0
+  DG8  frigo         frigo   24 amb    0  fonte W 290–290  regola 259–309  distanza 0
+  DG9  frigo         frigo   48 amb    0  fonte W 340–340  regola 309–359  distanza 0
+  DG10 frigo         frigo   72 amb    0  fonte W 390–390  regola 339–389  distanza 1  FUORI
+  CN1  amb           frigo    0 amb    7  fonte W 280–280  regola 249–299  distanza 0
+  CN2  frigo         frigo   30 amb    0  fonte W 280–280  regola 275–325  distanza 0
+  CS1  amb           frigo    0 amb   15  fonte W 340–340  regola 305–355  distanza 0
+  CS2  frigo         frigo   72 amb    0  fonte W 340–340  regola 339–389  distanza 0
+  MV1  amb           frigo    0 amb   10  fonte W 290–330  regola 275–325  distanza 0
+  MV2  frigo         frigo   36 amb    0  fonte W 290–330  regola 288–338  distanza 0
+  A2   amb           frigo    0 amb   24  fonte W 290–310  regola 339–389  distanza 29  FUORI
+  R3   misto         frigo   48 amb    6  fonte W 330–400  regola 333–383  distanza 0
+  T3   misto         frigo   48 amb  8.2  fonte W 360–400  regola 340–390  distanza 0
+  T4   misto         frigo   44 amb  4.5  fonte W 300–380  regola 323–373  distanza 0
+  AV1  amb           frigo    0 amb    7  fonte W 220–380  regola 249–299  distanza 0
+  PE1  frigo         frigo   48 amb    0  fonte W 350–380  regola 309–359  distanza 0
+  PV1  come ambiente frigo    0 amb   16  fonte W 270–290  regola 309–359  distanza 19  FUORI
+  PV1  come frigo    frigo   16 amb    0  fonte W 270–290  regola 229–279  distanza 0
+  PV2  come ambiente frigo    0 amb   49  fonte W 320–320  regola 350–400  distanza 30  FUORI
+  PV2  come frigo    frigo   49 amb    0  fonte W 320–320  regola 311–361  distanza 0
+  PA1  come ambiente frigo    0 amb   33  fonte W 330–350  regola 350–400  distanza 0
+  PA1  come frigo    frigo   33 amb    0  fonte W 330–350  regola 282–332  distanza 0
+  mulini e disciplinari con corrispondenza durata → W e condizione dichiarata: Dallagiovanna, Casillo, Molino Vigevano, AVPN, Petra (5)
+  fasce fuori: 6 → punto 1: no
+
+Punto 2 — verifica sul banco (righe mai usate per il W)
+  A1  tonda  frigo  0 amb     8 idr 59.25  banco W 250–280  regola 259–309  distanza 0
+  R1  tonda  frigo 24 amb    11 idr    65  banco W 300–300  regola 322–372  distanza 22
+  R2  tonda  frigo 24 amb     9 idr    70  banco W 330–330  regola 314–364  distanza 0
+  R4  tonda  frigo 20 amb     5 idr  60.6  banco W 220–280  regola 286–336  distanza 6
+  R6  tonda  frigo 48 amb     3 idr    66  banco W 360–360  regola 322–372  distanza 0
+  T1  teglia frigo 24 amb  3.83 idr    78  banco W 300–330  regola 287–337  distanza 0
+  T6  teglia frigo 24 amb  6.25 idr    75  banco W 260–280  regola 301–351  distanza 21
+  entro 20 W: 5/7 (71%), distanza massima 22 → punto 2: no
+
+Punto 3 — griglia di 26280 programmi (frigo 0–72, ambiente 2–24, idratazione 55–90; il tipo non entra nella regola): cali 0, fuori da 180–400 0 → punto 3: sì
+  programmi con il centro oltre la scala (W grezzo > 390): 4816 (18%)
+Punto 5 — programmi oltre 48 h: minimo consigliato più basso 317, sotto 300 in 0 casi → punto 5: sì
+
+Punto 4 — miscela, 1000 casi (seme 13, farina 150–2000 g, W 180–400): errati 0, scarto massimo 0.48 W; variante con i pesi scambiati: errati 936; obiettivo esterno, 1000 casi (ordine e farina casuali): estrapolazioni o mancate segnalazioni 0; due farine uguali, 100 casi: errati 0
+  esempio: 600 g, W 240 e W 400, obiettivo 330 → {"g1":263,"g2":337,"w":329.8666666666667,"raggiunto":true}
+  parte di calcolo del punto 4: sì (le fonti sono in ESITO.md)

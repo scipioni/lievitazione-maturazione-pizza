@@ -4,6 +4,7 @@ import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esp
 
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'oreFrigo', 'oreAmbiente', 'tAmbiente', 'tFrigo'];
+const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
@@ -35,12 +36,15 @@ const lievitoScelto = () => document.querySelector('input[name="lievito"]:checke
 function ingressi() {
   const i = { tipo: tipo(), lievito: lievitoScelto() };
   for (const c of CAMPI) i[c] = parseFloat(String($('#' + c).value).replace(',', '.'));
+  for (const c of CAMPI_W) { const v = parseFloat($('#' + c).value); if (Number.isFinite(v)) i[c] = v; }
   return i;
 }
 
 function imposta(i) {
   document.querySelector(`input[name="tipo"][value="${i.tipo}"]`).checked = true;
   for (const c of CAMPI) if (i[c] != null) $('#' + c).value = i[c];
+  for (const c of CAMPI_W) $('#' + c).value = i[c] ?? '';
+  if (i.w1 != null || i.w2 != null) $('#due-farine').open = true;
   const l = document.querySelector(`input[name="lievito"][value="${i.lievito ?? 'fresco'}"]`);
   if (l) l.checked = true;
 }
@@ -96,7 +100,7 @@ function rendi() {
       <dd class="text-xl font-bold tabular-nums text-stone-900" data-ing="${esc(nome.toLowerCase())}">${val}</dd>
     </div>`;
   $('#ingredienti').innerHTML =
-    riga('Farina', num(g.farina) + ' g', '') +
+    riga('Farina', num(g.farina) + ' g', `<span id="farina-w">W ${r.farinaW.min}–${r.farinaW.max} · indicativo</span>`) +
     riga('Acqua', num(g.acqua) + ' g', num(p.idratazione) + '%') +
     riga('Sale', num(g.sale, 1) + ' g', num(p.sale, 1) + '%') +
     (g.olio > 0 ? riga('Olio', num(g.olio, 1) + ' g', num(p.olio, 1) + '%') : '');
@@ -117,7 +121,13 @@ function rendi() {
         ${e.dettaglio ? `<p class="mt-0.5 text-xs text-stone-500">${esc(e.dettaglio)}</p>` : ''}
       </div>
     </li>`).join('');
-  $('#avvisi').innerHTML = r.avvisi.map((a) => `
+  const m = r.miscela, wErr = r.avvisi.find((a) => a.codice === 'w-non-valido');
+  const fw = r.farinaW, wTondo = m ? Math.round(m.w) : 0;
+  $('#miscela').innerHTML = wErr ? `<span class="font-medium text-pomodoro-700" data-w-errore>${esc(wErr.testo)}</span>`
+    : !m ? ''
+    : m.raggiunto ? `Farina W ${r.ingressi.w1 | 0}: <strong class="tabular-nums" data-g1>${num(m.g1)} g</strong> · Farina W ${r.ingressi.w2 | 0}: <strong class="tabular-nums" data-g2>${num(m.g2)} g</strong> · W ottenuto ≈ <span data-w-ottenuto>${wTondo}</span>`
+    : `<span data-solo>Usa solo la farina W ${wTondo} (${num(m.g1 + m.g2)} g): ${wTondo >= fw.min && wTondo <= fw.max ? 'è già nell\'intervallo consigliato' : 'il W consigliato ' + fw.min + '–' + fw.max + ' non si raggiunge con queste due farine'}.</span>`;
+  $('#avvisi').innerHTML = r.avvisi.filter((a) => a.codice !== 'w-non-valido').map((a) => `
     <li class="flex gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200" data-avviso="${a.codice}">
       <span aria-hidden="true">⚠️</span><span>${esc(a.testo)}</span>
     </li>`).join('');
@@ -338,6 +348,7 @@ document.querySelectorAll('input[name="tipo"]').forEach((el) => el.addEventListe
 }));
 $('#modulo').addEventListener('input', rendi);
 $('#modulo').addEventListener('change', rendi);
+$('#due-farine').addEventListener('input', rendi);
 
 if (!storageOk) {
   $('#nota-storage').textContent = 'Il browser non permette di salvare: le ricette restano solo fino alla chiusura della pagina.';

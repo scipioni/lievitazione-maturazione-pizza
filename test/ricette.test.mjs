@@ -148,3 +148,37 @@ test('C8: tetto della ricetta (30 KB)', () => {
   assert.throws(() => { for (let k = 0; k < 200; k++) l = aggiungiOsservazione(l, id, { esito: 'giusto', note: 'n'.repeat(500) }, new Date(Date.UTC(2026, 10, 2, 0, k))); }, /Ricetta piena/);
   assert.ok(new TextEncoder().encode(JSON.stringify(l[0])).length <= TETTO);
 });
+
+// --- C10 farina-w-miscela: i W delle due farine nella ricetta (D13, D20, U12) ---
+test('C10: la ricetta ricorda i W delle due farine; senza W o con W non validi resta valida', () => {
+  const r = R('farine', { ...teglia, w1: 240, w2: 400 });
+  assert.deepEqual([r.ingressi.w1, r.ingressi.w2], [240, 400]);
+  assert.deepEqual(ricetta(JSON.parse(JSON.stringify(r))).ingressi, r.ingressi);
+  assert.ok(!('w1' in R().ingressi) && !('w2' in R().ingressi));
+  for (const i of [{ w1: 240 }, { w1: 40, w2: 400 }, { w1: '240', w2: '400' }, { w1: 240, w2: null }]) {
+    const x = ricetta({ nome: 'a', ingressi: { ...teglia, ...i } });
+    assert.ok(x && !('w1' in x.ingressi) && !('w2' in x.ingressi), JSON.stringify(i));
+  }
+  // i W non cambiano le quantità salvate
+  assert.deepEqual(r.quantita, R().quantita);
+});
+
+test('C10: JSON di andata e ritorno con i W, file senza W, colonne del CSV', () => {
+  let l = salva([], 'Con', { ...teglia, w1: 240, w2: 400 }, new Date('2026-12-01'));
+  l = salva(l, 'Senza', teglia, new Date('2026-12-02'));
+  for (const r of [...l]) l = aggiungiOsservazione(l, r.id, { esito: 'giusto' }, new Date('2026-12-03'));
+  const file = esportaJSON(l);
+  const dopo = elenco(importa([], file).lista);
+  assert.deepEqual(dopo.find((r) => r.nome === 'Con').ingressi, l.find((r) => r.nome === 'Con').ingressi);
+  assert.ok(!('w1' in dopo.find((r) => r.nome === 'Senza').ingressi));
+  // file esportato prima di questa funzione: stesso formato, nessun W
+  const vecchio = JSON.stringify({ formato: 'impasto-pizza', versione: JSON.parse(file).versione, ricette: [{ nome: 'Vecchia', ingressi: teglia, salvata: '2026-11-01T00:00:00.000Z', osservazioni: [] }] });
+  const imp = importa([], vecchio);
+  assert.deepEqual([imp.nuove, imp.scartate], [1, 0]);
+  const righe = esportaCSV(l).slice(1).trim().split('\r\n').map((x) => x.split(','));
+  const c1 = righe[0].indexOf('farina_w1'), c2 = righe[0].indexOf('farina_w2');
+  assert.ok(c1 > 0 && c2 === c1 + 1 && righe[0].indexOf('t_ambiente_c') === c1 - 1);
+  const riga = (nome) => righe.find((x) => x[0] === nome);
+  assert.deepEqual([riga('Con')[c1], riga('Con')[c2]], ['240', '400']);
+  assert.deepEqual([riga('Senza')[c1], riga('Senza')[c2]], ['', '']);
+});

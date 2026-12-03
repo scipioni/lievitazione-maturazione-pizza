@@ -2,9 +2,13 @@
 
 ## 1. Stato al 2026-11-30
 
-**Aggiornamento del 2026-12-03**: skill Spirale portata alla versione 1.5
-(evento nel diario). Solo il metodo: lo stato del prodotto qui sotto è quello
-del 30 novembre, non riverificato.
+**Aggiornamento del 2026-12-03**: skill Spirale alla versione 1.5; iterazione
+19 (P-013, `parziale`): incremento I3, W consigliato e miscela di due farine,
+solo nella specifica (bozza 33, D19, D20), nulla nell'app. U12 e U13 decise (i W si salvano con
+la ricetta; rischio della regola accettato): LCA di I3, bozza 35. Change C10
+`farina-w-miscela` implementata, provata in locale (57 test) e archiviata;
+non pubblicata (non è su `main`). Lo stato del prodotto
+qui sotto è quello del 30 novembre, non riverificato.
 
 **Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia),
 offline sul telefono, con quaderno di esperienze (I1) e account facoltativo
@@ -35,8 +39,8 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
 
 ## 2. Git
 
-- `affinamento`: 1 commit non pushato (3f23406, diario e task di C9) più
-  questa nota. `main` = `origin/main` = 1613306 (C9).
+- `affinamento`: non pushati i commit dopo 1613306 (diario e task di C9,
+  note, tavola A3, skill 1.5, iterazione 19 P-013, change C10). `main` = `origin/main` = 1613306 (C9).
 - `affinamento-pre-squash`: backup locale della storia per iterazione.
 
 ## 3. In esecuzione
@@ -61,7 +65,9 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
    ridurre pezzi e budget in `server/sync.js` e `app/sincronia.js`.
 3. Archiviare la change C9 (`openspec archive account-telegram -y`) e
    aggiornare `stato.md`; poi push di `affinamento` su `main`.
-4. Telefono vero con `docs/prova-telefono.md` (Q17); impasto reale di teglia
+4. C10 `farina-w-miscela`: merge su `main` e push quando si vuole
+   pubblicare; poi la revisione di coerenza (dovuta alla prossima change).
+5. Telefono vero con `docs/prova-telefono.md` (Q17); impasto reale di teglia
    (U3) con il foglio di `prototipi/009-foglio-registrazione/`.
 
 ## 6. Decisioni prese
@@ -83,8 +89,9 @@ Registro completo in `docs/architettura.md` §10 (D1–D18). Le ultime:
 
 ```sh
 cd /lab/lievitazione-maturazione-pizza && git switch affinamento
-npm test                                    # 46 test (Chromium, wrangler)
+npm test                                    # 57 test (Chromium, wrangler)
 python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30
+prototipi/013-w-consigliato-miscela/run.sh  # regola del W e miscela (P-013)
 npx wrangler d1 execute impasto --remote --command "SELECT count(*) FROM utenti"
 gh run list -L3                             # deploy
 ```

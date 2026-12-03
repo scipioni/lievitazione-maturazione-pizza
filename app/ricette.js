@@ -1,6 +1,6 @@
 // Ricette, osservazioni, analisi, esportazione e importazione (C4, C8, D12–D14, D18)
 // Logica pura: nessun accesso a DOM o storage.
-import { calcola, velocita, K, TIPI, CONVERSIONI } from './modello.js';
+import { wValido, calcola, velocita, K, TIPI, CONVERSIONI } from './modello.js';
 import * as U from './unione.js';
 
 export { visibili } from './unione.js';
@@ -32,6 +32,8 @@ export function ingressiValidi(i) {
     o[k] = v;
   }
   try { calcola(o); } catch { return null; }
+  // W delle due farine (D20): facoltativi, solo in coppia; se non validi si scartano loro, non la ricetta
+  if (wValido(i.w1) && wValido(i.w2)) { o.w1 = Math.round(i.w1); o.w2 = Math.round(i.w2); }
   return o;
 }
 
@@ -169,7 +171,7 @@ export function esportaJSON(lista, adesso = new Date()) {
   return JSON.stringify({ formato: FORMATO, versione: VERSIONE, esportato: adesso.toISOString(), ricette }, null, 2);
 }
 
-const CSV_COLONNE = ['ricetta', 'tipo', 'impasto_g', 'idratazione_pct', 'ore_frigo', 't_frigo_c', 'ore_ambiente', 't_ambiente_c',
+const CSV_COLONNE = ['ricetta', 'tipo', 'impasto_g', 'idratazione_pct', 'ore_frigo', 't_frigo_c', 'ore_ambiente', 't_ambiente_c', 'farina_w1', 'farina_w2',
   'farina_g', 'lievito_tipo', 'lievito_g_ricetta', 'lievito_modello_fresco_pct', 'data', 'esito', 'voto', 'lievito_tipo_usato',
   'lievito_g_usato', 'scarto_ore', 't_reale_c', 'farina_usata', 'errore_dose_modello_pct', 'note'];
 const csvCampo = (v) => {
@@ -187,7 +189,7 @@ export function esportaCSV(lista) {
     const cron = [...r.osservazioni].sort((a, b) => a.data.localeCompare(b.data) || (a.registrata ?? '').localeCompare(b.registrata ?? ''));
     for (const s of cron) {
       const e = erroreStimato(r, s);
-      righe.push([r.nome, i.tipo, i.impasto, i.idratazione, i.oreFrigo, i.tFrigo, i.oreAmbiente, i.tAmbiente,
+      righe.push([r.nome, i.tipo, i.impasto, i.idratazione, i.oreFrigo, i.tFrigo, i.oreAmbiente, i.tAmbiente, i.w1, i.w2,
         r.quantita.farina, i.lievito, r.quantita.lievito, tondo(lievito, 4), s.data, s.esito, s.voto, s.lievitoTipo ?? i.lievito,
         s.lievitoGrammi ?? r.quantita.lievito, s.scartoOre, s.tReale, s.farina, e == null ? null : tondo(100 * e, 1), s.note]
         .map(csvCampo).join(','));

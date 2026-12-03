@@ -1,7 +1,8 @@
 # Archivio dello stato
 
 Voci chiuse e domande decise, tolte da `stato.md` alla revisione di
-coerenza dell'iterazione 16 (2026-11-29). Le righe sono quelle originali.
+coerenza dell'iterazione 16 (2026-11-29) e all'archiviazione della change C10
+(2026-12-03: Q28, U12, U13). Le righe sono quelle originali.
 
 ## Backlog
 
@@ -26,6 +27,7 @@ coerenza dell'iterazione 16 (2026-11-29). Le righe sono quelle originali.
 | Q21 | (I2) Login con Telegram da Pages Functions: protocollo attuale, verifica del token, sessioni (§3). Tocca: P1, P2, D9 | Prototipo | 2 | 3 | 6 | A | — | chiusa | P-010 confermata: OIDC codice + PKCE, RS256 via JWKS, sessioni opache in D1; casi negativi rifiutati |
 | Q22 | (I2) Sincronizzazione delle ricette per utente su D1 riusando l'unione di `importa()` (§3). Tocca: D13 | Prototipo | 2 | 2 | 4 | B | Q21 | chiusa | P-010 confermata: idempotente, isolata per utente, unione da due dispositivi |
 | Q20 | Registrazione dell'impasto reale nella PWA (orari, temperature, errore calcolato), senza conversione a mano (P-009) | Ricerca | 1 | 1 | 1 | C | — | chiusa | C4: osservazioni nella PWA con stima dell'errore (P-009) |
+| Q28 | (I3) W consigliato dal programma e miscela di due farine (§4, §6, §8). Tocca: P4, esito di Q10 | Ricerca | 2 | 2 | 4 | B | — | chiusa | P-013 parziale: regola ±25 W, miscela sì; fonti discordi (Q29) |
 
 ## Domande per l'utente
 
@@ -38,3 +40,5 @@ coerenza dell'iterazione 16 (2026-11-29). Le righe sono quelle originali.
 | U5 | Il controllo «dose dentro il min–max delle altre fonti complete» (U2) si applica con la stessa tolleranza ±25%? Senza, a 24 h @ 22 °C solo ambiente il modello dà 0,044% e il massimo è 0,04%, cioè proprio De Santis: il controllo è più stretto del ±25% quando la fonte primaria sta al bordo (P-008) | sì, allargare il min–max del ±25% | **confermata dall'utente** 2026-11-29 | 2026-11-28 |
 | U6 | (I2) Chi può accedere, condivisione e privacy: chiunque abbia Telegram o solo invitati? ognuno vede solo le sue ricette? cancellazione dell'account e dei dati dall'app? | chiunque abbia Telegram; solo le proprie ricette; pulsante «cancella account e dati»; informativa breve | **confermata dall'utente** 2026-11-29 | 2026-11-29 |
 | U7 | (I2) Azioni dell'utente per la produzione: bot con @BotFather, Login Widget → OpenID Connect con Allowed URL `https://impasto-pizza.pages.dev` e `…/api/auth/callback`, firma RS256; client id e segreto come segreti cifrati del progetto Pages; database D1 creato e legato al progetto (o permesso D1 al token API) | farle prima della change di I2: servono anche alla prova con il Telegram vero | **fatta** 2026-11-29: bot con OpenID Connect e redirect `/api/auth/callback`, RS256; `TG_CLIENT_ID` (testo) e `TG_CLIENT_SECRET` (cifrato) nel progetto Pages, Production; D1 `impasto` (WEUR, id 82d234ac-…) legato come `DB` in Production, ancora senza tabelle | 2026-11-29 |
+| U12 | (I3, LCO) Confermare lo scopo allargato: W consigliato nel piano come intervallo indicativo; miscela come sezione facoltativa con due campi W (P4: gli ingressi del piano non cambiano); la ricetta salvata non ricorda i W | confermare; in alternativa salvare i W nella ricetta | **decisa dall'utente** (2026-12-03): scopo confermato, e i due W si salvano con la ricetta | 2026-12-03 |
+| U13 | (I3, LCA 4) Accettare come rischio che la regola del W sia `parziale` (mulini discordi fino a 31 W, 5 ricette su 7 entro 20 W, nessun impasto reale) e che la prova nell'app si faccia nella change C10 (Q29)? | sì: il piano lo presenta come indicativo, e le osservazioni lo correggeranno | **decisa dall'utente** (2026-12-03): accettato, riga in «Rischi accettati» | 2026-12-03 |

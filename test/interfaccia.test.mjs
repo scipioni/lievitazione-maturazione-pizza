@@ -269,3 +269,85 @@ test('esportazione JSON e CSV, reimportazione senza duplicati', async () => {
   assert.match(await p.textContent('[data-riepilogo]'), /1 osservazione/);
   await ctx.close();
 });
+
+// --- C10 farina-w-miscela (D19, D20, U12) ---
+const programma = async (p, frigo, ambiente) => { await imposta(p, 'oreFrigo', frigo); await imposta(p, 'oreAmbiente', ambiente); };
+const farine = async (p, a, b) => {
+  if (!(await p.evaluate(() => document.querySelector('#due-farine').open))) await p.click('#due-farine summary');
+  await imposta(p, 'w1', a); await imposta(p, 'w2', b);
+};
+
+test('C10: W consigliato accanto alla farina, aggiornato a ogni modifica', async () => {
+  const { p, ctx, errori } = await pagina();
+  await programma(p, 24, 6);
+  assert.match(await p.textContent('#farina-w'), /W 300–350/);
+  assert.match(await p.textContent('#farina-w'), /indicativo/);
+  await imposta(p, 'oreFrigo', 48);
+  assert.match(await p.textContent('#farina-w'), /W 333–383/);
+  assert.equal(await p.locator('[data-avviso^="farina"]').count(), 0);
+  await programma(p, 72, 12);
+  assert.equal(await p.locator('[data-avviso="farina-oltre"]').count(), 1);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C10: «Ho due farine»: grammi di ciascuna, farine troppo deboli, valore non valido', async () => {
+  const { p, ctx, errori } = await pagina();
+  await programma(p, 24, 6);
+  const fresco = await p.textContent('#l-fresco');
+  assert.equal(await p.textContent('#miscela'), '');
+  await farine(p, 240, 400);
+  const g1 = await grammi(p, '[data-g1]'), g2 = await grammi(p, '[data-g2]');
+  assert.equal(g1 + g2, await grammi(p, '[data-ing="farina"]'));
+  assert.ok(g1 > 0 && g2 > 0 && Math.abs(+(await p.textContent('[data-w-ottenuto]')) - 325) <= 1);
+  await farine(p, 200, 260);
+  assert.match(await p.textContent('[data-solo]'), /solo la farina W 260 .*non si raggiunge/);
+  await farine(p, 330, 400);
+  assert.match(await p.textContent('[data-solo]'), /solo la farina W 330 .*già nell'intervallo/);
+  await farine(p, 40, 400);
+  assert.match(await p.textContent('[data-w-errore]'), /tra 90 e 450/);
+  assert.equal(await p.locator('[data-avviso]').count(), 0);
+  assert.equal(await p.textContent('#l-fresco'), fresco);
+  assert.match(await p.textContent('#farina-w'), /W 300–350/);
+  // 360 px con la sezione aperta: nessuno scorrimento orizzontale, campi da 44 px
+  const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  assert.ok(sw <= cw, sw + ' > ' + cw);
+  for (const id of ['w1', 'w2']) {
+    assert.equal(await p.getAttribute('#' + id, 'inputmode'), 'numeric');
+    assert.ok((await p.locator('#' + id).boundingBox()).height >= 44);
+  }
+  assert.ok((await p.locator('#due-farine summary').boundingBox()).height >= 44);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C10: i W restano alla riapertura e si salvano con la ricetta', async () => {
+  const { p, ctx, errori } = await pagina();
+  await programma(p, 24, 6);
+  await p.fill('#nome', 'Senza farine');
+  await p.click('button:has-text("Salva")');
+  await farine(p, 240, 400);
+  await p.reload();
+  assert.deepEqual([await p.inputValue('#w1'), await p.inputValue('#w2')], ['240', '400']);
+  assert.ok(await p.isVisible('#w1'), 'la sezione si riapre se i campi hanno un valore');
+  assert.ok((await grammi(p, '[data-g1]')) > 0);
+  await p.fill('#nome', 'Sabato');
+  await p.click('button:has-text("Salva")');
+  const nomi = await p.locator('[data-carica] span:first-child').allTextContents();
+  const k = (n) => nomi.indexOf(n);
+  // ricetta salvata prima dei W: caricandola i campi si svuotano e resta nell'elenco
+  await p.click(`[data-carica="${k('Senza farine')}"]`);
+  assert.deepEqual([await p.inputValue('#w1'), await p.inputValue('#w2')], ['', '']);
+  assert.equal(await p.textContent('#miscela'), '');
+  assert.equal(await p.locator('[data-carica]').count(), 2);
+  await p.click(`[data-carica="${k('Sabato')}"]`);
+  assert.deepEqual([await p.inputValue('#w1'), await p.inputValue('#w2')], ['240', '400']);
+  assert.ok((await grammi(p, '[data-g2]')) > 0);
+  const salvate = await p.evaluate(() => JSON.parse(localStorage.getItem('impasto:preferite')));
+  assert.deepEqual(salvate.map((r) => [r.nome, r.ingressi.w1 ?? null, r.ingressi.w2 ?? null]).sort(), [['Sabato', 240, 400], ['Senza farine', null, null]]);
+  // «Valori predefiniti» svuota i W
+  await p.click('#predefiniti');
+  assert.deepEqual([await p.inputValue('#w1'), await p.inputValue('#w2')], ['', '']);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});

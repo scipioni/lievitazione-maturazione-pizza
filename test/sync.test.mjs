@@ -145,3 +145,14 @@ test('sync: 100 simulazioni con orologi sfasati e risposte perse convergono', as
     for (const t of T) assert.equal(canon(unisciListe([], t.lista)), canon(unisciListe([], S)), 'simulazione ' + s);
   }
 });
+
+test('C10: i W delle due farine passano dal server e arrivano uguali sul secondo telefono', async () => {
+  const srv = server(), A = telefono(srv), B = telefono(srv);
+  A.fai((l, ora) => salva(l, 'Farine', { ...ING(24), w1: 240, w2: 400 }, ora));
+  A.fai((l, ora) => salva(l, 'Senza', ING(12), ora));
+  await A.sync.sincronizza(); await B.sync.sincronizza();
+  const b = Object.fromEntries(elenco(B.lista).map((r) => [r.nome, r.ingressi]));
+  assert.deepEqual([b.Farine.w1, b.Farine.w2], [240, 400]);
+  assert.ok(!('w1' in b.Senza));
+  assert.deepEqual(canon(unisciListe(A.lista, [])), canon(unisciListe(B.lista, [])));
+});

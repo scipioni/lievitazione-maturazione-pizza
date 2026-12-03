@@ -1,0 +1,26 @@
+id,fonte,verificata,uso,cond,frigo,amb,ore_nd,idratazione,w_lo,w_hi,nota
+DG1,Dallagiovanna Far Pizza Fr Rosa,si,fit,amb,0,3,,,200,200,3 h a T ambiente
+DG2,Dallagiovanna Far Pizza E Rosa,si,fit,amb,0,6.5,,,250,250,fino a 6-7 h a T ambiente
+DG3,Dallagiovanna Far Pizza N Blu,si,fit,amb,0,10,,,290,290,fino a 10 h a T ambiente
+DG4,Dallagiovanna Far Pizza R Verde,si,fit,amb,0,12,,,340,340,fino a 12 h a T ambiente
+DG5,Dallagiovanna Far Pizza S Rossa,si,fit,amb,0,16,,,390,390,fino a 16 h a T ambiente
+DG6,Dallagiovanna Far Pizza Fr Rosa,si,fit,frigo,8,0,,,200,200,8 h in frigorifero
+DG7,Dallagiovanna Far Pizza E Rosa,si,fit,frigo,12,0,,,250,250,12 h in frigorifero
+DG8,Dallagiovanna Far Pizza N Blu,si,fit,frigo,24,0,,,290,290,24 h in frigorifero
+DG9,Dallagiovanna Far Pizza R Verde,si,fit,frigo,48,0,,,340,340,48 h in frigorifero
+DG10,Dallagiovanna Far Pizza S Rossa,si,fit,frigo,72,0,,,390,390,72 h in frigorifero
+CN1,Casillo Pizza Napoli (scheda via rivenditore),si,fit,amb,0,7,,,280,280,diretto a lievitazione media 6/8 ore
+CN2,Casillo Pizza Napoli (scheda via rivenditore),si,fit,frigo,30,0,,,280,280,maturazione in frigo di 24-36 ore
+CS1,Casillo Pizza Sorrento (scheda via rivenditore),si,fit,amb,0,15,,,340,340,lievitazione lunga 12/18 ore; ambiente dedotto dal confronto con la maturazione in frigo
+CS2,Casillo Pizza Sorrento (scheda via rivenditore),si,fit,frigo,72,0,,,340,340,maturazione in frigo fino a 72 ore
+MV1,Molino Vigevano Costiera (scheda via rivenditore),si,fit,amb,0,10,,,290,330,in giornata 8/12 ore a temperatura ambiente
+MV2,Molino Vigevano Costiera (scheda via rivenditore),si,fit,frigo,36,0,,,290,330,24 o 48 ore in cella a 4 gradi
+A2,AVPN disciplinare 2022 (banco P-001 riga A2),si,fit,amb,0,24,,59,290,310,24 h a 23 gradi
+R3,La Cucina Ignorante 48 h (banco R3),si,fit,misto,48,6,,70,330,400,W 330 + W 400; ambiente 2 prima + 4 dopo
+T3,La Cucina Ignorante teglia 48 h (banco T3),si,fit,misto,48,8.2,,85,360,400,W almeno 360; ambiente 1.7 + 0.5 + 5 + 1 in teglia
+T4,Trattoria da Martina APITER (banco T4),si,fit,misto,44,4.5,,80.6,300,380,ambiente 1 prima + 3.5 dopo
+AV1,AVPN disciplinare attuale,si,controllo,amb,0,7,,,220,380,2 h + 4-6 h a 25 gradi; intervallo generico: fuori dal fit
+PE1,Petra 5078 Molino Quaglia (via rivenditore),si,controllo,frigo,48,0,,,350,380,frigo fino a oltre 48 ore; miscela con farro integrale: fuori dal fit
+PV1,Pivetti Professional Pizza Azzurra,si,controllo,nd,,,16,,270,290,medie lievitazioni 8-24 ore; ambiente o frigo non detto
+PV2,Pivetti Nafavola 320 (rivenditore),si,controllo,nd,,,49,,320,320,impasti diretti con 26/72 ore; ambiente o frigo non detto
+PA1,Pasini Viola W340 (rivenditore),si,controllo,nd,,,33,,330,350,finestra 18-48 h; ambiente o frigo non detto
