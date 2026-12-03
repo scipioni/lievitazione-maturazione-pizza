@@ -228,3 +228,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Aggiornati: piano: C10 archiviata; contatore delle change archiviate a 1 (più C8, registrata con il formato precedente); Q28, U12, U13 in `stato-archivio.md`; specifica bozza 37 (intestazione); D19, D20, D13 confrontate con il codice: nessuna differenza oltre i limiti 90–450 già riportati in §6
 - Provvisorie implementate: nessuna (U12 e U13 decise prima della change)
 - Restano: pubblicazione (merge su `main` e push) su richiesta dell'utente; Q29 rinviata a U3; alla prossima change archiviata la revisione di coerenza è dovuta
+
+## 2026-12-03 · evento · C10 pubblicata
+- Tocca: D19, D20; D10 (pubblicazione)
+- Aggiornati: i commit dell'iterazione 19 e di C10 uniti in uno (3b0a784) su richiesta dell'utente; `main` portato a quel commit e pushato; Action verde (build, test, deploy); su https://impasto-pizza.pages.dev il service worker è `impasto-v6`, la pagina ha la sezione «Ho due farine» e `modello.js` la regola del W
+- Non verificato: l'uso dal telefono vero (Q17) e la sincronizzazione dei W con il Telegram vero (Q25)

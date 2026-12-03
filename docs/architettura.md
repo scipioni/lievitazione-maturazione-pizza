@@ -2,7 +2,7 @@
 
 > Stato: **bozza 37**, 2026-12-03. **Traguardo LCA raggiunto** (R03); implementate le change
 > C1–C8 (piano in `docs/affinamento/stato.md`), app online; incremento I1
-> implementato, incremento I2 (account): LCA raggiunto (R05), C8 implementata, C9 implementata e provata in locale, da pubblicare; incremento I3 (W della farina e miscela): affinato con P-013, LCA raggiunto con rischio accettato (U12, U13), C10 implementata e archiviata, da pubblicare. I punti marcati
+> implementato, incremento I2 (account): LCA raggiunto (R05), C8 implementata, C9 implementata e provata in locale, da pubblicare; incremento I3 (W della farina e miscela): affinato con P-013, LCA raggiunto con rischio accettato (U12, U13), C10 implementata, archiviata e pubblicata il 2026-12-03. I punti marcati
 > **[da verificare]** sono ipotesi tecniche non ancora provate; le evidenze
 > sono in `prototipi/`. Scopo, ingressi, principi, condizioni di successo e
 > fuori ambito sono confermati dall'utente (2026-11-28, traguardo LCO).

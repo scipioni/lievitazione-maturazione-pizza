@@ -6,8 +6,8 @@
 19 (P-013, `parziale`): incremento I3, W consigliato e miscela di due farine,
 solo nella specifica (bozza 33, D19, D20), nulla nell'app. U12 e U13 decise (i W si salvano con
 la ricetta; rischio della regola accettato): LCA di I3, bozza 35. Change C10
-`farina-w-miscela` implementata, provata in locale (57 test) e archiviata;
-non pubblicata (non è su `main`). Lo stato del prodotto
+`farina-w-miscela` implementata, archiviata e pubblicata (Action verde, sito
+con cache `impasto-v6` e sezione «Ho due farine»); non provata dal telefono. Lo stato del prodotto
 qui sotto è quello del 30 novembre, non riverificato.
 
 **Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia),
@@ -39,8 +39,9 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
 
 ## 2. Git
 
-- `affinamento`: non pushati i commit dopo 1613306 (diario e task di C9,
-  note, tavola A3, skill 1.5, iterazione 19 P-013, change C10). `main` = `origin/main` = 1613306 (C9).
+- `main` = `origin/main` = 3b0a784 (iterazione 19 e C10 in un commit, pushato
+  il 2026-12-03). `affinamento`: in più solo il commit locale con la nota
+  della pubblicazione (diario, questa nota), non pushato.
 - `affinamento-pre-squash`: backup locale della storia per iterazione.
 
 ## 3. In esecuzione
@@ -65,8 +66,8 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
    ridurre pezzi e budget in `server/sync.js` e `app/sincronia.js`.
 3. Archiviare la change C9 (`openspec archive account-telegram -y`) e
    aggiornare `stato.md`; poi push di `affinamento` su `main`.
-4. C10 `farina-w-miscela`: merge su `main` e push quando si vuole
-   pubblicare; poi la revisione di coerenza (dovuta alla prossima change).
+4. Revisione di coerenza (`/spirale revisione di coerenza`): dovuta prima
+   della prossima change; applica anche i criteri 1.3–1.5 rimandati.
 5. Telefono vero con `docs/prova-telefono.md` (Q17); impasto reale di teglia
    (U3) con il foglio di `prototipi/009-foglio-registrazione/`.
 
