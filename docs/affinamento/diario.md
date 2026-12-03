@@ -189,3 +189,9 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: D16, D17; Q25, Q27
 - Aggiornati: migrazione 0001 applicata al D1 `impasto` (autorizzazione dell'utente); push di `main`, Action verde; `/api/io` risponde 401, `/api/auth/login` porta alla pagina di autorizzazione di Telegram con il client del bot
 - In attesa: primo accesso vero dal telefono dell'utente (Q25), CPU nelle analitiche (Q27)
+
+## 2026-12-03 · evento · skill Spirale 1.5
+- Tocca: procedura del metodo (versioni 1.3, 1.4 e 1.5), script di controllo, regole di `openspec/config.yaml`; nessuna P, D o prova
+- Aggiornati: `SKILL.md` e `modelli/` da `/lab/spirale`; `progetto.md` (banco e soglia della prova, «Modelli per compito», script con `--prototipi-da 13 --diario-da 2026-11-30`); `openspec/config.yaml` con le regole del modello attuale
+- Non applicato, per la prossima revisione di coerenza: condizioni di successo numerate (CS-n) con la loro misura e nel piano; contatore «Change archiviate dall'ultima revisione di coerenza» in `stato.md`; riga «Portata» in P-011 e P-012 (esclusi dal controllo, non riscritti)
+- Registrato dalla sessione del metodo (spirale-20) su indicazione dell'utente; la specifica non cambia

@@ -57,6 +57,15 @@ rete**, con lievito e orari entro le tolleranze di §0 su tutto il banco di
 ricette di riferimento, per entrambi i tipi di pizza. Il modello di produzione è il modello di calcolo del
 prodotto: non c'è un LLM.
 
+- **Banco**: le ricette di riferimento di `prototipi/001-banco-riferimento/banco.md`
+  (tonda) e di P-005 (teglia).
+- **Ripetizioni**: una; il calcolo è deterministico.
+- **Soglia di ammissione**: le tolleranze di §0.
+- **Taratura e verifica**: il banco è servito a tarare il modello, quindi la
+  prova su di esso è in campione (P-008 `parziale`); la verifica è l'impasto
+  reale dell'utente (U3) e fino ad allora vale il rischio accettato U8. Il
+  banco non è generato da un seme: nessun registro dei semi.
+
 ## Stakeholder per le condizioni di successo
 
 - Chi impasta a casa e usa il calcolatore (l'utente stesso per primo).
@@ -80,6 +89,26 @@ Le autorizzazioni valgono come registrate in `stato.md`; qui c'è il modo d'uso.
   `ministral-3:8b`, `Qwen3-4B-Instruct-2507-Q8_0`), solo come revisore di
   un'altra famiglia nella verifica indipendente.
 
+## Modelli per compito
+
+Quale modello fa i lavori che la skill può delegare («Deleghe e livelli di
+modello»). Valori di partenza del metodo 1.5, non misurati su questo
+progetto: si rivedono con i conteggi delle deleghe nelle revisioni d'impegno.
+Qui i prototipi sono quasi sempre un solo script: di norma li fa l'agente
+principale, e la delega serve per le ricerche ampie.
+
+| Livello | Modello (parametro `model` dello strumento Agent) |
+|---|---|
+| economico | `haiku` |
+| intermedio | `sonnet` |
+| principale | quello della sessione: nessun parametro |
+
+| Compito | Livello |
+|---|---|
+| Ricerca su internet | intermedio |
+| Prototipo: scrittura ed esecuzione, a criterio scritto | intermedio |
+| Revisione del criterio, verifica indipendente | principale; mai inferiore |
+
 ## Autonomia dopo LCA
 
 Piano delle change e implementazione con OpenSpec. Commit sul ramo
@@ -90,7 +119,8 @@ pubblicazione. Nessuna spesa: solo piani gratuiti. Le risorse di Cloudflare
 
 ## Script di controllo
 
-`python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 11`
+`python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30`
 
-Dalla radice del progetto. I prototipi 001–010 sono scritti con i modelli
-precedenti: si controllano solo quelli da P-011 in poi.
+Dalla radice del progetto. I prototipi 001–012 sono scritti con i modelli
+precedenti (fino al metodo 1.2): si controllano solo quelli da P-013 in poi;
+le voci del diario prima del 30 novembre hanno il formato di allora.

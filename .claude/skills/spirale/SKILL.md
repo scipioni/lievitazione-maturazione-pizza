@@ -6,7 +6,7 @@ argument-hint: "[questione o tema su cui concentrarsi, facoltativo]"
 
 # Spirale: progettare per evidenze
 
-Metodo versione 1.2, 2026-11-29.
+Metodo versione 1.5, 2026-12-03.
 
 Ogni invocazione esegue **una sola iterazione** completa e lascia il repository
 coerente, così il ciclo si può interrompere e riprendere in qualunque momento.
@@ -21,12 +21,15 @@ specifica. Non affina all'infinito: finisce al traguardo LCA.
 Argomento facoltativo: `$ARGUMENTS`. Se presente, lavora sulla questione del
 backlog che gli corrisponde (o aggiungila) invece di quella a priorità massima.
 
+Scrivi ogni artefatto (specifica, stato, diario, esiti) nella lingua che il
+progetto usa già.
+
 ## File
 
 Questa skill è la procedura generale. **Tutto ciò che è specifico del progetto
 sta in `progetto.md`** accanto a questa skill: percorsi, sezioni della
 specifica, ramo, regole di riservatezza, ambiente, autorizzazioni di spesa,
-passi aggiuntivi di chiusura. Leggilo all'avvio di ogni iterazione; dove dice
+modelli per compito, passi aggiuntivi di chiusura. Leggilo all'avvio di ogni iterazione; dove dice
 qualcosa di diverso da qui, vale `progetto.md`.
 
 | File | Ruolo |
@@ -36,7 +39,7 @@ qualcosa di diverso da qui, vale `progetto.md`.
 | `stato.md` | traguardi, backlog con il rischio, domande per l'utente, contatori |
 | `stato-archivio.md` | voci chiuse e domande decise tolte da `stato.md` |
 | `diario.md` | una voce per iterazione o evento, solo in coda, mai riscritta |
-| `parita.md` | inventario funzionale del riferimento e copertura nella specifica |
+| `parita.md` | inventario funzionale del riferimento e copertura nella specifica; dopo LCA anche nel prodotto |
 | `revisioni/R<NN>.md` | revisioni d'impegno per l'utente |
 | `prototipi/NNN-slug/` | codice del prototipo ed `ESITO.md` |
 | `openspec/` | dopo LCA: change e specifiche di comportamento del prodotto; la skill le legge, non le scrive |
@@ -55,7 +58,10 @@ Registrati in testa a `stato.md` e rivalutati a ogni revisione di coerenza.
   specifica non le ha, proponile come domanda U con una bozza provvisoria.
   Se il prodotto ha un'interfaccia, almeno una riguarda l'uso: è una voce di
   backlog con il suo `RE`, e il prototipo d'interfaccia si fa solo se il
-  rischio lo giustifica.
+  rischio lo giustifica. Le condizioni di successo sono numerate (`CS1`,
+  `CS2`…) e nella specifica portano la loro misura: a LCA ognuna ha un test,
+  un banco o una prova `P-NNN`, oppure un rischio accettato; lo script di
+  controllo lo verifica.
 - **LCA, architettura**: la specifica è pronta per l'implementazione quando
   valgono tutte:
   1. nessuna voce aperta di priorità A;
@@ -65,10 +71,14 @@ Registrati in testa a `stato.md` e rivalutati a ogni revisione di coerenza.
      decisione dell'utente; una D nata dentro una change, dai test di quella
      change archiviata;
   4. almeno una prova dall'inizio alla fine con il modello di produzione
-     (definita in `progetto.md`), con verdetto `confermata`, o `parziale`
-     se ogni punto fallito è un rischio accettato; e almeno una verifica su
-     dati non usati per tarare, o una prova reale, oppure un rischio
-     accettato;
+     (definita in `progetto.md`: banco, casi, ripetizioni per modello, soglia
+     di ammissione, dati o semi di taratura e di verifica), con verdetto
+     `confermata`, o `parziale` se ogni punto fallito è un rischio accettato;
+     e almeno una verifica su dati non usati per tarare, o una prova reale,
+     oppure un rischio accettato; una prova su un banco più piccolo di
+     quello di una condizione di successo è un rischio accettato; il
+     verdetto conta per il traguardo solo con la portata piena (passo 6):
+     con un limite di portata vale `parziale`;
   5. l'utente ha confermato l'ultima revisione d'impegno.
 
 Ogni criterio non soddisfatto deve avere una voce di backlog o una domanda U
@@ -89,6 +99,9 @@ in testa a `stato.md`. Un incremento senza incertezze tecniche lo dichiara
 («nessuna voce A o B») e l'utente lo conferma: nessun traguardo è «sì» senza
 i suoi criteri. Un incremento si affina dopo l'implementazione del
 traguardo precedente; il traguardo raggiunto resta valido per ciò che copre.
+Una voce A o B di «Dopo LCA» dice nel testo prima di quale change va chiusa
+(«Prima della change N»): se quella change viene archiviata con la voce
+ancora aperta, lo script di controllo dà errore.
 
 **Dopo LCA: implementazione.** L'implementazione procede per change con
 OpenSpec (`openspec/`), fuori da questa skill, fin dove lo consente
@@ -96,20 +109,41 @@ OpenSpec (`openspec/`), fuori da questa skill, fin dove lo consente
 
 - **Piano delle change** (sezione «Implementazione»): elenco ordinato delle
   change che realizzano l'architettura, ognuna con le D e le Q che copre. Ogni
-  decisione D sta in almeno una change oppure è rinviata con il motivo. Il
+  decisione D sta in almeno una change oppure è rinviata con il motivo; ogni
+  condizione di successo sta nella change che la misura sul prodotto (la
+  riga del piano cita la sua sigla, o la misura della condizione nomina la
+  change o una sua voce Q), oppure è un rischio accettato. Il
   piano è **coerente** quando ogni change usa solo ciò che costruiscono lei e
   le change da cui dipende, e ogni voce Q aperta sta nella change che scrive
   il codice che tocca. Si controlla quando si scrive il piano, a ogni
   revisione di coerenza e prima di proporre ogni change (regola della
-  proposta in `modelli/openspec-config.yaml`). La parte meccanica (D
+  proposta in `modelli/openspec-config.yaml`). La parte meccanica (D e condizioni di successo
   coperte, voci Q citate esistenti, dipendenze verso change precedenti e
   senza cicli, nessuna change archiviata che dipende da una da fare) la fa
   lo script di controllo indicato in `progetto.md`.
-- **IOC**: ogni change del piano archiviata o rinviata dall'utente, la prova
-  dall'inizio alla fine ripetuta sul prodotto, conferma dell'utente.
+- **IOC**: ogni change del piano archiviata o rinviata dall'utente; nessuna
+  voce di priorità A aperta, o un rischio accettato; la prova dall'inizio
+  alla fine ripetuta sul prodotto con lo stesso banco e la stessa soglia;
+  ogni condizione di successo misurata sul prodotto, o un rischio accettato;
+  conferma dell'utente.
 - Una change che incontra un'incertezza tecnica apre una voce in «Dopo LCA»
   che nomina la change e chiede un'iterazione (`/spirale <voce>`): passi di
-  sempre, e il design della change cita l'`ESITO.md`.
+  sempre, e il design della change cita l'`ESITO.md`. Anche quando la
+  misura si fa sul codice della change, l'iterazione ha la sua voce nel
+  diario e il suo commit, prima del commit che archivia la change.
+- **La change della prova.** La change che porta la prova di un traguardo
+  (IOC, o il LCA di un incremento) contiene solo la prova: banco, criterio,
+  misure. Le correzioni al prodotto e i residui delle change precedenti
+  stanno in una change di consolidamento che la precede. Il criterio si
+  scrive a prodotto congelato, e l'`ESITO.md` annota il commit; se la prova
+  fallisce, la correzione è un'altra change e la prova si ripete con dati
+  di verifica nuovi. Lo script di controllo avvisa quando una change non
+  ancora archiviata raccoglie più di cinque voci Q aperte: si divide.
+- **Il ritmo dopo LCA lo tiene il contatore** «Change archiviate
+  dall'ultima revisione di coerenza» in testa a `stato.md`: l'evento di
+  archiviazione lo aumenta di uno, la revisione di coerenza lo azzera.
+  Alla terza change lo script di controllo avvisa: la prossima azione è la
+  revisione, prima di proporre altre change; dalla quarta dà errore.
 
 **Eventi fuori iterazione.** Decisione dell'utente, conferma di una
 revisione, archiviazione di una change, correzione del piano: voce «evento»
@@ -117,7 +151,11 @@ nel diario con «Tocca: …», D, U e piano aggiornati, contatore invariato. Una
 decisione che vincola solo l'implementazione aggiorna la sua D; diventa
 incremento o riapre LCA solo se tocca un principio, lo scopo o una prova
 già fatta. Ciò che entra nella specifica, anche da eventi e change, porta il
-marcatore: `[da verificare]` con una voce, o la fonte.
+marcatore: `[da verificare]` con una voce, o la fonte. L'evento di una
+change archiviata elenca le scelte provvisorie che ha implementato (le U
+ancora aperte): vanno per prime nella revisione d'impegno successiva. La
+nota di passaggio si riscrive, non si accresce: i dettagli delle change
+restano nel diario.
 
 Questa skill **non scrive** in `openspec/` né nel codice del prodotto. Legge
 `openspec/specs/` come comportamento esistente quando affina un incremento,
@@ -143,11 +181,13 @@ allo stesso titolo del riferimento.
 
 ### 1. Scelta della questione
 
-Se l'iterazione è la quinta dall'ultima revisione (dopo LCA anche prima,
-alla terza change archiviata), o se l'argomento la chiede
-(`/spirale revisione di coerenza`), fai una **revisione di coerenza** (sotto)
-invece di una questione. Un'iterazione mirata (`/spirale <voce>`) la rimanda
-una volta sola.
+Se l'iterazione è la quinta dall'ultima revisione, o se dopo LCA il
+contatore «Change archiviate dall'ultima revisione di coerenza» è arrivato
+a tre, o se l'argomento la chiede (`/spirale revisione di coerenza`), fai
+una **revisione di coerenza** (sotto) invece di una questione.
+Un'iterazione mirata (`/spirale <voce>`) rimanda di una sola iterazione la
+revisione contata sulle iterazioni; quella contata sulle change non si
+rimanda.
 
 Se LCA è confermato e in `stato.md` manca il piano delle change, l'iterazione
 è scriverlo (senza prototipo): ordina le change per dipendenza, verifica che
@@ -193,6 +233,25 @@ dati di taratura è «in campione» e non conta per i traguardi. Un criterio
 tratto da una condizione di successo deve prima passare sulla fonte di
 riferimento e fallire su un modello palesemente sbagliato; se no, domanda U.
 
+La separazione tra taratura e verifica vale anche per i **casi** e per
+l'**esaminatore**. Se la misura usa gli stessi compiti su cui hai tarato e
+cambia solo i dati, dichiaralo: il verdetto vale per dati nuovi, non per
+compiti nuovi. Ciò che giudica (golden, persona simulata, script di
+giudizio) resta lo stesso tra taratura e misura; se lo cambi, almeno una
+ripetizione della misura usa l'originale.
+
+**Revisione del criterio.** Il revisore del passo 6 arriva a prova fatta,
+quando un difetto del criterio costa una ripetizione. Quando la prova conta
+per un traguardo (LCA 4, IOC, la misura di una condizione di successo) o la
+voce è di priorità A o ha `I = 3`, prima di eseguire lancia un sottoagente
+nuovo con `ESITO.md` fino al criterio e chiedigli che cosa lo farebbe
+passare a torto (con un modello non inferiore al tuo, vedi «Deleghe e
+livelli di modello»): un controllo che non può fallire, casi di verifica già
+usati per tarare, un esaminatore cambiato, un campione troppo piccolo per la
+soglia. Correggi il criterio prima di eseguire, oppure scrivi il limite
+nella riga «Portata» del verdetto; annota in `ESITO.md` che cosa ha trovato.
+Dopo la prima esecuzione il criterio non si tocca più.
+
 ### 3. Studio del riferimento (se pertinente)
 
 Leggi `riferimento.md` e **rispetta i suoi limiti**. In ogni caso:
@@ -204,7 +263,8 @@ Leggi `riferimento.md` e **rispetta i suoi limiti**. In ogni caso:
   esempi sintetici; clienti e istanze solo con i nomi anonimi di `progetto.md`;
 - per una base di codice estesa delega la lettura a un agente `Explore` con
   domande precise («come calcola X, quali tabelle tocca, quali casi limite
-  gestisce») e annota `file:riga` nelle conclusioni;
+  gestisce») e annota `file:riga` nelle conclusioni; il livello di modello
+  è in «Deleghe e livelli di modello»;
 - descrivi il **comportamento** (cosa fa, con quali regole), non
   l'implementazione: si replica la funzione, non il codice.
 
@@ -212,7 +272,8 @@ Leggi `riferimento.md` e **rispetta i suoi limiti**. In ogni caso:
 
 Carica `WebSearch` e `WebFetch` con ToolSearch se sono differiti. Per ricerche
 ampie delega a un agente `general-purpose` chiedendo una tabella di confronto
-con fonti, così nel tuo contesto resta solo la conclusione.
+con fonti, così nel tuo contesto resta solo la conclusione (livello di
+modello in «Deleghe e livelli di modello»).
 
 - Fonti primarie prima di tutto: documentazione ufficiale, note di rilascio,
   changelog, issue del progetto. Blog e confronti solo come indizi.
@@ -235,7 +296,12 @@ Decidi con `criteri.md`.
   o la riga indicata in `ESITO.md`). Strumenti e ambiente in `progetto.md`.
 - **Banco**: i dati di riferimento usati da più prototipi stanno in un solo
   file versionato (CSV o JSON), con una colonna taratura o verifica.
-  Prototipi e test del prodotto lo leggono, non lo ricopiano.
+  Prototipi e test del prodotto lo leggono, non lo ricopiano. Se il banco è
+  generato da un seme, i semi di taratura e di verifica sono quelli
+  dichiarati in `progetto.md`, e un seme di verifica non serve mai a tarare.
+  Un seme di verifica di cui hai letto la misura è consumato: per le prove
+  successive vale come taratura. Il registro dei semi di `progetto.md` dice
+  per ogni seme l'uso e la prova, e lo aggiorni alla chiusura.
 - **Servizi esterni** in container definiti nella cartella del prototipo. A
   fine iterazione non resta nulla in esecuzione.
 - **Tempo limitato**: al massimo 3 approcci diversi. Se nessuno funziona il
@@ -249,6 +315,10 @@ Decidi con `criteri.md`.
   Verso qualunque modello solo dati sintetici. Registra ogni input degli
   strumenti (SQL compreso): senza, un errore del modello non si può spiegare.
   Il costo effettivo va nell'esito.
+- **Delega**: a criterio scritto, scrittura ed esecuzione di un prototipo
+  lungo possono andare a un sottoagente di livello inferiore («Deleghe e
+  livelli di modello»). Restituisce comando unico e output reale; il
+  verdetto lo dai tu.
 
 ### 6. Verdetto
 
@@ -262,17 +332,31 @@ verdetto al più a `parziale`.
 **Verifica indipendente.** Chi scrive il criterio, esegue e giudica è lo
 stesso agente: sui verdetti che pesano serve una seconda lettura. È
 obbligatoria quando la voce ha `I = 3`, quando il verdetto rivede una
-decisione D esistente e quando tocca un principio; è facoltativa negli altri
-casi. Prima scrivi in `ESITO.md` il tuo «Verdetto prima della verifica».
-Poi lancia un sottoagente nuovo dandogli `ESITO.md` fino a «Risultati»
+decisione D esistente, quando tocca un principio, quando è `smentita` e
+quando apre una voce di priorità A o sposta una change nel piano; è
+facoltativa negli altri casi. Prima scrivi in `ESITO.md` il tuo «Verdetto prima della verifica».
+Poi lancia un sottoagente nuovo, con un modello non inferiore al tuo, dandogli `ESITO.md` fino a «Risultati»
 compreso con la colonna esito vuota, il codice e l'output, **non il tuo
 verdetto**. Chiedigli quale verdetto segue dall'output e il difetto che lo
-rovescerebbe (caso non provato, controllo che non può fallire). Per `I = 3`
+rovescerebbe (caso non provato, controllo che non può fallire), e che cosa
+il verdetto, anche se giusto alla lettera, non dimostra. Per `I = 3`
 il revisore è un umano o un modello di un'altra famiglia, se `progetto.md`
 ne indica uno. Annota in `ESITO.md`, sezione «Verifica indipendente», il
 verdetto del revisore, i difetti trovati, cosa è cambiato e come hai
 risolto un disaccordo. Un disaccordo non risolto porta il verdetto a
 `parziale`.
+
+**Portata del verdetto.** I difetti che il revisore trova sono di due
+specie. Un difetto di **conteggio** (un numero sbagliato, uno script che
+controlla meno di quanto dichiara) si corregge e si annota. Un difetto di
+**portata** dice che la prova dimostra meno di quanto chiede la domanda:
+stessi casi per tarare e per verificare, esaminatore cambiato, correzioni
+provate fuori dal prodotto, campione al limite della soglia. O ripeti la
+misura togliendolo, oppure lo scrivi nella riga «Portata» del verdetto e
+apri la voce Q che lo chiude. Un revisore concorde non basta: un verdetto
+con un limite di portata, per un traguardo o per la misura di una
+condizione di successo, vale `parziale` finché la voce non è chiusa o
+l'utente non accetta il rischio.
 
 ### 7. Aggiornamento della specifica e chiusura
 
@@ -301,8 +385,11 @@ Poi chiudi:
 
 1. `stato.md`: stato della voce (`chiusa`, `bloccata`, `non conclusa`), nuove
    voci, contatore delle iterazioni e di quelle senza progressi (azzeralo se
-   la specifica è migliorata), traguardi se sono cambiati.
-2. `diario.md`: una voce in coda (modello in `modelli/diario.md`).
+   la specifica è migliorata), traguardi se sono cambiati; se l'iterazione è
+   una revisione di coerenza, azzera il contatore delle change archiviate;
+   il registro dei semi di `progetto.md`, se la prova ne ha usato uno.
+2. `diario.md`: una voce in coda (modello in `modelli/diario.md`), con la
+   riga «Deleghe» se hai delegato.
 3. Passi di chiusura aggiuntivi di `progetto.md`.
 4. `git status --short`: devono esserci tutti i file attesi, specifica
    compresa se il diario dice di averla cambiata. Lancia lo script di
@@ -321,7 +408,10 @@ Alla cadenza del passo 1, al posto di una questione:
 1. **Coerenza**: rileggi l'intera specifica, togli i componenti che le evidenze
    hanno reso superflui, riconcilia le contraddizioni, riallinea decisioni e
    questioni aperte, con lo script di controllo. Semplificare vale quanto
-   aggiungere.
+   aggiungere. Dopo LCA la specifica resta architettura: ciò che le
+   specifiche di comportamento archiviate (`openspec/specs/`) già definiscono
+   esce dalla specifica, a meno che non sia una decisione o un vincolo tra
+   change; resta il rimando alla spec.
 2. **Piano delle change** (dopo LCA): ricontrolla che il piano sia coerente
    («Dopo LCA: implementazione»);
    correggi dipendenze e assegnazioni delle voci Q e annota nel diario cosa è
@@ -331,7 +421,13 @@ Alla cadenza del passo 1, al posto di una questione:
 4. **Traguardi**: rivaluta LCO e i criteri LCA; ogni criterio non soddisfatto
    ha una voce o una domanda U.
 5. **Revisione d'impegno**: scrivi `revisioni/R<NN>.md` (modello in
-   `modelli/revisione.md`), una pagina per l'utente. In `stato.md` la riga
+   `modelli/revisione.md`), una pagina per l'utente, con le misure (righe e
+   byte della specifica e di `stato.md` rispetto alla revisione precedente;
+   verifiche indipendenti: quante concordi, quante con difetti di conteggio,
+   quante con limiti di portata; revisioni del criterio: quante l'hanno
+   corretto prima dell'esecuzione; deleghe per compito e livello: quante
+   usate, corrette, rifatte). In
+   `stato.md` la riga
    «Ultima revisione d'impegno confermata» la aggiorna l'utente, o tu quando
    conferma in questa sessione.
 
@@ -342,6 +438,51 @@ ferma il ciclo e chiedi la conferma; altrimenti la nuova la **sostituisce** e
 ne riporta i cambiamenti, una volta sola (se anche la sostituta è in attesa,
 ferma il ciclo). Il silenzio non conferma nulla: le scelte restano
 provvisorie. Una revisione in attesa non ferma le iterazioni normali.
+
+Una revisione d'impegno parla dello stato in cui è stata scritta. Se
+l'utente la conferma dopo che nel frattempo sono state archiviate change o
+sono nate decisioni o domande, prima aggiungi in testa alla pagina
+«Aggiornata al <data>» con l'elenco di ciò che è cambiato: la conferma vale
+sulla pagina aggiornata.
+
+## Deleghe e livelli di modello
+
+Il giudizio resta al modello della sessione; il lavoro lungo e ben delimitato
+può andare a un sottoagente con un modello più economico. `progetto.md`,
+sezione «Modelli per compito», dice quale modello corrisponde a ogni livello
+(`economico`, `intermedio`, `principale`) e quale livello usa ogni compito;
+il modello si passa nel parametro `model` dello strumento Agent. Se la
+sezione manca, ogni sottoagente usa il modello della sessione.
+
+- **Si possono delegare a un livello inferiore**: la lettura del riferimento
+  (passo 3), la ricerca su internet (passo 4), la scrittura e l'esecuzione
+  del prototipo (passo 5), solo dopo che il criterio è scritto in `ESITO.md`.
+- **Restano a te**: la scelta della questione, `P` e `I`, il criterio, il
+  verdetto, l'aggiornamento della specifica, le revisioni di coerenza e
+  d'impegno. La revisione del criterio e la verifica indipendente usano un
+  modello non inferiore a quello della sessione: un revisore più debole
+  concorda più facilmente.
+- **Delega solo il lavoro lungo.** Un sottoagente riparte senza contesto: una
+  voce C, una ricerca su poche fonti, un prototipo di un solo script li fai
+  tu. Ciò che può fare lo script di controllo non lo fa un modello.
+- **Consegna.** Il sottoagente non ha letto questa skill: nella richiesta
+  metti la domanda, i percorsi, i limiti che valgono per quel passo
+  (riferimento in sola lettura, riservatezza, tetto di spesa, nulla lasciato
+  in esecuzione) e che cosa deve restituire: per l'inventario `file:riga`,
+  per la ricerca URL e data di ogni fonte, per il prototipo il comando unico
+  e l'output reale, non riassunto. Per il prototipo riceve `ESITO.md` fino al
+  criterio, che non modifica, e non assegna il verdetto.
+- **Controllo a campione** prima di usare il risultato: apri due o tre
+  `file:riga`, la fonte della versione o della licenza che decide la scelta,
+  e riesegui il comando unico del prototipo (se la prova spende, leggi
+  l'output grezzo e i log invece di ripeterla).
+- **Registro.** Nel diario la riga «Deleghe» dice per ogni delega compito,
+  livello ed esito: `usata` (il risultato ha retto al controllo), `corretta`
+  (ne hai corretto una parte), `rifatta` (scartato e rifatto da te o da un
+  livello superiore). La revisione d'impegno le conta per compito. Se dalla
+  revisione precedente un compito ha due deleghe `corretta` o `rifatta`, da
+  lì in poi usa per quel compito il livello superiore e proponi nella
+  revisione la modifica di `progetto.md`.
 
 ## Più sessioni
 

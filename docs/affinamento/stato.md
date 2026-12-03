@@ -9,7 +9,8 @@
 - Ultima revisione d'impegno confermata: R05, proposta LCA di I2 (dall'utente, 2026-11-29): **LCA di I2 raggiunto**
 
 Metodo Spirale 1.2 dal 2026-11-29: i traguardi sono rivalutati con i criteri
-nuovi. Voci chiuse e domande decise in `stato-archivio.md`.
+nuovi. Skill alla versione 1.5 dal 2026-12-03 (evento nel diario): i criteri
+delle versioni 1.3–1.5 si applicano dalla prossima revisione di coerenza. Voci chiuse e domande decise in `stato-archivio.md`.
 
 ## Traguardi
 

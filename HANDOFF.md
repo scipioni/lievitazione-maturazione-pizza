@@ -2,6 +2,10 @@
 
 ## 1. Stato al 2026-11-30
 
+**Aggiornamento del 2026-12-03**: skill Spirale portata alla versione 1.5
+(evento nel diario). Solo il metodo: lo stato del prodotto qui sotto è quello
+del 30 novembre, non riverificato.
+
 **Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia),
 offline sul telefono, con quaderno di esperienze (I1) e account facoltativo
 con Telegram per ritrovare le ricette su più dispositivi (I2). Specifica con
@@ -80,7 +84,7 @@ Registro completo in `docs/architettura.md` §10 (D1–D18). Le ultime:
 ```sh
 cd /lab/lievitazione-maturazione-pizza && git switch affinamento
 npm test                                    # 46 test (Chromium, wrangler)
-python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 11
+python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30
 npx wrangler d1 execute impasto --remote --command "SELECT count(*) FROM utenti"
 gh run list -L3                             # deploy
 ```
