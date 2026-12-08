@@ -1,10 +1,10 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 38**, 2026-12-03, dopo la revisione di coerenza dell'iterazione 20
-> (R06). Traguardi, piano delle change (C1–C11), backlog e domande in
+> Stato: **bozza 39**, 2026-12-08, dopo la revisione di coerenza dell'iterazione 21
+> (R06 ancora in attesa). Traguardi, piano delle change (C1–C14), backlog e domande in
 > `docs/affinamento/stato.md`; il comportamento del prodotto in
 > `openspec/specs/`; le evidenze in `prototipi/`. Online su
-> https://impasto-pizza.pages.dev con C1–C10. I punti marcati
+> https://impasto-pizza.pages.dev con C1–C10 e C12–C14 (C9 non archiviata). I punti marcati
 > **[da verificare]** sono ipotesi non ancora provate, ognuna con la sua voce.
 > Scopo, principi, condizioni di successo e fuori ambito sono confermati
 > dall'utente (LCO, 2026-11-28; incrementi I1 e I2 il 2026-11-29, I3 il
@@ -38,8 +38,9 @@ Un calcolatore e un **quaderno di esperienze** per chi fa la pizza in casa.
    ricetta salvata ricorda i due W (U12, decisa dall'utente il 2026-12-03).
 
 Il programma è sempre lo stesso: **impasto → frigo subito → temperatura
-ambiente → forno**. L'utente sceglie quante ore in frigo (maturazione) e
-quante a temperatura ambiente (lievitazione).
+ambiente → forno**. L'utente sceglie quando la pizza va in forno e come
+dividere il tempo tra frigo (maturazione) e temperatura ambiente
+(lievitazione) (richiesta dell'utente del 2026-12-08, C13; D21).
 
 Si usa dal **telefono**: un'interfaccia web pensata per lo smartphone,
 servita come file statici; il server serve solo all'account facoltativo
@@ -123,8 +124,7 @@ dritte, «pronto» = volume doppio, errore sulla dose
   (`cloudflare/wrangler-action@v4`) a ogni push su `main` (decisione
   dell'utente, 2026-11-29; D10). Pubblicato all'indirizzo
   https://impasto-pizza.pages.dev dopo build e test (C3).
-- **Archivio locale** (D12): ultimi valori inseriti (alla riapertura
-  tornano con le loro ore; si spostano solo gli orari, C14) e **ricette preferite**
+- **Archivio locale** (D12): ultimi valori inseriti e **ricette preferite**
   salvate dall'utente con un nome, con lievito e quantità, e le loro
   **osservazioni**, nel localStorage del browser; nessun invio altrove (P2).
   Si perdono se l'utente cancella i dati del sito: per conservarle si
@@ -137,16 +137,18 @@ dritte, «pronto» = volume doppio, errore sulla dose
 
 ## 4. Ingressi e uscite
 
-Ingressi (dall'utente):
+Ingressi del modello. Le ore di frigo e di ambiente l'utente non le scrive:
+l'interfaccia le ricava dall'ora dell'impasto, dal giorno e dall'ora del
+forno e dallo slider che divide il tempo tra le due fasi (D21, §8).
 
 | Ingresso | Unità | Note |
 |---|---|---|
 | Quantità di impasto | g | peso totale dell'impasto (scelta dell'utente) |
 | Idratazione | % sulla farina | predefinita per tipo |
 | Temperatura ambiente | °C | |
-| Ore in frigo | h | subito dopo l'impasto; 0 ammesso |
+| Ore in frigo | h | subito dopo l'impasto; 0 ammesso; dall'interfaccia (D21) |
 | Temperatura frigo | °C | predefinita 4, impostabile |
-| Ore a temperatura ambiente | h | dopo il frigo, fino al forno |
+| Ore a temperatura ambiente | h | dopo il frigo, fino al forno; dall'interfaccia (D21) |
 | Tipo di pizza | tonda napoletana / teglia | |
 | Tipo di lievito | fresco, secco attivo, istantaneo | o tutti e tre in uscita |
 | W delle due farine a disposizione | W | facoltativi, solo per la miscela; salvati con la ricetta (I3, D20) |
@@ -155,10 +157,8 @@ Uscite: farina, acqua, sale, olio, lievito in grammi (lievito con
 l'arrotondamento che si pesa in casa, con equivalenze tra i tipi), e una
 sequenza oraria: impasto, frigo, uscita dal frigo, staglio, stesura (solo
 teglia), accensione del forno, forno, con la temperatura e il modo di
-cottura del forno di casa (D15). Gli orari sono assoluti, dall'ora
-dell'impasto. Dalla change C13 l'utente non scrive le ore di frigo e di
-ambiente: sceglie giorno e ora del forno e divide il tempo con uno slider
-(uscita dal frigo); l'interfaccia ne ricava le due ore del modello. Con I3 anche il W consigliato
+cottura del forno di casa (D15); gli orari sono assoluti, dall'ora
+dell'impasto. Con I3 anche il W consigliato
 (intervallo) e, se l'utente indica i W di due farine, i grammi di ciascuna
 (§6, D19, D20).
 
@@ -274,6 +274,10 @@ Il comportamento della pagina è definito dalle specifiche di
   utilizzabile con una mano, aree di tocco di almeno 44 px, testo di almeno
   16 px; il layout regge su desktop ma non è progettato per esso.
 - Una pagina: modulo in alto, piano sotto, aggiornato a ogni modifica.
+- Orari (C13, C14; D21): l'utente sceglie giorno e ora del forno; uno
+  slider sulla linea impasto → forno fissa l'uscita dal frigo, con l'ora
+  scritta accanto. Alla riapertura tornano le ore di frigo e di ambiente
+  dell'ultima volta e si spostano solo gli orari.
 - Installabile sulla schermata home (PWA, D7) e utilizzabile offline in
   cucina; da provare su telefono vero (Q17) **[da verificare]**.
 - Farina (I3, U12): W consigliato accanto ai grammi di farina; sezione
@@ -359,6 +363,7 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D18 | Identità e cancellazioni: id stabile; nome, contenuto ed esistenza «vince l'ultimo»; date di cancellazione della ricetta e delle osservazioni; rinomina come cambio del nome; importazione che unisce le visibili e ripristina le cancellate | P-011: unione convergente e senza cancellazioni che tornano in 400 simulazioni, 3 revisori |
 | D19 | W consigliato come intervallo, dalle ore equivalenti per la farina (ambiente + frigo/3) con una curva logaritmica stimata sulle schede dei mulini, ±25 W, limitato a 180–400; sostituisce l'avviso oltre 48 h; calcolato in `app/modello.js` | richiesta dell'utente (2026-12-03); P-013 `parziale`: una somma semplice delle ore non regge le schede, le fonti discordano di ±25–30 W, quindi un intervallo e non un numero (Q29) |
 | D20 | Miscela di due farine con la media pesata dei W sulle masse, obiettivo il centro dell'intervallo di D19, senza estrapolare fuori dai due W; i due W sono ingressi facoltativi della ricetta salvata, quindi anche del formato D13 e della sincronizzazione (le ricette senza W restano valide) | richiesta dell'utente e U12 (2026-12-03); P-013: fonte tecnica (IAOM 2023) e tre guide, formula inversa provata su 1000 casi; nessun componente nuovo |
+| D21 | Orari solo nell'interfaccia: l'utente fissa ora dell'impasto e del forno e divide il tempo con uno slider; modello, ricette, formato D13 e sincronizzazione restano in ore di frigo e di ambiente; alla riapertura tornano le ore, non gli orari | richiesta dell'utente (2026-12-08); C13 e C14 archiviate con i loro test (`test/interfaccia.test.mjs`); nessun cambio a D13, D17, D18 |
 
 ## 11. Questioni aperte
 

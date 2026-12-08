@@ -283,3 +283,12 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: D10 (pubblicazione)
 - Aggiornati: `main` portato a 9229b1b e pushato su richiesta dell'utente (con il commit del diario di C13); Action verde; su https://impasto-pizza.pages.dev cache `impasto-v9`, «versione 9 · 8 dic 2026»; prova sul sito vero con l'orologio fissato: 1500 g, 17 h + 17 h alle 10:00, riaperta alle 15:20 con le stesse ore, 0,7 g di fresco e W 335–385, forno spostato a dopodomani alle 01:20; nessun errore nella pagina
 - Non verificato: telefono vero (Q17)
+
+## 2026-12-08 · iterazione 21 · revisione di coerenza
+- Tipo / verdetto: revisione di coerenza (dovuta: tre change archiviate, C12–C14) / —
+- Specifica: bozza 39; intestazione (piano C1–C14, online con C1–C10 e C12–C14); §0 l'utente sceglie quando infornare e divide il tempo tra frigo e ambiente (C13); §3 senza il comportamento della riapertura; §4 tabella come ingressi del modello, con le ore di frigo e di ambiente ricavate dall'interfaccia, e senza il paragrafo di comportamento di C13 (sta in `openspec/specs/interfaccia-calcolatore`); §8 una riga sugli orari; nuova D21 (orari solo nell'interfaccia, ricette e sincronizzazione in ore), coperta dai test di C13 e C14
+- Piano: coerente con lo script di controllo; C13 e C14 coprono anche D21; nessuna dipendenza cambiata; C9 resta in corso (Q25, Q27), C11 da fare (U3)
+- Rischio: priorità invariate; Q17 comprende slider e selettori nativi; nessuna voce chiusa né domanda decisa da archiviare
+- Traguardi: invariati; LCA 3 con D1–D21; contatore delle change archiviate azzerato
+- Nuove domande: nessuna. R07 non scritta: R06 ha ancora U14, U15, U16 aperte, quindi il ciclo si ferma per la conferma dell'utente
+- Prossima voce consigliata: risposte a R06 (U14, U15, U16); poi Q25 e Q27 per archiviare C9

@@ -2,12 +2,17 @@
 
 ## 1. Stato al 2026-11-30
 
+**Aggiornamento del 2026-12-08 (3)**: revisione di coerenza (iterazione 21)
+fatta: specifica bozza 39, nuova D21 (orari solo nell'interfaccia, ricette
+in ore), contatore delle change azzerato. R07 non scritta perché R06 ha
+ancora U14, U15, U16 aperte: **il ciclo /spirale è fermo finché l'utente
+non risponde a R06**.
+
 **Aggiornamento del 2026-12-08 (2)**: change C14 `riapertura-stessa-ricetta`
 archiviata e pubblicata (cache `impasto-v9`, Action verde, provata sul sito
 vero da browser): riaprendo l'app torna l'ultima ricetta con le sue ore di
 frigo e di ambiente, impasto adesso e forno spostato delle stesse ore. 60
-test verdi. **Contatore a 3: la revisione di coerenza della skill spirale è
-dovuta prima di proporre altre change.**
+test verdi.
 
 **Aggiornamento del 2026-12-08**: change C13 `ora-forno-maturazione`
 (richiesta dell'utente) archiviata e pubblicata: giorno e ora del forno al
@@ -85,21 +90,19 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
 
 ## 5. Prossimi passi
 
-1. Revisione di coerenza della skill spirale (contatore a 3, C13 e C14
-   archiviate): prima di qualsiasi altra change.
+1. Utente: rispondere a R06 (`docs/affinamento/revisioni/R06.md`): U14,
+   U15, U16. Finché non risponde il ciclo /spirale resta fermo.
 2. Utente: dal telefono provare C13 e C14 (slider col dito, selettori di
    giorno e ora, «Togli dal frigo» leggibile, riapertura con la stessa
-   ricetta), insieme alla prova di Q17.
+   ricetta), insieme alla prova di Q17 (`docs/prova-telefono.md`).
 3. Utente: accesso con Telegram dal telefono, poi da un secondo dispositivo;
    controllare che ricette e cancellazioni si sincronizzino (Q25).
 4. CPU delle Functions nelle analitiche Cloudflare (Q27); se oltre 10 ms,
    ridurre pezzi e budget in `server/sync.js` e `app/sincronia.js`.
-5. Archiviare la change C9 (dopo la revisione di coerenza) con `openspec archive account-telegram -y` e
+5. Archiviare la change C9 con `openspec archive account-telegram -y` e
    aggiornare `stato.md`; poi push di `affinamento` su `main`.
-6. Rispondere a R06 (`docs/affinamento/revisioni/R06.md`): U14, U15, U16.
-   Revisione di coerenza fatta (iterazione 20, bozza 38).
-7. Telefono vero con `docs/prova-telefono.md` (Q17); impasto reale di teglia
-   (U3) con il foglio di `prototipi/009-foglio-registrazione/`.
+6. Impasto reale di teglia (U3) con il foglio di
+   `prototipi/009-foglio-registrazione/` o con le osservazioni dell'app.
 
 ## 6. Decisioni prese
 

@@ -1,15 +1,15 @@
 # Stato dell'affinamento
 
-- Iterazioni eseguite: 20
+- Iterazioni eseguite: 21
 - Iterazioni consecutive senza progressi: 0
 - Ultimo prototipo: P-013
-- Ultima revisione di coerenza: iterazione 20 (2026-12-03)
-- Prossima revisione di coerenza: dopo l'iterazione 25 o alla terza change
+- Ultima revisione di coerenza: iterazione 21 (2026-12-08)
+- Prossima revisione di coerenza: dopo l'iterazione 26 o alla terza change
   archiviata dall'ultima, se arriva prima
-- Change archiviate dall'ultima revisione di coerenza: 3 (l'evento di
+- Change archiviate dall'ultima revisione di coerenza: 0 (l'evento di
   archiviazione lo aumenta di uno, la revisione di coerenza lo azzera; alla
   terza la revisione è dovuta)
-- Revisione d'impegno in attesa: R06 (2026-12-03), con U14, U15, U16
+- Revisione d'impegno in attesa: R06 (2026-12-03), con U14, U15, U16; alla revisione dell'iterazione 21 R07 non è scritta perché R06 ha domande aperte
 - Ultima revisione d'impegno confermata: R05, proposta LCA di I2 (dall'utente, 2026-11-29): **LCA di I2 raggiunto**
 
 Metodo Spirale 1.5: i criteri delle versioni 1.3–1.5 (condizioni di successo
@@ -25,7 +25,7 @@ decise in `stato-archivio.md`.
 | LCO | scopo, principi, fuori ambito e condizioni di successo confermati dall'utente | sì: 2026-11-28 (U1) |
 | LCA 1 | nessuna voce aperta di priorità A | sì: nessuna voce A aperta, in nessun perimetro |
 | LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q25–Q27, Q29) |
-| LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente; una D nata in una change, dai test della change archiviata | sì: D1–D20 coperte (D15 dai test di C7, D16 da P-010, D17 da P-010–P-012, D18 da P-011, D19 e D20 da P-013) |
+| LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente; una D nata in una change, dai test della change archiviata | sì: D1–D21 coperte (D15 dai test di C7, D21 dai test di C13 e C14, D16 da P-010, D17 da P-010–P-012, D18 da P-011, D19 e D20 da P-013) |
 | LCA 4 | prova dall'inizio alla fine, `confermata` o `parziale` con i punti falliti tra i rischi accettati; verifica su dati non usati per tarare o prova reale, oppure rischio accettato | sì con rischio accettato (U8, 2026-11-29): P-008 è `parziale` e in campione, il punto 3 fallito e l'assenza di verifica esterna stanno tra i rischi accettati fino all'impasto reale (U3) |
 | LCA 5 | ultima revisione d'impegno confermata | sì: R05 confermata il 2026-11-29; R06 in attesa (non riapre il traguardo) |
 | IOC | ogni change del piano archiviata o rinviata dall'utente; nessuna voce A aperta o rischio accettato; prova dall'inizio alla fine ripetuta sul prodotto con lo stesso banco e la stessa soglia; ogni condizione di successo (CS-n) misurata sul prodotto o rischio accettato; conferma dell'utente | **sì per il prodotto base con i criteri 1.2** (C1–C7, U10 confermata il 2026-11-29). Con i criteri 1.5: CS1 e CS6 con rischio accettato (U8, U11), CS2, CS3, CS5 misurate, **CS4 scoperta**: serve la change C11 `prova-impasto-reale` o il rischio U14 |
@@ -41,7 +41,7 @@ decise in `stato-archivio.md`.
 ## Backlog
 
 Stati: `aperta`, `in corso`, `chiusa`, `bloccata`, `non conclusa`, `rinviata`.
-Priorità riviste alla revisione dell'iterazione 20: invariate; Q30 nasce B (se l'impasto reale smentisce il modello cambia §6, non l'architettura).
+Priorità riviste alla revisione dell'iterazione 21: invariate (Q17 resta C: con C13 la prova sul telefono comprende slider e selettori nativi di giorno e ora, senza cambiare P o I).
 `RE = P × I` (P probabilità che l'ipotesi sia falsa, I impatto sulla specifica,
 entrambi da 1 a 3). Priorità: A se blocca altre voci o un criterio LCA, oppure `RE ≥ 6`, B se `RE` 3–4, C se
 `RE ≤ 2`. Una riga sta sotto i 200 caratteri: i dettagli stanno in `ESITO.md`.
@@ -52,7 +52,7 @@ A ogni revisione di coerenza le voci chiuse e le domande decise passano in
 |---|---|---|---|---|---|---|---|---|---|
 | Q4 | Raffreddamento e riscaldamento del panetto in frigo (§6, §7) | Prototipo | 2 | 2 | 4 | B | U3 | rinviata | a U3; per ora l'avviso sul cuore a 15–19 °C |
 | Q5 | Correzioni della velocità per sale, idratazione e olio (§6) | Prototipo | 2 | 2 | 4 | B | U3 | rinviata | a U3: nessuna correzione senza errore sistematico |
-| Q17 | PWA su telefono vero, Android e iOS: offline, installazione, uso con una mano (§3, §8) | Prototipo | 2 | 1 | 2 | C | — | rinviata | all'utente, `docs/prova-telefono.md` |
+| Q17 | PWA su telefono vero, Android e iOS: offline, installazione, uso con una mano, slider e selettori di giorno e ora (§3, §8) | Prototipo | 2 | 1 | 2 | C | — | rinviata | all'utente, `docs/prova-telefono.md` |
 | Q27 | (I2) CPU reale delle Functions (10 ms) con i pezzi di D17; budget anche in osservazioni (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | B | — | aperta | nelle analitiche di Cloudflare, attività 4.4 della change C9 |
 | Q26 | (I2) Nomi doppi (creazioni concorrenti, rinomina su nome esistente) e riconciliazione per nome delle ricette vecchie (§9). Tocca: D18 | Ricerca | 2 | 1 | 2 | C | — | aperta | C9: due ricette con lo stesso nome restano entrambe visibili (design); da decidere se basta |
 | Q25 | (I2) Accesso con il Telegram vero e interfaccia dell'account sul telefono (§8, §9). Tocca: D16 | Prototipo | 2 | 1 | 2 | C | — | aperta | attività 4.3 della change C9: primo accesso dal telefono dell'utente |
@@ -80,8 +80,8 @@ traguardo contiene solo la prova. Stati: `da fare`, `in corso`, `archiviata`, `r
 | C9 | `account-telegram` (I2): Functions e migrazioni D1, accesso con Telegram, sincronizzazione D17, uscita e cancellazione dell'account con informativa, difetti annotati in P-011 e P-012; misura della CPU, prova vera dal telefono | D16, D17; Q25, Q26, Q27; CS6 | C8 | in corso: pubblicata il 2026-11-29 (migrazione sul D1 vero, Action verde); restano le attività 4.3 e 4.4 (Q25, Q27) |
 | C10 | `farina-w-miscela` (I3): W consigliato nel piano al posto dell'avviso oltre 48 h, sezione facoltativa «Ho due farine» con i grammi di ciascuna, i due W salvati con la ricetta (campo facoltativo di D13, anche in sincronizzazione ed esportazione); funzioni in `app/modello.js`, test con `prototipi/013-w-consigliato-miscela/fonti.csv` | D19, D20, D13; Q29 | C1, C2, C8 | archiviata |
 | C12 | `miscela-sempre-grammi` (I3, segnalazione dell'utente): la sezione «Ho due farine» mostra sempre i grammi di entrambe le farine e il W ottenuto, con la spiegazione sotto quando l'obiettivo è fuori dai due W; con un solo campo chiede l'altro; versione dell'app in fondo alla pagina; solo interfaccia, il calcolo di D20 non cambia | D20 | C10 | archiviata |
-| C13 | `ora-forno-maturazione` (richiesta dell'utente, come C5): giorno e ora del forno al posto delle ore di frigo e di ambiente, slider della maturazione con l'ora d'uscita dal frigo accanto; ore ricavate dall'interfaccia, il calcolo non cambia | D2, D12 | C5, C12 | archiviata |
-| C14 | `riapertura-stessa-ricetta` (richiesta dell'utente): all'apertura l'ultima ricetta con le sue ore di frigo e di ambiente, impasto adesso e forno spostato delle stesse ore; tolta l'ora del forno salvata da C13 | D12 | C13 | archiviata |
+| C13 | `ora-forno-maturazione` (richiesta dell'utente, come C5): giorno e ora del forno al posto delle ore di frigo e di ambiente, slider della maturazione con l'ora d'uscita dal frigo accanto; ore ricavate dall'interfaccia, il calcolo non cambia | D2, D12, D21 | C5, C12 | archiviata |
+| C14 | `riapertura-stessa-ricetta` (richiesta dell'utente): all'apertura l'ultima ricetta con le sue ore di frigo e di ambiente, impasto adesso e forno spostato delle stesse ore; tolta l'ora del forno salvata da C13 | D12, D21 | C13 | archiviata |
 | C11 | `prova-impasto-reale`: sola prova (change della prova, per l'IOC con i criteri 1.5): un impasto reale per tipo seguendo il piano, registrato con le osservazioni dell'app; criterio «pronto entro un'ora» scritto a prodotto congelato; nessuna correzione al prodotto | CS4, CS1 (verifica fuori campione); Q30 | C4, C10 | da fare: serve l'impasto dell'utente (U3) |
 
 ## Dopo LCA
