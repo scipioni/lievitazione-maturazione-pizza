@@ -4,9 +4,11 @@
 
 **Aggiornamento del 2026-12-08 (3)**: revisione di coerenza (iterazione 21)
 fatta: specifica bozza 39, nuova D21 (orari solo nell'interfaccia, ricette
-in ore), contatore delle change azzerato. R07 non scritta perché R06 ha
-ancora U14, U15, U16 aperte: **il ciclo /spirale è fermo finché l'utente
-non risponde a R06**.
+in ore), contatore delle change azzerato. Poi l'utente ha deciso U14, U15,
+U16 come raccomandato e confermato R06 (aggiornata al 2026-12-08): CS4
+rischio accettato fino a C11, nuova CS7 sul W (misura Q29 in C11), **IOC di
+I3 raggiunto**; specifica bozza 40. Nessuna revisione d'impegno in attesa:
+il ciclo /spirale è libero.
 
 **Aggiornamento del 2026-12-08 (2)**: change C14 `riapertura-stessa-ricetta`
 archiviata e pubblicata (cache `impasto-v9`, Action verde, provata sul sito
@@ -90,18 +92,16 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
 
 ## 5. Prossimi passi
 
-1. Utente: rispondere a R06 (`docs/affinamento/revisioni/R06.md`): U14,
-   U15, U16. Finché non risponde il ciclo /spirale resta fermo.
-2. Utente: dal telefono provare C13 e C14 (slider col dito, selettori di
+1. Utente: dal telefono provare C13 e C14 (slider col dito, selettori di
    giorno e ora, «Togli dal frigo» leggibile, riapertura con la stessa
    ricetta), insieme alla prova di Q17 (`docs/prova-telefono.md`).
-3. Utente: accesso con Telegram dal telefono, poi da un secondo dispositivo;
+2. Utente: accesso con Telegram dal telefono, poi da un secondo dispositivo;
    controllare che ricette e cancellazioni si sincronizzino (Q25).
-4. CPU delle Functions nelle analitiche Cloudflare (Q27); se oltre 10 ms,
+3. CPU delle Functions nelle analitiche Cloudflare (Q27); se oltre 10 ms,
    ridurre pezzi e budget in `server/sync.js` e `app/sincronia.js`.
-5. Archiviare la change C9 con `openspec archive account-telegram -y` e
+4. Archiviare la change C9 con `openspec archive account-telegram -y` e
    aggiornare `stato.md`; poi push di `affinamento` su `main`.
-6. Impasto reale di teglia (U3) con il foglio di
+5. Impasto reale di teglia (C11: misura CS4, CS7 e la dose fuori campione) (U3) con il foglio di
    `prototipi/009-foglio-registrazione/` o con le osservazioni dell'app.
 
 ## 6. Decisioni prese

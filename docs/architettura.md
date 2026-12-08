@@ -1,7 +1,7 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 39**, 2026-12-08, dopo la revisione di coerenza dell'iterazione 21
-> (R06 ancora in attesa). Traguardi, piano delle change (C1–C14), backlog e domande in
+> Stato: **bozza 40**, 2026-12-08, dopo la revisione di coerenza dell'iterazione 21
+> e la conferma di R06 (U14, U15, U16). Traguardi, piano delle change (C1–C14), backlog e domande in
 > `docs/affinamento/stato.md`; il comportamento del prodotto in
 > `openspec/specs/`; le evidenze in `prototipi/`. Online su
 > https://impasto-pizza.pages.dev con C1–C10 e C12–C14 (C9 non archiviata). I punti marcati
@@ -51,18 +51,19 @@ Due tipi di pizza, con regole diverse:
 - **tonda, alla napoletana**, in forno: staglio in panielli;
 - **in teglia**: staglio e stesura in teglia.
 
-**Condizioni di successo** (confermate dall'utente il 2026-11-28, CS5 e CS6
-con gli incrementi; numerate alla revisione dell'iterazione 20, testo
-invariato). Lo stakeholder è chi impasta a casa.
+**Condizioni di successo** (confermate dall'utente il 2026-11-28, CS5–CS7
+con gli incrementi, CS7 il 2026-12-08 con U15; numerate alla revisione
+dell'iterazione 20). Lo stakeholder è chi impasta a casa.
 
 | # | Per chi | Condizione | Misura (test, banco, prova P-NNN) o rischio accettato |
 |---|---|---|---|
 | CS1 | chi impasta | la dose di lievito calcolata sta entro **±25%** del riferimento, per frigo da 0 a 72 ore e ambiente da 2 a 24 ore | banco De Santis e teglia in `test/modello.test.mjs` (`modello-calcolo`), P-008 `parziale` e in campione: rischio accettato U8 fino all'impasto reale (`prova-impasto-reale`, Q30) |
 | CS2 | chi impasta | il piano si ottiene in meno di un minuto dal telefono, senza rete e senza registrarsi | `test/offline.test.mjs` su Chromium (`pwa-pubblicazione`), P-008; sul telefono vero Q17 |
 | CS3 | chi impasta | gli orari di staglio e stesura corrispondono a quelli delle ricette di riferimento dello stesso tipo, entro un'ora | P-008 (27 casi su 28), sequenza oraria in `test/modello.test.mjs` (`modello-calcolo`) |
-| CS4 | chi impasta | almeno un impasto reale per tipo, fatto seguendo il piano, è pronto entro un'ora dall'ora prevista | non misurata: `prova-impasto-reale` (Q30), impasto dell'utente (U3) con il foglio di P-009 o le osservazioni dell'app; rischio da accettare in U14 |
+| CS4 | chi impasta | almeno un impasto reale per tipo, fatto seguendo il piano, è pronto entro un'ora dall'ora prevista | non misurata: `prova-impasto-reale` (Q30), impasto dell'utente (U3) con il foglio di P-009 o le osservazioni dell'app; rischio accettato U14 fino ad allora |
 | CS5 | chi impasta (I1) | con le osservazioni registrate vede, senza uscire dall'app, la ricetta con il voto medio più alto per tipo e di quanto il calcolo sbaglia la dose; con un file esporta tutto e lo reimporta su un altro dispositivo senza perdite né duplicati | `test/ricette.test.mjs` e `test/interfaccia.test.mjs` (`registro-impasto`) |
 | CS6 | chi impasta (I2) | dopo l'accesso con Telegram su due dispositivi, una ricetta o un'osservazione registrata su uno compare sull'altro senza perdite né duplicati; senza accesso nessun dato lascia il browser | `test/sync.test.mjs` e `test/account.test.mjs` con finto Telegram e D1 locale (`account-telegram`): rischio accettato U11 fino al Telegram vero (Q25) |
+| CS7 | chi impasta (I3) | il W consigliato comprende il W della farina degli impasti dell'utente riusciti (voto ≥ 4) | non misurata: Q29 nella change `prova-impasto-reale`, con il W annotato nelle osservazioni; rischio accettato U13 fino ad allora |
 
 Riferimento di CS1: le fonti pubblicate concordano tra loro solo entro un
 fattore ≈ 2 [documentato: P-001], quindi vale una **fonte primaria**: per la

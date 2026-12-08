@@ -292,3 +292,7 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Traguardi: invariati; LCA 3 con D1–D21; contatore delle change archiviate azzerato
 - Nuove domande: nessuna. R07 non scritta: R06 ha ancora U14, U15, U16 aperte, quindi il ciclo si ferma per la conferma dell'utente
 - Prossima voce consigliata: risposte a R06 (U14, U15, U16); poi Q25 e Q27 per archiviare C9
+
+## 2026-12-08 · evento · U14, U15, U16 decise, R06 confermata
+- Tocca: CS4, CS7 (nuova), IOC del prodotto base con i criteri 1.5, IOC di I3, LCA 5
+- Aggiornati: U14 rischio accettato (CS4 non misurata fino a C11), riga in «Rischi accettati»; U15 CS7 in §0 («il W consigliato comprende la farina degli impasti riusciti, voto ≥ 4»), misura Q29 nella change C11, coperta dal rischio U13 fino ad allora; U16 IOC di I3 confermato; R06 aggiornata al 2026-12-08 (C12–C14, D21) e confermata; piano: C11 copre anche CS7 e Q29; specifica bozza 40; U14–U16 in `stato-archivio.md`
