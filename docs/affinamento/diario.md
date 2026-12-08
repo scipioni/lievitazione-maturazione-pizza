@@ -267,3 +267,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Aggiornati: su richiesta dell'utente, giorno e ora del forno al posto delle ore di frigo e di ambiente; slider della maturazione (cursore = uscita dal frigo, passi di 15 min) con ore di frigo, ore di ambiente e «Togli dal frigo» accanto; lievito, W e programma lo seguono; `app/modello.js`, ricette e sincronizzazione invariati; cache `impasto-v8`, versione 8; test con l'orologio fisso, nuovo test C13, 59 verdi; §4 e §8 di `architettura.md`; piano: C13 archiviata; contatore delle change archiviate a 2
 - Provvisorie implementate: forno predefinito alle 20:00 del primo giorno con almeno 18 h; spostando il forno restano le ore di ambiente; passo di 15 min
 - Restano: prova dal telefono (slider con il dito, selettori nativi di giorno e ora) in Q17
+
+## 2026-12-08 · evento · C13 pubblicata
+- Tocca: D10 (pubblicazione)
+- Aggiornati: `main` portato a `affinamento` e pushato su richiesta dell'utente; prima Action rossa (in CI il secondo clic del test sullo slider non spostava il cursore; non riprodotto in locale né con Chrome né con TZ=UTC), test reso robusto (box misurato prima di ogni clic) e Action verde; su https://impasto-pizza.pages.dev cache `impasto-v8`, «versione 8 · 8 dic 2026»; un clic a metà slider sposta l'uscita dal frigo e cambia lievito e W, nessun errore nella pagina
+- Non verificato: slider con il dito e selettori nativi di giorno e ora sul telefono vero (Q17)

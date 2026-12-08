@@ -2,6 +2,16 @@
 
 ## 1. Stato al 2026-11-30
 
+**Aggiornamento del 2026-12-08**: change C13 `ora-forno-maturazione`
+(richiesta dell'utente) archiviata e pubblicata: giorno e ora del forno al
+posto delle ore di frigo e di ambiente, slider della maturazione con «Togli
+dal frigo» accanto; lievito, W e programma seguono. Calcolo, ricette e
+sincronizzazione invariati. Action verde al secondo tentativo (test dello
+slider reso robusto), sito con cache `impasto-v8` e «versione 8 · 8 dic
+2026», provato da browser sul sito vero; **non provato dal telefono** (Q17).
+59 test verdi. Contatore delle change archiviate dall'ultima revisione di
+coerenza: 2 (alla terza la revisione è dovuta).
+
 **Aggiornamento del 2026-12-03**: skill Spirale alla versione 1.5; iterazione
 19 (P-013, `parziale`): incremento I3, W consigliato e miscela di due farine,
 solo nella specifica (bozza 33, D19, D20), nulla nell'app. U12 e U13 decise (i W si salvano con
@@ -44,7 +54,10 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
 ## 2. Git
 
 - `affinamento`: sopra 3b0a784 (C10) i commit della nota di pubblicazione,
-  della revisione di coerenza (iterazione 20, R06) e di C12. `main` si porta
+  della revisione di coerenza (iterazione 20, R06), di C12 e di C13 (con la
+  correzione del test dello slider). `main` = 27cbbf5 (pubblicato,
+  2026-12-08); su `affinamento` resta in più solo il commit del diario e di
+  questa nota, non pushato. `main` si porta
   su `affinamento` a ogni pubblicazione: controllare con `git status -sb` e
   `gh run list -L1` se l'ultimo push è arrivato e l'Action è verde.
 - `affinamento-pre-squash`: backup locale della storia per iterazione.
@@ -65,15 +78,18 @@ il metodo Spirale 1.2: `docs/architettura.md` (bozza 32), stato e backlog in
 
 ## 5. Prossimi passi
 
-1. Utente: accesso con Telegram dal telefono, poi da un secondo dispositivo;
+1. Utente: dal telefono provare la C13 (slider col dito, selettori di giorno
+   e ora, «Togli dal frigo» leggibile), insieme alla prova di Q17.
+2. Utente: accesso con Telegram dal telefono, poi da un secondo dispositivo;
    controllare che ricette e cancellazioni si sincronizzino (Q25).
-2. CPU delle Functions nelle analitiche Cloudflare (Q27); se oltre 10 ms,
+3. CPU delle Functions nelle analitiche Cloudflare (Q27); se oltre 10 ms,
    ridurre pezzi e budget in `server/sync.js` e `app/sincronia.js`.
-3. Archiviare la change C9 (`openspec archive account-telegram -y`) e
+4. Archiviare la change C9 (è la terza archiviata: poi serve la revisione di
+   coerenza della skill spirale) con `openspec archive account-telegram -y` e
    aggiornare `stato.md`; poi push di `affinamento` su `main`.
-4. Rispondere a R06 (`docs/affinamento/revisioni/R06.md`): U14, U15, U16.
+5. Rispondere a R06 (`docs/affinamento/revisioni/R06.md`): U14, U15, U16.
    Revisione di coerenza fatta (iterazione 20, bozza 38).
-5. Telefono vero con `docs/prova-telefono.md` (Q17); impasto reale di teglia
+6. Telefono vero con `docs/prova-telefono.md` (Q17); impasto reale di teglia
    (U3) con il foglio di `prototipi/009-foglio-registrazione/`.
 
 ## 6. Decisioni prese
