@@ -1,5 +1,5 @@
 // Service worker: rete prima, copia locale senza rete (D7, C3)
-const VERSIONE = 'impasto-v7'; // stesso numero di VERSIONE.n in ui.js
+const VERSIONE = 'impasto-v8'; // stesso numero di VERSIONE.n in ui.js
 const ATTESA_RETE_MS = 4000;
 const FILE = [
   './', 'index.html', 'stile.css', 'ui.js', 'modello.js', 'ricette.js', 'unione.js', 'sincronia.js', 'manifest.webmanifest',

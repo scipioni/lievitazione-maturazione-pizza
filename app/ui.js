@@ -3,13 +3,16 @@ import { Sincronia } from './sincronia.js';
 import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta } from './ricette.js';
 
 const $ = (s) => document.querySelector(s);
-const CAMPI = ['impasto', 'idratazione', 'oreFrigo', 'oreAmbiente', 'tAmbiente', 'tFrigo'];
+const CAMPI = ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']; // le ore di frigo e di ambiente vengono dall'ora del forno e dallo slider (C13)
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
-const VERSIONE = { n: 7, data: '2026-12-03' }; // n = numero della cache in sw.js (lo controlla un test)
+const VERSIONE = { n: 8, data: '2026-12-08' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
 const K_ACCOUNT = 'impasto:account';
+const K_FORNO = 'impasto:forno'; // {t: ms} ora del forno scelta, ripristinata se ancora futura (C13)
+const ORA_SERA = '20:00';         // ora del forno proposta alla prima apertura e dai valori predefiniti
+const PASSO = 0.25;               // lo slider sposta l'uscita dal frigo di 15 min
 const PREDEFINITI = { tipo: 'tonda', lievito: 'fresco', impasto: 1000, idratazione: 65, oreFrigo: 12, oreAmbiente: 6, tAmbiente: 20, tFrigo: 4 };
 const adesso = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 
@@ -34,16 +37,65 @@ function tipo() { return document.querySelector('input[name="tipo"]:checked').va
 
 const lievitoScelto = () => document.querySelector('input[name="lievito"]:checked').value;
 
+// --- ora del forno e maturazione (C13): ore di frigo e di ambiente ricavate dagli orari ---
+let oreAmbienteScelte = 6; // ultima scelta dello slider; si accorcia solo se il tempo totale non basta
+const hm = (s, def) => (s || def).split(':').map(Number);
+function inizioData() { const [h, m] = hm($('#inizio').value, adesso()); const d = new Date(); d.setHours(h, m, 0, 0); return d; }
+const oggiMezzanotte = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+function fornoData() {
+  const d = oggiMezzanotte(); d.setDate(d.getDate() + Number($('#giorno').value || 0));
+  const [h, m] = hm($('#ora-forno').value, ORA_SERA); d.setHours(h, m, 0, 0); return d;
+}
+const nomeGiorno = (g, d) => g === 0 ? 'Oggi' : g === 1 ? 'Domani' : g === 2 ? 'Dopodomani'
+  : new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'short' }).format(d).replace(/^./, (c) => c.toUpperCase());
+function opzioniGiorni(n) {
+  const sel = $('#giorno'), v = sel.value;
+  n = Math.max(8, n);
+  if (sel.options.length === n && sel.dataset.oggi === String(oggiMezzanotte().getTime())) return;
+  sel.innerHTML = Array.from({ length: n }, (_, g) => { const d = oggiMezzanotte(); d.setDate(d.getDate() + g); return `<option value="${g}">${esc(nomeGiorno(g, d))}</option>`; }).join('');
+  sel.dataset.oggi = String(oggiMezzanotte().getTime());
+  sel.value = v && +v < n ? v : '0';
+}
+/** Porta il giorno e l'ora del forno a una data (minuti interi). */
+function fissaForno(d) {
+  const g = Math.round((new Date(d).setHours(0, 0, 0, 0) - oggiMezzanotte()) / 86400000);
+  opzioniGiorni(g + 1);
+  $('#giorno').value = String(Math.max(0, g));
+  $('#ora-forno').value = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+/** Il primo forno alle 20:00 che lascia almeno `ore` dall'impasto. */
+function fornoSera(ore) {
+  const d = inizioData(); const [h, m] = hm(ORA_SERA); d.setHours(h, m, 0, 0);
+  while ((d - inizioData()) / 3600000 < ore) d.setDate(d.getDate() + 1);
+  return d;
+}
+/** Tempo totale, ore di ambiente (multiplo di 15 min, entro il totale) e di frigo. */
+function tempi() {
+  const totale = Math.round((fornoData() - inizioData()) / 60000) / 60;
+  let ambiente = Math.min(oreAmbienteScelte, Math.floor(totale / PASSO) * PASSO);
+  if (totale - ambiente < PASSO) ambiente = totale; // meno di 15 min di frigo: niente frigo
+  return { totale, ambiente: Math.max(0, ambiente), frigo: Math.max(0, Math.round((totale - ambiente) * 60) / 60) };
+}
+const durata = (ore) => { const h = Math.floor(ore + 1e-9), m = Math.round((ore - h) * 60); return h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : ''); };
+
 function ingressi() {
   const i = { tipo: tipo(), lievito: lievitoScelto() };
   for (const c of CAMPI) i[c] = parseFloat(String($('#' + c).value).replace(',', '.'));
+  const t = tempi();
+  i.oreFrigo = t.frigo; i.oreAmbiente = t.ambiente;
   for (const c of CAMPI_W) { const v = parseFloat($('#' + c).value); if (Number.isFinite(v)) i[c] = v; }
   return i;
 }
 
-function imposta(i) {
+/** forno: 'esatto' = ora del forno = impasto + ore della ricetta; 'sera' = primo forno alle 20:00 che le contiene. */
+function imposta(i, forno = 'esatto') {
   document.querySelector(`input[name="tipo"][value="${i.tipo}"]`).checked = true;
   for (const c of CAMPI) if (i[c] != null) $('#' + c).value = i[c];
+  if (Number.isFinite(i.oreFrigo) && Number.isFinite(i.oreAmbiente)) {
+    oreAmbienteScelte = i.oreAmbiente;
+    const ore = i.oreFrigo + i.oreAmbiente;
+    fissaForno(forno === 'sera' ? fornoSera(ore) : new Date(inizioData().getTime() + Math.round(ore * 60) * 60000));
+  }
   for (const c of CAMPI_W) $('#' + c).value = i[c] ?? '';
   if (i.w1 != null || i.w2 != null) $('#due-farine').open = true;
   const l = document.querySelector(`input[name="lievito"][value="${i.lievito ?? 'fresco'}"]`);
@@ -77,11 +129,33 @@ function orario(ore) {
 
 const ICONE = { impasto: '🥣', uscita: '❄️', staglio: '✂️', stesura: '🫓', accensione: '🌡️', forno: '🔥' };
 
+function rendiMaturazione(t) {
+  const s = $('#maturazione');
+  s.max = String(Math.max(0, t.totale));
+  s.value = String(t.ambiente);
+  const quota = t.totale > 0 ? (100 * t.frigo) / t.totale : 0;
+  s.style.setProperty('--frigo', quota.toFixed(2) + '%');
+  $('#ore-frigo').textContent = durata(t.frigo);
+  $('#ore-ambiente').textContent = durata(t.ambiente);
+  const blocco = $('#maturazione-blocco');
+  blocco.dataset.frigo = String(t.frigo); blocco.dataset.ambiente = String(t.ambiente);
+  const senza = t.frigo === 0;
+  $('#uscita-titolo').textContent = senza ? 'Niente frigo' : 'Togli dal frigo';
+  $('#uscita').textContent = senza ? 'tutta la lievitazione a temperatura ambiente' : fine(t.frigo);
+  s.setAttribute('aria-valuetext', senza ? 'niente frigo' : 'togli dal frigo ' + fine(t.frigo) + ', ' + durata(t.frigo) + ' di frigo e ' + durata(t.ambiente) + ' di ambiente');
+}
+
 function rendi() {
+  const t = tempi();
+  rendiMaturazione(t);
+  scrivi(K_FORNO, { t: fornoData().getTime() });
   const i = ingressi();
   scrivi(K_ULTIMI, i);
   let r;
-  try { r = calcola(i); } catch (e) {
+  try {
+    if (!(t.totale > 0)) throw new RangeError("L'ora del forno deve venire dopo l'ora dell'impasto: sposta il giorno o l'ora del forno.");
+    r = calcola(i);
+  } catch (e) {
     $('#fine').textContent = '—';
     $('#temp-forno').textContent = '';
     $('#errore').textContent = e.message;
@@ -352,7 +426,10 @@ document.querySelectorAll('input[name="tipo"]').forEach((el) => el.addEventListe
   $('#idratazione').value = TIPI[tipo()].idratazione;
   rendi();
 }));
-$('#modulo').addEventListener('input', rendi);
+$('#modulo').addEventListener('input', (ev) => {
+  if (ev.target.id === 'maturazione') oreAmbienteScelte = Number(ev.target.value);
+  rendi();
+});
 $('#modulo').addEventListener('change', rendi);
 $('#due-farine').addEventListener('input', rendi);
 
@@ -360,9 +437,15 @@ if (!storageOk) {
   $('#nota-storage').textContent = 'Il browser non permette di salvare: le ricette restano solo fino alla chiusura della pagina.';
   $('#nota-storage').classList.remove('hidden');
 }
-$('#predefiniti').addEventListener('click', () => { imposta(PREDEFINITI); rendi(); });
-imposta(leggi(K_ULTIMI, null) ?? PREDEFINITI);
+$('#predefiniti').addEventListener('click', () => { $('#inizio').value = adesso(); imposta(PREDEFINITI, 'sera'); rendi(); });
+// all'apertura: impasto adesso; il forno scelto l'ultima volta se è ancora dopo l'impasto, altrimenti il primo alle 20:00
 $('#inizio').value = adesso();
+opzioniGiorni(8);
+{
+  const ultimi = leggi(K_ULTIMI, null) ?? PREDEFINITI, f = leggi(K_FORNO, null);
+  imposta(ultimi, 'sera');
+  if (f && Number.isFinite(f.t) && f.t > inizioData().getTime()) fissaForno(new Date(f.t));
+}
 rendi();
 rendiPreferite();
 

@@ -14,26 +14,47 @@ after(async () => { await browser.close(); await srv.chiudi(); });
 async function pagina(opz = {}) {
   const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, locale: 'it-IT', ...opz });
   const p = await ctx.newPage();
+  if (!opz.orologioVero) await p.clock.setFixedTime(ORA_FISSA);
   const errori = [];
   p.on('pageerror', (e) => errori.push(e.message));
   await p.goto(srv.url);
   return { p, ctx, errori };
 }
 const imposta = async (p, id, v) => { await p.fill('#' + id, String(v)); await p.dispatchEvent('#' + id, 'input'); };
+// C13: le ore si impostano dagli orari: impasto, giorno e ora del forno, poi lo slider (ore di ambiente)
+const programma = async (p, frigo, ambiente, inizio = '00:00') => {
+  await p.evaluate(([f, a, ini]) => {
+    const q = (s) => document.querySelector(s);
+    const ev = (el) => el.dispatchEvent(new Event('input', { bubbles: true }));
+    q('#inizio').value = ini;
+    const [h, m] = ini.split(':').map(Number);
+    const min = h * 60 + m + Math.round((f + a) * 60), g = Math.floor(min / 1440), r = min % 1440;
+    q('#giorno').value = String(g);
+    q('#ora-forno').value = String(Math.floor(r / 60)).padStart(2, '0') + ':' + String(r % 60).padStart(2, '0');
+    ev(q('#ora-forno'));
+    q('#maturazione').value = String(a);
+    ev(q('#maturazione'));
+  }, [frigo, ambiente, inizio]);
+};
+const ore = async (p) => p.evaluate(() => { const b = document.querySelector('#maturazione-blocco').dataset; return [+b.frigo, +b.ambiente]; });
+const ORA_FISSA = new Date('2026-12-08T10:00:00'); // martedì: il forno predefinito è mercoledì alle 20:00
 const grammi = async (p, sel) => parseFloat((await p.textContent(sel)).replace(/\./g, '').replace(',', '.'));
 
 test('il piano si aggiorna a ogni modifica', async () => {
   const { p, ctx, errori } = await pagina();
   const prima = await grammi(p, '#l-fresco');
-  await imposta(p, 'oreFrigo', 48);
+  await programma(p, 48, 6);
   assert.ok((await grammi(p, '#l-fresco')) < prima);
   assert.deepEqual(errori, []);
   await ctx.close();
 });
 
-test('prima apertura: 12 h di frigo, ora d\'inizio attuale, fine sotto l\'ora', async () => {
+test('prima apertura: forno alle 20:00 con almeno 18 h, 6 h di ambiente, impasto all\'ora attuale', async () => {
   const { p, ctx, errori } = await pagina();
-  assert.equal(await p.inputValue('#oreFrigo'), '12');
+  assert.equal(await p.inputValue('#ora-forno'), '20:00');
+  assert.equal(await p.inputValue('#giorno'), '1');
+  assert.deepEqual(await ore(p), [28, 6]);
+  assert.equal(await p.textContent('#uscita'), 'domani alle 14:00');
   const [ora, adesso] = await p.evaluate(() => {
     const d = new Date();
     return [document.querySelector('#inizio').value, String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')];
@@ -46,24 +67,25 @@ test('prima apertura: 12 h di frigo, ora d\'inizio attuale, fine sotto l\'ora', 
 
 test('stima della fine: 20:00 + 24 h + 6 h = dopodomani alle 02:00', async () => {
   const { p, ctx } = await pagina();
-  await imposta(p, 'oreFrigo', 24);
-  await imposta(p, 'oreAmbiente', 6);
-  await imposta(p, 'inizio', '20:00');
+  await programma(p, 24, 6, '20:00');
   assert.equal(await p.textContent('#fine'), 'dopodomani alle 02:00');
-  await imposta(p, 'oreFrigo', 72);
+  assert.equal(await p.textContent('#uscita'), 'domani alle 20:00');
+  await programma(p, 72, 6, '20:00');
   assert.match(await p.textContent('#fine'), /^[a-zì]+ \d+ [a-z]+\.? alle 02:00$/);
   await ctx.close();
 });
 
 test('ora d\'inizio non ripristinata, valori predefiniti con il pulsante', async () => {
   const { p, ctx } = await pagina();
-  await imposta(p, 'inizio', '03:07');
-  await imposta(p, 'oreFrigo', 48);
+  await programma(p, 48, 5, '03:07');
   await p.reload();
   assert.notEqual(await p.inputValue('#inizio'), '03:07');
-  assert.equal(await p.inputValue('#oreFrigo'), '48');
+  // il forno resta quello scelto (giovedì 08:07), le ore di frigo si accorciano fino ad adesso
+  assert.deepEqual([await p.inputValue('#giorno'), await p.inputValue('#ora-forno')], ['2', '08:07']);
+  assert.deepEqual(await ore(p), [41.11666666666667, 5]);
   await p.click('#predefiniti');
-  assert.equal(await p.inputValue('#oreFrigo'), '12');
+  assert.deepEqual([await p.inputValue('#giorno'), await p.inputValue('#ora-forno')], ['1', '20:00']);
+  assert.deepEqual(await ore(p), [28, 6]);
   await ctx.close();
 });
 
@@ -86,8 +108,7 @@ test('arrotondamento e avviso della dose piccola', async () => {
 
 test('orari assoluti con il giorno', async () => {
   const { p, ctx } = await pagina();
-  await imposta(p, 'oreFrigo', 24);
-  await imposta(p, 'inizio', '20:00');
+  await programma(p, 24, 6, '20:00');
   const forno = await p.textContent('[data-ev="forno"]');
   assert.match(forno, /02:00/);
   assert.match(forno, /\+2 g/);
@@ -101,9 +122,9 @@ test('orari assoluti con il giorno', async () => {
 
 test('ingressi non validi: errore al posto del piano', async () => {
   const { p, ctx } = await pagina();
-  await imposta(p, 'oreFrigo', 0);
-  await imposta(p, 'oreAmbiente', 0);
+  await programma(p, 0, 0, '10:00');
   assert.ok(await p.isVisible('#errore'));
+  assert.match(await p.textContent('#errore'), /dopo l'ora dell'impasto/);
   assert.ok(await p.isHidden('#risultati'));
   await ctx.close();
 });
@@ -112,34 +133,37 @@ test('360 px senza scorrimento orizzontale, tastierino numerico, tocchi da 44 px
   const { p, ctx } = await pagina();
   const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   assert.ok(sw <= cw, sw + ' > ' + cw);
-  for (const id of ['impasto', 'idratazione', 'oreFrigo', 'oreAmbiente', 'tAmbiente', 'tFrigo']) {
+  for (const id of ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']) {
     assert.equal(await p.getAttribute('#' + id, 'inputmode'), 'decimal');
     assert.ok((await p.locator('#' + id).boundingBox()).height >= 44);
   }
+  for (const id of ['giorno', 'ora-forno', 'inizio', 'maturazione']) assert.ok((await p.locator('#' + id).boundingBox()).height >= 44, id);
   await ctx.close();
 });
 
 test('ultimi valori ripristinati', async () => {
   const { p, ctx } = await pagina();
-  await imposta(p, 'oreFrigo', 48);
+  await programma(p, 48, 4, '10:00');
+  await imposta(p, 'idratazione', 70);
   await p.reload();
-  assert.equal(await p.inputValue('#oreFrigo'), '48');
+  assert.deepEqual(await ore(p), [48, 4]);
+  assert.equal(await p.inputValue('#idratazione'), '70');
   await ctx.close();
 });
 
 test('preferite: salvare, ricaricare, caricare, sostituire, eliminare', async () => {
   const { p, ctx } = await pagina();
   await p.click('text=Teglia');
-  await imposta(p, 'oreFrigo', 40);
+  await programma(p, 40, 6, '10:00');
   await p.fill('#nome', 'Sabato <b>teglia</b>');
   await p.click('button:has-text("Salva")');
   await p.reload();
   assert.equal(await p.locator('[data-carica]').count(), 1);
   assert.match(await p.textContent('[data-carica]'), /Sabato <b>teglia<\/b>/);
   await p.click('text=Tonda napoletana');
-  await imposta(p, 'oreFrigo', 10);
+  await programma(p, 10, 3);
   await p.click('[data-carica="0"]');
-  assert.equal(await p.inputValue('#oreFrigo'), '40');
+  assert.deepEqual(await ore(p), [40, 6]);
   assert.ok(await p.isChecked('input[value="teglia"]'));
   await p.fill('#nome', 'Sabato <b>teglia</b>');
   await p.click('button:has-text("Salva")');
@@ -213,7 +237,7 @@ test('la ricetta ricorda il lievito scelto e le quantità', async () => {
 test('osservazioni multiple, stima della dose e classifica', async () => {
   const { p, ctx } = await pagina();
   await p.click('text=Teglia');
-  await imposta(p, 'oreFrigo', 24); await imposta(p, 'oreAmbiente', 5);
+  await programma(p, 24, 5);
   await salvaRicetta(p, 'Teglia 24');
   await osserva(p, 0, { esito: 'troppo', voto: 3, quando: '-1', ore: 2 });
   await osserva(p, 0, { esito: 'giusto', voto: 5, quando: '0' });
@@ -271,7 +295,6 @@ test('esportazione JSON e CSV, reimportazione senza duplicati', async () => {
 });
 
 // --- C10 farina-w-miscela (D19, D20, U12) ---
-const programma = async (p, frigo, ambiente) => { await imposta(p, 'oreFrigo', frigo); await imposta(p, 'oreAmbiente', ambiente); };
 const farine = async (p, a, b) => {
   if (!(await p.evaluate(() => document.querySelector('#due-farine').open))) await p.click('#due-farine summary');
   await imposta(p, 'w1', a); await imposta(p, 'w2', b);
@@ -282,7 +305,7 @@ test('C10: W consigliato accanto alla farina, aggiornato a ogni modifica', async
   await programma(p, 24, 6);
   assert.match(await p.textContent('#farina-w'), /W 300–350/);
   assert.match(await p.textContent('#farina-w'), /indicativo/);
-  await imposta(p, 'oreFrigo', 48);
+  await programma(p, 48, 6);
   assert.match(await p.textContent('#farina-w'), /W 333–383/);
   assert.equal(await p.locator('[data-avviso^="farina"]').count(), 0);
   await programma(p, 72, 12);
@@ -365,6 +388,44 @@ test('C12: versione visibile in fondo alla pagina, uguale a quella della cache',
   const { p, ctx, errori } = await pagina();
   const sw = (await import('node:fs')).readFileSync(new URL('../app/sw.js', import.meta.url), 'utf8').match(/'impasto-v(\d+)'/)[1];
   assert.match(await p.textContent('#versione'), new RegExp('^versione ' + sw + ' · \\d{1,2} \\S+ \\d{4}$'));
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C13: ora del forno e slider della maturazione: uscita dal frigo, lievito e W si adeguano', async () => {
+  const { p, ctx, errori } = await pagina();
+  // martedì 10:00, forno mercoledì 20:00: 34 h in tutto
+  await programma(p, 28, 6, '10:00');
+  assert.equal(await p.textContent('#uscita'), 'domani alle 14:00');
+  const fresco = await grammi(p, '#l-fresco'), w = await p.textContent('#farina-w');
+  // più ambiente, meno frigo: si esce prima e il lievito cala (l'ambiente pesa più del frigo)
+  await p.evaluate(() => { const s = document.querySelector('#maturazione'); s.value = '12'; s.dispatchEvent(new Event('input', { bubbles: true })); });
+  assert.deepEqual(await ore(p), [22, 12]);
+  assert.equal(await p.textContent('#uscita'), 'domani alle 08:00');
+  assert.ok((await grammi(p, '#l-fresco')) < fresco);
+  assert.notEqual(await p.textContent('#farina-w'), w);
+  assert.match(await p.getAttribute('#maturazione', 'aria-valuetext'), /togli dal frigo domani alle 08:00/);
+  // il forno si sposta, le ore di ambiente restano: cambia solo il frigo
+  await p.selectOption('#giorno', '2');
+  assert.deepEqual(await ore(p), [46, 12]);
+  assert.equal(await p.textContent('#fine'), 'dopodomani alle 20:00');
+  // forno troppo vicino: l'ambiente si accorcia al totale, niente frigo
+  await p.selectOption('#giorno', '0');
+  await imposta(p, 'ora-forno', '15:00');
+  assert.deepEqual(await ore(p), [0, 5]);
+  assert.match(await p.textContent('#uscita'), /temperatura ambiente/);
+  assert.equal(await p.locator('[data-ev="uscita"]').count(), 0);
+  // e torna com'era quando il forno si allontana
+  await p.selectOption('#giorno', '1'); await imposta(p, 'ora-forno', '20:00');
+  assert.deepEqual(await ore(p), [22, 12]);
+  // trascinando: a sinistra (verso l'impasto) più frigo
+  const b = await p.locator('#maturazione').boundingBox();
+  await p.mouse.click(b.x + b.width * 0.9, b.y + b.height / 2);
+  const [f1] = await ore(p);
+  await p.mouse.click(b.x + b.width * 0.2, b.y + b.height / 2);
+  const [f2, a2] = await ore(p);
+  assert.ok(f2 < f1 && f1 > 28 && Number.isInteger(a2 * 4), f1 + ' ' + f2 + ' ' + a2);
+  assert.match(await p.textContent('#uscita'), /:(00|15|30|45)$/);
   assert.deepEqual(errori, []);
   await ctx.close();
 });

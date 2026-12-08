@@ -15,6 +15,20 @@
   --color-basilico-600: #2f7440;
 }
 
+@layer components {
+  /* slider della maturazione: azzurro = frigo, ambra = ambiente; --frigo è la quota del frigo (C13) */
+  input.maturazione { -webkit-appearance: none; appearance: none; background: transparent; }
+  input.maturazione::-webkit-slider-runnable-track { height: 12px; border-radius: 9999px;
+    background: linear-gradient(to right, #38bdf8 0 var(--frigo, 50%), #fbbf24 var(--frigo, 50%) 100%); }
+  input.maturazione::-moz-range-track { height: 12px; border-radius: 9999px;
+    background: linear-gradient(to right, #38bdf8 0 var(--frigo, 50%), #fbbf24 var(--frigo, 50%) 100%); }
+  input.maturazione::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -9px; border-radius: 9999px;
+    background: #fff; border: 3px solid #0369a1; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
+  input.maturazione::-moz-range-thumb { width: 24px; height: 24px; border-radius: 9999px; background: #fff; border: 3px solid #0369a1; }
+  input.maturazione:focus-visible { outline: none; }
+  input.maturazione:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(56 189 248 / 0.4); }
+}
+
 @layer base {
   input[type="number"]::-webkit-inner-spin-button,
   input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

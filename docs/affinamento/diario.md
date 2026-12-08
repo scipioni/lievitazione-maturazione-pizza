@@ -261,3 +261,9 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: D10 (pubblicazione)
 - Aggiornati: `main` portato a 3ab70ab e pushato su richiesta dell'utente (con i commit della nota di C10 e della revisione di coerenza); Action verde; su https://impasto-pizza.pages.dev il piè di pagina dice «versione 7 · 3 dic 2026», il service worker è `impasto-v7` e con 260/280 la sezione mostra 0 g e 595 g con la spiegazione
 - Non verificato: l'uso dal telefono vero (Q17)
+
+## 2026-12-08 · evento · change 13 `ora-forno-maturazione` archiviata
+- Tocca: D2 (invariata: l'interfaccia ricava ore di frigo e di ambiente), D12 (in più l'ora del forno scelta, chiave `impasto:forno`)
+- Aggiornati: su richiesta dell'utente, giorno e ora del forno al posto delle ore di frigo e di ambiente; slider della maturazione (cursore = uscita dal frigo, passi di 15 min) con ore di frigo, ore di ambiente e «Togli dal frigo» accanto; lievito, W e programma lo seguono; `app/modello.js`, ricette e sincronizzazione invariati; cache `impasto-v8`, versione 8; test con l'orologio fisso, nuovo test C13, 59 verdi; §4 e §8 di `architettura.md`; piano: C13 archiviata; contatore delle change archiviate a 2
+- Provvisorie implementate: forno predefinito alle 20:00 del primo giorno con almeno 18 h; spostando il forno restano le ore di ambiente; passo di 15 min
+- Restano: prova dal telefono (slider con il dito, selettori nativi di giorno e ora) in Q17

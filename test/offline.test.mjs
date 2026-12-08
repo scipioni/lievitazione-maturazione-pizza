@@ -20,6 +20,7 @@ after(async () => { await browser.close(); await srv.chiudi(); await rm(dir, { r
 async function online() {
   const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, locale: 'it-IT' });
   const p = await ctx.newPage();
+  await p.clock.setFixedTime(new Date('2026-12-08T10:00:00')); // la dose dipende dall'ora d'impasto (C13): stessa ora alla ricarica
   const host = new Set();
   p.on('request', (r) => host.add(new URL(r.url()).host));
   await p.goto(srv.url);
@@ -28,6 +29,16 @@ async function online() {
   return { ctx, p, host };
 }
 const imposta = async (p, id, v) => { await p.fill('#' + id, String(v)); await p.dispatchEvent('#' + id, 'input'); };
+// C13: ore di frigo e di ambiente dagli orari (impasto 00:00, giorno e ora del forno) e dallo slider
+const programma = (p, f, a) => p.evaluate(([f, a]) => {
+  const q = (s) => document.querySelector(s), ev = (el) => el.dispatchEvent(new Event('input', { bubbles: true }));
+  q('#inizio').value = '00:00';
+  const min = Math.round((f + a) * 60), r = min % 1440;
+  q('#giorno').value = String(Math.floor(min / 1440));
+  q('#ora-forno').value = String(Math.floor(r / 60)).padStart(2, '0') + ':' + String(r % 60).padStart(2, '0');
+  ev(q('#ora-forno'));
+  q('#maturazione').value = String(a); ev(q('#maturazione'));
+}, [f, a]);
 const lievito = (p) => p.evaluate(() => +document.body.dataset.lievito);
 
 test('offline: ricarica con stile e stessa dose, banco entro le tolleranze', async () => {
@@ -45,13 +56,13 @@ test('offline: ricarica con stile e stessa dose, banco entro le tolleranze', asy
     [18,6,18,.27],[20,6,18,.21],[22,6,18,.16],[18,8,40,.16],[20,8,40,.12],[22,8,40,.10],[18,8,64,.13],[20,8,64,.10],[22,8,64,.08]];
   await p.click('text=Tonda napoletana');
   for (const [ta, ha, hf, d] of DS) {
-    await imposta(p, 'tAmbiente', ta); await imposta(p, 'oreAmbiente', ha); await imposta(p, 'oreFrigo', hf); await imposta(p, 'tFrigo', 4);
+    await imposta(p, 'tAmbiente', ta); await imposta(p, 'tFrigo', 4); await programma(p, hf, ha);
     const l = await lievito(p);
     assert.ok(Math.abs(l / d - 1) <= 0.25, ta + '°C ' + ha + 'h frigo ' + hf + ': ' + l);
   }
   await p.click('text=Teglia');
   for (const [ta, ha, hf, tf] of [[22, 5, 24, 5], [21, 4, 24, 4], [22, 3.5, 44, 4]]) {
-    await imposta(p, 'tAmbiente', ta); await imposta(p, 'oreAmbiente', ha); await imposta(p, 'oreFrigo', hf); await imposta(p, 'tFrigo', tf);
+    await imposta(p, 'tAmbiente', ta); await imposta(p, 'tFrigo', tf); await programma(p, hf, ha);
     const l = await lievito(p);
     assert.ok(l >= 0.5 && l <= 1.0, 'teglia ' + l);
   }
@@ -87,7 +98,7 @@ test('aggiornamento: con la rete la versione nuova arriva subito, cache vecchie 
   // nuova versione del service worker: la cache vecchia sparisce
   const sw = join(dir, 'sw.js');
   const swOrig = await readFile(sw, 'utf8');
-  await writeFile(sw, swOrig.replace("'impasto-v7'", "'impasto-v8'"));
+  await writeFile(sw, swOrig.replace("'impasto-v8'", "'impasto-v9'"));
   const chiavi = await p.evaluate(async () => {
     const reg = await navigator.serviceWorker.getRegistration();
     const cambio = new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
@@ -99,6 +110,6 @@ test('aggiornamento: con la rete la versione nuova arriva subito, cache vecchie 
     return caches.keys();
   });
   await writeFile(sw, swOrig);
-  assert.deepEqual(chiavi, ['impasto-v8']);
+  assert.deepEqual(chiavi, ['impasto-v9']);
   await ctx.close();
 });

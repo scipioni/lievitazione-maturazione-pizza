@@ -123,7 +123,8 @@ dritte, «pronto» = volume doppio, errore sulla dose
   (`cloudflare/wrangler-action@v4`) a ogni push su `main` (decisione
   dell'utente, 2026-11-29; D10). Pubblicato all'indirizzo
   https://impasto-pizza.pages.dev dopo build e test (C3).
-- **Archivio locale** (D12): ultimi valori inseriti e **ricette preferite**
+- **Archivio locale** (D12): ultimi valori inseriti (dalla C13 anche l'ora
+  del forno scelta, ripristinata se è ancora dopo l'impasto) e **ricette preferite**
   salvate dall'utente con un nome, con lievito e quantità, e le loro
   **osservazioni**, nel localStorage del browser; nessun invio altrove (P2).
   Si perdono se l'utente cancella i dati del sito: per conservarle si
@@ -154,8 +155,10 @@ Uscite: farina, acqua, sale, olio, lievito in grammi (lievito con
 l'arrotondamento che si pesa in casa, con equivalenze tra i tipi), e una
 sequenza oraria: impasto, frigo, uscita dal frigo, staglio, stesura (solo
 teglia), accensione del forno, forno, con la temperatura e il modo di
-cottura del forno di casa (D15). Se l'utente indica l'ora di inizio, orari
-assoluti; altrimenti relativi all'impasto. Con I3 anche il W consigliato
+cottura del forno di casa (D15). Gli orari sono assoluti, dall'ora
+dell'impasto. Dalla change C13 l'utente non scrive le ore di frigo e di
+ambiente: sceglie giorno e ora del forno e divide il tempo con uno slider
+(uscita dal frigo); l'interfaccia ne ricava le due ore del modello. Con I3 anche il W consigliato
 (intervallo) e, se l'utente indica i W di due farine, i grammi di ciascuna
 (§6, D19, D20).
 

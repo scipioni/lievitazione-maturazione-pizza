@@ -6,7 +6,7 @@
 - Ultima revisione di coerenza: iterazione 20 (2026-12-03)
 - Prossima revisione di coerenza: dopo l'iterazione 25 o alla terza change
   archiviata dall'ultima, se arriva prima
-- Change archiviate dall'ultima revisione di coerenza: 1 (l'evento di
+- Change archiviate dall'ultima revisione di coerenza: 2 (l'evento di
   archiviazione lo aumenta di uno, la revisione di coerenza lo azzera; alla
   terza la revisione è dovuta)
 - Revisione d'impegno in attesa: R06 (2026-12-03), con U14, U15, U16
@@ -80,6 +80,7 @@ traguardo contiene solo la prova. Stati: `da fare`, `in corso`, `archiviata`, `r
 | C9 | `account-telegram` (I2): Functions e migrazioni D1, accesso con Telegram, sincronizzazione D17, uscita e cancellazione dell'account con informativa, difetti annotati in P-011 e P-012; misura della CPU, prova vera dal telefono | D16, D17; Q25, Q26, Q27; CS6 | C8 | in corso: pubblicata il 2026-11-29 (migrazione sul D1 vero, Action verde); restano le attività 4.3 e 4.4 (Q25, Q27) |
 | C10 | `farina-w-miscela` (I3): W consigliato nel piano al posto dell'avviso oltre 48 h, sezione facoltativa «Ho due farine» con i grammi di ciascuna, i due W salvati con la ricetta (campo facoltativo di D13, anche in sincronizzazione ed esportazione); funzioni in `app/modello.js`, test con `prototipi/013-w-consigliato-miscela/fonti.csv` | D19, D20, D13; Q29 | C1, C2, C8 | archiviata |
 | C12 | `miscela-sempre-grammi` (I3, segnalazione dell'utente): la sezione «Ho due farine» mostra sempre i grammi di entrambe le farine e il W ottenuto, con la spiegazione sotto quando l'obiettivo è fuori dai due W; con un solo campo chiede l'altro; versione dell'app in fondo alla pagina; solo interfaccia, il calcolo di D20 non cambia | D20 | C10 | archiviata |
+| C13 | `ora-forno-maturazione` (richiesta dell'utente, come C5): giorno e ora del forno al posto delle ore di frigo e di ambiente, slider della maturazione con l'ora d'uscita dal frigo accanto; ore ricavate dall'interfaccia, il calcolo non cambia | D2, D12 | C5, C12 | archiviata |
 | C11 | `prova-impasto-reale`: sola prova (change della prova, per l'IOC con i criteri 1.5): un impasto reale per tipo seguendo il piano, registrato con le osservazioni dell'app; criterio «pronto entro un'ora» scritto a prodotto congelato; nessuna correzione al prodotto | CS4, CS1 (verifica fuori campione); Q30 | C4, C10 | da fare: serve l'impasto dell'utente (U3) |
 
 ## Dopo LCA

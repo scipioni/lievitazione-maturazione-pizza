@@ -50,21 +50,7 @@
             <span class="pr-3 text-sm text-stone-500">%</span>
           </span>
         </label>
-        <label class="block">
-          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Frigo</span>
-          <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
-            <input id="oreFrigo" type="number" inputmode="decimal" value="12" min="0" step="1" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
-            <span class="pr-3 text-sm text-stone-500">ore</span>
-          </span>
-        </label>
-        <label class="block">
-          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Ambiente</span>
-          <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
-            <input id="oreAmbiente" type="number" inputmode="decimal" value="6" min="0" step="0.5" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
-            <span class="pr-3 text-sm text-stone-500">ore</span>
-          </span>
-        </label>
-        <label class="block">
+                        <label class="block">
           <span class="text-xs font-medium uppercase tracking-wide text-stone-500">T ambiente</span>
           <span class="mt-1 flex items-center rounded-xl border border-farina-200 bg-farina-50 focus-within:border-pomodoro-500 focus-within:ring-2 focus-within:ring-pomodoro-100">
             <input id="tAmbiente" type="number" inputmode="decimal" value="20" step="0.5" class="h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-lg font-semibold text-stone-900 outline-none">
@@ -86,10 +72,27 @@
             <label class="cursor-pointer"><input type="radio" name="lievito" value="istantaneo" class="peer sr-only"><span class="flex h-10 items-center justify-center rounded-lg text-xs font-semibold text-stone-600 peer-checked:bg-white peer-checked:text-basilico-600 peer-checked:shadow-sm">Istantaneo</span></label>
           </div>
         </fieldset>
-        <label class="col-span-2 block">
-          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Ora d'inizio <span class="normal-case tracking-normal text-stone-400">(facoltativa)</span></span>
-          <input id="inizio" type="time" class="mt-1 h-12 w-full rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100">
+        <fieldset class="col-span-2 min-w-0">
+          <legend class="text-xs font-medium uppercase tracking-wide text-stone-500">Pronta per andare in forno</legend>
+          <div class="mt-1 grid grid-cols-[minmax(0,1fr)_minmax(0,8rem)] gap-2">
+            <select id="giorno" aria-label="Giorno del forno" class="h-12 rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100 w-full min-w-0 text-base"></select>
+            <input id="ora-forno" type="time" value="20:00" aria-label="Ora del forno" class="h-12 rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100 w-full min-w-0">
+          </div>
+        </fieldset>
+        <label class="col-span-2 flex items-center justify-between gap-3">
+          <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Impasto alle <span class="normal-case tracking-normal text-stone-400">(ora attuale)</span></span>
+          <input id="inizio" type="time" class="h-12 rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100 w-32 min-w-0 shrink-0">
         </label>
+        <div id="maturazione-blocco" class="col-span-2 rounded-2xl bg-sky-50 px-4 pt-3 pb-4 ring-1 ring-sky-100">
+          <div class="flex items-baseline justify-between text-xs font-medium uppercase tracking-wide">
+            <span class="text-sky-800">❄️ Frigo <strong id="ore-frigo" class="text-base normal-case tabular-nums"></strong></span>
+            <span class="text-amber-800">Ambiente <strong id="ore-ambiente" class="text-base normal-case tabular-nums"></strong> 🌡️</span>
+          </div>
+          <input id="maturazione" type="range" dir="rtl" min="0" step="0.25" aria-label="Uscita dal frigo: ore a temperatura ambiente prima del forno" class="maturazione mt-1 block h-11 w-full cursor-pointer">
+          <p class="flex items-center gap-3 text-sm text-stone-600"><span class="text-xl" aria-hidden="true">⏰</span>
+            <span><span id="uscita-titolo">Togli dal frigo</span> <strong id="uscita" class="block text-lg font-bold text-sky-800"></strong></span></p>
+          <p class="mt-1 text-xs text-stone-500">Sposta il cursore: a sinistra più maturazione in frigo, a destra più lievitazione a temperatura ambiente. Lievito e W si adeguano.</p>
+        </div>
         <div class="col-span-2 flex items-center gap-3 rounded-2xl bg-pomodoro-50 px-4 py-3 ring-1 ring-pomodoro-100">
           <span class="text-xl" aria-hidden="true">🔥</span>
           <p class="text-sm text-stone-600">In forno <strong id="fine" class="block text-lg font-bold text-pomodoro-700"></strong><span id="temp-forno" class="block text-sm font-semibold text-pomodoro-600"></span></p>
