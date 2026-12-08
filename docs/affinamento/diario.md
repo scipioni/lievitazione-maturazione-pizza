@@ -278,3 +278,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Aggiornati: su richiesta dell'utente, all'apertura l'ultima ricetta con le sue ore di frigo e di ambiente (stesse dosi e stesso W), impasto adesso e forno spostato delle stesse ore; chiave `impasto:forno` tolta e cancellata all'apertura; cache `impasto-v9`, versione 9; 60 test verdi; §8 di `architettura.md`; piano: C14 archiviata; contatore delle change archiviate a 3: la revisione di coerenza è dovuta prima di altre change
 - Provvisorie implementate: senza ultimi valori validi, i predefiniti di C13 (forno alle 20:00 con almeno 18 h)
 - Restano: prova dal telefono (Q17)
+
+## 2026-12-08 · evento · C14 pubblicata
+- Tocca: D10 (pubblicazione)
+- Aggiornati: `main` portato a 9229b1b e pushato su richiesta dell'utente (con il commit del diario di C13); Action verde; su https://impasto-pizza.pages.dev cache `impasto-v9`, «versione 9 · 8 dic 2026»; prova sul sito vero con l'orologio fissato: 1500 g, 17 h + 17 h alle 10:00, riaperta alle 15:20 con le stesse ore, 0,7 g di fresco e W 335–385, forno spostato a dopodomani alle 01:20; nessun errore nella pagina
+- Non verificato: telefono vero (Q17)
