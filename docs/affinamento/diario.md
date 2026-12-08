@@ -272,3 +272,9 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: D10 (pubblicazione)
 - Aggiornati: `main` portato a `affinamento` e pushato su richiesta dell'utente; prima Action rossa (in CI il secondo clic del test sullo slider non spostava il cursore; non riprodotto in locale né con Chrome né con TZ=UTC), test reso robusto (box misurato prima di ogni clic) e Action verde; su https://impasto-pizza.pages.dev cache `impasto-v8`, «versione 8 · 8 dic 2026»; un clic a metà slider sposta l'uscita dal frigo e cambia lievito e W, nessun errore nella pagina
 - Non verificato: slider con il dito e selettori nativi di giorno e ora sul telefono vero (Q17)
+
+## 2026-12-08 · evento · change 14 `riapertura-stessa-ricetta` archiviata
+- Tocca: D12 (ultimi valori di nuovo solo ingressi: tolta l'ora del forno di C13)
+- Aggiornati: su richiesta dell'utente, all'apertura l'ultima ricetta con le sue ore di frigo e di ambiente (stesse dosi e stesso W), impasto adesso e forno spostato delle stesse ore; chiave `impasto:forno` tolta e cancellata all'apertura; cache `impasto-v9`, versione 9; 60 test verdi; §8 di `architettura.md`; piano: C14 archiviata; contatore delle change archiviate a 3: la revisione di coerenza è dovuta prima di altre change
+- Provvisorie implementate: senza ultimi valori validi, i predefiniti di C13 (forno alle 20:00 con almeno 18 h)
+- Restano: prova dal telefono (Q17)

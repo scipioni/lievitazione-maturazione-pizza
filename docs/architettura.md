@@ -123,8 +123,8 @@ dritte, «pronto» = volume doppio, errore sulla dose
   (`cloudflare/wrangler-action@v4`) a ogni push su `main` (decisione
   dell'utente, 2026-11-29; D10). Pubblicato all'indirizzo
   https://impasto-pizza.pages.dev dopo build e test (C3).
-- **Archivio locale** (D12): ultimi valori inseriti (dalla C13 anche l'ora
-  del forno scelta, ripristinata se è ancora dopo l'impasto) e **ricette preferite**
+- **Archivio locale** (D12): ultimi valori inseriti (alla riapertura
+  tornano con le loro ore; si spostano solo gli orari, C14) e **ricette preferite**
   salvate dall'utente con un nome, con lievito e quantità, e le loro
   **osservazioni**, nel localStorage del browser; nessun invio altrove (P2).
   Si perdono se l'utente cancella i dati del sito: per conservarle si

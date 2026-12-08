@@ -61,7 +61,7 @@ Sotto lo slider la pagina SHALL ripetere quando l'impasto va in forno: giorno (o
 - **THEN** compare «dopodomani alle 02:00»
 
 ### Requirement: Valori predefiniti
-Alla prima apertura il modulo SHALL proporre tonda, 1000 g, 65%, 4 °C in frigo, 20 °C di ambiente, 6 h di ambiente e il forno alle 20:00 del primo giorno che lascia almeno 18 h dall'impasto; un pulsante SHALL ripristinare questi valori. Alle aperture successive il forno scelto SHALL restare, se è ancora dopo l'impasto.
+Alla prima apertura il modulo SHALL proporre tonda, 1000 g, 65%, 4 °C in frigo, 20 °C di ambiente, 6 h di ambiente e il forno alle 20:00 del primo giorno che lascia almeno 18 h dall'impasto; un pulsante SHALL ripristinare questi valori. Alle aperture successive SHALL tornare gli ultimi valori, ore di frigo e di ambiente comprese, con l'impasto all'ora attuale e il forno spostato delle stesse ore.
 
 #### Scenario: Prima apertura
 - **WHEN** la pagina è aperta martedì alle 10:00 in un browser senza valori salvati
@@ -72,8 +72,8 @@ Alla prima apertura il modulo SHALL proporre tonda, 1000 g, 65%, 4 °C in frigo,
 - **THEN** il modulo torna ai valori predefiniti e il piano si aggiorna
 
 #### Scenario: Riapertura
-- **WHEN** l'utente ha scelto il forno giovedì alle 08:07 e riapre la pagina martedì alle 10:00
-- **THEN** il forno è ancora giovedì alle 08:07 e le ore di ambiente sono quelle scelte
+- **WHEN** l'ultima volta l'utente ha lasciato 30 h di frigo e 7 h di ambiente e riapre la pagina martedì alle 15:20
+- **THEN** le ore sono ancora 30 e 7, lievito e W sono gli stessi, il forno è giovedì alle 04:20 e l'uscita dal frigo domani alle 21:20
 
 ### Requirement: Temperatura del forno nella pagina
 Sotto la stima della fine la pagina SHALL indicare la temperatura del forno; nel programma SHALL mostrare l'accensione del forno e, sotto l'infornata, il modo di cottura.

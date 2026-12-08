@@ -5,12 +5,11 @@ import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esp
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']; // le ore di frigo e di ambiente vengono dall'ora del forno e dallo slider (C13)
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
-const VERSIONE = { n: 8, data: '2026-12-08' }; // n = numero della cache in sw.js (lo controlla un test)
+const VERSIONE = { n: 9, data: '2026-12-08' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
 const K_ACCOUNT = 'impasto:account';
-const K_FORNO = 'impasto:forno'; // {t: ms} ora del forno scelta, ripristinata se ancora futura (C13)
 const ORA_SERA = '20:00';         // ora del forno proposta alla prima apertura e dai valori predefiniti
 const PASSO = 0.25;               // lo slider sposta l'uscita dal frigo di 15 min
 const PREDEFINITI = { tipo: 'tonda', lievito: 'fresco', impasto: 1000, idratazione: 65, oreFrigo: 12, oreAmbiente: 6, tAmbiente: 20, tFrigo: 4 };
@@ -148,7 +147,6 @@ function rendiMaturazione(t) {
 function rendi() {
   const t = tempi();
   rendiMaturazione(t);
-  scrivi(K_FORNO, { t: fornoData().getTime() });
   const i = ingressi();
   scrivi(K_ULTIMI, i);
   let r;
@@ -438,13 +436,16 @@ if (!storageOk) {
   $('#nota-storage').classList.remove('hidden');
 }
 $('#predefiniti').addEventListener('click', () => { $('#inizio').value = adesso(); imposta(PREDEFINITI, 'sera'); rendi(); });
-// all'apertura: impasto adesso; il forno scelto l'ultima volta se è ancora dopo l'impasto, altrimenti il primo alle 20:00
+// all'apertura (C14): l'ultima ricetta com'era, ore di frigo e di ambiente comprese; cambiano solo gli orari
+// (impasto adesso, forno = adesso + le stesse ore). Prima apertura: il primo forno alle 20:00 (C13).
 $('#inizio').value = adesso();
 opzioniGiorni(8);
 {
-  const ultimi = leggi(K_ULTIMI, null) ?? PREDEFINITI, f = leggi(K_FORNO, null);
-  imposta(ultimi, 'sera');
-  if (f && Number.isFinite(f.t) && f.t > inizioData().getTime()) fissaForno(new Date(f.t));
+  const ultimi = leggi(K_ULTIMI, null);
+  const valide = ultimi && ultimi.oreFrigo + ultimi.oreAmbiente > 0;
+  if (valide) imposta(ultimi, 'esatto');
+  else imposta({ ...PREDEFINITI, ...(ultimi ?? {}), oreFrigo: PREDEFINITI.oreFrigo, oreAmbiente: PREDEFINITI.oreAmbiente }, 'sera');
+  try { localStorage.removeItem('impasto:forno'); } catch { /* chiave della versione 8, non più usata */ }
 }
 rendi();
 rendiPreferite();

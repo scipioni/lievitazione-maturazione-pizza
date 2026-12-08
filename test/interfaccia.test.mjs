@@ -78,11 +78,18 @@ test('stima della fine: 20:00 + 24 h + 6 h = dopodomani alle 02:00', async () =>
 test('ora d\'inizio non ripristinata, valori predefiniti con il pulsante', async () => {
   const { p, ctx } = await pagina();
   await programma(p, 48, 5, '03:07');
+  await imposta(p, 'impasto', 1500);
+  await p.check('input[name="lievito"][value="secco"]', { force: true });
+  const dose = await p.textContent('#l-secco'), w = await p.textContent('#farina-w');
   await p.reload();
+  // C14: stessa ricetta (ore, quantità, lievito, W); cambiano solo gli orari: impasto adesso (10:00), forno 53 h dopo
   assert.notEqual(await p.inputValue('#inizio'), '03:07');
-  // il forno resta quello scelto (giovedì 08:07), le ore di frigo si accorciano fino ad adesso
-  assert.deepEqual([await p.inputValue('#giorno'), await p.inputValue('#ora-forno')], ['2', '08:07']);
-  assert.deepEqual(await ore(p), [41.11666666666667, 5]);
+  assert.equal(await p.inputValue('#inizio'), '10:00');
+  assert.deepEqual(await ore(p), [48, 5]);
+  assert.deepEqual([await p.inputValue('#giorno'), await p.inputValue('#ora-forno')], ['2', '15:00']);
+  assert.equal(await p.textContent('#uscita'), 'dopodomani alle 10:00');
+  assert.deepEqual([await p.inputValue('#impasto'), await p.textContent('#l-secco'), await p.textContent('#farina-w')], ['1500', dose, w]);
+  assert.ok(await p.isChecked('input[name="lievito"][value="secco"]'));
   await p.click('#predefiniti');
   assert.deepEqual([await p.inputValue('#giorno'), await p.inputValue('#ora-forno')], ['1', '20:00']);
   assert.deepEqual(await ore(p), [28, 6]);
@@ -432,6 +439,21 @@ test('C13: ora del forno e slider della maturazione: uscita dal frigo, lievito e
   await clicca(0.9);
   await clicca(0.2);
   assert.match(await p.textContent('#uscita'), /:(00|15|30|45)$/);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C14: riaprendo più tardi la ricetta resta, si spostano solo gli orari', async () => {
+  const { p, ctx, errori } = await pagina();
+  await programma(p, 30, 7, '10:00');
+  const dose = await p.textContent('#l-fresco');
+  await p.clock.setFixedTime(new Date('2026-12-08T15:20:00'));
+  await p.reload();
+  assert.equal(await p.inputValue('#inizio'), '15:20');
+  assert.deepEqual(await ore(p), [30, 7]);
+  assert.deepEqual([await p.inputValue('#giorno'), await p.inputValue('#ora-forno')], ['2', '04:20']);
+  assert.equal(await p.textContent('#uscita'), 'domani alle 21:20');
+  assert.equal(await p.textContent('#l-fresco'), dose);
   assert.deepEqual(errori, []);
   await ctx.close();
 });
