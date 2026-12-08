@@ -419,12 +419,18 @@ test('C13: ora del forno e slider della maturazione: uscita dal frigo, lievito e
   await p.selectOption('#giorno', '1'); await imposta(p, 'ora-forno', '20:00');
   assert.deepEqual(await ore(p), [22, 12]);
   // trascinando: a sinistra (verso l'impasto) più frigo
-  const b = await p.locator('#maturazione').boundingBox();
-  await p.mouse.click(b.x + b.width * 0.9, b.y + b.height / 2);
-  const [f1] = await ore(p);
-  await p.mouse.click(b.x + b.width * 0.2, b.y + b.height / 2);
-  const [f2, a2] = await ore(p);
-  assert.ok(f2 < f1 && f1 > 28 && Number.isInteger(a2 * 4), f1 + ' ' + f2 + ' ' + a2);
+  // il punto cliccato (quota da sinistra) è l'uscita dal frigo: frigo ≈ quota × 34 h; box misurato prima di ogni clic
+  const clicca = async (quota) => {
+    const s = p.locator('#maturazione');
+    await s.scrollIntoViewIfNeeded();
+    const b = await s.boundingBox();
+    await p.mouse.click(b.x + b.width * quota, b.y + b.height / 2);
+    await p.waitForFunction((q) => Math.abs(+document.querySelector('#maturazione-blocco').dataset.frigo - q * 34) <= 2, quota, { timeout: 2000 }).catch(() => {});
+    const [f, a] = await ore(p);
+    assert.ok(Math.abs(f - quota * 34) <= 2 && Number.isInteger(a * 4), `clic al ${quota * 100}% di ${JSON.stringify(b)}: frigo ${f}, ambiente ${a}`);
+  };
+  await clicca(0.9);
+  await clicca(0.2);
   assert.match(await p.textContent('#uscita'), /:(00|15|30|45)$/);
   assert.deepEqual(errori, []);
   await ctx.close();
