@@ -2,6 +2,16 @@
 
 ## 1. Stato al 2026-11-30
 
+**Aggiornamento del 2026-12-15**: skill Spirale dalla 1.5 alla 1.14, portata
+dalla sessione del metodo (`/lab/spirale`): solo procedura, nessuna modifica
+al prodotto né alla specifica. `progetto.md` ha il profilo, la sezione «Harness» e
+quattro voci nuove sulla prova dall'inizio alla fine (garanzie, scorta,
+scala, prova a secco), compilate dai file e **da rivedere** alla prossima
+revisione di coerenza; `openspec/config.yaml` con le regole attuali. Script
+di controllo: 0 errori, 0 avvisi. `npm test` non rilanciato (nessun file del
+prodotto toccato). Un commit su `affinamento`, non pushato. La cartella del
+progetto ora è `/lab/impasto-pizza`.
+
 **Aggiornamento del 2026-12-08 (3)**: revisione di coerenza (iterazione 21)
 fatta: specifica bozza 39, nuova D21 (orari solo nell'interfaccia, ricette
 in ore), contatore delle change azzerato. Poi l'utente ha deciso U14, U15,
@@ -122,9 +132,10 @@ Registro completo in `docs/architettura.md` §10 (D1–D18). Le ultime:
 ## 8. Comandi per riprendere
 
 ```sh
-cd /lab/lievitazione-maturazione-pizza && git switch affinamento
+cd /lab/impasto-pizza && git switch affinamento
 npm test                                    # 58 test (Chromium, wrangler)
 python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30
+python3 .claude/skills/spirale/modelli/controlla.py --contesto   # avvio di un'iterazione
 prototipi/013-w-consigliato-miscela/run.sh  # regola del W e miscela (P-013)
 npx wrangler d1 execute impasto --remote --command "SELECT count(*) FROM utenti"
 gh run list -L3                             # deploy

@@ -296,3 +296,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 ## 2026-12-08 · evento · U14, U15, U16 decise, R06 confermata
 - Tocca: CS4, CS7 (nuova), IOC del prodotto base con i criteri 1.5, IOC di I3, LCA 5
 - Aggiornati: U14 rischio accettato (CS4 non misurata fino a C11), riga in «Rischi accettati»; U15 CS7 in §0 («il W consigliato comprende la farina degli impasti riusciti, voto ≥ 4»), misura Q29 nella change C11, coperta dal rischio U13 fino ad allora; U16 IOC di I3 confermato; R06 aggiornata al 2026-12-08 (C12–C14, D21) e confermata; piano: C11 copre anche CS7 e Q29; specifica bozza 40; U14–U16 in `stato-archivio.md`
+
+## 2026-12-15 · evento · skill Spirale alla versione 1.14
+- Tocca: nessuna voce, decisione o traguardo; solo la procedura
+- Aggiornati: `.claude/skills/spirale/` dalla 1.5 alla 1.14 (`SKILL.md` riscritta con una regola per punto; parti lette a richiesta `dopo-lca.md`, `revisioni.md`, `banco.md`, `deleghe.md`, `due-modi.md`, `sessioni.md`; `modelli/` con `controlla.py --contesto`, `archivia-diario.py`, `costo-sessioni.py`); `progetto.md` con il profilo (solo l'interfaccia a «sì»), la sezione «Harness», garanzie, scorta, scala e prova a secco della prova dall'inizio alla fine (compilate dai file del progetto, da rivedere alla prossima revisione di coerenza); `openspec/config.yaml` con le regole del modello attuale e il suo contesto; nota in `stato.md` e in `HANDOFF.md`
+- Da qui in poi: letture per ID con `--contesto`, voci del diario entro 1500 caratteri, limite di un centinaio di passi per ogni delega, diario archiviato per mese alla prossima revisione di coerenza. Script di controllo: 0 errori

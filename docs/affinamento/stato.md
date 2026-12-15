@@ -12,7 +12,9 @@
 - Revisione d'impegno in attesa: nessuna
 - Ultima revisione d'impegno confermata: R06, aggiornata al 2026-12-08 (dall'utente, 2026-12-08): U14, U15, U16 decise, **IOC di I3 raggiunto**
 
-Metodo Spirale 1.5: i criteri delle versioni 1.3–1.5 (condizioni di successo
+Metodo Spirale 1.14 dal 2026-12-15 (skill copiata dalla versione italiana
+del metodo; le regole delle versioni 1.6–1.13 valgono dalla prossima
+iterazione, nulla di già scritto si riscrive). I criteri delle versioni 1.3–1.5 (condizioni di successo
 numerate con la misura e nel piano, contatore delle change, change della
 prova) sono applicati dalla revisione dell'iterazione 20; P-011 e P-012
 restano nel formato di allora, senza riga «Portata». Voci chiuse e domande

@@ -2,6 +2,7 @@
 
 - **Data**: AAAA-MM-GG
 - **Tipo**: inventario | ricerca | prototipo | differenziale
+- **Stato**: <solo se il criterio si committa prima dell'esecuzione (la change della prova): «in corso», e lo script di controllo rinvia esiti, verdetto e verifica alla chiusura; alla chiusura la riga si toglie>
 - **Voce di backlog / sezione della specifica**: <rimando>
 
 ## Domanda
@@ -18,13 +19,18 @@ nella lettura più severa.>
 - Dati di verifica: <cosa serve a controllare; un controllo sui dati di
   taratura si marca «in campione» e non conta per i traguardi; per un banco
   generato, un seme mai usato per tarare né già letto come verifica (registro
-  dei semi di `progetto.md`)>
+  dei semi, `semi.md`)>
 - Casi ed esaminatore: <i casi di verifica sono compiti mai usati per tarare,
   oppure «stessi casi, dati nuovi»; ciò che giudica (golden, persona
   simulata, script di giudizio) è lo stesso della taratura, oppure che cosa
   cambia e quale ripetizione usa l'originale>
+- Ripetizioni: <per una misura non deterministica: esecuzioni per variante e
+  forbice a codice fermo, e come la traccia mostra che una correzione è
+  scattata; altrimenti «una, misura deterministica»>
+- Garanzie sul banco: <quelle del prodotto che la misura tocca e che il
+  banco attiva; quelle non attivate vanno nella riga «Portata»>
 - Revisione del criterio: <per le prove che contano per un traguardo o una
-  condizione di successo e per le voci A o con I = 3, fatta prima di
+  condizione di successo e per le voci A o con impatto 3, fatta prima di
   eseguire da un sottoagente nuovo: che cosa farebbe passare il criterio a
   torto, che cosa è stato corretto; altrimenti «non richiesta»>
 - Prova del criterio: <se viene da una condizione di successo dell'utente:
@@ -68,11 +74,11 @@ Ambiente: <SO, Python, versioni esatte delle dipendenze, immagini dei container>
 
 ## Verifica indipendente
 
-<obbligatoria per voci con I = 3, verdetti che rivedono una decisione D
+<obbligatoria per voci con impatto 3, verdetti che rivedono una decisione D
 esistente, esiti che toccano un principio, verdetti «smentita», verdetti che
 aprono una voce A o spostano una change nel piano; altrimenti «non richiesta»>
 
-- Revisore: <sottoagente, modello; per I = 3 umano o modello di un'altra famiglia, se `progetto.md` ne indica uno>; ha ricevuto ESITO fino a «Risultati» con la colonna esito vuota, codice, output
+- Revisore: <sottoagente, modello; per impatto 3 umano o modello di un'altra famiglia, se `progetto.md` ne indica uno>; ha ricevuto ESITO fino a «Risultati» con la colonna esito vuota, codice, output
 - Verdetto del revisore: <…> — concorde | discorde
 - Difetti di conteggio (numero sbagliato, script che controlla meno di quanto dichiara) e cosa è stato corretto:
 - Difetti di portata (caso non provato, controllo che non può fallire, dati o casi di taratura usati come verifica, esaminatore cambiato): ripetuta la misura, oppure riga «Portata» e voce Q:
