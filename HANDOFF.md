@@ -32,8 +32,7 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
   lievito), scritto nel design.
 
 **Non fatto / non verificato**
-- C17 `guida-tempo-reale` archiviata e committata (2026-12-16), **non
-  pubblicata**: sezione «Guida passo per passo» (`app/guida.js`), Q38
+- C17 `guida-tempo-reale` archiviata e **pubblicata** (versione 12, 2026-12-16, provata sul sito): sezione «Guida passo per passo» (`app/guida.js`), Q38
   chiusa, cache `impasto-v12`, `npm test` 94/94 su Chromium desktop.
 - C18 `prova-guida` da fare.
 - Q34 (prova d'uso della guida), Q36 (.ics sul
@@ -43,10 +42,9 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 
 ## 2. Git
 
-- `main` pushato fino a ce8337c (C16). `affinamento` ha due commit locali
-  non pushati: C17 (bfa37f6) e la revisione di coerenza dell'iterazione 28. **Versione 11 pubblicata il 2026-12-16** e provata sul
-  sito con la puntata accesa (fuso Europe/Rome).
-- Backup locali della storia per iterazione: `affinamento-pre-squash`,
+- `affinamento` e `main` allineati e pushati (C17, revisione di coerenza
+  dell'iterazione 28 con R08 confermata, pubblicazione). **Versione 12
+  pubblicata il 2026-12-16**. - Backup locali della storia per iterazione: `affinamento-pre-squash`,
   `affinamento-pre-squash-i4`.
 
 ## 3. In esecuzione
@@ -64,8 +62,8 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 
 ## 5. Prossimi passi
 
-1. Pubblicare la versione 12 (C17; push su richiesta) e proporre C18
-   `prova-guida`.
+1. Proporre con OpenSpec C18 `prova-guida` (prova di P-016 sul prodotto,
+   calendario e schermo sul telefono, Q36).
 2. Utente: prove dal telefono (Q17 con `docs/prova-telefono.md`, Q25) e
    impasto reale con la puntata (C11).
 3. Push solo su richiesta.

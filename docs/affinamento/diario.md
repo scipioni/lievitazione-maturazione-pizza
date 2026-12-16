@@ -52,3 +52,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: R08
 - Aggiornati: «Ultima revisione d'impegno confermata: R08» in `stato.md`; nessuna revisione in attesa
 - Prossima voce consigliata: pubblicare la versione 12, poi proporre C18 `prova-guida`
+
+## 2026-12-16 · evento · C17 pubblicata
+- Tocca: D10 (pubblicazione)
+- Aggiornati: `main` portato a 4bf0d9c e pushato; Action verde; su https://impasto-pizza.pages.dev cache `impasto-v12` con `guida.js`, versione 12; prova sul sito vero a 360 px con il fuso Europe/Rome e l'orologio al 15/12/2026 18:07: caso H1 avviato, passi alle 18:07, 18:22, 18:37, 18:52, 19:07, 18:07, 21:22, 22:07, a 18:27 fase «Puntata» con la piega tra 10 min; nessun errore nella pagina
+- Non verificato: telefono vero (Q17, Q36)
