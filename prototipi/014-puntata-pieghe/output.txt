@@ -1,0 +1,29 @@
+id      ins tipo    dichiarata prevista(w=1) errore  w=0 errore  quota puntata
+S0      A   tonda        0.119           0.132    +11%        +46%     21%
+S1      A   tonda        0.144           0.144     -0%        +54%     30%
+S2      A   tonda        0.136           0.123    -10%         +2%     10%
+S3      A   tonda        0.158           0.166     +5%        +95%     41%
+S4      A   tonda        0.196           0.187     -5%        +58%     35%
+S5      A   tonda        0.126           0.140    +11%        +78%     33%
+S6      A   tonda        0.236           0.236     -0%        +49%     29%
+S7      A   tonda        0.149           0.135     -9%        +13%     17%
+S8      A   tonda        0.116           0.122     +5%        +90%     39%
+S9      A   tonda        0.199           0.189     -5%        +50%     32%
+
+1. A tonda: 10 ricette, 5 fonti; con puntata ≥ 20% di t_eq: 8 → true
+2. w=1: mediana con segno +3%, mediana |e| +5%, fuori fattore 2: 0 → true
+   dose ×1,5: mediana con segno +54%, mediana |e| +54%, fuori fattore 2: 0 → false | dose ÷1,5: mediana con segno -32%, mediana |e| +46%, fuori fattore 2: 0 → false
+   punto 2 → true
+3. scala libera: SSE w=0 0.095 (scala 0.61), w=1 0.025 (scala 0.98), w stimato 0.9 (SSE 0.024)
+   punto 3 → true
+--- dati
+id      ins tipo    dichiarata prevista(w=1) errore  w=0 errore  quota puntata
+R1      B   tonda        0.200           0.093    -54%        -27%     31%
+
+1. A tonda: 0 ricette, 0 fonti; con puntata ≥ 20% di t_eq: 0 → false
+2. w=1: mediana con segno NaN%, mediana |e| NaN%, fuori fattore 2: 0 → false
+   dose ×1,5: mediana con segno NaN%, mediana |e| NaN%, fuori fattore 2: 0 → false | dose ÷1,5: mediana con segno NaN%, mediana |e| NaN%, fuori fattore 2: 0 → false
+   punto 2 → false
+3. scala libera: SSE w=0 0.000 (scala NaN), w=1 0.000 (scala NaN), w stimato 0 (SSE 0.000)
+   punto 3 → false
+   coerenza B: R1 -54%

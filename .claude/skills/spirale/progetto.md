@@ -64,10 +64,10 @@ testi o interfacce di app esistenti.
 ## Prova dall'inizio alla fine (criterio LCA 4)
 
 Dal modulo di inserimento (quantità di impasto, idratazione, temperatura
-ambiente, ore in frigo, ore a temperatura ambiente, tonda o teglia) al piano
-mostrato sul telefono (farina, acqua, sale, olio, lievito nei tre tipi,
-orari di staglio e stesura), eseguito nel prototipo dell'interfaccia **senza
-rete**, con lievito e orari entro le tolleranze di §0 su tutto il banco di
+ambiente, ora del forno e slider fra frigo e ambiente, tonda o teglia) al
+piano mostrato sul telefono (farina, acqua, sale, olio, lievito nei tre
+tipi, orari di staglio e stesura), eseguito nell'interfaccia del prodotto
+**senza rete** (`test/offline.test.mjs`), con lievito e orari entro le tolleranze di §0 su tutto il banco di
 ricette di riferimento, per entrambi i tipi di pizza. Il modello di produzione è il modello di calcolo del
 prodotto: non c'è un LLM.
 
@@ -80,22 +80,28 @@ prodotto: non c'è un LLM.
   reale dell'utente (U3) e fino ad allora vale il rischio accettato U8. Il
   banco non è generato da un seme: nessun registro dei semi.
 
-Le quattro voci che seguono sono state compilate il 2026-12-15, al passaggio
-alla versione 1.13 del metodo, dai file del progetto: la prossima revisione
-di coerenza le rivede.
+Le quattro voci che seguono, compilate il 2026-12-15 al passaggio alla
+versione 1.14 del metodo, sono state riviste alla revisione di coerenza
+dell'iterazione 26 (2026-12-16).
 
 - **Garanzie del prodotto**: il banco passa dal modello di calcolo del
   prodotto attraverso l'interfaccia, senza rete. Non attiva l'account e la
   sincronizzazione (I2), che hanno le loro prove (P-010–P-012) e i test con
-  wrangler: per quelli il verdetto del banco ha un limite di portata.
-- **Scorta dei casi di verifica**: nessuna. Il banco è tutto di taratura; la
-  verifica è l'impasto reale (U3, change C11).
+  wrangler: per quelli il verdetto del banco ha un limite di portata. Il
+  banco del W (P-013) passa solo dal modello (`test/modello.test.mjs`); il
+  banco non ha ricette con la puntata e la guida (I4) non è ancora nel
+  prodotto: per I4 valgono i rischi accettati U18 e U19.
+- **Scorta dei casi di verifica**: nessuna per dose e orari, il banco è tutto
+  di taratura e la verifica è l'impasto reale (U3, change C11); per il W, 7
+  ricette mai usate per la stima (P-013), già lette.
 - **Scala**: il primo uso vero è una persona con un telefono e qualche
   decina di ricette salvate; il banco ha la stessa scala per il calcolo. La
-  CPU reale della sincronizzazione resta aperta (Q27).
+  CPU reale della sincronizzazione resta aperta (Q27). Con I4 un solo
+  impasto in corso per dispositivo (D22).
 - **Prova a secco**: `npm test` (Chromium di sistema, wrangler con D1
   locale e finto Telegram, nessun modello a pagamento). Una change che tocca
-  `app/` o il server la supera prima di essere archiviata.
+  `app/` o il server la supera prima di essere archiviata, compresa la
+  change della guida (I4).
 
 ## Stakeholder per le condizioni di successo
 

@@ -1,14 +1,15 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 40**, 2026-12-08, dopo la revisione di coerenza dell'iterazione 21
-> e la conferma di R06 (U14, U15, U16). Traguardi, piano delle change (C1–C14), backlog e domande in
+> Stato: **bozza 50**, 2026-12-16: LCA di I4 confermato (R07); piano delle
+> change di I4 (C15–C18) e D23. Traguardi, piano delle change (C1–C18),
+> backlog e domande in
 > `docs/affinamento/stato.md`; il comportamento del prodotto in
 > `openspec/specs/`; le evidenze in `prototipi/`. Online su
 > https://impasto-pizza.pages.dev con C1–C10 e C12–C14 (C9 non archiviata). I punti marcati
 > **[da verificare]** sono ipotesi non ancora provate, ognuna con la sua voce.
 > Scopo, principi, condizioni di successo e fuori ambito sono confermati
 > dall'utente (LCO, 2026-11-28; incrementi I1 e I2 il 2026-11-29, I3 il
-> 2026-12-03).
+> 2026-12-03, I4 il 2026-12-15).
 
 ## 0. Scopo
 
@@ -36,9 +37,15 @@ Un calcolatore e un **quaderno di esperienze** per chi fa la pizza in casa.
    intervallo indicativo; chi ha **due farine** di W diverso indica i due W
    e ottiene i grammi di ciascuna per avvicinarsi al W consigliato; la
    ricetta salvata ricorda i due W (U12, decisa dall'utente il 2026-12-03).
+5. **Puntata, pieghe e guida** (incremento I4, richiesta dell'utente del
+   2026-12-15): prima del frigo un **riposo a temperatura ambiente
+   (puntata)** con le eventuali **pieghe**, per una migliore alveolatura; il
+   piano mostra le **fasi da fare** con la **fase corrente**, e una sezione
+   **in tempo reale** segue chi impasta fase per fase con le spiegazioni,
+   mentre l'app è aperta (U17, decisa dall'utente il 2026-12-15).
 
-Il programma è sempre lo stesso: **impasto → frigo subito → temperatura
-ambiente → forno**. L'utente sceglie quando la pizza va in forno e come
+Il programma è **impasto → (puntata con pieghe) → frigo → temperatura
+ambiente → forno**; la puntata è facoltativa (I4, U17). L'utente sceglie quando la pizza va in forno e come
 dividere il tempo tra frigo (maturazione) e temperatura ambiente
 (lievitazione) (richiesta dell'utente del 2026-12-08, C13; D21).
 
@@ -51,19 +58,19 @@ Due tipi di pizza, con regole diverse:
 - **tonda, alla napoletana**, in forno: staglio in panielli;
 - **in teglia**: staglio e stesura in teglia.
 
-**Condizioni di successo** (confermate dall'utente il 2026-11-28, CS5–CS7
-con gli incrementi, CS7 il 2026-12-08 con U15; numerate alla revisione
-dell'iterazione 20). Lo stakeholder è chi impasta a casa.
+**Condizioni di successo** (confermate dall'utente il 2026-11-28, CS5–CS8
+con gli incrementi). Lo stakeholder è chi impasta a casa.
 
 | # | Per chi | Condizione | Misura (test, banco, prova P-NNN) o rischio accettato |
 |---|---|---|---|
-| CS1 | chi impasta | la dose di lievito calcolata sta entro **±25%** del riferimento, per frigo da 0 a 72 ore e ambiente da 2 a 24 ore | banco De Santis e teglia in `test/modello.test.mjs` (`modello-calcolo`), P-008 `parziale` e in campione: rischio accettato U8 fino all'impasto reale (`prova-impasto-reale`, Q30) |
+| CS1 | chi impasta | la dose di lievito calcolata sta entro **±25%** del riferimento, per frigo da 0 a 72 ore e ambiente da 2 a 24 ore | banco De Santis e teglia in `test/modello.test.mjs` (`modello-calcolo`), P-008 `parziale` e in campione: rischio accettato U8 fino all'impasto reale (`prova-impasto-reale`, Q30); con la puntata rischio accettato U18 |
 | CS2 | chi impasta | il piano si ottiene in meno di un minuto dal telefono, senza rete e senza registrarsi | `test/offline.test.mjs` su Chromium (`pwa-pubblicazione`), P-008; sul telefono vero Q17 |
 | CS3 | chi impasta | gli orari di staglio e stesura corrispondono a quelli delle ricette di riferimento dello stesso tipo, entro un'ora | P-008 (27 casi su 28), sequenza oraria in `test/modello.test.mjs` (`modello-calcolo`) |
 | CS4 | chi impasta | almeno un impasto reale per tipo, fatto seguendo il piano, è pronto entro un'ora dall'ora prevista | non misurata: `prova-impasto-reale` (Q30), impasto dell'utente (U3) con il foglio di P-009 o le osservazioni dell'app; rischio accettato U14 fino ad allora |
 | CS5 | chi impasta (I1) | con le osservazioni registrate vede, senza uscire dall'app, la ricetta con il voto medio più alto per tipo e di quanto il calcolo sbaglia la dose; con un file esporta tutto e lo reimporta su un altro dispositivo senza perdite né duplicati | `test/ricette.test.mjs` e `test/interfaccia.test.mjs` (`registro-impasto`) |
 | CS6 | chi impasta (I2) | dopo l'accesso con Telegram su due dispositivi, una ricetta o un'osservazione registrata su uno compare sull'altro senza perdite né duplicati; senza accesso nessun dato lascia il browser | `test/sync.test.mjs` e `test/account.test.mjs` con finto Telegram e D1 locale (`account-telegram`): rischio accettato U11 fino al Telegram vero (Q25) |
 | CS7 | chi impasta (I3) | il W consigliato comprende il W della farina degli impasti dell'utente riusciti (voto ≥ 4) | non misurata: Q29 nella change `prova-impasto-reale`, con il W annotato nelle osservazioni; rischio accettato U13 fino ad allora |
+| CS8 | chi impasta (I4) | durante un impasto vero vede dal telefono in quale fase è, che cosa fare adesso e quando comincia la fase dopo, e fa puntata e pieghe senza altre fonti (U17, 2026-12-15) | non misurata: prova d'uso (Q34); rischio accettato U19 fino alla change della guida e alla prova sul telefono |
 
 Riferimento di CS1: le fonti pubblicate concordano tra loro solo entro un
 fattore ≈ 2 [documentato: P-001], quindi vale una **fonte primaria**: per la
@@ -91,7 +98,9 @@ dritte, «pronto» = volume doppio, errore sulla dose
 
 - **Percentuali del panettiere**: ogni ingrediente in % sul peso della farina.
 - **Idratazione**: acqua / farina.
-- **Maturazione**: qui, la fase in frigo subito dopo l'impasto.
+- **Maturazione**: qui, la fase in frigo dopo l'impasto (o dopo la puntata).
+- **Puntata**: riposo in massa a temperatura ambiente fra impasto e frigo
+  (I4), con le eventuali **pieghe** di rinforzo a serie.
 - **Lievitazione**: qui, la fase a temperatura ambiente dopo il frigo.
 - **Staglio**: divisione dell'impasto in panielli (tonda) o in porzioni per
   teglia.
@@ -117,7 +126,8 @@ dritte, «pronto» = volume doppio, errore sulla dose
   iOS (Q17). Per l'implementazione: nome della cache versionato e pulizia
   delle cache vecchie; icona PNG `apple-touch-icon` per iOS. La prova
   dall'inizio alla fine (modulo completo → piano, offline, 49 casi del banco)
-  passa **[verificato: P-008]**, con la lettura del min–max di U5.
+  passa **[verificato: P-008, parziale e in campione]**, con la lettura del
+  min–max di U5 (rischio accettato U8).
 - **Distribuzione serverless**: solo file statici (HTML, JS, manifest,
   service worker) su un hosting statico con HTTPS, necessario al service
   worker (D9); con I2 anche le Pages Functions e D1 dello stesso progetto, usate solo dall'account. Hosting:
@@ -129,7 +139,8 @@ dritte, «pronto» = volume doppio, errore sulla dose
   salvate dall'utente con un nome, con lievito e quantità, e le loro
   **osservazioni**, nel localStorage del browser; nessun invio altrove (P2).
   Si perdono se l'utente cancella i dati del sito: per conservarle si
-  esportano.
+  esportano. Con I4 anche l'impasto in corso della guida (D22), non
+  sincronizzato.
 - **Account e sincronizzazione** (I2): server descritto in §9.
 - **Analisi e scambio** (D13, D14): classifica delle ricette per voto medio
   ponderato e stima dell'errore della dose (formula di P-009 con il lievito
@@ -147,12 +158,13 @@ forno e dallo slider che divide il tempo tra le due fasi (D21, §8).
 | Quantità di impasto | g | peso totale dell'impasto (scelta dell'utente) |
 | Idratazione | % sulla farina | predefinita per tipo |
 | Temperatura ambiente | °C | |
-| Ore in frigo | h | subito dopo l'impasto; 0 ammesso; dall'interfaccia (D21) |
+| Ore in frigo | h | dopo l'impasto, puntata compresa (I4); 0 ammesso; dall'interfaccia (D21) |
 | Temperatura frigo | °C | predefinita 4, impostabile |
 | Ore a temperatura ambiente | h | dopo il frigo, fino al forno; dall'interfaccia (D21) |
 | Tipo di pizza | tonda napoletana / teglia | |
 | Tipo di lievito | fresco, secco attivo, istantaneo | o tutti e tre in uscita |
 | W delle due farine a disposizione | W | facoltativi, solo per la miscela; salvati con la ricetta (I3, D20) |
+| Puntata e pieghe (I4) | h, serie, min | facoltative, solo con il frigo; proposte dall'idratazione (§7), modificabili; non cambiano gli altri ingressi |
 
 Uscite: farina, acqua, sale, olio, lievito in grammi (lievito con
 l'arrotondamento che si pesa in casa, con equivalenze tra i tipi), e una
@@ -201,6 +213,16 @@ olio + lievito), poi ogni ingrediente come % della farina.
   all'uscita, e riproduce comunque la fonte primaria (P-003), che li
   contiene implicitamente; un termine esplicito serve solo se la prova reale
   lo richiede **[da verificare]** (Q4).
+- **Puntata** (I4): le ore di puntata si sommano al tempo equivalente alla
+  temperatura ambiente, come le altre fasi (D5 senza termini nuovi); le
+  pieghe non cambiano la dose. Scelta provvisoria **[da verificare]** (Q31),
+  rischio accettato U18 fino al primo impasto reale con la puntata (C11):
+  P-014 e P-015 `non concluso` (le ricette non danno le temperature; R1 al
+  −54%). La puntata sta dentro le ore di frigo dello slider: il modello
+  conta p ore alla temperatura ambiente e F − p in frigo (D23). Con la
+  puntata l'app dichiara la dose indicativa (P6). Se le ore di
+  puntata entrino nelle ore del W consigliato (D19) è **[da verificare]**
+  (Q35); provvisoriamente sì, come ore ambiente.
 - Sale, idratazione e olio non correggono la velocità: nessuna correzione
   finché un impasto reale non mostra un errore sistematico
   **[da verificare]** (Q5, rinviata a U3).
@@ -225,8 +247,7 @@ olio + lievito), poi ogni ingrediente come % della farina.
 - **Oltre la scala**: quando la curva supera W 390 (la farina più forte
   delle schede lette) l'intervallo resta 350–400 e il piano avvisa di
   accorciare il programma o di usare la farina più forte disponibile.
-  Sostituisce l'avviso «oltre 48 h: farina forte» di Q10, che la regola
-  contiene (oltre 48 h il minimo è almeno 317) **[verificato: P-013]**.
+  Oltre 48 h il minimo è almeno 317 **[verificato: P-013]**.
 - **Idratazione alta**: il centro non scende sotto 250 al 70% e sotto 300
   dall'80%; viene da una sola scheda e due ricette e non agisce su nessuna
   riga con dati. Temperatura ambiente e tipo di pizza non entrano nella
@@ -258,6 +279,20 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 - **Avvisi**: A sotto 3 h per la tonda o sotto 2 h per la teglia è più corto
   di ogni fonte; l'impasto deve essere a 15–19 °C al cuore prima di stesura
   o forno **[documentato: P-004]** (tempo di riscaldamento: Q4).
+- **Puntata e pieghe** (I4): la guida propone, secondo l'idratazione, una
+  puntata con serie di pieghe che l'utente può cambiare: sotto 62% 0,5 h e
+  1 serie; 62–69% 1 h e 2 serie ogni 20 min; 70–77% 1,5 h e 3 serie ogni
+  20 min; dal 78% 2 h e 4 serie ogni 20 min. Regola scritta dai mulini e
+  dai siti di P-014 **[da verificare]** (Q32; tenuta dall'utente, U20): P-017 `non concluso`,
+  scuole e manuali non pubblicano i numeri; i 6 dati di professionisti
+  trovati, sotto la soglia, indicano puntate più lunghe (2–3 h a 67–76%)
+  e 2–4 serie ogni 30 min. Con poco frigo la puntata scende a F − 1 h
+  (alla mezz'ora per difetto), sotto 0,5 h non c'è **[verificato: P-017,
+  solo i 23 490 casi della guida]**.
+  La puntata sta dentro le ore di frigo scelte con lo slider: il frigo
+  comincia alla fine della puntata e uscita e forno restano dove li mette
+  l'utente, con almeno 1 h di frigo; le pieghe cadono a intervalli fissi e
+  finiscono prima del frigo **[verificato: P-016]**.
 - **Forno di casa** (richiesta dell'utente, 2026-11-29; D15): tonda al
   massimo (250–300 °C) su pietra o acciaio preriscaldati 45 min, 6–8 min;
   teglia a 250 °C statico, sul fondo poi sul ripiano basso, 15–20 min,
@@ -271,19 +306,32 @@ Il comportamento della pagina è definito dalle specifiche di
 `registro-osservazioni`, `analisi-ricette`, `scambio-dati`,
 `uso-offline`); qui restano le scelte che le vincolano.
 
-- Web per **smartphone**, mobile-first (D9): una colonna da 360 px,
-  utilizzabile con una mano, aree di tocco di almeno 44 px, testo di almeno
-  16 px; il layout regge su desktop ma non è progettato per esso.
-- Una pagina: modulo in alto, piano sotto, aggiornato a ogni modifica.
-- Orari (C13, C14; D21): l'utente sceglie giorno e ora del forno; uno
-  slider sulla linea impasto → forno fissa l'uscita dal frigo, con l'ora
-  scritta accanto. Alla riapertura tornano le ore di frigo e di ambiente
-  dell'ultima volta e si spostano solo gli orari.
+- Web per **smartphone**, mobile-first (D9), una pagina con modulo e piano;
+  misure e tocchi in `interfaccia-calcolatore`.
+- Orari (D21): giorno e ora del forno e uno slider fra frigo e ambiente; il
+  comportamento in `interfaccia-calcolatore`.
 - Installabile sulla schermata home (PWA, D7) e utilizzabile offline in
   cucina; da provare su telefono vero (Q17) **[da verificare]**.
-- Farina (I3, U12): W consigliato accanto ai grammi di farina; sezione
-  richiudibile «Ho due farine»; i due W stanno tra gli ultimi valori (D12)
-  e nella ricetta salvata (D20).
+- Farina (I3, U12): i due W stanno tra gli ultimi valori (D12) e nella
+  ricetta salvata (D20); il comportamento in `interfaccia-calcolatore`.
+- Fasi e guida (I4, D22): «Avvia l'impasto adesso» fissa l'istante
+  d'inizio; i passi (impasto, pieghe, frigo, uscita e staglio, stesura,
+  accensione, forno) vengono dagli eventi del modello e azioni allo stesso
+  minuto formano un passo; la fase corrente è evidenziata con che cosa fare,
+  perché e il conto alla rovescia al passo dopo; si aggiorna con un timer e
+  al ritorno sulla pagina, offline, dopo una ricarica e attraverso il cambio
+  dell'ora; avviato in ritardo, tutto si sposta del ritardo
+  **[verificato: P-016, parziale]** su una copia dell'app e Chromium desktop (la
+  change ripete la prova sul prodotto; uso vero: Q34). Con l'app chiusa una
+  PWA non può avvisare a un'ora fissa senza un server **[documentato:
+  P-016]**, rischio accettato U19: restano «Aggiungi al calendario» (.ics
+  con un allarme per passo) e «Schermo acceso» (Wake Lock); che il
+  calendario del telefono importi il file con gli allarmi è **[da
+  verificare]** (Q36). Le spiegazioni dei passi
+  dicono solo ciò che le fonti sostengono: le pieghe danno forza
+  all'impasto (manuali); che lo rendano più estensibile e l'alveolatura più
+  regolare non è sostenuto da misure **[documentato: P-017]** (testi da
+  correggere: Q38).
 - Account (I2, U6): pulsante «Accedi con Telegram», facoltativo; da
   collegato, sincronizzazione automatica delle ricette, nome dell'utente,
   «Esci» e «Cancella account e dati» con una breve informativa su cosa si
@@ -344,8 +392,8 @@ locale e un finto Telegram (`test/account.test.mjs`).
 
 | # | Decisione | Perché |
 |---|---|---|
-| D1 | Nessun backend per il calcolo, le ricette e le osservazioni; il solo server è quello dell'account facoltativo (D16), da cui l'app non dipende | P1, P2; riformulata con I2 (revisione dell'iterazione 20: prima diceva «nessun backend») |
-| D2 | Programma fisso: impasto → frigo → ambiente → forno | scelta dell'utente, 2026-11-28 |
+| D1 | Nessun backend per il calcolo, le ricette e le osservazioni; il solo server è quello dell'account facoltativo (D16), da cui l'app non dipende | P1, P2 |
+| D2 | Programma fisso: impasto → (puntata con pieghe, facoltativa) → frigo → ambiente → forno | scelta dell'utente, 2026-11-28; la puntata con I4 (richiesta dell'utente del 2026-12-15, U17) |
 | D3 | Quantità di impasto come totale in grammi; temperatura frigo impostabile, predefinita 4 °C | scelta dell'utente, 2026-11-28 |
 | D4 | Dose ∝ ore^−k a temperatura fissa, k = 1,19 dalla fonte primaria | regge entro il 5,9% sulla fonte primaria; il k delle altre fonti non è trasferibile (P-002) |
 | D5 | Tempo equivalente a 20 °C con r(T) di Craig/Gänzle, applicato a t_eq nella legge di D4 | predice le righe con frigo della fonte primaria entro il 12,6% senza tarature; un Q10 unico sbaglia fino al 49% (P-003) |
@@ -354,7 +402,7 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D8 | Tonda: staglio all'uscita dal frigo, senza frigo dopo 30 min; tolta la regola A − 6 h | la regola A − 6 h sbagliava 15 righe De Santis su 21; la nuova sta entro 1 h in 27 casi su 28, ricavata sugli stessi dati (P-004, P-008) |
 | D9 | Interfaccia web per smartphone, mobile-first, distribuita come file statici; nessun server applicativo oltre alle Functions dell'account (D16) | decisione dell'utente, 2026-11-29; coerente con P1, D1, D7 |
 | D10 | Hosting su Cloudflare Pages (gratuito, HTTPS), deploy con GitHub Actions e wrangler-action v4 | decisione dell'utente, 2026-11-29; procedura dalla documentazione Cloudflare (direct upload con CI, consultata il 2026-11-29) |
-| D11 | Prodotto in `app/` come file statici; unico passo di build il CSS di Tailwind 4 (CLI, versione fissata in `package.json`), in locale e nella GitHub Action; `modello.js` modulo ES puro; test in `test/` con `node:test` e Playwright ; con I2 anche `server/`, `functions/`, `migrations/` e test con `wrangler pages dev` (C9) | scelta dell'utente per Tailwind (2026-11-29, rivede «senza build»); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
+| D11 | Prodotto in `app/` come file statici; unico passo di build il CSS di Tailwind 4 (CLI, versione fissata in `package.json`), in locale e nella GitHub Action; `modello.js` modulo ES puro; test in `test/` con `node:test` e Playwright ; con I2 anche `server/`, `functions/`, `migrations/` e test con `wrangler pages dev` (C9) | scelta dell'utente per Tailwind (2026-11-29); il modello isolato si prova senza browser e regge le correzioni future (Q5, Q16) |
 | D12 | Ricette preferite e ultimi valori nel localStorage del browser | richiesta dell'utente, 2026-11-29; coerente con P1, P2 |
 | D13 | Formato di scambio: JSON `{formato: "impasto-pizza", versione, esportato, ricette}`; le ricette hanno id stabile e, nella sincronizzazione, i segni di cancellazione di D18; l'esportazione per l'utente ha solo ricette e osservazioni visibili; i file senza id si leggono con id `nome:<nome>` e si uniscono per nome come prima; CSV UTF-8 con BOM, una riga per osservazione | richiesta dell'utente (2026-11-29): analisi esterna e passaggio tra dispositivi senza server (P1, P2); rivista con P-011 |
 | D14 | Classifica per voto medio ponderato con 2 voti fittizi da 3; errore della dose stimato con P-009 dal lievito realmente usato | una sola prova non deve vincere; il lievito usato può differire dalla ricetta |
@@ -365,6 +413,8 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D19 | W consigliato come intervallo, dalle ore equivalenti per la farina (ambiente + frigo/3) con una curva logaritmica stimata sulle schede dei mulini, ±25 W, limitato a 180–400; sostituisce l'avviso oltre 48 h; calcolato in `app/modello.js` | richiesta dell'utente (2026-12-03); P-013 `parziale`: una somma semplice delle ore non regge le schede, le fonti discordano di ±25–30 W, quindi un intervallo e non un numero (Q29) |
 | D20 | Miscela di due farine con la media pesata dei W sulle masse, obiettivo il centro dell'intervallo di D19, senza estrapolare fuori dai due W; i due W sono ingressi facoltativi della ricetta salvata, quindi anche del formato D13 e della sincronizzazione (le ricette senza W restano valide) | richiesta dell'utente e U12 (2026-12-03); P-013: fonte tecnica (IAOM 2023) e tre guide, formula inversa provata su 1000 casi; nessun componente nuovo |
 | D21 | Orari solo nell'interfaccia: l'utente fissa ora dell'impasto e del forno e divide il tempo con uno slider; modello, ricette, formato D13 e sincronizzazione restano in ore di frigo e di ambiente; alla riapertura tornano le ore, non gli orari | richiesta dell'utente (2026-12-08); C13 e C14 archiviate con i loro test (`test/interfaccia.test.mjs`); nessun cambio a D13, D17, D18 |
+| D23 | Puntata (I4): ingresso facoltativo del modello e della ricetta (ore, serie di pieghe, intervallo), solo con il frigo; le ore di puntata stanno dentro le ore di frigo dello slider e `calcola` le conta alla temperatura ambiente (D5), il frigo per il resto; la proposta di partenza viene dalla regola di §7; campo facoltativo del formato D13, della sincronizzazione e dell'esportazione, come i W di D20 (le ricette senza puntata restano valide) | P-016 (puntata dentro le ore di frigo, uscita e forno fermi); U18 (le ore di puntata come ore ambiente, rischio accettato); P-017 (regola, U20); precedente di D20 per i campi facoltativi; change C16 |
+| D22 | Guida (I4): i passi si ricavano dagli eventi di `calcola` più puntata e pieghe, senza cambiare il modello; istanti assoluti (ms UTC: le ore sono reali anche al cambio dell'ora); un solo impasto in corso, salvato nel dispositivo (istante d'inizio, ingressi, puntata) e non sincronizzato; aggiornamento con un timer e `visibilitychange`; con l'app chiusa nessun avviso, solo calendario (.ics) e Wake Lock | P-016 `parziale`: 126 esecuzioni e 7 casi a mano, pagina offline con il service worker del prodotto; P1 e D1 (nessun server per gli avvisi); estende D21 (gli orari restano dell'interfaccia) |
 
 ## 11. Questioni aperte
 
@@ -379,14 +429,21 @@ Il backlog completo, con il rischio di ciascuna voce, è in
   del W consigliato, che oggi viene dalle schede dei mulini (Q29).
 - La PWA funziona offline anche su un telefono vero, in particolare iOS, ed è
   comoda da usare con una mano? (Q17)
+- (I4) Quanto lievito con la puntata prima del frigo (Q31: le fonti
+  pubblicate non bastano; rischio accettato, U18, fino all'impasto reale), quale schema
+  di pieghe (Q32: scuole e manuali senza numeri, P-017; regola tenuta
+  dall'utente, U20, fino al primo impasto con la puntata), se il calendario del telefono prende gli allarmi della
+  guida (Q36).
+- Il programma mostra gli orari spostati di 1 h dopo un cambio dell'ora:
+  somma le ore all'ora di casa invece che all'istante (Q37, P-016).
 - (I2) L'accesso con il Telegram vero, la CPU reale delle Functions sul
   piano gratuito e i nomi doppi tra dispositivi (Q25, Q27, Q26).
 
 ## 12. Fuori ambito (per ora)
 
 - Lievito madre, biga, poolish.
-- Programmi diversi da impasto → frigo → ambiente (per esempio ambiente
-  prima del frigo, più fasi).
+- Programmi diversi da impasto → (puntata, I4) → frigo → ambiente (per
+  esempio più fasi in frigo o in ambiente alternate).
 - Teglia stesa subito dopo il frigo con lunga lievitazione in teglia (U4).
 - Calcolo al contrario (dalla dose di lievito ai tempi).
 - Sensori, camere di lievitazione, integrazioni domotiche.

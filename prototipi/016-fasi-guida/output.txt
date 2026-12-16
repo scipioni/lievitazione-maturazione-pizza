@@ -1,0 +1,116 @@
+== punti 1 e 2 (esaminatore, varianti sbagliate)
+{
+ "casi": 42,
+ "punto1": {
+  "esecuzioni": 126,
+  "errori": 0,
+  "primi": []
+ },
+ "mano": [],
+ "punto2": {
+  "esecuzioni": 126,
+  "minuti": 271206,
+  "errori": 0,
+  "primi": []
+ },
+ "esito1": true,
+ "esito2": true,
+ "varianti": {
+  "sposta15": {
+   "punto1Fallisce": true,
+   "errori": 720,
+   "mano": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6",
+    "H7"
+   ]
+  },
+  "piega-mancante": {
+   "punto1Fallisce": true,
+   "errori": 72,
+   "mano": [
+    "H1",
+    "H4",
+    "H7"
+   ]
+  },
+  "ora-ingenua": {
+   "punto1Fallisce": true,
+   "errori": 126,
+   "mano": [
+    "H4",
+    "H5",
+    "H6"
+   ]
+  },
+  "confine-vecchio": {
+   "punto2Fallisce": true,
+   "errori": 1440
+  }
+ }
+}
+== punto 3 (copia di app/ con la guida, Chromium, orologio finto)
+{
+ "variante": "nessuna",
+ "ok": true,
+ "esiti": {
+  "a-passi": true,
+  "d-ricarica": true,
+  "a-confini": true,
+  "i-impaginazione": true,
+  "e-finito": true,
+  "c-sospensione": true,
+  "b-confini": true,
+  "f-ritardo": true,
+  "h-secondo": true,
+  "g-fuso": true,
+  "j-ora-legale": true
+ },
+ "fuori": {
+  "programmaProdottoH4": [
+   "impasto 18:07",
+   "uscita 18:07 +2 g",
+   "staglio 18:07 +2 g",
+   "accensione 21:22 +2 g",
+   "forno 22:07 +2 g"
+  ]
+ }
+}
+== punto 3, variante senza-timer (deve fallire)
+{"variante":"senza-timer","ok":false,"falliti":["d-ricarica","a-confini","c-sospensione","b-confini"]}
+== punto 3, variante senza-salvataggio (deve fallire)
+{"variante":"senza-salvataggio","ok":false,"falliti":["d-ricarica","a-confini","e-finito","h-secondo","g-fuso"]}
+== punto 3, variante ora-ingenua (deve fallire)
+{"variante":"ora-ingenua","ok":false,"falliti":["j-ora-legale"]}
+== punto 5 (.ics letto da icalendar)
+{
+ "icalendar": "6.3.1",
+ "buono": "nessun problema",
+ "guasto": [
+  "righe non chiuse da CRLF",
+  "VEVENT 0: VALARM incompleto"
+ ],
+ "esito5": true
+}
+== punto 6 (Wake Lock, Chromium con finestra)
+{
+ "ok": true,
+ "prima": {
+  "lock": "attivo",
+  "vis": "visible"
+ },
+ "nascosta": {
+  "lock": "rilasciato",
+  "vis": "hidden"
+ },
+ "ritorno": {
+  "lock": "attivo",
+  "vis": "visible"
+ },
+ "chromium": "Chrome/159.0.8154.58",
+ "piattaforma": "--ozone-platform=wayland, sessione wayland"
+}

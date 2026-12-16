@@ -1,0 +1,4 @@
+# Insieme A vuoto (punto 1 non valido, ESITO.md); solo R1 del banco come coerenza (insieme B).
+# R1: 2 g/kg fresco, 4 h @ 20-24, 24 h @ 4-6, 6-8 h @ 20-22 (centri)
+id,insieme,fonte,tipo,fresco,hp,Tp,hf,Tf,ha,Ta
+R1,B,Dissapore (Trezzi),tonda,0.20,4,22,24,5,7,21

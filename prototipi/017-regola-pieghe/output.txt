@@ -1,0 +1,42 @@
+== criterio congelato: impronta di criterio-congelato.md e differenza con ESITO.md (solo la forma della regola)
+atteso e58c82c7735a7f29d67d882fc2cd6938ff877811ce4b0801dc57a37a0d5cf6a4
+reale  e58c82c7735a7f29d67d882fc2cd6938ff877811ce4b0801dc57a37a0d5cf6a4
+uguale
+25,30c25,32
+<   | Fascia | Idratazione | Puntata (h) proposta [ammessa] | Serie di pieghe proposta [ammessa] | Intervallo (min) proposto [ammesso] |
+<   |---|---|---|---|---|
+<   | F1 | sotto 62% | 0,5 [0,5–1] | 1 [0–2] | 15 [15–45] |
+<   | F2 | 62–69% | 1 [0,5–2] | 2 [1–3] | 20 [15–45] |
+<   | F3 | 70–77% | 1,5 [1–2,5] | 3 [2–4] | 20 [15–40] |
+<   | F4 | 78% e oltre | 2 [1–3] | 4 [3–6] | 20 [10–30] |
+---
+>   ```text
+>   Fascia  Idratazione    Puntata (h)        Serie di pieghe    Intervallo (min)
+>                          proposta [ammessa] proposta [ammessa] proposto [ammesso]
+>   F1      sotto 62%      0,5 [0,5–1]        1 [0–2]            15 [15–45]
+>   F2      62–69%         1 [0,5–2]          2 [1–3]            20 [15–45]
+>   F3      70–77%         1,5 [1–2,5]        3 [2–4]            20 [15–40]
+>   F4      78% e oltre    2 [1–3]            4 [3–6]            20 [10–30]
+>   ```
+== prova a secco dell'esaminatore (dati finti)
+A (dalla regola) p1 true p2 true 1.00 p3 false piatta 0.67 rho 0.96
+B (piatti) p1 true p2 true 0.83 p3 false piatta 1.00 rho NaN
+C (serie doppie) p1 true p2 false 0.08 p3 false piatta 0.17 rho 0.96
+== punti 1-3 (dati.csv)
+D01  F3 idr 75,75 p 1,1 serie 2,2 alt 1,1 int 30,30 professionista FUORI  https://www.fattinostri.it/il-maestro-pizzaiolo-fabio-sociani-e-la-sua-pizza-alla-pala-da-incorniciare/
+D02  F4 idr 80,80 p - serie 3,4 alt 1,1 int 10,15 rivista       FUORI  https://www.scattidigusto.it/lezioni-di-pizza-la-ricetta-della-teglia-ad-alta-idratazione-a-casa
+D03  F2 idr 68,68 p 2,Infinity serie - int 30,30 professionista FUORI  https://ooni.com/blogs/recipes/dan-richer-everyday-pizza-dough
+D04  F3 idr 76,76 p 2,Infinity serie - int 30,30 professionista FUORI  https://ooni.com/blogs/recipes/dan-richer-everyday-pizza-dough
+D05  F2 idr 67,67 p 3,3 serie 3,3 int - professionista FUORI  https://wordloaf.substack.com/p/sourdough-pizza-dough-for-high-temp
+D06  F2 idr 69,69 p 2.5,2.5 serie 3,4 int 30,30 professionista FUORI  https://www.theperfectloaf.com/sourdough-pizza-dough-and-recipes/
+scartati (meno di due grandezze o idratazione mancante): 0
+punto 1 {"dati":6,"fonti":5,"F1":0,"F2":3,"F3":2,"F4":1,"autorevoli":0,"ok":false}
+punto 2 {"quota":0,"F2":0,"F4":0,"ok":false}
+punto 3 {"regola":0,"piatta":0.2,"scarto":-0.2,"specificita":{"F1":"senza dati","F2":0.4,"F3":0.286,"F4":0.5},"rho":-0.738,"nSerie":4,"ok":false}
+== punto 4 (passi di P-016)
+regola   {"casi":23490,"conPuntata":23004,"ridotti":306,"senzaPuntata":486,"errori":0,"senzaSbagliata":0,"fuoriAmmessi":0,"primi":[],"ok":true}
+eccesso  {"casi":23490,"conPuntata":23004,"ridotti":306,"senzaPuntata":486,"errori":0,"senzaSbagliata":0,"fuoriAmmessi":0,"primi":[],"ok":true}
+proposte: F1 0.5 h, 1 serie ogni 15 min; F2 1 h, 2 serie ogni 20 min; F3 1.5 h, 3 serie ogni 20 min; F4 2 h, 4 serie ogni 20 min
+punto 4 no
+fuori criterio, passo 0,1 h: regola {"casi":116802,"conPuntata":114372,"ridotti":1530,"senzaPuntata":2430,"errori":0,"senzaSbagliata":0,"fuoriAmmessi":0,"primi":[],"ok":true}
+fuori criterio, passo 0,1 h: eccesso {"casi":116802,"conPuntata":115020,"ridotti":2178,"senzaPuntata":1782,"errori":1872,"senzaSbagliata":0,"fuoriAmmessi":0,"primi":["tonda 40% F 1.1: La puntata deve lasciare almeno 1 h di frigo.","tonda 40% F 1.2: La puntata deve lasciare almeno 1 h di frigo.","tonda 40% F 1.3: La puntata deve lasciare almeno 1 h di frigo."],"ok":false}

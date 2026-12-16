@@ -2,8 +2,8 @@
 
 Voci chiuse e domande decise, tolte da `stato.md` alla revisione di
 coerenza dell'iterazione 16 (2026-11-29) e all'archiviazione della change C10
-(2026-12-03: Q28, U12, U13), e alla revisione dell'iterazione 20 (2026-12-03:
-Q23, Q24, U8–U11). Le righe sono quelle originali.
+(2026-12-03: Q28, U12, U13), alla revisione dell'iterazione 20 (2026-12-03:
+Q23, Q24, U8–U11) e a quella dell'iterazione 26 (2026-12-16: Q33). Le righe sono quelle originali.
 
 ## Backlog
 
@@ -31,6 +31,7 @@ Q23, Q24, U8–U11). Le righe sono quelle originali.
 | Q28 | (I3) W consigliato dal programma e miscela di due farine (§4, §6, §8). Tocca: P4, esito di Q10 | Ricerca | 2 | 2 | 4 | B | — | chiusa | P-013 parziale: regola ±25 W, miscela sì; fonti discordi (Q29) |
 | Q23 | (I2) Cancellazioni e rinomine tra dispositivi (§9). Tocca: D13, D17 | Prototipo | 2 | 2 | 4 | A | — | chiusa | P-011 smentita sull'invio unico; regole D18 verificate |
 | Q24 | (I2) Trasporto a pezzi, orologio, UTC, pulizia (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | A | — | chiusa | P-012 parziale: punti 1–6 sì; CPU in Q27 |
+| Q33 | (I4) Fasi e guida in tempo reale nella PWA: fase corrente, spiegazioni, avvisi con l'app chiusa senza server (§8). Tocca: P1, D1, D7, D21 | Ricerca+Prototipo | 2 | 2 | 4 | B | U17 | chiusa | P-016 parziale: fasi, guida offline e cambio dell'ora sì; nessun avviso ad app chiusa senza server (Q36, U19) |
 
 ## Domande per l'utente
 
@@ -52,3 +53,7 @@ Q23, Q24, U8–U11). Le righe sono quelle originali.
 | U14 | Rischio da accettare (IOC con i criteri 1.5): CS4 «un impasto reale per tipo pronto entro un'ora» non è misurata finché l'impasto non si fa (change C11, Q30); l'app resta pubblicata com'è | accettarlo fino a C11; l'impasto di teglia resta il primo passo utile | **decisa dall'utente** (2026-12-08): rischio accettato fino a C11, riga in «Rischi accettati» | 2026-12-03 |
 | U15 | I3 non ha una condizione di successo propria. Aggiungere CS7: «il W consigliato comprende la farina degli impasti dell'utente riusciti (voto ≥ 4)», misurata con Q29? | sì: dà a Q29 un criterio; altrimenti I3 resta coperta solo dal rischio U13 | **decisa dall'utente** (2026-12-08): CS7 aggiunta in §0, misurata con Q29 nella change C11; fino ad allora coperta dal rischio U13 | 2026-12-03 |
 | U16 | Confermare IOC di I3: C10 archiviata e pubblicata, 57 test, regola riprovata sul prodotto con il banco di P-013, rischio U13 accettato | confermare; Q29 resta rinviata | **confermata dall'utente** (2026-12-08): IOC di I3 raggiunto | 2026-12-03 |
+| U17 | (I4) Confermi lo scopo di §0 punto 5 e CS8? La guida deve avvisare anche con l'app chiusa (notifiche: probabilmente serve il server, P1, D1) o basta con l'app aperta? | confermare; guida con l'app aperta, avvisi con l'app chiusa solo se Q33 trova un modo senza server | **decisa dall'utente** (2026-12-15): «va bene», come raccomandato; I4 · LCO sì | 2026-12-15 |
+| U18 | (I4) Accetti come rischio la scelta provvisoria per il lievito con la puntata (le ore di puntata contano come quelle a temperatura ambiente, D5) fino a un tuo impasto reale con la puntata, misurato? Due ricerche (P-014, P-015) non hanno trovato ricette con le temperature; l'unica del banco (R1) usa il doppio del lievito previsto | accettarlo, e fare il primo impasto reale con la puntata registrando temperature e tempi (vale anche per C11); intanto il piano dice che la dose con la puntata è indicativa (P6) | **decisa dall'utente** (2026-12-15): «sì», come raccomandato; riga in «Rischi accettati», Q31 rinviata a C11 | 2026-12-15 |
+| U19 | (I4) Accetti come rischio, per il LCA di I4, che con l'app chiusa la guida non avvisi (una PWA non può senza un server: restano «Aggiungi al calendario» e «Schermo acceso») e che la guida sia provata su una copia dell'app e su desktop (P-016 `parziale`) fino alla change, che ripete la prova sul prodotto, e alla prova sul telefono (Q17, Q36, Q34)? | accettarlo: un server per gli avvisi andrebbe contro P1 e U17 | **decisa dall'utente** (2026-12-15): «sì», come raccomandato; riga in «Rischi accettati», I4 · LCA criterio 4 sì | 2026-12-15 |
+| U20 | (I4) Quale puntata e quante pieghe fai di solito prima del frigo (durata, serie, intervallo, con quale idratazione)? Scuole e manuali non pubblicano i numeri (P-014, P-017): la tua pratica diventerebbe la proposta di partenza della guida, sempre modificabile, come per i tempi (U4) | dirla, anche approssimata; se non fai la puntata, tenere la regola provvisoria e verificarla al primo impasto con la puntata (C11) | **decisa dall'utente** (2026-12-16): «tieni la tabella»: la regola di P-017 resta la proposta della guida; Q32 rinviata al primo impasto con la puntata (C11) | 2026-12-15 |
