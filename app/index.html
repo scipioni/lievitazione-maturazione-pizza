@@ -160,6 +160,28 @@
       <ul id="avvisi" class="space-y-2"></ul>
     </div>
 
+    <section id="guida" class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-farina-200" aria-labelledby="t-guida" data-stato="nessuno">
+      <h2 id="t-guida" class="text-sm font-semibold uppercase tracking-wide text-stone-500">Guida passo per passo</h2>
+      <div id="g-avvio">
+        <p class="mt-2 text-sm text-stone-600">Quando impasti, avvia la guida: ti dice in quale fase sei, che cosa fare e quanto manca al passo dopo, anche senza rete.</p>
+        <button id="g-avvia" type="button" class="mt-3 min-h-12 w-full rounded-xl bg-basilico-500 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-basilico-600 active:scale-[0.99] disabled:opacity-50">Avvia l'impasto adesso</button>
+        <p id="g-motivo" class="mt-2 hidden text-sm font-medium text-pomodoro-700"></p>
+      </div>
+      <div id="g-corso" class="hidden">
+        <div id="g-vista" class="mt-3" aria-live="polite"></div>
+        <div class="mt-4 grid gap-2">
+          <button id="g-calendario" type="button" class="min-h-11 rounded-xl bg-farina-100 px-4 text-sm font-semibold text-stone-700 transition hover:bg-farina-200 active:scale-[0.99]">📅 Aggiungi al calendario</button>
+          <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl bg-farina-50 px-4 text-sm text-stone-800 ring-1 ring-farina-200">
+            <input id="g-schermo" type="checkbox" class="size-5 shrink-0 accent-pomodoro-500">
+            <span>Schermo acceso finché la pagina è aperta</span>
+          </label>
+          <p id="g-schermo-msg" class="hidden text-sm text-pomodoro-700" role="status"></p>
+          <button id="g-termina" type="button" class="min-h-11 rounded-xl px-4 text-sm font-semibold text-pomodoro-700 underline decoration-dotted underline-offset-4">Termina l'impasto</button>
+        </div>
+        <p class="mt-3 text-xs text-stone-400">Con l'app chiusa la guida non può avvisarti: aggiungi i passi al calendario o tieni lo schermo acceso. L'impasto in corso resta solo in questo browser.</p>
+      </div>
+    </section>
+
     <section class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-farina-200" aria-labelledby="t-pref">
       <h2 id="t-pref" class="text-sm font-semibold uppercase tracking-wide text-stone-500">Ricette preferite</h2>
       <form id="salva" class="mt-3 flex gap-2">

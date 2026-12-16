@@ -1,15 +1,17 @@
 import { calcola, TIPI, puntataProposta } from './modello.js';
+import { passi, stato as statoGuida, conto, ics } from './guida.js';
 import { Sincronia } from './sincronia.js';
 import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta } from './ricette.js';
 
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']; // le ore di frigo e di ambiente vengono dall'ora del forno e dallo slider (C13)
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
-const VERSIONE = { n: 11, data: '2026-12-16' }; // n = numero della cache in sw.js (lo controlla un test)
+const VERSIONE = { n: 12, data: '2026-12-16' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
 const K_ACCOUNT = 'impasto:account';
+const K_CORSO = 'impasto:in-corso';  // impasto della guida (C17, D22): solo in questo browser, mai sincronizzato
 const ORA_SERA = '20:00';         // ora del forno proposta alla prima apertura e dai valori predefiniti
 const PASSO = 0.25;               // lo slider sposta l'uscita dal frigo di 15 min
 const PREDEFINITI = { tipo: 'tonda', lievito: 'fresco', impasto: 1000, idratazione: 65, oreFrigo: 12, oreAmbiente: 6, tAmbiente: 20, tFrigo: 4 };
@@ -177,6 +179,7 @@ function rendi() {
     $('#errore').textContent = e.message;
     $('#errore').classList.remove('hidden');
     $('#risultati').classList.add('hidden');
+    motivoAvvio('Per avviare la guida: ' + e.message);
     return;
   }
   $('#errore').classList.add('hidden');
@@ -227,6 +230,7 @@ function rendi() {
     <li class="flex gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200" data-avviso="${a.codice}">
       <span aria-hidden="true">⚠️</span><span>${esc(a.testo)}</span>
     </li>`).join('');
+  motivoAvvio(r.avvisi.some((a) => a.codice === 'puntata-non-valida') ? 'Correggi o spegni la puntata per avviare la guida.' : '');
 }
 
 // --- sincronizzazione (C9, D17): ogni modifica passa dall'orologio e segna le ricette da inviare ---
@@ -473,6 +477,92 @@ opzioniGiorni(8);
 }
 rendi();
 rendiPreferite();
+
+// --- guida passo per passo (C17, D22): un solo impasto in corso, in questo browser ---
+const leggiCorso = () => leggi(K_CORSO, null);
+const scriviCorso = (v) => scrivi(K_CORSO, v);
+const togliCorso = () => { try { localStorage.removeItem(K_CORSO); } catch { /* senza storage */ } delete memoria[K_CORSO]; };
+const ICONE_GUIDA = { ...ICONE, 'impasto-frigo': '🥣', 'impasto-puntata': '🥣', 'impasto-ambiente': '🥣', piega: '🤲' };
+const oraPasso = new Intl.DateTimeFormat('it-IT', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+const zona = new Intl.DateTimeFormat('it-IT', { timeZoneName: 'short' });
+const nomeZona = (ms) => zona.formatToParts(ms).find((x) => x.type === 'timeZoneName')?.value ?? '';
+const scarto = (ms) => new Date(ms).getTimezoneOffset();
+let blocco = null;   // Wake Lock dello schermo
+
+/** Avvio disponibile solo con un calcolo valido; motivo = '' se si può avviare. */
+function motivoAvvio(motivo) {
+  $('#g-avvia').disabled = !!motivo;
+  $('#g-motivo').textContent = motivo;
+  $('#g-motivo').classList.toggle('hidden', !motivo);
+}
+function corrente() {
+  const c = leggiCorso();
+  if (!c) return null;
+  try { return { ...c, passi: passi(calcola(c.ingressi), c.inizio) }; } catch (e) { return { ...c, errore: e.message }; }
+}
+function aggiornaGuida() {
+  const sez = $('#guida'), c = corrente();
+  $('#g-avvio').classList.toggle('hidden', !!c);
+  $('#g-corso').classList.toggle('hidden', !c);
+  if (!c) { sez.dataset.stato = 'nessuno'; $('#g-vista').innerHTML = ''; return; }
+  if (c.errore) { sez.dataset.stato = 'errore'; $('#g-vista').innerHTML = `<p class="text-sm font-medium text-pomodoro-700">${esc(c.errore)}</p>`; return; }
+  const ps = c.passi, s = statoGuida(ps, Date.now());
+  sez.dataset.stato = s.tipo;
+  // orario del passo nel fuso attuale; dove lo scarto cambia (ora legale) anche il nome del fuso
+  const ora = (k) => oraPasso.format(ps[k].ms) + (k && scarto(ps[k].ms) !== scarto(ps[k - 1].ms) ? ' ' + nomeZona(ps[k].ms) : '');
+  const att = s.tipo === 'fase' ? ps[s.indice] : s.tipo === 'finito' ? ps[ps.length - 1] : null;
+  const pros = s.tipo === 'finito' ? null : ps[s.indice + 1];
+  const titolo = s.tipo === 'prima' ? 'Non ancora iniziato' : s.tipo === 'finito' ? 'Finito' : att.fase;
+  $('#g-vista').innerHTML = `
+    <div class="rounded-2xl bg-basilico-500/10 p-4">
+      <p id="g-fase" class="text-xs font-semibold uppercase tracking-wide text-basilico-600">${esc(titolo)}</p>
+      ${att ? `<p id="g-fare" class="mt-1 font-semibold text-stone-900">${esc(att.fare)}</p>` : ''}
+      ${s.tipo === 'fase' ? `<p id="g-perche" class="mt-1 text-sm text-stone-600">${esc(att.perche)}</p>` : ''}
+      ${pros ? `<p class="mt-3 text-sm text-stone-800">Prossimo: <strong id="g-prossimo">${esc(pros.fare)}</strong> · <span class="tabular-nums">${ora(s.indice + 1)}</span> · tra <strong id="g-conto" class="tabular-nums">${conto(s.mancano)}</strong></p>` : ''}
+    </div>
+    <ol id="g-passi" class="mt-3 space-y-1 text-sm">${ps.map((q, k) => `
+      <li data-k="${k}" data-ms="${q.ms}" class="flex gap-2 rounded-lg px-2 py-1 ${s.tipo === 'fase' && k === s.indice ? 'bg-pomodoro-50 font-semibold text-stone-900' : 'text-stone-600'}"${s.tipo === 'fase' && k === s.indice ? ' data-corrente aria-current="step"' : ''}>
+        <span aria-hidden="true">${ICONE_GUIDA[q.codici[0]] ?? '•'}</span><span><span class="tabular-nums" data-ora>${ora(k)}</span> · ${esc(q.fare)}</span></li>`).join('')}</ol>`;
+}
+function avviaImpasto() {
+  if ($('#g-avvia').disabled) return;
+  const i = ingressi();
+  scriviCorso({ inizio: Date.now(), ingressi: i });
+  aggiornaGuida();
+}
+async function schermo(attiva) {
+  const msg = $('#g-schermo-msg');
+  if (!attiva) { const b = blocco; blocco = null; if (b && !b.released) await b.release(); return; }
+  try {
+    blocco = await navigator.wakeLock.request('screen');
+    msg.classList.add('hidden');
+  } catch (e) {
+    blocco = null; $('#g-schermo').checked = false;
+    msg.textContent = 'Il browser non tiene lo schermo acceso' + (e?.name === 'NotAllowedError' ? ': permesso negato.' : '.');
+    msg.classList.remove('hidden');
+  }
+}
+function guidaVisibile() {
+  if (document.visibilityState !== 'visible') return;
+  aggiornaGuida();
+  if ($('#g-schermo').checked && leggiCorso() && (!blocco || blocco.released)) schermo(true);
+}
+if (!('wakeLock' in navigator)) $('#g-schermo').closest('label').classList.add('hidden');
+$('#g-avvia').addEventListener('click', avviaImpasto);
+$('#g-schermo').addEventListener('change', (ev) => schermo(ev.target.checked));
+$('#g-calendario').addEventListener('click', () => {
+  const c = corrente();
+  if (c && !c.errore) scarica('impasto.ics', ics(c.passi, { adesso: Date.now(), id: 'impasto-' + c.inizio }), 'text/calendar');
+});
+$('#g-termina').addEventListener('click', () => {
+  if (!confirm("Terminare l'impasto in corso? La guida si ferma.")) return;
+  togliCorso();
+  $('#g-schermo').checked = false; schermo(false);
+  aggiornaGuida();
+});
+setInterval(aggiornaGuida, 15000);
+document.addEventListener('visibilitychange', guidaVisibile);
+aggiornaGuida();
 
 // --- account facoltativo con Telegram (I2, C9, U6) ---
 let utente = leggi(K_ACCOUNT, null);   // {nome, username} se collegato; resta noto anche offline

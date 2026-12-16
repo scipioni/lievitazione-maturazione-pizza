@@ -33,6 +33,7 @@ Q23, Q24, U8–U11) e a quella dell'iterazione 26 (2026-12-16: Q33). Le righe so
 | Q24 | (I2) Trasporto a pezzi, orologio, UTC, pulizia (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | A | — | chiusa | P-012 parziale: punti 1–6 sì; CPU in Q27 |
 | Q33 | (I4) Fasi e guida in tempo reale nella PWA: fase corrente, spiegazioni, avvisi con l'app chiusa senza server (§8). Tocca: P1, D1, D7, D21 | Ricerca+Prototipo | 2 | 2 | 4 | B | U17 | chiusa | P-016 parziale: fasi, guida offline e cambio dell'ora sì; nessun avviso ad app chiusa senza server (Q36, U19) |
 | Q35 | (I4) La puntata nel W consigliato: ore ambiente di D19 con o senza la puntata. Tocca: D19 | Ricerca | 2 | 1 | 2 | C | Q31 | chiusa | annotazione in C16 (`openspec/changes/archive/2026-12-16-puntata-modello/design.md`): le ore di puntata pesano nel W come ore ambiente, dentro il rischio U18; si guarda con l'impasto reale (C11) |
+| Q38 | (I4) Testi della guida (`testi.mjs` di P-016): togliere «più estensibile» e «alveolatura più regolare», non sostenuti da misure; le pieghe «danno forza all'impasto» (§8, P6). Tocca: D22 | Ricerca | 1 | 1 | 1 | C | — | chiusa | annotazione in C17 (`openspec/changes/archive/2026-12-16-guida-tempo-reale/design.md`): testi nuovi della puntata e delle pieghe in `app/guida.js`, parole vietate controllate dai test |
 
 ## Domande per l'utente
 

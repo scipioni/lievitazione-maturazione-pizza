@@ -87,3 +87,10 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: D10 (pubblicazione)
 - Aggiornati: su richiesta dell'utente `main` portato a 46525a6 e pushato; Action verde (test e deploy); su https://impasto-pizza.pages.dev cache `impasto-v11`, versione 11; prova sul sito vero con il fuso Europe/Rome e l'orologio al 10/12/2026 18:00, tonda 65%, forno dopodomani alle 00:00 con 6 h di ambiente: accesa la puntata, fresco da 1,1 a 1,0 g, W 303–353, in frigo alle 19:00, uscita e forno agli stessi orari, avviso della dose indicativa, nessun errore nella pagina
 - Non verificato: telefono vero (Q17)
+
+## 2026-12-16 · evento · change C17 `guida-tempo-reale` archiviata
+- Tocca: D22, D23, Q38, C17
+- Aggiornati: change `guida-tempo-reale` archiviata (`openspec/changes/archive/2026-12-16-guida-tempo-reale`), nuova capacità `guida-impasto`; sezione «Guida passo per passo» (`app/guida.js`): avvio, fase corrente con che cosa fare e perché, conto alla rovescia, impasto in corso solo nel dispositivo, .ics con un allarme per passo, «Schermo acceso»; cache `impasto-v12`, versione 12, non pubblicata; 94 test verdi; esito del criterio e tre correzioni del solo banco di prova nel design; specifica bozza 53 (§8 con la guida nel prodotto, D22 con i dettagli del codice); contatore delle change archiviate a 3
+- Q38 chiusa per annotazione: testi della puntata e delle pieghe senza le affermazioni non sostenute, parole vietate controllate dai test; in `stato-archivio.md`
+- Provvisorie implementate: U20 (passi delle pieghe dalla regola di §7), U19 (nessun avviso con l'app chiusa, rischio accettato)
+- Prossima voce consigliata: revisione di coerenza (contatore a 3), poi C18 `prova-guida`

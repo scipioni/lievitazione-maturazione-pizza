@@ -6,7 +6,7 @@
 - Ultima revisione di coerenza: iterazione 26 (2026-12-16)
 - Prossima revisione di coerenza: all'iterazione 31 o alla terza change
   archiviata dall'ultima, se arriva prima
-- Change archiviate dall'ultima revisione di coerenza: 2 (l'evento di
+- Change archiviate dall'ultima revisione di coerenza: 3, revisione di coerenza dovuta (l'evento di
   archiviazione lo aumenta di uno, la revisione di coerenza lo azzera; alla
   terza la revisione è dovuta)
 - Revisione d'impegno in attesa: nessuna
@@ -26,7 +26,7 @@ decise in `stato-archivio.md`.
 |---|---|---|
 | LCO | scopo, principi, fuori ambito e condizioni di successo confermati dall'utente | sì: 2026-11-28 (U1) |
 | LCA 1 | nessuna voce aperta di priorità A | sì per il prodotto base e per I1–I4 (Q31 di I4 rinviata con il rischio accettato U18) |
-| LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q25–Q27, Q29; di I4: Q31 con il rischio U18, Q32, Q36, Q38; Q35 chiusa da C16) |
+| LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q25–Q27, Q29; di I4: Q31 con il rischio U18, Q32, Q36; Q35 chiusa da C16, Q38 da C17) |
 | LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente; una D nata in una change, dai test della change archiviata | sì: D1–D23 coperte (D22 da P-016, D23 da P-016, U18 e P-017, D15 dai test di C7, D21 dai test di C13 e C14, D16 da P-010, D17 da P-010–P-012, D18 da P-011, D19 e D20 da P-013) |
 | LCA 4 | prova dall'inizio alla fine, `confermata` o `parziale` con i punti falliti tra i rischi accettati; verifica su dati non usati per tarare o prova reale, oppure rischio accettato | sì con rischio accettato (U8, 2026-11-29): P-008 è `parziale` e in campione, il punto 3 fallito e l'assenza di verifica esterna stanno tra i rischi accettati fino all'impasto reale (U3) |
 | LCA 5 | ultima revisione d'impegno confermata | sì: R07 confermata il 2026-12-16 (R06 il 2026-12-08) |
@@ -41,7 +41,7 @@ decise in `stato-archivio.md`.
 | I3 · IOC | criteri IOC limitati a I3 | **sì** (U16, confermata dall'utente il 2026-12-08): C10 e C12 archiviate e pubblicate; nessuna voce A; la regola riprovata sul prodotto con il banco di P-013 (`test/modello.test.mjs`); CS7 (U15) con rischio accettato U13 fino a C11 |
 | I4 · LCO | scopo allargato a puntata con pieghe prima del frigo, fasi e guida in tempo reale (§0 punto 5, CS8); tocca D2 e il fuori ambito di §12 | sì: richiesta dell'utente e U17 decisa il 2026-12-15 (scopo e CS8 confermati; guida con l'app aperta) |
 | I4 · LCA | criteri LCA limitati alle voci di I4 | **sì** (2026-12-16): 1 sì (Q31 rinviata con il rischio U18); 2 sì (Q31, Q32 rinviata con la regola tenuta, U20; Q35, Q36, Q38); 3 sì (D22 da P-016); 4 sì con rischio accettato (U19); 5 R07 confermata dall'utente |
-| I4 · IOC | criteri IOC limitati a I4 | no: C15 e C16 archiviate, C17–C18 da fare (C18 ripete P-016 sul prodotto); CS8 con Q34 in C11; rischi U18, U19 |
+| I4 · IOC | criteri IOC limitati a I4 | no: C15–C17 archiviate (C17 non ancora pubblicata), C18 da fare (C18 ripete P-016 sul prodotto); CS8 con Q34 in C11; rischi U18, U19 |
 
 ## Backlog
 
@@ -64,7 +64,6 @@ A ogni revisione di coerenza le voci chiuse e le domande decise passano in
 | Q29 | (I3) W consigliato sugli impasti dell'utente: fonti discordi, idratazione alta e temperatura non provate (§6); misura di CS7. Tocca: D19 | Prototipo | 2 | 1 | 2 | C | U3 | rinviata | a U3: serve il W annotato negli impasti reali, dopo C10 |
 | Q31 | (I4) Dose di lievito con la puntata prima del frigo: somma al tempo equivalente (H1) da verificare (§6). Tocca: D2, D5, P-008 | Ricerca+Prototipo | 2 | 3 | 6 | A | U3 | rinviata | P-014, P-015 `non concluso`: le fonti pubblicate non danno le temperature; rischio accettato (U18, 2026-12-15) fino al primo impasto reale, fatto con la puntata (C11) |
 | Q32 | (I4) Regola di puntata e pieghe per tipo e idratazione, verificata su scuole o manuali (§7). Tocca: D8 | Ricerca | 2 | 2 | 4 | B | U3 | rinviata | P-014, P-017 `non concluso`: scuole e manuali non pubblicano i numeri (6 dati da professionisti, tutti fuori dalla regola: puntate più lunghe); la guida propone la regola modificabile; l'utente tiene la regola (U20, 2026-12-16); verifica al primo impasto reale con la puntata (C11) |
-| Q38 | (I4) Testi della guida (`testi.mjs` di P-016): togliere «più estensibile» e «alveolatura più regolare», non sostenuti da misure; le pieghe «danno forza all'impasto» (§8, P6). Tocca: D22. Nella change C17 | Ricerca | 1 | 1 | 1 | C | — | aperta | P-017: testi proposti in ESITO |
 | Q36 | (I4) Calendario del telefono con il .ics della guida: iPhone (anche da PWA) e Android, allarmi compresi (§8). Tocca: D22. Nella change C18 | Prototipo | 2 | 1 | 2 | C | Q17 | aperta | P-016: Google Calendar importa solo dal computer; iOS solo fonti secondarie |
 | Q37 | Orari del programma spostati di 1 h dopo un cambio dell'ora: `orario()` somma sull'ora di casa (§8). Tocca: D21. Prima della change 17; è la change C15 | Prototipo | 3 | 1 | 3 | B | — | chiusa | P-016: forno scelto alle 23:07, mostrato alle 22:07; causa (`orario()` e `fine()` sommano sull'ora di casa) e correzione (istanti assoluti, casi H4–H6) provate in P-016; la implementa C15 |
 | Q34 | (I4) Prova d'uso della guida durante un impasto vero (misura di CS8). Nella change C11 | Prototipo | 2 | 1 | 2 | C | Q33, U17 | aperta | — |
@@ -95,7 +94,7 @@ traguardo contiene solo la prova. Stati: `da fare`, `in corso`, `archiviata`, `r
 | C14 | `riapertura-stessa-ricetta` (richiesta dell'utente): all'apertura l'ultima ricetta con le sue ore di frigo e di ambiente, impasto adesso e forno spostato delle stesse ore; tolta l'ora del forno salvata da C13 | D12, D21 | C13 | archiviata |
 | C15 | `orari-cambio-ora` (correzione, Q37): gli orari del programma dagli istanti assoluti (ms) invece che dall'ora di casa, così restano giusti attraverso il cambio dell'ora; test con i casi H4–H6 di P-016; solo interfaccia | D21; Q37 | C13, C14 | archiviata |
 | C16 | `puntata-modello` (I4): puntata facoltativa (ore, serie, intervallo) come ingresso del modello e della ricetta; `calcola` conta le ore di puntata alla temperatura ambiente dentro le ore di frigo (il frigo comincia dopo), dose dichiarata indicativa con la puntata (P6, U18); proposta di partenza dalla regola di P-017 per idratazione; campo facoltativo in D13, sincronizzazione ed esportazione (come i W di D20); W consigliato con la puntata come ore ambiente | D23, D5, D13, D19; Q35 | C10, C14 | archiviata |
-| C17 | `guida-tempo-reale` (I4): sezione della guida nel prodotto (D22): fasi dagli eventi del modello, «Avvia l'impasto adesso», fase corrente con che cosa fare, perché e conto alla rovescia, impasto in corso nel dispositivo, calendario .ics e «Schermo acceso»; testi senza le affermazioni non sostenute (Q38); service worker con i file nuovi | D22, D7, D12; Q38 | C15, C16 | da fare |
+| C17 | `guida-tempo-reale` (I4): sezione della guida nel prodotto (D22): fasi dagli eventi del modello, «Avvia l'impasto adesso», fase corrente con che cosa fare, perché e conto alla rovescia, impasto in corso nel dispositivo, calendario .ics e «Schermo acceso»; testi senza le affermazioni non sostenute (Q38); service worker con i file nuovi | D22, D7, D12; Q38 | C15, C16 | archiviata |
 | C18 | `prova-guida` (I4, change della prova per l'IOC di I4): la prova di P-016 ripetuta sul prodotto (eventi, stato ogni minuto, pagina offline, ricarica, cambio dell'ora, .ics, Wake Lock), più calendario e schermo sul telefono dell'utente; nessuna correzione al prodotto | D22; Q36 | C17 | da fare |
 | C11 | `prova-impasto-reale`: sola prova (change della prova, per l'IOC con i criteri 1.5): un impasto reale per tipo seguendo il piano, almeno uno con la puntata e la guida, registrato con le osservazioni dell'app; criterio «pronto entro un'ora» scritto a prodotto congelato; nessuna correzione al prodotto | CS4, CS1 (verifica fuori campione), CS7, CS8; Q30, Q29, Q34 (prova d'uso della guida), Q31 e Q32 (verifica di dose e pieghe con la puntata) | C4, C10, C17 | da fare: serve l'impasto dell'utente (U3) |
 
@@ -141,7 +140,6 @@ di §12 e la prova P-008. Voci nel backlog sopra.
 |---|---|---|---|---|
 | Q31 | Dose con la puntata | Ricerca+Prototipo | A | rinviata (rischio U18) |
 | Q32 | Regola di puntata e pieghe | Ricerca | B | rinviata (P-017, U20: regola tenuta) |
-| Q38 | Testi della guida | Ricerca | C | aperta |
 | Q36 | Calendario del telefono con il .ics | Prototipo | C | aperta |
 | Q34 | Prova d'uso della guida (misura di CS8) | Prototipo | C | aperta |
 

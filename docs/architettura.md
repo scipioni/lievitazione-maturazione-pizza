@@ -1,7 +1,7 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 52**, 2026-12-16: C16 archiviata (puntata nel modello,
-> D23, Q35 chiusa); C15 pubblicata; piano delle change di I4 (C15–C18). Traguardi, piano delle change (C1–C18),
+> Stato: **bozza 53**, 2026-12-16: C17 archiviata (guida passo per passo
+> nel prodotto, Q38 chiusa); C16 archiviata e pubblicata (puntata nel modello, D23); piano delle change di I4 (C15–C18). Traguardi, piano delle change (C1–C18),
 > backlog e domande in
 > `docs/affinamento/stato.md`; il comportamento del prodotto in
 > `openspec/specs/`; le evidenze in `prototipi/`. Online su
@@ -324,8 +324,10 @@ Il comportamento della pagina è definito dalle specifiche di
   perché e il conto alla rovescia al passo dopo; si aggiorna con un timer e
   al ritorno sulla pagina, offline, dopo una ricarica e attraverso il cambio
   dell'ora; avviato in ritardo, tutto si sposta del ritardo
-  **[verificato: P-016, parziale]** su una copia dell'app e Chromium desktop (la
-  change ripete la prova sul prodotto; uso vero: Q34). Con l'app chiusa una
+  **[verificato: P-016, parziale]** su una copia dell'app e Chromium desktop;
+  nel prodotto da C17 (sezione «Guida passo per passo», `app/guida.js`)
+  **[verificato: test di C17]**, Chromium desktop (la prova di P-016 sul
+  prodotto è C18; uso vero: Q34). Con l'app chiusa una
   PWA non può avvisare a un'ora fissa senza un server **[documentato:
   P-016]**, rischio accettato U19: restano «Aggiungi al calendario» (.ics
   con un allarme per passo) e «Schermo acceso» (Wake Lock); che il
@@ -333,8 +335,8 @@ Il comportamento della pagina è definito dalle specifiche di
   verificare]** (Q36). Le spiegazioni dei passi
   dicono solo ciò che le fonti sostengono: le pieghe danno forza
   all'impasto (manuali); che lo rendano più estensibile e l'alveolatura più
-  regolare non è sostenuto da misure **[documentato: P-017]** (testi da
-  correggere: Q38).
+  regolare non è sostenuto da misure **[documentato: P-017]**, e la guida
+  non lo dice (Q38 chiusa da C17).
 - Account (I2, U6): pulsante «Accedi con Telegram», facoltativo; da
   collegato, sincronizzazione automatica delle ricette, nome dell'utente,
   «Esci» e «Cancella account e dati» con una breve informativa su cosa si
@@ -417,7 +419,7 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D20 | Miscela di due farine con la media pesata dei W sulle masse, obiettivo il centro dell'intervallo di D19, senza estrapolare fuori dai due W; i due W sono ingressi facoltativi della ricetta salvata, quindi anche del formato D13 e della sincronizzazione (le ricette senza W restano valide) | richiesta dell'utente e U12 (2026-12-03); P-013: fonte tecnica (IAOM 2023) e tre guide, formula inversa provata su 1000 casi; nessun componente nuovo |
 | D21 | Orari solo nell'interfaccia: l'utente fissa ora dell'impasto e del forno e divide il tempo con uno slider; modello, ricette, formato D13 e sincronizzazione restano in ore di frigo e di ambiente; alla riapertura tornano le ore, non gli orari | richiesta dell'utente (2026-12-08); C13 e C14 archiviate con i loro test (`test/interfaccia.test.mjs`); nessun cambio a D13, D17, D18 |
 | D23 | Puntata (I4): ingresso facoltativo del modello e della ricetta (ore, serie di pieghe, intervallo), solo con il frigo; le ore di puntata stanno dentro le ore di frigo dello slider e `calcola` le conta alla temperatura ambiente (D5), il frigo per il resto; la proposta di partenza viene dalla regola di §7; campo facoltativo del formato D13, della sincronizzazione e dell'esportazione, come i W di D20 (le ricette senza puntata restano valide); il programma ha l'evento `frigo` «In frigo» alla fine della puntata, da cui C17 ricava l'ingresso in frigo; limiti in §7, una puntata non valida si ignora con un avviso | P-016 (puntata dentro le ore di frigo, uscita e forno fermi); U18 (le ore di puntata come ore ambiente, rischio accettato); P-017 (regola, U20); precedente di D20 per i campi facoltativi; test della change C16 archiviata |
-| D22 | Guida (I4): i passi si ricavano dagli eventi di `calcola` più puntata e pieghe, senza cambiare il modello; istanti assoluti (ms UTC: le ore sono reali anche al cambio dell'ora); un solo impasto in corso, salvato nel dispositivo (istante d'inizio, ingressi, puntata) e non sincronizzato; aggiornamento con un timer e `visibilitychange`; con l'app chiusa nessun avviso, solo calendario (.ics) e Wake Lock | P-016 `parziale`: 126 esecuzioni e 7 casi a mano, pagina offline con il service worker del prodotto; P1 e D1 (nessun server per gli avvisi); estende D21 (gli orari restano dell'interfaccia) |
+| D22 | Guida (I4): i passi si ricavano dagli eventi di `calcola` più puntata e pieghe, senza cambiare il modello; istanti assoluti (ms UTC: le ore sono reali anche al cambio dell'ora); un solo impasto in corso, salvato nel dispositivo (istante d'inizio e ingressi del modulo, puntata compresa) e non sincronizzato né esportato; avvio non disponibile con un calcolo o una puntata non validi; aggiornamento con un timer e `visibilitychange` (che chiede di nuovo il Wake Lock); con l'app chiusa nessun avviso, solo calendario (.ics) e Wake Lock | P-016 `parziale`: 126 esecuzioni e 7 casi a mano, pagina offline con il service worker del prodotto; P1 e D1 (nessun server per gli avvisi); estende D21 (gli orari restano dell'interfaccia); nel prodotto con C17 (`app/guida.js`), dai test della change archiviata |
 
 ## 11. Questioni aperte
 
