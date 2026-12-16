@@ -7,7 +7,7 @@ PWA offline su https://impasto-pizza.pages.dev, con quaderno di esperienze
 (I1), account facoltativo con Telegram (I2), W consigliato e miscela (I3).
 In affinamento con il metodo Spirale (skill 1.14) l'incremento **I4**:
 puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
-`docs/architettura.md` (bozza 52); traguardi, backlog, domande e rischi in
+`docs/architettura.md` (bozza 54); traguardi, backlog, domande e rischi in
 `docs/affinamento/stato.md`; cronologia in `docs/affinamento/diario.md`.
 
 **Fatto e verificato (I4)**
@@ -32,7 +32,7 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
   lievito), scritto nel design.
 
 **Non fatto / non verificato**
-- C17 `guida-tempo-reale` archiviata (2026-12-16), **non committata né
+- C17 `guida-tempo-reale` archiviata e committata (2026-12-16), **non
   pubblicata**: sezione «Guida passo per passo» (`app/guida.js`), Q38
   chiusa, cache `impasto-v12`, `npm test` 94/94 su Chromium desktop.
 - C18 `prova-guida` da fare.
@@ -43,9 +43,8 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 
 ## 2. Git
 
-- `affinamento` e `main` allineati e pushati fino a ce8337c (C16 e la sua
-  pubblicazione). **C17 non committata**: tutto nell'albero di lavoro di
-  `affinamento`. **Versione 11 pubblicata il 2026-12-16** e provata sul
+- `main` pushato fino a ce8337c (C16). `affinamento` ha due commit locali
+  non pushati: C17 (bfa37f6) e la revisione di coerenza dell'iterazione 28. **Versione 11 pubblicata il 2026-12-16** e provata sul
   sito con la puntata accesa (fuso Europe/Rome).
 - Backup locali della storia per iterazione: `affinamento-pre-squash`,
   `affinamento-pre-squash-i4`.
@@ -65,12 +64,11 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 
 ## 5. Prossimi passi
 
-1. Commit di C17 (su richiesta), poi revisione di coerenza con `/spirale`:
-   il contatore delle change archiviate è a 3.
-2. Pubblicare la versione 12 (su richiesta) e proporre C18 `prova-guida`.
-3. Utente: prove dal telefono (Q17 con `docs/prova-telefono.md`, Q25) e
+1. Pubblicare la versione 12 (C17; push su richiesta) e proporre C18
+   `prova-guida`.
+2. Utente: prove dal telefono (Q17 con `docs/prova-telefono.md`, Q25) e
    impasto reale con la puntata (C11).
-4. Push solo su richiesta.
+3. Push solo su richiesta.
 
 ## 6. Decisioni prese
 

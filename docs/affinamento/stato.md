@@ -1,16 +1,16 @@
 # Stato dell'affinamento
 
-- Iterazioni eseguite: 27
+- Iterazioni eseguite: 28
 - Iterazioni consecutive senza progressi: 0
 - Ultimo prototipo: P-017
-- Ultima revisione di coerenza: iterazione 26 (2026-12-16)
-- Prossima revisione di coerenza: all'iterazione 31 o alla terza change
+- Ultima revisione di coerenza: iterazione 28 (2026-12-16)
+- Prossima revisione di coerenza: all'iterazione 33 o alla terza change
   archiviata dall'ultima, se arriva prima
-- Change archiviate dall'ultima revisione di coerenza: 3, revisione di coerenza dovuta (l'evento di
+- Change archiviate dall'ultima revisione di coerenza: 0 (l'evento di
   archiviazione lo aumenta di uno, la revisione di coerenza lo azzera; alla
   terza la revisione è dovuta)
 - Revisione d'impegno in attesa: nessuna
-- Ultima revisione d'impegno confermata: R07 (dall'utente, 2026-12-16): **LCA di I4 raggiunto**
+- Ultima revisione d'impegno confermata: R08 (dall'utente, 2026-12-16); R07 il 2026-12-16: **LCA di I4 raggiunto**
 
 Metodo Spirale 1.14 dal 2026-12-15 (skill copiata dalla versione italiana
 del metodo; le regole delle versioni 1.6–1.14 valgono dalla 22ª
@@ -26,10 +26,10 @@ decise in `stato-archivio.md`.
 |---|---|---|
 | LCO | scopo, principi, fuori ambito e condizioni di successo confermati dall'utente | sì: 2026-11-28 (U1) |
 | LCA 1 | nessuna voce aperta di priorità A | sì per il prodotto base e per I1–I4 (Q31 di I4 rinviata con il rischio accettato U18) |
-| LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q25–Q27, Q29; di I4: Q31 con il rischio U18, Q32, Q36; Q35 chiusa da C16, Q38 da C17) |
+| LCA 2 | nessun [da verificare] nelle sezioni di architettura senza voce o rischio accettato | sì: ognuno ha la sua voce (Q4, Q5, Q17, Q25, Q27, Q29; Q26 chiusa alla revisione dell'iterazione 28; di I4: Q31 con il rischio U18, Q32, Q36; Q35 chiusa da C16, Q38 da C17) |
 | LCA 3 | ogni decisione D coperta da prototipo, fonte o decisione dell'utente; una D nata in una change, dai test della change archiviata | sì: D1–D23 coperte (D22 da P-016, D23 da P-016, U18 e P-017, D15 dai test di C7, D21 dai test di C13 e C14, D16 da P-010, D17 da P-010–P-012, D18 da P-011, D19 e D20 da P-013) |
 | LCA 4 | prova dall'inizio alla fine, `confermata` o `parziale` con i punti falliti tra i rischi accettati; verifica su dati non usati per tarare o prova reale, oppure rischio accettato | sì con rischio accettato (U8, 2026-11-29): P-008 è `parziale` e in campione, il punto 3 fallito e l'assenza di verifica esterna stanno tra i rischi accettati fino all'impasto reale (U3) |
-| LCA 5 | ultima revisione d'impegno confermata | sì: R07 confermata il 2026-12-16 (R06 il 2026-12-08) |
+| LCA 5 | ultima revisione d'impegno confermata | sì: R08 confermata il 2026-12-16 (R07 lo stesso giorno, LCA di I4) |
 | IOC | ogni change del piano archiviata o rinviata dall'utente; nessuna voce A aperta o rischio accettato; prova dall'inizio alla fine ripetuta sul prodotto con lo stesso banco e la stessa soglia; ogni condizione di successo (CS-n) misurata sul prodotto o rischio accettato; conferma dell'utente | **sì per il prodotto base con i criteri 1.2** (C1–C7, U10 confermata il 2026-11-29). Con i criteri 1.5: CS1, CS4 e CS6 con rischio accettato (U8, U14, U11), CS2, CS3, CS5 misurate; CS4 si misura con la change C11 `prova-impasto-reale` |
 | I1 · LCO | scopo allargato a quaderno di esperienze e analisi (§0) | sì: decisione dell'utente, 2026-11-29 |
 | I1 · LCA | «nessuna voce A o B» (localStorage, file), confermato dall'utente | sì: U9 confermata il 2026-11-29; C4 archiviata |
@@ -46,7 +46,7 @@ decise in `stato-archivio.md`.
 ## Backlog
 
 Stati: `aperta`, `in corso`, `chiusa`, `bloccata`, `non conclusa`, `rinviata`.
-Priorità riviste alla revisione dell'iterazione 21: invariate (Q17 resta C: con C13 la prova sul telefono comprende slider e selettori nativi di giorno e ora, senza cambiare P o I).
+Priorità riviste alla revisione dell'iterazione 28: invariate (Q34 e Q36 restano C, aspettano C18 e C11; Q25 e Q27 aspettano le attività 4.3 e 4.4 di C9, dal telefono e dalle analitiche dell'utente).
 `RE = P × I` (P probabilità che l'ipotesi sia falsa, I impatto sulla specifica,
 entrambi da 1 a 3). Priorità: A se blocca altre voci o un criterio LCA, oppure `RE ≥ 6`, B se `RE` 3–4, C se
 `RE ≤ 2`. Una riga sta sotto i 200 caratteri: i dettagli stanno in `ESITO.md`.
@@ -59,13 +59,11 @@ A ogni revisione di coerenza le voci chiuse e le domande decise passano in
 | Q5 | Correzioni della velocità per sale, idratazione e olio (§6) | Prototipo | 2 | 2 | 4 | B | U3 | rinviata | a U3: nessuna correzione senza errore sistematico |
 | Q17 | PWA su telefono vero, Android e iOS: offline, installazione, uso con una mano, slider e selettori di giorno e ora (§3, §8) | Prototipo | 2 | 1 | 2 | C | — | rinviata | all'utente, `docs/prova-telefono.md` |
 | Q27 | (I2) CPU reale delle Functions (10 ms) con i pezzi di D17; budget anche in osservazioni (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | B | — | aperta | nelle analitiche di Cloudflare, attività 4.4 della change C9 |
-| Q26 | (I2) Nomi doppi (creazioni concorrenti, rinomina su nome esistente) e riconciliazione per nome delle ricette vecchie (§9). Tocca: D18 | Ricerca | 2 | 1 | 2 | C | — | aperta | C9: due ricette con lo stesso nome restano entrambe visibili (design); da decidere se basta |
 | Q25 | (I2) Accesso con il Telegram vero e interfaccia dell'account sul telefono (§8, §9). Tocca: D16 | Prototipo | 2 | 1 | 2 | C | — | aperta | attività 4.3 della change C9: primo accesso dal telefono dell'utente |
 | Q29 | (I3) W consigliato sugli impasti dell'utente: fonti discordi, idratazione alta e temperatura non provate (§6); misura di CS7. Tocca: D19 | Prototipo | 2 | 1 | 2 | C | U3 | rinviata | a U3: serve il W annotato negli impasti reali, dopo C10 |
 | Q31 | (I4) Dose di lievito con la puntata prima del frigo: somma al tempo equivalente (H1) da verificare (§6). Tocca: D2, D5, P-008 | Ricerca+Prototipo | 2 | 3 | 6 | A | U3 | rinviata | P-014, P-015 `non concluso`: le fonti pubblicate non danno le temperature; rischio accettato (U18, 2026-12-15) fino al primo impasto reale, fatto con la puntata (C11) |
 | Q32 | (I4) Regola di puntata e pieghe per tipo e idratazione, verificata su scuole o manuali (§7). Tocca: D8 | Ricerca | 2 | 2 | 4 | B | U3 | rinviata | P-014, P-017 `non concluso`: scuole e manuali non pubblicano i numeri (6 dati da professionisti, tutti fuori dalla regola: puntate più lunghe); la guida propone la regola modificabile; l'utente tiene la regola (U20, 2026-12-16); verifica al primo impasto reale con la puntata (C11) |
 | Q36 | (I4) Calendario del telefono con il .ics della guida: iPhone (anche da PWA) e Android, allarmi compresi (§8). Tocca: D22. Nella change C18 | Prototipo | 2 | 1 | 2 | C | Q17 | aperta | P-016: Google Calendar importa solo dal computer; iOS solo fonti secondarie |
-| Q37 | Orari del programma spostati di 1 h dopo un cambio dell'ora: `orario()` somma sull'ora di casa (§8). Tocca: D21. Prima della change 17; è la change C15 | Prototipo | 3 | 1 | 3 | B | — | chiusa | P-016: forno scelto alle 23:07, mostrato alle 22:07; causa (`orario()` e `fine()` sommano sull'ora di casa) e correzione (istanti assoluti, casi H4–H6) provate in P-016; la implementa C15 |
 | Q34 | (I4) Prova d'uso della guida durante un impasto vero (misura di CS8). Nella change C11 | Prototipo | 2 | 1 | 2 | C | Q33, U17 | aperta | — |
 | Q30 | Impasto reale per tipo seguendo il piano (U3): misura di CS4, verifica fuori campione di CS1 (§0, §6). Tocca: P-008, D4, D5. Prima della change 11 | Prototipo | 2 | 2 | 4 | B | U3 | bloccata | serve l'impasto dell'utente, prima la teglia; si registra con le osservazioni dell'app |
 
@@ -108,17 +106,16 @@ contraddicono una vanno in un incremento, con i suoi traguardi in testa.
 
 | # | Questione | Tipo | Pri. | Stato |
 |---|---|---|---|---|
-| Q37 | Orari del programma al cambio dell'ora (Tocca: D21) | Prototipo | B | chiusa (P-016; change C15) |
+| — | nessuna voce aperta (Q37 chiusa da C15, in archivio) | | | |
 
 ## Incremento I2
 
 Account facoltativo (§0 punto 3, §9): tocca P1 e P2. Voci nel backlog sopra;
-Q21–Q24 (chiuse) in archivio.
+Q21–Q24 e Q26 (chiuse) in archivio.
 
 | # | Questione | Tipo | Pri. | Stato |
 |---|---|---|---|---|
 | Q27 | CPU reale delle Functions | Prototipo | B | aperta |
-| Q26 | Nomi doppi e riconciliazione per nome | Ricerca | C | aperta |
 | Q25 | Telegram vero e interfaccia dell'account | Prototipo | C | aperta |
 
 ## Incremento I3

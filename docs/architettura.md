@@ -1,7 +1,7 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 53**, 2026-12-16: C17 archiviata (guida passo per passo
-> nel prodotto, Q38 chiusa); C16 archiviata e pubblicata (puntata nel modello, D23); piano delle change di I4 (C15–C18). Traguardi, piano delle change (C1–C18),
+> Stato: **bozza 54**, 2026-12-16: revisione di coerenza dell'iterazione 28,
+> dopo C17 (guida passo per passo nel prodotto, Q38 chiusa). Traguardi, piano delle change (C1–C18),
 > backlog e domande in
 > `docs/affinamento/stato.md`; il comportamento del prodotto in
 > `openspec/specs/`; le evidenze in `prototipi/`. Online su
@@ -70,7 +70,7 @@ con gli incrementi). Lo stakeholder è chi impasta a casa.
 | CS5 | chi impasta (I1) | con le osservazioni registrate vede, senza uscire dall'app, la ricetta con il voto medio più alto per tipo e di quanto il calcolo sbaglia la dose; con un file esporta tutto e lo reimporta su un altro dispositivo senza perdite né duplicati | `test/ricette.test.mjs` e `test/interfaccia.test.mjs` (`registro-impasto`) |
 | CS6 | chi impasta (I2) | dopo l'accesso con Telegram su due dispositivi, una ricetta o un'osservazione registrata su uno compare sull'altro senza perdite né duplicati; senza accesso nessun dato lascia il browser | `test/sync.test.mjs` e `test/account.test.mjs` con finto Telegram e D1 locale (`account-telegram`): rischio accettato U11 fino al Telegram vero (Q25) |
 | CS7 | chi impasta (I3) | il W consigliato comprende il W della farina degli impasti dell'utente riusciti (voto ≥ 4) | non misurata: Q29 nella change `prova-impasto-reale`, con il W annotato nelle osservazioni; rischio accettato U13 fino ad allora |
-| CS8 | chi impasta (I4) | durante un impasto vero vede dal telefono in quale fase è, che cosa fare adesso e quando comincia la fase dopo, e fa puntata e pieghe senza altre fonti (U17, 2026-12-15) | non misurata: prova d'uso (Q34); rischio accettato U19 fino alla change della guida e alla prova sul telefono |
+| CS8 | chi impasta (I4) | durante un impasto vero vede dal telefono in quale fase è, che cosa fare adesso e quando comincia la fase dopo, e fa puntata e pieghe senza altre fonti (U17, 2026-12-15) | guida nel prodotto con C17 (`guida-impasto`, `test/guida.test.mjs`, `test/guida-pagina.test.mjs`), su Chromium desktop; prova sul prodotto in C18, prova d'uso durante un impasto vero (Q34) in C11; rischio accettato U19 fino ad allora |
 
 Riferimento di CS1: le fonti pubblicate concordano tra loro solo entro un
 fattore ≈ 2 [documentato: P-001], quindi vale una **fonte primaria**: per la
@@ -168,7 +168,8 @@ forno e dallo slider che divide il tempo tra le due fasi (D21, §8).
 
 Uscite: farina, acqua, sale, olio, lievito in grammi (lievito con
 l'arrotondamento che si pesa in casa, con equivalenze tra i tipi), e una
-sequenza oraria: impasto, frigo, uscita dal frigo, staglio, stesura (solo
+sequenza oraria: impasto, puntata con le pieghe e ingresso in frigo (I4,
+D23), frigo, uscita dal frigo, staglio, stesura (solo
 teglia), accensione del forno, forno, con la temperatura e il modo di
 cottura del forno di casa (D15); gli orari sono assoluti, dall'ora
 dell'impasto. Con I3 anche il W consigliato
@@ -307,7 +308,7 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
 Il comportamento della pagina è definito dalle specifiche di
 `openspec/specs/` (`interfaccia-calcolatore`, `ricette-preferite`,
 `registro-osservazioni`, `analisi-ricette`, `scambio-dati`,
-`uso-offline`); qui restano le scelte che le vincolano.
+`uso-offline`, `guida-impasto`); qui restano le scelte che le vincolano.
 
 - Web per **smartphone**, mobile-first (D9), una pagina con modulo e piano;
   misure e tocchi in `interfaccia-calcolatore`.
@@ -317,17 +318,12 @@ Il comportamento della pagina è definito dalle specifiche di
   cucina; da provare su telefono vero (Q17) **[da verificare]**.
 - Farina (I3, U12): i due W stanno tra gli ultimi valori (D12) e nella
   ricetta salvata (D20); il comportamento in `interfaccia-calcolatore`.
-- Fasi e guida (I4, D22): «Avvia l'impasto adesso» fissa l'istante
-  d'inizio; i passi (impasto, pieghe, frigo, uscita e staglio, stesura,
-  accensione, forno) vengono dagli eventi del modello e azioni allo stesso
-  minuto formano un passo; la fase corrente è evidenziata con che cosa fare,
-  perché e il conto alla rovescia al passo dopo; si aggiorna con un timer e
-  al ritorno sulla pagina, offline, dopo una ricarica e attraverso il cambio
-  dell'ora; avviato in ritardo, tutto si sposta del ritardo
-  **[verificato: P-016, parziale]** su una copia dell'app e Chromium desktop;
-  nel prodotto da C17 (sezione «Guida passo per passo», `app/guida.js`)
-  **[verificato: test di C17]**, Chromium desktop (la prova di P-016 sul
-  prodotto è C18; uso vero: Q34). Con l'app chiusa una
+- Fasi e guida (I4, D22): sezione «Guida passo per passo»
+  (`app/guida.js`), passi dagli eventi del modello con istanti assoluti,
+  un solo impasto in corso nel dispositivo; il comportamento in
+  `guida-impasto` **[verificato: P-016, parziale; test di C17]** su
+  Chromium desktop (la prova di P-016 sul prodotto è C18; uso vero: Q34).
+  Con l'app chiusa una
   PWA non può avvisare a un'ora fissa senza un server **[documentato:
   P-016]**, rischio accettato U19: restano «Aggiungi al calendario» (.ics
   con un allarme per passo) e «Schermo acceso» (Wake Lock); che il
@@ -336,7 +332,7 @@ Il comportamento della pagina è definito dalle specifiche di
   dicono solo ciò che le fonti sostengono: le pieghe danno forza
   all'impasto (manuali); che lo rendano più estensibile e l'alveolatura più
   regolare non è sostenuto da misure **[documentato: P-017]**, e la guida
-  non lo dice (Q38 chiusa da C17).
+  non lo dice.
 - Account (I2, U6): pulsante «Accedi con Telegram», facoltativo; da
   collegato, sincronizzazione automatica delle ricette, nome dell'utente,
   «Esci» e «Cancella account e dati» con una breve informativa su cosa si
@@ -376,7 +372,9 @@ locale e un finto Telegram (`test/account.test.mjs`).
   commutativa, associativa, idempotente, convergente, nessuna cancellazione
   che torna, compatibile con `importa()` sul formato attuale
   **[verificato: P-011]**. Nomi doppi e riconciliazione per nome delle
-  ricette nel formato attuale **[da verificare]** (Q26).
+  ricette nel formato attuale: due ricette con lo stesso nome restano
+  entrambe visibili, senza perdite, e l'utente ne rinomina o cancella una
+  **[documentato: design di C9; Q26 chiusa per annotazione]**.
 - **Sincronizzazione** (D17): il telefono manda a pezzi (≤ 128 KB) solo le
   ricette cambiate; il server unisce con D18 entro un budget di lettura
   (≤ 256 KB tra richiesta e righe esistenti, il resto «riprova»), scrive
@@ -418,8 +416,8 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D19 | W consigliato come intervallo, dalle ore equivalenti per la farina (ambiente + frigo/3) con una curva logaritmica stimata sulle schede dei mulini, ±25 W, limitato a 180–400; sostituisce l'avviso oltre 48 h; calcolato in `app/modello.js` | richiesta dell'utente (2026-12-03); P-013 `parziale`: una somma semplice delle ore non regge le schede, le fonti discordano di ±25–30 W, quindi un intervallo e non un numero (Q29) |
 | D20 | Miscela di due farine con la media pesata dei W sulle masse, obiettivo il centro dell'intervallo di D19, senza estrapolare fuori dai due W; i due W sono ingressi facoltativi della ricetta salvata, quindi anche del formato D13 e della sincronizzazione (le ricette senza W restano valide) | richiesta dell'utente e U12 (2026-12-03); P-013: fonte tecnica (IAOM 2023) e tre guide, formula inversa provata su 1000 casi; nessun componente nuovo |
 | D21 | Orari solo nell'interfaccia: l'utente fissa ora dell'impasto e del forno e divide il tempo con uno slider; modello, ricette, formato D13 e sincronizzazione restano in ore di frigo e di ambiente; alla riapertura tornano le ore, non gli orari | richiesta dell'utente (2026-12-08); C13 e C14 archiviate con i loro test (`test/interfaccia.test.mjs`); nessun cambio a D13, D17, D18 |
-| D23 | Puntata (I4): ingresso facoltativo del modello e della ricetta (ore, serie di pieghe, intervallo), solo con il frigo; le ore di puntata stanno dentro le ore di frigo dello slider e `calcola` le conta alla temperatura ambiente (D5), il frigo per il resto; la proposta di partenza viene dalla regola di §7; campo facoltativo del formato D13, della sincronizzazione e dell'esportazione, come i W di D20 (le ricette senza puntata restano valide); il programma ha l'evento `frigo` «In frigo» alla fine della puntata, da cui C17 ricava l'ingresso in frigo; limiti in §7, una puntata non valida si ignora con un avviso | P-016 (puntata dentro le ore di frigo, uscita e forno fermi); U18 (le ore di puntata come ore ambiente, rischio accettato); P-017 (regola, U20); precedente di D20 per i campi facoltativi; test della change C16 archiviata |
 | D22 | Guida (I4): i passi si ricavano dagli eventi di `calcola` più puntata e pieghe, senza cambiare il modello; istanti assoluti (ms UTC: le ore sono reali anche al cambio dell'ora); un solo impasto in corso, salvato nel dispositivo (istante d'inizio e ingressi del modulo, puntata compresa) e non sincronizzato né esportato; avvio non disponibile con un calcolo o una puntata non validi; aggiornamento con un timer e `visibilitychange` (che chiede di nuovo il Wake Lock); con l'app chiusa nessun avviso, solo calendario (.ics) e Wake Lock | P-016 `parziale`: 126 esecuzioni e 7 casi a mano, pagina offline con il service worker del prodotto; P1 e D1 (nessun server per gli avvisi); estende D21 (gli orari restano dell'interfaccia); nel prodotto con C17 (`app/guida.js`), dai test della change archiviata |
+| D23 | Puntata (I4): ingresso facoltativo del modello e della ricetta (ore, serie di pieghe, intervallo), solo con il frigo; le ore di puntata stanno dentro le ore di frigo dello slider e `calcola` le conta alla temperatura ambiente (D5), il frigo per il resto; la proposta di partenza viene dalla regola di §7; campo facoltativo del formato D13, della sincronizzazione e dell'esportazione, come i W di D20 (le ricette senza puntata restano valide); il programma ha l'evento `frigo` «In frigo» alla fine della puntata, da cui C17 ricava l'ingresso in frigo; limiti in §7, una puntata non valida si ignora con un avviso | P-016 (puntata dentro le ore di frigo, uscita e forno fermi); U18 (le ore di puntata come ore ambiente, rischio accettato); P-017 (regola, U20); precedente di D20 per i campi facoltativi; test della change C16 archiviata |
 
 ## 11. Questioni aperte
 
@@ -439,8 +437,8 @@ Il backlog completo, con il rischio di ciascuna voce, è in
   di pieghe (Q32: scuole e manuali senza numeri, P-017; regola tenuta
   dall'utente, U20, fino al primo impasto con la puntata), se il calendario del telefono prende gli allarmi della
   guida (Q36).
-- (I2) L'accesso con il Telegram vero, la CPU reale delle Functions sul
-  piano gratuito e i nomi doppi tra dispositivi (Q25, Q27, Q26).
+- (I2) L'accesso con il Telegram vero e la CPU reale delle Functions sul
+  piano gratuito (Q25, Q27).
 
 ## 12. Fuori ambito (per ora)
 

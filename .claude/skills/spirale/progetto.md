@@ -89,8 +89,9 @@ dell'iterazione 26 (2026-12-16).
   sincronizzazione (I2), che hanno le loro prove (P-010–P-012) e i test con
   wrangler: per quelli il verdetto del banco ha un limite di portata. Il
   banco del W (P-013) passa solo dal modello (`test/modello.test.mjs`); il
-  banco non ha ricette con la puntata e la guida (I4) non è ancora nel
-  prodotto: per I4 valgono i rischi accettati U18 e U19.
+  banco non ha ricette con la puntata e la guida (I4) è nel prodotto con i
+  test di C17, ma la sua prova sul prodotto è C18: per I4 valgono i rischi
+  accettati U18 e U19.
 - **Scorta dei casi di verifica**: nessuna per dose e orari, il banco è tutto
   di taratura e la verifica è l'impasto reale (U3, change C11); per il W, 7
   ricette mai usate per la stima (P-013), già lette.
