@@ -457,3 +457,82 @@ test('C14: riaprendo più tardi la ricetta resta, si spostano solo gli orari', a
   assert.deepEqual(errori, []);
   await ctx.close();
 });
+
+
+// --- C15 orari-cambio-ora: orari dagli istanti assoluti, fuso Europe/Rome (criterio in openspec/changes/orari-cambio-ora/design.md) ---
+const ROMA = 'Europe/Rome';
+async function paginaRoma(istante, prima) {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, locale: 'it-IT', timezoneId: ROMA });
+  const p = await ctx.newPage();
+  await p.clock.setFixedTime(new Date(istante));
+  if (prima) await p.addInitScript(prima);
+  const errori = [];
+  p.on('pageerror', (e) => errori.push(e.message));
+  await p.goto(srv.url);
+  assert.equal(await p.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone), ROMA);
+  return { p, ctx, errori };
+}
+/** Forno e slider impostati direttamente nei campi (non con programma(), che somma minuti modulo 1440). */
+async function fornoRoma(p, tipo, giorno, ora, ambiente) {
+  if (tipo !== 'tonda') await p.check(`input[name="tipo"][value="${tipo}"]`, { force: true });
+  await p.evaluate(([g, o, a]) => {
+    const q = (s) => document.querySelector(s);
+    const ev = (el) => el.dispatchEvent(new Event('input', { bubbles: true }));
+    q('#giorno').value = g; ev(q('#giorno'));
+    q('#ora-forno').value = o; ev(q('#ora-forno'));
+    q('#maturazione').value = String(a); ev(q('#maturazione'));
+  }, [String(giorno), ora, ambiente]);
+}
+/** Tutti i testi che il criterio controlla, in un oggetto: sul codice vecchio si vedono tutte le differenze. */
+const testiRoma = (p) => p.evaluate(() => {
+  const b = document.querySelector('#maturazione-blocco').dataset;
+  const ev = Object.fromEntries([...document.querySelectorAll('#programma [data-ev]')].map((li) => [li.dataset.ev, li.querySelector('p.tabular-nums').textContent.trim().replace(/\s+/g, ' ')]));
+  return { frigo: +b.frigo, ambiente: +b.ambiente, ev, fine: document.querySelector('#fine').textContent, uscita: document.querySelector('#uscita').textContent };
+});
+/** Esaminatore indipendente (punto 2): istante costante del test + ore lette dalla pagina, formattato con Intl nel fuso di Roma. */
+const dataRoma = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: ROMA, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
+const oraRoma = (ms) => new Intl.DateTimeFormat('it-IT', { timeZone: ROMA, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(ms);
+async function esaminaRoma(p, istante) {
+  const t0 = new Date(istante).getTime();
+  const righe = await p.evaluate(() => [...document.querySelectorAll('#programma [data-ev]')].map((li) => [li.dataset.ev, +li.dataset.ore, li.querySelector('p.tabular-nums').textContent.trim().replace(/\s+/g, ' ')]));
+  assert.ok(righe.length >= 4);
+  for (const [ev, ore, testo] of righe) {
+    const ms = t0 + Math.round(ore * 60) * 60000;
+    const g = Math.round((Date.parse(dataRoma(ms)) - Date.parse(dataRoma(t0))) / 86400000);
+    assert.equal(testo, oraRoma(ms) + (g ? ` +${g} g` : ''), `${ev} (${ore} h)`);
+  }
+}
+const CASI_ROMA = [
+  { nome: '1 ora legale', istante: '2027-03-26T18:07:00+01:00', tipo: 'tonda', giorno: 2, ora: '23:07', ambiente: 4,
+    attese: { frigo: 48, ambiente: 4, ev: { impasto: '18:07', uscita: '19:07 +2 g', staglio: '19:07 +2 g', accensione: '22:22 +2 g', forno: '23:07 +2 g' }, fine: 'dopodomani alle 23:07', uscita: 'dopodomani alle 19:07' } },
+  { nome: '2 ora solare', istante: '2026-10-23T18:07:00+02:00', tipo: 'tonda', giorno: 2, ora: '23:07', ambiente: 4,
+    attese: { frigo: 50, ambiente: 4, ev: { impasto: '18:07', uscita: '19:07 +2 g', staglio: '19:07 +2 g', accensione: '22:22 +2 g', forno: '23:07 +2 g' }, fine: 'dopodomani alle 23:07', uscita: 'dopodomani alle 19:07' } },
+  { nome: '3 ora solare, teglia', istante: '2026-10-24T22:00:00+02:00', tipo: 'teglia', giorno: 1, ora: '12:00', ambiente: 8,
+    attese: { frigo: 7, ambiente: 8, ev: { impasto: '22:00', uscita: '04:00 +1 g', staglio: '04:00 +1 g', stesura: '11:00 +1 g', accensione: '11:30 +1 g', forno: '12:00 +1 g' }, fine: 'domani alle 12:00', uscita: 'domani alle 04:00' } },
+  { nome: '4 ora ripetuta', istante: '2026-10-24T22:00:00+02:00', tipo: 'tonda', giorno: 1, ora: '03:30', ambiente: 6.5,
+    attese: { frigo: 0, ambiente: 6.5, ev: { impasto: '22:00', staglio: '22:30', accensione: '02:45 +1 g', forno: '03:30 +1 g' }, fine: 'domani alle 03:30', uscita: 'tutta la lievitazione a temperatura ambiente' } },
+  { nome: '5 uscita prima, forno dopo (ottobre)', istante: '2026-10-24T18:00:00+02:00', tipo: 'tonda', giorno: 1, ora: '12:00', ambiente: 12,
+    attese: { frigo: 7, ambiente: 12, ev: { impasto: '18:00', uscita: '01:00 +1 g', staglio: '01:00 +1 g', accensione: '11:15 +1 g', forno: '12:00 +1 g' }, fine: 'domani alle 12:00', uscita: 'domani alle 01:00' } },
+  { nome: '6 uscita prima, forno dopo (marzo)', istante: '2027-03-27T18:00:00+01:00', tipo: 'tonda', giorno: 1, ora: '12:00', ambiente: 10.5,
+    attese: { frigo: 6.5, ambiente: 10.5, ev: { impasto: '18:00', uscita: '00:30 +1 g', staglio: '00:30 +1 g', accensione: '11:15 +1 g', forno: '12:00 +1 g' }, fine: 'domani alle 12:00', uscita: 'domani alle 00:30' } },
+];
+for (const c of CASI_ROMA) {
+  test(`C15 cambio dell'ora, caso ${c.nome}`, async () => {
+    const { p, ctx, errori } = await paginaRoma(c.istante);
+    await fornoRoma(p, c.tipo, c.giorno, c.ora, c.ambiente);
+    assert.deepEqual(await testiRoma(p), c.attese);
+    await esaminaRoma(p, c.istante);
+    assert.deepEqual(errori, []);
+    await ctx.close();
+  });
+}
+test("C15 cambio dell'ora, caso 7 ricetta riaperta (48 + 4 h) a cavallo dell'ora legale", async () => {
+  const istante = '2027-03-26T18:07:00+01:00';
+  const ultimi = { tipo: 'tonda', lievito: 'fresco', impasto: 1000, idratazione: 65, tAmbiente: 20, tFrigo: 4, oreFrigo: 48, oreAmbiente: 4 };
+  const { p, ctx, errori } = await paginaRoma(istante, `localStorage.setItem('impasto:ultimi', ${JSON.stringify(JSON.stringify(ultimi))})`);
+  assert.deepEqual([await p.inputValue('#giorno'), await p.inputValue('#ora-forno')], ['2', '23:07']);
+  assert.deepEqual(await testiRoma(p), CASI_ROMA[0].attese);
+  await esaminaRoma(p, istante);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});

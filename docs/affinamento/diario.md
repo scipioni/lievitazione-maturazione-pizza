@@ -59,3 +59,14 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Specifica: bozza 50; §6 la puntata dentro le ore di frigo nel modello; D23 (coperta da P-016, U18, P-017); intestazione con C1–C18
 - Stato: riga I4 · IOC; LCA 3 con D1–D23; script di controllo: 23 decisioni coperte, nessuna dipendenza verso change successive
 - Prossima voce consigliata: proporre la change C15 con OpenSpec (fuori dalla skill), poi C16 e C17
+
+## 2026-12-16 · evento · Q37 chiusa per evidenza, proposta la change C15
+- Tocca: Q37, D21, C15
+- Aggiornati: Q37 chiusa con l'evidenza di P-016 (causa: `orario()` e `fine()` sommano le ore sull'ora di casa; correzione con istanti assoluti provata nei casi H4–H6); la implementa la change C15 `orari-cambio-ora`, proposta con OpenSpec
+
+## 2026-12-16 · evento · change C15 `orari-cambio-ora` archiviata
+- Tocca: D21, Q37, C15
+- Aggiornati: change `orari-cambio-ora` archiviata (`openspec/changes/archive/2026-12-16-orari-cambio-ora`); orari del programma, fine stimata e uscita dal frigo dall'istante dell'impasto più le ore reali; cache `impasto-v10`, versione 10; 67 test verdi; esito del criterio punto per punto nel design; `test/offline.test.mjs` ricava la versione successiva da `sw.js`; specifica bozza 51 (§11 senza il difetto); contatore delle change archiviate a 1
+- Provvisorie implementate: nessuna
+- Non pubblicata: `main` non pushato
+- Prossima voce consigliata: proporre la change C16 `puntata-modello`

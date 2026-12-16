@@ -22,14 +22,16 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
   manuali non pubblicano i numeri di puntata e pieghe; la guida propone una
   regola provvisoria modificabile, tenuta dall'utente (U20); Q32 rinviata. I criteri 1–4
   del LCA di I4 sono soddisfatti.
-- Trovato un difetto del prodotto pubblicato: al cambio dell'ora gli orari
-  del programma sono spostati di 1 h (Q37).
+- C15 `orari-cambio-ora` (Q37) implementata e archiviata: gli orari del
+  programma restano giusti al cambio dell'ora (7 casi Europe/Rome, falliti
+  sul codice vecchio); cache `impasto-v10`; `npm test` 67/67. **Non
+  pubblicata** (`main` non pushato).
 
 **Non fatto / non verificato**
 - R07 confermata (2026-12-16): **LCA di I4 raggiunto**; piano delle change di
-  I4 scritto (C15–C18, D23), nessuna ancora proposta.
+  I4 scritto (C15–C18, D23); C15 archiviata, C16–C18 da fare.
 - Q34 (prova d'uso della guida), Q35 (puntata nel W), Q36 (.ics sul
-  telefono), Q37 (orari al cambio dell'ora), Q38 (testi della guida).
+  telefono), Q38 (testi della guida).
 - Da prima: telefono vero (Q17), Telegram vero (Q25), CPU delle Functions
   (Q27), C9 non archiviata, impasto reale (U3, C11).
 
@@ -55,11 +57,11 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 
 ## 5. Prossimi passi
 
-1. Proporre con OpenSpec la change C15 `orari-cambio-ora` (Q37), poi C16
-   `puntata-modello`, C17 `guida-tempo-reale`, C18 `prova-guida`.
+1. Proporre con OpenSpec la change C16 `puntata-modello`, poi C17
+   `guida-tempo-reale`, C18 `prova-guida`.
 2. Utente: prove dal telefono (Q17 con `docs/prova-telefono.md`, Q25) e
    impasto reale con la puntata (C11).
-3. Push di `main` solo su richiesta.
+3. Push di `main` (pubblica C15) solo su richiesta.
 
 ## 6. Decisioni prese
 

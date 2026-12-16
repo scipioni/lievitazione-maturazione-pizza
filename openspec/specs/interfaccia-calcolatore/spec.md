@@ -29,7 +29,7 @@ La pagina SHALL mostrare farina e acqua al grammo, sale e olio al decimo di gram
 - **THEN** il lievito è mostrato con un decimale e compare l'avviso della dose piccola
 
 ### Requirement: Orari assoluti
-La pagina SHALL mostrare gli eventi del programma come orari del giorno a partire dall'ora dell'impasto, indicando i giorni successivi.
+La pagina SHALL mostrare gli eventi del programma come orari del giorno a partire dall'ora dell'impasto, indicando i giorni successivi. Ogni orario SHALL essere l'istante dell'impasto più le ore reali dell'evento, scritto nell'ora locale di quell'istante, anche quando fra l'impasto e l'evento c'è il cambio dell'ora; il giorno successivo SHALL contare le date del calendario.
 
 #### Scenario: Impasto la sera
 - **WHEN** l'impasto è alle 20:00 con 24 h di frigo e 6 h di ambiente (tonda)
@@ -38,6 +38,14 @@ La pagina SHALL mostrare gli eventi del programma come orari del giorno a partir
 #### Scenario: Ora d'inizio predefinita
 - **WHEN** l'utente apre la pagina, anche dopo averla già usata
 - **THEN** l'ora dell'impasto è l'ora attuale, al minuto
+
+#### Scenario: Passaggio all'ora legale
+- **WHEN** nel fuso Europe/Rome l'impasto è venerdì 26 marzo 2027 alle 18:07 e il forno è scelto domenica 28 marzo alle 23:07, con 4 h di ambiente
+- **THEN** il programma indica il forno alle 23:07 «+2 g» e l'uscita dal frigo alle 19:07 «+2 g», e le ore di frigo sono 48
+
+#### Scenario: Ritorno all'ora solare
+- **WHEN** nel fuso Europe/Rome l'impasto è venerdì 23 ottobre 2026 alle 18:07 e il forno è scelto domenica 25 ottobre alle 23:07, con 4 h di ambiente
+- **THEN** il programma indica il forno alle 23:07 «+2 g» e l'uscita dal frigo alle 19:07 «+2 g», e le ore di frigo sono 50
 
 ### Requirement: Ingressi non validi
 Con ingressi non validi, compreso un forno non successivo all'impasto, la pagina SHALL mostrare un messaggio d'errore al posto del piano.
@@ -54,11 +62,15 @@ La pagina SHALL essere usabile a 360 px di larghezza senza scorrimento orizzonta
 - **THEN** la larghezza del documento non supera quella della finestra e giorno, ore e slider sono alti almeno 44 px
 
 ### Requirement: Stima della fine
-Sotto lo slider la pagina SHALL ripetere quando l'impasto va in forno: giorno (oggi, domani, dopodomani o il giorno della settimana con la data) e ora.
+Sotto lo slider la pagina SHALL ripetere quando l'impasto va in forno: giorno (oggi, domani, dopodomani o il giorno della settimana con la data) e ora, uguali al forno scelto anche attraverso il cambio dell'ora.
 
 #### Scenario: Impasto la sera con 24 h di frigo
 - **WHEN** l'impasto è alle 20:00 di oggi, con 24 h di frigo e 6 h di ambiente
 - **THEN** compare «dopodomani alle 02:00»
+
+#### Scenario: Forno dopo il cambio dell'ora
+- **WHEN** nel fuso Europe/Rome l'impasto è venerdì 26 marzo 2027 alle 18:07 e il forno è scelto domenica 28 marzo alle 23:07
+- **THEN** sotto lo slider compare «dopodomani alle 23:07»
 
 ### Requirement: Valori predefiniti
 Alla prima apertura il modulo SHALL proporre tonda, 1000 g, 65%, 4 °C in frigo, 20 °C di ambiente, 6 h di ambiente e il forno alle 20:00 del primo giorno che lascia almeno 18 h dall'impasto; un pulsante SHALL ripristinare questi valori. Alle aperture successive SHALL tornare gli ultimi valori, ore di frigo e di ambiente comprese, con l'impasto all'ora attuale e il forno spostato delle stesse ore.
@@ -135,7 +147,7 @@ La pagina SHALL chiedere il giorno (oggi o uno dei successivi) e l'ora del forno
 - **THEN** l'uscita dal frigo diventa «domani alle 08:00», e lievito e W consigliato cambiano senza altre azioni
 
 ### Requirement: Uscita dal frigo accanto allo slider
-Accanto allo slider la pagina SHALL mostrare le ore di frigo, le ore di ambiente e quando togliere l'impasto dal frigo, oppure che non c'è frigo. Spostando forno o impasto le ore di ambiente scelte SHALL restare, accorciate solo se il tempo totale non basta.
+Accanto allo slider la pagina SHALL mostrare le ore di frigo, le ore di ambiente e quando togliere l'impasto dal frigo, oppure che non c'è frigo; l'ora d'uscita SHALL essere l'istante reale anche attraverso il cambio dell'ora. Spostando forno o impasto le ore di ambiente scelte SHALL restare, accorciate solo se il tempo totale non basta.
 
 #### Scenario: Uscita dal frigo
 - **WHEN** l'impasto è martedì alle 10:00, il forno mercoledì alle 20:00 e lo slider lascia 6 h di ambiente
@@ -148,3 +160,7 @@ Accanto allo slider la pagina SHALL mostrare le ore di frigo, le ore di ambiente
 #### Scenario: Forno troppo vicino
 - **WHEN** il tempo totale è di 5 h e lo slider chiedeva 12 h di ambiente
 - **THEN** le ore di frigo sono 0, la pagina dice che non c'è frigo e il programma non ha l'uscita dal frigo
+
+#### Scenario: Uscita dopo il ritorno all'ora solare
+- **WHEN** nel fuso Europe/Rome l'impasto è venerdì 23 ottobre 2026 alle 18:07, il forno domenica 25 ottobre alle 23:07 e lo slider lascia 4 h di ambiente
+- **THEN** accanto allo slider compaiono 50 h di frigo, 4 h di ambiente e «dopodomani alle 19:07»

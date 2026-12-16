@@ -1,11 +1,11 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 50**, 2026-12-16: LCA di I4 confermato (R07); piano delle
-> change di I4 (C15–C18) e D23. Traguardi, piano delle change (C1–C18),
+> Stato: **bozza 51**, 2026-12-16: C15 archiviata (orari al cambio
+> dell'ora, Q37); piano delle change di I4 (C15–C18) e D23. Traguardi, piano delle change (C1–C18),
 > backlog e domande in
 > `docs/affinamento/stato.md`; il comportamento del prodotto in
 > `openspec/specs/`; le evidenze in `prototipi/`. Online su
-> https://impasto-pizza.pages.dev con C1–C10 e C12–C14 (C9 non archiviata). I punti marcati
+> https://impasto-pizza.pages.dev con C1–C10 e C12–C14 (C9 non archiviata; C15 archiviata, non ancora pubblicata). I punti marcati
 > **[da verificare]** sono ipotesi non ancora provate, ognuna con la sua voce.
 > Scopo, principi, condizioni di successo e fuori ambito sono confermati
 > dall'utente (LCO, 2026-11-28; incrementi I1 e I2 il 2026-11-29, I3 il
@@ -434,8 +434,6 @@ Il backlog completo, con il rischio di ciascuna voce, è in
   di pieghe (Q32: scuole e manuali senza numeri, P-017; regola tenuta
   dall'utente, U20, fino al primo impasto con la puntata), se il calendario del telefono prende gli allarmi della
   guida (Q36).
-- Il programma mostra gli orari spostati di 1 h dopo un cambio dell'ora:
-  somma le ore all'ora di casa invece che all'istante (Q37, P-016).
 - (I2) L'accesso con il Telegram vero, la CPU reale delle Functions sul
   piano gratuito e i nomi doppi tra dispositivi (Q25, Q27, Q26).
 

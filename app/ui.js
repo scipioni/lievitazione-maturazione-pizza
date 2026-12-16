@@ -5,7 +5,7 @@ import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esp
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']; // le ore di frigo e di ambiente vengono dall'ora del forno e dallo slider (C13)
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
-const VERSIONE = { n: 9, data: '2026-12-08' }; // n = numero della cache in sw.js (lo controlla un test)
+const VERSIONE = { n: 10, data: '2026-12-16' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
@@ -101,16 +101,20 @@ function imposta(i, forno = 'esatto') {
   if (l) l.checked = true;
 }
 
+/** Istante di un evento: impasto + ore reali, così gli orari restano giusti attraverso il cambio dell'ora (C15). */
+const istanteDopo = (ore) => new Date(inizioData().getTime() + Math.round(ore * 60) * 60000);
+/** Giorni di calendario fra due date locali (un giorno di 23 o 25 h resta un giorno). */
+const giorniFra = (a, b) => Math.round((new Date(b).setHours(0, 0, 0, 0) - new Date(a).setHours(0, 0, 0, 0)) / 86400000);
+const oraMinuti = (d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+
 function fine(ore) {
   const v = $('#inizio').value;
   if (!v) return 'dopo ' + num1(ore) + ' h';
-  const [hh, mm] = v.split(':').map(Number);
-  const d = new Date(); d.setHours(hh, mm, 0, 0); d.setMinutes(d.getMinutes() + Math.round(ore * 60));
-  const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
-  const g = Math.round((new Date(d).setHours(0, 0, 0, 0) - oggi) / 86400000);
+  const d = istanteDopo(ore);
+  const g = giorniFra(new Date(), d);
   const giorno = g === 0 ? 'oggi' : g === 1 ? 'domani' : g === 2 ? 'dopodomani'
     : new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'short' }).format(d);
-  return giorno + ' alle ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  return giorno + ' alle ' + oraMinuti(d);
 }
 
 function orario(ore) {
@@ -119,11 +123,8 @@ function orario(ore) {
     const h = Math.floor(ore), m = Math.round((ore - h) * 60);
     return ore === 0 ? 'inizio' : '+' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') + ' min' : '');
   }
-  const [hh, mm] = v.split(':').map(Number);
-  const tot = hh * 60 + mm + Math.round(ore * 60);
-  const giorni = Math.floor(tot / 1440), resto = tot % 1440;
-  const hm = String(Math.floor(resto / 60)).padStart(2, '0') + ':' + String(resto % 60).padStart(2, '0');
-  return hm + (giorni ? ` <span class="text-xs font-medium text-pomodoro-600">+${giorni} g</span>` : '');
+  const d = istanteDopo(ore), giorni = giorniFra(inizioData(), d);
+  return oraMinuti(d) + (giorni ? ` <span class="text-xs font-medium text-pomodoro-600">+${giorni} g</span>` : '');
 }
 
 const ICONE = { impasto: '🥣', uscita: '❄️', staglio: '✂️', stesura: '🫓', accensione: '🌡️', forno: '🔥' };

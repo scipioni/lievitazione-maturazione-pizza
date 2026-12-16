@@ -98,7 +98,10 @@ test('aggiornamento: con la rete la versione nuova arriva subito, cache vecchie 
   // nuova versione del service worker: la cache vecchia sparisce
   const sw = join(dir, 'sw.js');
   const swOrig = await readFile(sw, 'utf8');
-  await writeFile(sw, swOrig.replace("'impasto-v9'", "'impasto-v10'"));
+  const n = Number(swOrig.match(/'impasto-v(\d+)'/)[1]), nuova = 'impasto-v' + (n + 1); // la versione dopo quella attuale
+  const swNuovo = swOrig.replace(`'impasto-v${n}'`, `'${nuova}'`);
+  assert.notEqual(swNuovo, swOrig);
+  await writeFile(sw, swNuovo);
   const chiavi = await p.evaluate(async () => {
     const reg = await navigator.serviceWorker.getRegistration();
     const cambio = new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
@@ -110,6 +113,6 @@ test('aggiornamento: con la rete la versione nuova arriva subito, cache vecchie 
     return caches.keys();
   });
   await writeFile(sw, swOrig);
-  assert.deepEqual(chiavi, ['impasto-v10']);
+  assert.deepEqual(chiavi, [nuova]);
   await ctx.close();
 });
