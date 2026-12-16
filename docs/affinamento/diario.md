@@ -70,3 +70,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Provvisorie implementate: nessuna
 - Non pubblicata: `main` non pushato
 - Prossima voce consigliata: proporre la change C16 `puntata-modello`
+
+## 2026-12-16 · evento · C15 pubblicata
+- Tocca: D10 (pubblicazione)
+- Aggiornati: su richiesta dell'utente i commit di I4 sono uniti in due (affinamento I4 e C15; storia per iterazione nel ramo locale `affinamento-pre-squash-i4`); `main` portato a f77aa08 e pushato; Action verde; su https://impasto-pizza.pages.dev cache `impasto-v10`, versione 10; prova sul sito vero con il fuso Europe/Rome e l'orologio al 26/3/2027 18:07: forno dopodomani alle 23:07, uscita dal frigo dopodomani alle 19:07, nessun errore nella pagina
+- Non verificato: telefono vero (Q17)

@@ -24,8 +24,9 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
   del LCA di I4 sono soddisfatti.
 - C15 `orari-cambio-ora` (Q37) implementata e archiviata: gli orari del
   programma restano giusti al cambio dell'ora (7 casi Europe/Rome, falliti
-  sul codice vecchio); cache `impasto-v10`; `npm test` 67/67. **Non
-  pubblicata** (`main` non pushato).
+  sul codice vecchio); cache `impasto-v10`; `npm test` 67/67. **Pubblicata
+  il 2026-12-16** (versione 10 sul sito, provata con il fuso
+  Europe/Rome).
 
 **Non fatto / non verificato**
 - R07 confermata (2026-12-16): **LCA di I4 raggiunto**; piano delle change di
@@ -37,10 +38,12 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 
 ## 2. Git
 
-- `affinamento`: commit delle iterazioni 22–27 e degli eventi U18–U20 sopra
-  6e13ce4 (già su origin/affinamento); i commit successivi non sono pushati. `main` portato in locale a 6e13ce4
-  (fast-forward), **non pushato**: il push di `main` pubblica il sito.
-- `affinamento-pre-squash`: backup locale della storia per iterazione.
+- `main` e `affinamento` a f77aa08 (I4 unito in due commit: affinamento e
+  C15); `main` pushato il 2026-12-16 e pubblicato. `origin/affinamento` è
+  ancora a 6e13ce4 (il push sarebbe un avanzamento semplice, nessuna riscrittura). Il commit di
+  questa nota e del diario è solo locale.
+- Backup locali della storia per iterazione: `affinamento-pre-squash`,
+  `affinamento-pre-squash-i4`.
 
 ## 3. In esecuzione
 
@@ -61,7 +64,7 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
    `guida-tempo-reale`, C18 `prova-guida`.
 2. Utente: prove dal telefono (Q17 con `docs/prova-telefono.md`, Q25) e
    impasto reale con la puntata (C11).
-3. Push di `main` (pubblica C15) solo su richiesta.
+3. Push solo su richiesta.
 
 ## 6. Decisioni prese
 
