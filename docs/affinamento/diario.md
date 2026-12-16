@@ -82,3 +82,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Q35 chiusa per annotazione: le ore di puntata pesano nel W come ore ambiente, dentro il rischio U18 (design di C16); in `stato-archivio.md`
 - Provvisorie implementate: U18 (dose con la puntata, avviso a ogni uso), U20 (regola delle pieghe come proposta modificabile)
 - Prossima voce consigliata: proporre la change C17 `guida-tempo-reale`
+
+## 2026-12-16 · evento · C16 pubblicata
+- Tocca: D10 (pubblicazione)
+- Aggiornati: su richiesta dell'utente `main` portato a 46525a6 e pushato; Action verde (test e deploy); su https://impasto-pizza.pages.dev cache `impasto-v11`, versione 11; prova sul sito vero con il fuso Europe/Rome e l'orologio al 10/12/2026 18:00, tonda 65%, forno dopodomani alle 00:00 con 6 h di ambiente: accesa la puntata, fresco da 1,1 a 1,0 g, W 303–353, in frigo alle 19:00, uscita e forno agli stessi orari, avviso della dose indicativa, nessun errore nella pagina
+- Non verificato: telefono vero (Q17)

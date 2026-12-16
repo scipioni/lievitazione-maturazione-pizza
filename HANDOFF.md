@@ -24,7 +24,7 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
   del LCA di I4 sono soddisfatti.
 - C15 `orari-cambio-ora` (Q37) pubblicata il 2026-12-16 (versione 10, provata sul
   sito con il fuso Europe/Rome).
-- C16 `puntata-modello` (D23, Q35) implementata e archiviata: puntata facoltativa
+- C16 `puntata-modello` (D23, Q35) archiviata e pubblicata (versione 11): puntata facoltativa
   nel calcolo (contata a temperatura ambiente dentro le ore di frigo, anche
   nel W: Q35 chiusa), sezione «Puntata con pieghe», evento «In frigo», dati
   (preferite, JSON, CSV, sync, errore stimato); cache `impasto-v11`;
@@ -40,9 +40,9 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 
 ## 2. Git
 
-- `affinamento` e `main` allineati e pushati con il commit di C16
-  (vedi `git log -1`); la pubblicazione della versione 11 è nel commit
-  successivo con il diario.
+- `affinamento` e `main` allineati e pushati (C16 e il commit della sua
+  pubblicazione). **Versione 11 pubblicata il 2026-12-16** e provata sul
+  sito con la puntata accesa (fuso Europe/Rome).
 - Backup locali della storia per iterazione: `affinamento-pre-squash`,
   `affinamento-pre-squash-i4`.
 
