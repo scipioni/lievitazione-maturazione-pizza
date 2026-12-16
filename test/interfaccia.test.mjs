@@ -536,3 +536,118 @@ test("C15 cambio dell'ora, caso 7 ricetta riaperta (48 + 4 h) a cavallo dell'ora
   assert.deepEqual(errori, []);
   await ctx.close();
 });
+
+// --- C16 puntata-modello: punto 8 del criterio (openspec/changes/puntata-modello/design.md) ---
+const ISTANTE16 = '2026-12-10T18:00:00+01:00';
+const TONDA16 = { tipo: 'tonda', lievito: 'fresco', impasto: 1000, idratazione: 65, tAmbiente: 20, tFrigo: 4 };
+const campiPuntata = (p) => p.evaluate(() => {
+  const q = (s) => document.querySelector(s);
+  return { attiva: q('#puntata-attiva').checked, disattivata: q('#puntata-attiva').disabled, ore: q('#puntata-ore').value, pieghe: q('#puntata-pieghe').value, intervallo: q('#puntata-intervallo').value };
+});
+const ultimi16 = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('impasto:ultimi')));
+const avvisiPuntata = (p) => p.locator('[data-avviso^="puntata"]').evaluateAll((l) => l.map((x) => x.dataset.avviso));
+async function accendi(p) {
+  if (!(await p.evaluate(() => document.querySelector('#puntata').open))) await p.click('#puntata summary');
+  await p.check('#puntata-attiva');
+}
+async function puntata(p, ore, pieghe, intervallo) {
+  await p.selectOption('#puntata-ore', String(ore));
+  await imposta(p, 'puntata-pieghe', pieghe);
+  await p.selectOption('#puntata-intervallo', String(intervallo));
+}
+
+test('C16 pagina: puntata accesa, valori dell\'utente, ricarica, frigo a zero', async () => {
+  const { p, ctx, errori } = await paginaRoma(ISTANTE16);
+  await fornoRoma(p, 'tonda', 2, '00:00', 6);
+  const prima = await testiRoma(p);
+  // non regressione
+  assert.deepEqual([prima.frigo, prima.ambiente, prima.ev.impasto, prima.ev.uscita, prima.ev.forno], [24, 6, '18:00', '18:00 +1 g', '00:00 +2 g']);
+  assert.equal((await ultimi16(p)).puntata, undefined);
+  // nuove: all'apertura spenta
+  assert.equal((await campiPuntata(p)).attiva, false);
+  assert.deepEqual(await avvisiPuntata(p), []);
+  await accendi(p);
+  assert.deepEqual(await campiPuntata(p), { attiva: true, disattivata: false, ore: '1', pieghe: '2', intervallo: '20' });
+  const con = await testiRoma(p);
+  assert.equal(con.ev.frigo, '19:00');
+  assert.deepEqual([con.ev.uscita, con.ev.staglio, con.ev.accensione, con.ev.forno, con.fine, con.uscita], [prima.ev.uscita, prima.ev.staglio, prima.ev.accensione, prima.ev.forno, prima.fine, prima.uscita]);
+  assert.match(await p.textContent('[data-ev="frigo"]'), /🧊[\s\S]*In frigo/);
+  assert.match(await p.textContent('[data-ev="impasto"]'), /Impasto e puntata[\s\S]*2 serie di pieghe ogni 20 min/);
+  assert.deepEqual(await avvisiPuntata(p), ['puntata-indicativa']);
+  // i valori dell'utente restano anche se cambiano slider e idratazione
+  await puntata(p, 1.5, 3, 25);
+  await fornoRoma(p, 'tonda', 2, '00:00', 5);
+  await imposta(p, 'idratazione', 75);
+  assert.deepEqual(await campiPuntata(p), { attiva: true, disattivata: false, ore: '1.5', pieghe: '3', intervallo: '25' });
+  assert.deepEqual((await ultimi16(p)).puntata, { ore: 1.5, pieghe: 3, intervallo: 25 });
+  await p.reload();
+  assert.deepEqual(await campiPuntata(p), { attiva: true, disattivata: false, ore: '1.5', pieghe: '3', intervallo: '25' });
+  assert.equal((await testiRoma(p)).ev.frigo, '19:30');
+  // senza frigo: disattivata, nessun avviso, e torna com'era
+  await fornoRoma(p, 'tonda', 2, '00:00', 30);
+  assert.equal((await testiRoma(p)).frigo, 0);
+  assert.deepEqual(await campiPuntata(p), { attiva: true, disattivata: true, ore: '1.5', pieghe: '3', intervallo: '25' });
+  assert.deepEqual(await avvisiPuntata(p), []);
+  assert.ok(await p.isVisible('#puntata-nota'));
+  assert.match(await p.textContent('#puntata-nota'), /Serve il frigo/);
+  assert.equal(await p.locator('[data-ev="frigo"]').count(), 0);
+  await fornoRoma(p, 'tonda', 2, '00:00', 5);
+  assert.deepEqual(await campiPuntata(p), { attiva: true, disattivata: false, ore: '1.5', pieghe: '3', intervallo: '25' });
+  assert.ok(await p.isHidden('#puntata-nota'));
+  assert.deepEqual(await avvisiPuntata(p), ['puntata-indicativa']);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C16 pagina: ultimi valori con una puntata non più valida', async () => {
+  const ultimi = { ...TONDA16, oreFrigo: 2, oreAmbiente: 6, puntata: { ore: 1.5, pieghe: 3, intervallo: 25 } };
+  const { p, ctx, errori } = await paginaRoma(ISTANTE16, `localStorage.setItem('impasto:ultimi', ${JSON.stringify(JSON.stringify(ultimi))})`);
+  // non regressione
+  assert.deepEqual([(await testiRoma(p)).frigo, (await testiRoma(p)).ambiente], [2, 6]);
+  // nuove
+  assert.deepEqual(await avvisiPuntata(p), ['puntata-non-valida']);
+  assert.equal(await p.locator('[data-ev="frigo"]').count(), 0);
+  assert.equal((await campiPuntata(p)).attiva, true);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C16 pagina: ricette con e senza puntata, importazione, Ripristina, 360 px', async () => {
+  const { p, ctx, errori } = await paginaRoma(ISTANTE16);
+  await fornoRoma(p, 'tonda', 2, '00:00', 6);
+  const salvaCome = async (nome) => { await p.fill('#nome', nome); await p.click('#salva button[type="submit"]'); };
+  const carica = (nome) => p.locator('[data-carica]', { hasText: nome }).click();
+  await salvaCome('Senza');
+  // non regressione
+  assert.equal(await p.locator('[data-carica]').count(), 1);
+  // nuove
+  await accendi(p);
+  await puntata(p, 1.5, 3, 25);
+  await salvaCome('Con');
+  assert.match(await p.locator('[data-carica]', { hasText: 'Con' }).textContent(), /puntata 1,5 h/);
+  assert.doesNotMatch(await p.locator('[data-carica]', { hasText: 'Senza' }).textContent(), /puntata/);
+  await carica('Senza');
+  assert.equal((await campiPuntata(p)).attiva, false);
+  assert.deepEqual(await avvisiPuntata(p), []);
+  await carica('Con');
+  assert.deepEqual(await campiPuntata(p), { attiva: true, disattivata: false, ore: '1.5', pieghe: '3', intervallo: '25' });
+  // ricetta importata con 1,5 h
+  const file = { formato: 'impasto-pizza', versione: 1, ricette: [{ id: 'imp-c16', nome: 'Importata', salvata: '2026-12-01T10:00:00.000Z', osservazioni: [],
+    ingressi: { ...TONDA16, oreFrigo: 24, oreAmbiente: 6, puntata: { ore: 1.5, pieghe: 3, intervallo: 25 } } }] };
+  await carica('Senza');
+  await p.setInputFiles('#importa', { name: 'c16.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
+  await carica('Importata');
+  assert.deepEqual(await campiPuntata(p), { attiva: true, disattivata: false, ore: '1.5', pieghe: '3', intervallo: '25' });
+  // Ripristina
+  await p.click('#predefiniti');
+  assert.equal((await campiPuntata(p)).attiva, false);
+  // 360 px con la sezione aperta
+  await accendi(p);
+  await p.evaluate(() => document.querySelector('#puntata').scrollIntoView());
+  const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  assert.ok(sw <= cw, sw + ' > ' + cw);
+  for (const s of ['#puntata-ore', '#puntata-pieghe', '#puntata-intervallo', 'label:has(#puntata-attiva)', '#puntata summary'])
+    assert.ok((await p.locator(s).boundingBox()).height >= 44, s);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});

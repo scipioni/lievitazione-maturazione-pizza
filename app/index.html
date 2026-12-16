@@ -93,6 +93,29 @@
             <span><span id="uscita-titolo">Togli dal frigo</span> <strong id="uscita" class="block text-lg font-bold text-sky-800"></strong></span></p>
           <p class="mt-1 text-xs text-stone-500">Sposta il cursore: a sinistra più maturazione in frigo, a destra più lievitazione a temperatura ambiente. Lievito e W si adeguano.</p>
         </div>
+        <details id="puntata" class="col-span-2 min-w-0 rounded-2xl bg-farina-50 px-4 ring-1 ring-farina-200">
+          <summary class="flex min-h-12 cursor-pointer items-center text-sm font-semibold text-stone-700">Puntata con pieghe</summary>
+          <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-stone-800">
+            <input id="puntata-attiva" type="checkbox" class="size-5 shrink-0 accent-pomodoro-500">
+            <span>Faccio la puntata prima del frigo</span>
+          </label>
+          <p id="puntata-nota" class="hidden text-sm font-medium text-pomodoro-700">Serve il frigo: con tutta la lievitazione a temperatura ambiente non c'è puntata.</p>
+          <fieldset id="puntata-campi" class="mt-2 grid grid-cols-3 gap-2 disabled:opacity-50">
+            <label class="block min-w-0">
+              <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Puntata</span>
+              <select id="puntata-ore" aria-label="Ore di puntata" class="mt-1 h-12 w-full min-w-0 rounded-xl border border-farina-200 bg-white px-2 text-base font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100"><option value="0.5">0,5 h</option><option value="1">1 h</option><option value="1.5">1,5 h</option><option value="2">2 h</option><option value="2.5">2,5 h</option><option value="3">3 h</option></select>
+            </label>
+            <label class="block min-w-0">
+              <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Serie</span>
+              <input id="puntata-pieghe" type="number" inputmode="numeric" min="0" max="6" step="1" value="2" aria-label="Serie di pieghe" class="mt-1 h-12 w-full min-w-0 rounded-xl border border-farina-200 bg-white px-2 text-base font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100">
+            </label>
+            <label class="block min-w-0">
+              <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Minuti</span>
+              <select id="puntata-intervallo" aria-label="Minuti tra le serie" class="mt-1 h-12 w-full min-w-0 rounded-xl border border-farina-200 bg-white px-2 text-base font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100"><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option></select>
+            </label>
+          </fieldset>
+          <p class="mt-2 pb-3 text-xs text-stone-500">La puntata sta dentro le ore di frigo: l'impasto riposa a temperatura ambiente con le serie di pieghe, poi va in frigo. Uscita dal frigo e forno non cambiano; lievito e W si adeguano.</p>
+        </details>
         <div class="col-span-2 flex items-center gap-3 rounded-2xl bg-pomodoro-50 px-4 py-3 ring-1 ring-pomodoro-100">
           <span class="text-xl" aria-hidden="true">🔥</span>
           <p class="text-sm text-stone-600">In forno <strong id="fine" class="block text-lg font-bold text-pomodoro-700"></strong><span id="temp-forno" class="block text-sm font-semibold text-pomodoro-600"></span></p>

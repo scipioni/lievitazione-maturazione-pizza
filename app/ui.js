@@ -1,11 +1,11 @@
-import { calcola, TIPI } from './modello.js';
+import { calcola, TIPI, puntataProposta } from './modello.js';
 import { Sincronia } from './sincronia.js';
 import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta } from './ricette.js';
 
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']; // le ore di frigo e di ambiente vengono dall'ora del forno e dallo slider (C13)
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
-const VERSIONE = { n: 10, data: '2026-12-16' }; // n = numero della cache in sw.js (lo controlla un test)
+const VERSIONE = { n: 11, data: '2026-12-16' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
@@ -83,7 +83,18 @@ function ingressi() {
   const t = tempi();
   i.oreFrigo = t.frigo; i.oreAmbiente = t.ambiente;
   for (const c of CAMPI_W) { const v = parseFloat($('#' + c).value); if (Number.isFinite(v)) i[c] = v; }
+  // puntata (D23): solo se accesa e con il frigo; senza frigo i campi restano per quando il frigo torna
+  if ($('#puntata-attiva').checked && t.frigo > 0) {
+    const n = (id) => parseFloat(String($('#' + id).value).replace(',', '.'));
+    i.puntata = { ore: n('puntata-ore'), pieghe: n('puntata-pieghe'), intervallo: n('puntata-intervallo') };
+  }
   return i;
+}
+
+function mettiPuntata(p) {
+  $('#puntata-ore').value = String(p.ore);
+  $('#puntata-pieghe').value = String(p.pieghe);
+  $('#puntata-intervallo').value = String(p.intervallo);
 }
 
 /** forno: 'esatto' = ora del forno = impasto + ore della ricetta; 'sera' = primo forno alle 20:00 che le contiene. */
@@ -99,6 +110,9 @@ function imposta(i, forno = 'esatto') {
   if (i.w1 != null || i.w2 != null) $('#due-farine').open = true;
   const l = document.querySelector(`input[name="lievito"][value="${i.lievito ?? 'fresco'}"]`);
   if (l) l.checked = true;
+  const p = i.puntata && typeof i.puntata === 'object' ? i.puntata : null;
+  $('#puntata-attiva').checked = !!p;
+  if (p) { mettiPuntata(p); $('#puntata').open = true; }
 }
 
 /** Istante di un evento: impasto + ore reali, così gli orari restano giusti attraverso il cambio dell'ora (C15). */
@@ -127,7 +141,7 @@ function orario(ore) {
   return oraMinuti(d) + (giorni ? ` <span class="text-xs font-medium text-pomodoro-600">+${giorni} g</span>` : '');
 }
 
-const ICONE = { impasto: '🥣', uscita: '❄️', staglio: '✂️', stesura: '🫓', accensione: '🌡️', forno: '🔥' };
+const ICONE = { impasto: '🥣', frigo: '🧊', uscita: '❄️', staglio: '✂️', stesura: '🫓', accensione: '🌡️', forno: '🔥' };
 
 function rendiMaturazione(t) {
   const s = $('#maturazione');
@@ -142,6 +156,9 @@ function rendiMaturazione(t) {
   const senza = t.frigo === 0;
   $('#uscita-titolo').textContent = senza ? 'Niente frigo' : 'Togli dal frigo';
   $('#uscita').textContent = senza ? 'tutta la lievitazione a temperatura ambiente' : fine(t.frigo);
+  $('#puntata-attiva').disabled = senza;
+  $('#puntata-nota').classList.toggle('hidden', !senza);
+  $('#puntata-campi').disabled = senza || !$('#puntata-attiva').checked;
   s.setAttribute('aria-valuetext', senza ? 'niente frigo' : 'togli dal frigo ' + fine(t.frigo) + ', ' + durata(t.frigo) + ' di frigo e ' + durata(t.ambiente) + ' di ambiente');
 }
 
@@ -317,7 +334,7 @@ function rendiPreferite() {
       <div class="flex items-center gap-1 p-1">
         <button type="button" data-carica="${k}" class="flex min-h-12 min-w-0 flex-1 flex-col items-start justify-center rounded-xl px-3 py-2 text-left transition hover:bg-farina-100 active:scale-[0.99]">
           <span class="font-semibold text-stone-800">${esc(r.nome)}</span>
-          <span class="text-xs text-stone-500">${esc(TIPI[r.ingressi.tipo].nome)} · ${num(r.ingressi.impasto)} g · ${num1(r.ingressi.oreFrigo)}+${num1(r.ingressi.oreAmbiente)} h · ${num(r.quantita.lievito, 1)} g ${esc(LIEVITI[r.ingressi.lievito].toLowerCase())}</span>
+          <span class="text-xs text-stone-500">${esc(TIPI[r.ingressi.tipo].nome)} · ${num(r.ingressi.impasto)} g · ${num1(r.ingressi.oreFrigo)}+${num1(r.ingressi.oreAmbiente)} h${r.ingressi.puntata ? ' · puntata ' + num1(r.ingressi.puntata.ore) + ' h' : ''} · ${num(r.quantita.lievito, 1)} g ${esc(LIEVITI[r.ingressi.lievito].toLowerCase())}</span>
           <span class="text-xs font-medium text-basilico-600" data-riepilogo>${esc(testoRiepilogo(r))}</span>
         </button>
         <button type="button" data-osserva="${k}" aria-expanded="${aperta === r.id}" aria-label="Osservazioni di ${esc(r.nome)}" class="flex size-12 shrink-0 items-center justify-center rounded-xl text-lg transition hover:bg-farina-100 ${aperta === r.id ? 'bg-farina-100' : ''}">📝</button>
@@ -431,6 +448,12 @@ $('#modulo').addEventListener('input', (ev) => {
 });
 $('#modulo').addEventListener('change', rendi);
 $('#due-farine').addEventListener('input', rendi);
+// accendendo la puntata i campi prendono la proposta della regola di §7; dopo restano quelli dell'utente
+$('#puntata-attiva').addEventListener('change', (ev) => {
+  if (!ev.target.checked) return;
+  const pr = puntataProposta(parseFloat(String($('#idratazione').value).replace(',', '.')), tempi().frigo);
+  if (pr) mettiPuntata(pr);
+});
 
 if (!storageOk) {
   $('#nota-storage').textContent = 'Il browser non permette di salvare: le ricette restano solo fino alla chiusura della pagina.';

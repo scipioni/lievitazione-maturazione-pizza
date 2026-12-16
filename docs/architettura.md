@@ -1,11 +1,11 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 51**, 2026-12-16: C15 archiviata (orari al cambio
-> dell'ora, Q37); piano delle change di I4 (C15–C18) e D23. Traguardi, piano delle change (C1–C18),
+> Stato: **bozza 52**, 2026-12-16: C16 archiviata (puntata nel modello,
+> D23, Q35 chiusa); C15 pubblicata; piano delle change di I4 (C15–C18). Traguardi, piano delle change (C1–C18),
 > backlog e domande in
 > `docs/affinamento/stato.md`; il comportamento del prodotto in
 > `openspec/specs/`; le evidenze in `prototipi/`. Online su
-> https://impasto-pizza.pages.dev con C1–C10 e C12–C14 (C9 non archiviata; C15 archiviata, non ancora pubblicata). I punti marcati
+> https://impasto-pizza.pages.dev con C1–C10 e C12–C16 (C9 non archiviata). I punti marcati
 > **[da verificare]** sono ipotesi non ancora provate, ognuna con la sua voce.
 > Scopo, principi, condizioni di successo e fuori ambito sono confermati
 > dall'utente (LCO, 2026-11-28; incrementi I1 e I2 il 2026-11-29, I3 il
@@ -220,9 +220,9 @@ olio + lievito), poi ogni ingrediente come % della farina.
   P-014 e P-015 `non concluso` (le ricette non danno le temperature; R1 al
   −54%). La puntata sta dentro le ore di frigo dello slider: il modello
   conta p ore alla temperatura ambiente e F − p in frigo (D23). Con la
-  puntata l'app dichiara la dose indicativa (P6). Se le ore di
-  puntata entrino nelle ore del W consigliato (D19) è **[da verificare]**
-  (Q35); provvisoriamente sì, come ore ambiente.
+  puntata l'app dichiara la dose indicativa (P6). Nel W consigliato (D19)
+  le ore di puntata contano come ore ambiente, dentro il rischio U18
+  **[documentato: C16, Q35 chiusa per annotazione]**.
 - Sale, idratazione e olio non correggono la velocità: nessuna correzione
   finché un impasto reale non mostra un errore sistematico
   **[da verificare]** (Q5, rinviata a U3).
@@ -281,7 +281,7 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
   o forno **[documentato: P-004]** (tempo di riscaldamento: Q4).
 - **Puntata e pieghe** (I4): la guida propone, secondo l'idratazione, una
   puntata con serie di pieghe che l'utente può cambiare: sotto 62% 0,5 h e
-  1 serie; 62–69% 1 h e 2 serie ogni 20 min; 70–77% 1,5 h e 3 serie ogni
+  1 serie ogni 15 min; 62–69% 1 h e 2 serie ogni 20 min; 70–77% 1,5 h e 3 serie ogni
   20 min; dal 78% 2 h e 4 serie ogni 20 min. Regola scritta dai mulini e
   dai siti di P-014 **[da verificare]** (Q32; tenuta dall'utente, U20): P-017 `non concluso`,
   scuole e manuali non pubblicano i numeri; i 6 dati di professionisti
@@ -291,8 +291,11 @@ pubblicate (P-004, parziale); poche fonti mettono in frigo davvero subito.
   solo i 23 490 casi della guida]**.
   La puntata sta dentro le ore di frigo scelte con lo slider: il frigo
   comincia alla fine della puntata e uscita e forno restano dove li mette
-  l'utente, con almeno 1 h di frigo; le pieghe cadono a intervalli fissi e
-  finiscono prima del frigo **[verificato: P-016]**.
+  l'utente, con almeno 1 h di frigo; le pieghe cadono a intervalli fissi, la
+  prima un intervallo dopo l'impasto, e finiscono prima del frigo
+  **[verificato: P-016]**. Limiti: puntata 0,5–3 h a mezz'ore, 0–6 serie,
+  10–45 min tra le serie a passi di 5; una puntata fuori limite si ignora
+  con un avviso **[verificato: test di C16]**.
 - **Forno di casa** (richiesta dell'utente, 2026-11-29; D15): tonda al
   massimo (250–300 °C) su pietra o acciaio preriscaldati 45 min, 6–8 min;
   teglia a 250 °C statico, sul fondo poi sul ripiano basso, 15–20 min,
@@ -413,7 +416,7 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D19 | W consigliato come intervallo, dalle ore equivalenti per la farina (ambiente + frigo/3) con una curva logaritmica stimata sulle schede dei mulini, ±25 W, limitato a 180–400; sostituisce l'avviso oltre 48 h; calcolato in `app/modello.js` | richiesta dell'utente (2026-12-03); P-013 `parziale`: una somma semplice delle ore non regge le schede, le fonti discordano di ±25–30 W, quindi un intervallo e non un numero (Q29) |
 | D20 | Miscela di due farine con la media pesata dei W sulle masse, obiettivo il centro dell'intervallo di D19, senza estrapolare fuori dai due W; i due W sono ingressi facoltativi della ricetta salvata, quindi anche del formato D13 e della sincronizzazione (le ricette senza W restano valide) | richiesta dell'utente e U12 (2026-12-03); P-013: fonte tecnica (IAOM 2023) e tre guide, formula inversa provata su 1000 casi; nessun componente nuovo |
 | D21 | Orari solo nell'interfaccia: l'utente fissa ora dell'impasto e del forno e divide il tempo con uno slider; modello, ricette, formato D13 e sincronizzazione restano in ore di frigo e di ambiente; alla riapertura tornano le ore, non gli orari | richiesta dell'utente (2026-12-08); C13 e C14 archiviate con i loro test (`test/interfaccia.test.mjs`); nessun cambio a D13, D17, D18 |
-| D23 | Puntata (I4): ingresso facoltativo del modello e della ricetta (ore, serie di pieghe, intervallo), solo con il frigo; le ore di puntata stanno dentro le ore di frigo dello slider e `calcola` le conta alla temperatura ambiente (D5), il frigo per il resto; la proposta di partenza viene dalla regola di §7; campo facoltativo del formato D13, della sincronizzazione e dell'esportazione, come i W di D20 (le ricette senza puntata restano valide) | P-016 (puntata dentro le ore di frigo, uscita e forno fermi); U18 (le ore di puntata come ore ambiente, rischio accettato); P-017 (regola, U20); precedente di D20 per i campi facoltativi; change C16 |
+| D23 | Puntata (I4): ingresso facoltativo del modello e della ricetta (ore, serie di pieghe, intervallo), solo con il frigo; le ore di puntata stanno dentro le ore di frigo dello slider e `calcola` le conta alla temperatura ambiente (D5), il frigo per il resto; la proposta di partenza viene dalla regola di §7; campo facoltativo del formato D13, della sincronizzazione e dell'esportazione, come i W di D20 (le ricette senza puntata restano valide); il programma ha l'evento `frigo` «In frigo» alla fine della puntata, da cui C17 ricava l'ingresso in frigo; limiti in §7, una puntata non valida si ignora con un avviso | P-016 (puntata dentro le ore di frigo, uscita e forno fermi); U18 (le ore di puntata come ore ambiente, rischio accettato); P-017 (regola, U20); precedente di D20 per i campi facoltativi; test della change C16 archiviata |
 | D22 | Guida (I4): i passi si ricavano dagli eventi di `calcola` più puntata e pieghe, senza cambiare il modello; istanti assoluti (ms UTC: le ore sono reali anche al cambio dell'ora); un solo impasto in corso, salvato nel dispositivo (istante d'inizio, ingressi, puntata) e non sincronizzato; aggiornamento con un timer e `visibilitychange`; con l'app chiusa nessun avviso, solo calendario (.ics) e Wake Lock | P-016 `parziale`: 126 esecuzioni e 7 casi a mano, pagina offline con il service worker del prodotto; P1 e D1 (nessun server per gli avvisi); estende D21 (gli orari restano dell'interfaccia) |
 
 ## 11. Questioni aperte

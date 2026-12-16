@@ -1,6 +1,6 @@
 // Ricette, osservazioni, analisi, esportazione e importazione (C4, C8, D12–D14, D18)
 // Logica pura: nessun accesso a DOM o storage.
-import { wValido, calcola, velocita, K, TIPI, CONVERSIONI } from './modello.js';
+import { wValido, calcola, velocita, K, TIPI, CONVERSIONI, leggiPuntata } from './modello.js';
 import * as U from './unione.js';
 
 export { visibili } from './unione.js';
@@ -34,6 +34,14 @@ export function ingressiValidi(i) {
   try { calcola(o); } catch { return null; }
   // W delle due farine (D20): facoltativi, solo in coppia; se non validi si scartano loro, non la ricetta
   if (wValido(i.w1) && wValido(i.w2)) { o.w1 = Math.round(i.w1); o.w2 = Math.round(i.w2); }
+  // puntata (D23): facoltativa; i numeri scritti come stringa si convertono, le chiavi in più si scartano;
+  // se non è valida con queste ore di frigo si scarta lei, non la ricetta
+  const p = i.puntata;
+  if (p && typeof p === 'object' && !Array.isArray(p)) {
+    const n = (x) => (x === '' || x == null ? NaN : +x);
+    const letta = leggiPuntata({ ore: n(p.ore), pieghe: n(p.pieghe), intervallo: n(p.intervallo) }, o.oreFrigo);
+    if (letta?.puntata) o.puntata = letta.puntata;
+  }
   return o;
 }
 
@@ -74,7 +82,9 @@ export function ricetta(r) {
   const nome = typeof r?.nome === 'string' ? r.nome.trim().slice(0, 40) : '';
   if (!nome || !ingressi) return null;
   const salvata = new Date(r.salvata ?? 0);
-  const q = r.quantita && Number.isFinite(+r.quantita.lievito) && Number.isFinite(+r.quantita.farina)
+  // una puntata scartata in lettura: le quantità salvate la contavano, si ricalcolano
+  const persa = r.ingressi.puntata != null && !ingressi.puntata;
+  const q = !persa && r.quantita && Number.isFinite(+r.quantita.lievito) && Number.isFinite(+r.quantita.farina)
     ? { farina: +r.quantita.farina, acqua: +r.quantita.acqua, sale: +r.quantita.sale, olio: +r.quantita.olio, lievito: +r.quantita.lievito }
     : quantita(ingressi);
   const eliminate = {};
@@ -133,8 +143,11 @@ export function erroreStimato(r, s) {
   if (s.scartoOre == null) return null;
   const c = calcola(r.ingressi);
   const prev = c.teq;
-  const oss = r.ingressi.oreFrigo * velocita(r.ingressi.tFrigo)
-    + Math.max(0, r.ingressi.oreAmbiente + s.scartoOre) * velocita(s.tReale ?? r.ingressi.tAmbiente);
+  // la puntata (D23) è passata a temperatura reale, dentro le ore di frigo
+  const p = leggiPuntata(r.ingressi.puntata, r.ingressi.oreFrigo)?.puntata?.ore ?? 0;
+  const tR = s.tReale ?? r.ingressi.tAmbiente;
+  const oss = (r.ingressi.oreFrigo - p) * velocita(r.ingressi.tFrigo) + p * velocita(tR)
+    + Math.max(0, r.ingressi.oreAmbiente + s.scartoOre) * velocita(tR);
   if (!(oss > 0)) return null;
   const usata = s.lievitoGrammi ? pctFresco(r, s.lievitoTipo ?? r.ingressi.lievito, s.lievitoGrammi) : pctFresco(r, r.ingressi.lievito, r.quantita.lievito);
   const giusta = usata * (oss / prev) ** K;
@@ -172,6 +185,7 @@ export function esportaJSON(lista, adesso = new Date()) {
 }
 
 const CSV_COLONNE = ['ricetta', 'tipo', 'impasto_g', 'idratazione_pct', 'ore_frigo', 't_frigo_c', 'ore_ambiente', 't_ambiente_c', 'farina_w1', 'farina_w2',
+  'puntata_ore', 'pieghe_serie', 'pieghe_intervallo_min',
   'farina_g', 'lievito_tipo', 'lievito_g_ricetta', 'lievito_modello_fresco_pct', 'data', 'esito', 'voto', 'lievito_tipo_usato',
   'lievito_g_usato', 'scarto_ore', 't_reale_c', 'farina_usata', 'errore_dose_modello_pct', 'note'];
 const csvCampo = (v) => {
@@ -190,6 +204,7 @@ export function esportaCSV(lista) {
     for (const s of cron) {
       const e = erroreStimato(r, s);
       righe.push([r.nome, i.tipo, i.impasto, i.idratazione, i.oreFrigo, i.tFrigo, i.oreAmbiente, i.tAmbiente, i.w1, i.w2,
+        i.puntata?.ore, i.puntata?.pieghe, i.puntata?.intervallo,
         r.quantita.farina, i.lievito, r.quantita.lievito, tondo(lievito, 4), s.data, s.esito, s.voto, s.lievitoTipo ?? i.lievito,
         s.lievitoGrammi ?? r.quantita.lievito, s.scartoOre, s.tReale, s.farina, e == null ? null : tondo(100 * e, 1), s.note]
         .map(csvCampo).join(','));

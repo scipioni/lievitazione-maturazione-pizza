@@ -156,3 +156,12 @@ test('C10: i W delle due farine passano dal server e arrivano uguali sul secondo
   assert.ok(!('w1' in b.Senza));
   assert.deepEqual(canon(unisciListe(A.lista, [])), canon(unisciListe(B.lista, [])));
 });
+
+test('C16 punto 7: la puntata passa dalla sincronizzazione', async () => {
+  const srv = server(), A = telefono(srv), B = telefono(srv);
+  const p = { ore: 1.5, pieghe: 3, intervallo: 25 };
+  A.fai((l, ora) => salva(l, 'Puntata', { ...ING(24), puntata: p }, ora));
+  await A.sync.sincronizza(); await B.sync.sincronizza();
+  assert.equal(elenco(B.lista).length, 1);
+  assert.deepEqual(elenco(B.lista)[0].ingressi.puntata, p);
+});

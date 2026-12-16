@@ -32,6 +32,7 @@ Q23, Q24, U8–U11) e a quella dell'iterazione 26 (2026-12-16: Q33). Le righe so
 | Q23 | (I2) Cancellazioni e rinomine tra dispositivi (§9). Tocca: D13, D17 | Prototipo | 2 | 2 | 4 | A | — | chiusa | P-011 smentita sull'invio unico; regole D18 verificate |
 | Q24 | (I2) Trasporto a pezzi, orologio, UTC, pulizia (§9). Tocca: D17 | Prototipo | 2 | 2 | 4 | A | — | chiusa | P-012 parziale: punti 1–6 sì; CPU in Q27 |
 | Q33 | (I4) Fasi e guida in tempo reale nella PWA: fase corrente, spiegazioni, avvisi con l'app chiusa senza server (§8). Tocca: P1, D1, D7, D21 | Ricerca+Prototipo | 2 | 2 | 4 | B | U17 | chiusa | P-016 parziale: fasi, guida offline e cambio dell'ora sì; nessun avviso ad app chiusa senza server (Q36, U19) |
+| Q35 | (I4) La puntata nel W consigliato: ore ambiente di D19 con o senza la puntata. Tocca: D19 | Ricerca | 2 | 1 | 2 | C | Q31 | chiusa | annotazione in C16 (`openspec/changes/archive/2026-12-16-puntata-modello/design.md`): le ore di puntata pesano nel W come ore ambiente, dentro il rischio U18; si guarda con l'impasto reale (C11) |
 
 ## Domande per l'utente
 

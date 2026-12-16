@@ -75,3 +75,10 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: D10 (pubblicazione)
 - Aggiornati: su richiesta dell'utente i commit di I4 sono uniti in due (affinamento I4 e C15; storia per iterazione nel ramo locale `affinamento-pre-squash-i4`); `main` portato a f77aa08 e pushato; Action verde; su https://impasto-pizza.pages.dev cache `impasto-v10`, versione 10; prova sul sito vero con il fuso Europe/Rome e l'orologio al 26/3/2027 18:07: forno dopodomani alle 23:07, uscita dal frigo dopodomani alle 19:07, nessun errore nella pagina
 - Non verificato: telefono vero (Q17)
+
+## 2026-12-16 · evento · change C16 `puntata-modello` archiviata
+- Tocca: D23, D5, D13, D19, Q35, C16
+- Aggiornati: change `puntata-modello` archiviata (`openspec/changes/archive/2026-12-16-puntata-modello`); puntata facoltativa nel calcolo, nella pagina («Puntata con pieghe») e nei dati (ultimi valori, preferite, JSON, CSV, sincronizzazione, errore stimato); evento `frigo` «In frigo» per C17; cache `impasto-v11`, versione 11; 78 test verdi; esito del criterio nel design, con il punto 6 reinterpretato dopo la prima esecuzione (tolleranza che non teneva conto del lievito arrotondato); specifica bozza 52 (§6 senza il [da verificare] di Q35, §7 con i limiti e la prima serie, D23 con l'evento `frigo`); contatore delle change archiviate a 2
+- Q35 chiusa per annotazione: le ore di puntata pesano nel W come ore ambiente, dentro il rischio U18 (design di C16); in `stato-archivio.md`
+- Provvisorie implementate: U18 (dose con la puntata, avviso a ogni uso), U20 (regola delle pieghe come proposta modificabile)
+- Prossima voce consigliata: proporre la change C17 `guida-tempo-reale`

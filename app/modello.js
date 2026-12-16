@@ -55,6 +55,42 @@ export function miscela(farina, w1, w2, obiettivo) {
   return { g1, g2, w: tot > 0 ? (g1 * w1 + g2 * w2) / tot : obiettivo, raggiunto: q >= 0 && q <= 1 };
 }
 
+/** Limiti della puntata prima del frigo (D23, P-016, P-017): ore a mezz'ore, minuti tra le serie a passi di 5. */
+export const PUNTATA = { oreMin: 0.5, oreMax: 3, frigoDopo: 1, piegheMax: 6, intervalloMin: 10, intervalloMax: 45, passo: 5 };
+
+/**
+ * Puntata letta con le ore di frigo: null se assente, { puntata } se valida, { motivo } se no.
+ * La prima serie di pieghe cade dopo un intervallo dall'impasto, l'ultima a pieghe · intervallo, prima del frigo.
+ */
+export function leggiPuntata(p, oreFrigo) {
+  if (p == null) return null;
+  const L = PUNTATA;
+  if (typeof p !== 'object' || Array.isArray(p) || !['ore', 'pieghe', 'intervallo'].every((k) => typeof p[k] === 'number' && Number.isFinite(p[k])))
+    return { motivo: 'formato dei valori non riconosciuto' };
+  const { ore, pieghe, intervallo } = p;
+  if (!(oreFrigo > 0)) return { motivo: 'senza ore di frigo non c\'è puntata' };
+  if (ore < L.oreMin || ore > L.oreMax || !Number.isInteger(ore * 2)) return { motivo: 'la durata va da 0,5 a 3 h, a mezz\'ore' };
+  if (!Number.isInteger(pieghe) || pieghe < 0 || pieghe > L.piegheMax) return { motivo: 'il numero di serie di pieghe va da 0 a 6' };
+  if (intervallo < L.intervalloMin || intervallo > L.intervalloMax || !Number.isInteger(intervallo / L.passo))
+    return { motivo: 'l\'intervallo tra una serie e l\'altra va da 10 a 45 min, a passi di 5' };
+  if (oreFrigo - ore < L.frigoDopo) return { motivo: 'dopo la puntata deve restare almeno 1 h di frigo' };
+  if (pieghe * intervallo >= ore * 60) return { motivo: 'le pieghe finiscono oltre la puntata: riduci le serie o allunga la puntata' };
+  return { puntata: { ore, pieghe, intervallo } };
+}
+
+/** Regola delle pieghe di §7 (P-017, U20): [idratazione fino a (esclusa), ore, serie, minuti tra le serie]. */
+export const REGOLA_PIEGHE = [[62, 0.5, 1, 15], [70, 1, 2, 20], [78, 1.5, 3, 20], [Infinity, 2, 4, 20]];
+
+/** Puntata di partenza: la fascia della regola, accorciata alla mezz'ora finché resta 1 h di frigo, con le serie che
+ *  finiscono prima del frigo; null sotto 0,5 h. */
+export function puntataProposta(idratazione, oreFrigo) {
+  if (!Number.isFinite(idratazione) || !Number.isFinite(oreFrigo)) return null;
+  const [, base, serie, intervallo] = REGOLA_PIEGHE.find(([fino]) => idratazione < fino);
+  const ore = Math.min(base, Math.floor((oreFrigo - PUNTATA.frigoDopo) * 2) / 2);
+  if (!(ore >= PUNTATA.oreMin)) return null;
+  return { ore, pieghe: Math.min(serie, Math.ceil((ore * 60) / intervallo) - 1), intervallo };
+}
+
 /** Fresco : secco attivo : istantaneo (P-001). */
 export const CONVERSIONI = { secco: 0.4, istantaneo: 0.33 };
 
@@ -71,14 +107,21 @@ function verifica(i) {
 
 /**
  * @param {{tipo:'tonda'|'teglia', impasto:number, idratazione:number, tAmbiente:number,
- *          oreFrigo:number, tFrigo?:number, oreAmbiente:number, w1?:number, w2?:number}} ingressi
+ *          oreFrigo:number, tFrigo?:number, oreAmbiente:number, w1?:number, w2?:number,
+ *          puntata?:{ore:number, pieghe:number, intervallo:number}|null}} ingressi
  *  w1, w2: W di due farine a disposizione, facoltativi; non cambiano dosi né orari.
+ *  puntata (D23): dentro le ore di frigo, contata a temperatura ambiente; non sposta uscita né forno.
  */
 export function calcola(ingressi) {
   const i = { tFrigo: 4, ...ingressi };
+  delete i.puntata;
   verifica(i);
   const t = TIPI[i.tipo];
-  const teq = i.oreFrigo * velocita(i.tFrigo) + i.oreAmbiente * velocita(i.tAmbiente);
+  const letta = leggiPuntata(ingressi.puntata, i.oreFrigo);
+  const pu = letta?.puntata ?? null;
+  if (pu) i.puntata = pu;
+  const p = pu ? pu.ore : 0;
+  const teq = (i.oreFrigo - p) * velocita(i.tFrigo) + (i.oreAmbiente + p) * velocita(i.tAmbiente);
   if (!(teq > 0)) throw new RangeError('Servono ore di lievitazione (frigo o ambiente)');
 
   const lievitoPct = C * teq ** -K * t.fattore;
@@ -89,6 +132,10 @@ export function calcola(ingressi) {
   const forno = i.oreFrigo + i.oreAmbiente;
   const staglio = i.oreFrigo > 0 ? uscita : i.tipo === 'tonda' ? Math.min(0.5, i.oreAmbiente) : 0;
   const eventi = [{ codice: 'impasto', nome: 'Impasto e frigo', ore: 0 }];
+  if (pu) {
+    eventi[0] = { codice: 'impasto', nome: 'Impasto e puntata', ore: 0, dettaglio: pu.pieghe ? `${pu.pieghe} serie di pieghe ogni ${pu.intervallo} min` : 'senza pieghe' };
+    eventi.push({ codice: 'frigo', nome: 'In frigo', ore: p });
+  }
   if (i.oreFrigo > 0) eventi.push({ codice: 'uscita', nome: 'Uscita dal frigo', ore: uscita });
   eventi.push({ codice: 'staglio', nome: i.tipo === 'tonda' ? 'Staglio dei panielli' : 'Staglio in panetti', ore: staglio });
   if (i.tipo === 'teglia') eventi.push({ codice: 'stesura', nome: 'Stesura in teglia', ore: Math.max(staglio, forno - 1) });
@@ -106,7 +153,11 @@ export function calcola(ingressi) {
     a('fuori-intervallo', 'Valori fuori dall\'intervallo verificato (frigo fino a 72 h a 2–8 °C, ambiente fino a 24 h a 18–26 °C): dose indicativa.');
   if (i.tipo === 'teglia')
     a('teglia-provvisoria', 'Dose della teglia provvisoria: le ricette pubblicate vanno da 2 a 6 volte la tonda. Annota com\'è andata.');
-  const farinaW = wConsigliato(i);
+  if (pu)
+    a('puntata-indicativa', 'Con la puntata la dose è indicativa: le ore di puntata contano come ore a temperatura ambiente, non ancora provato su un impasto reale. Annota com\'è andata.');
+  if (letta?.motivo) a('puntata-non-valida', `Puntata non valida: ${letta.motivo}. Calcolo senza puntata.`);
+  // Q35: le ore di puntata pesano nel W come ore ambiente
+  const farinaW = wConsigliato(pu ? { ...i, oreFrigo: i.oreFrigo - p, oreAmbiente: i.oreAmbiente + p } : i);
   if (farinaW.oltre) a('farina-oltre', `Programma oltre la scala delle farine (W ${W_FARINA.scala}): accorcialo o usa la farina più forte che hai.`);
   const dato = (v) => typeof v === 'number' && !Number.isNaN(v);
   if ([i.w1, i.w2].some((v) => dato(v) && !wValido(v)))
@@ -131,6 +182,7 @@ export function calcola(ingressi) {
     forno: { ...t.forno },
     farinaW,
     ...(mix ? { miscela: mix } : {}),
+    ...(pu ? { puntata: { ...pu } } : {}),
     eventi,
     avvisi,
   };

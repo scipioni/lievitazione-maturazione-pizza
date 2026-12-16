@@ -182,3 +182,87 @@ test('C10: JSON di andata e ritorno con i W, file senza W, colonne del CSV', () 
   assert.deepEqual([riga('Con')[c1], riga('Con')[c2]], ['240', '400']);
   assert.deepEqual([riga('Senza')[c1], riga('Senza')[c2]], ['', '']);
 });
+
+// --- C16 puntata-modello: punti 6 e 7 del criterio (openspec/changes/puntata-modello/design.md) ---
+const P = (ore, pieghe, intervallo) => ({ ore, pieghe, intervallo });
+const tonda = { tipo: 'tonda', lievito: 'fresco', impasto: 1000, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6 };
+const vicinoPct = (e, atteso, msg) => assert.ok(Math.abs(100 * e - atteso) <= 0.5, `${msg}: ${100 * e} contro ${atteso}`);
+
+test('C16 punto 6: errore stimato con la puntata', () => {
+  // non regressione: senza puntata in orario l'errore è nullo
+  const s = salva([], 's', tonda)[0];
+  assert.ok(Math.abs(erroreStimato(s, { scartoOre: 0 })) < 0.005);
+  // nuove
+  let l = salva([], 't', { ...tonda, puntata: P(1, 2, 20) });
+  const r = l[0];
+  assert.deepEqual(r.ingressi.puntata, P(1, 2, 20));
+  assert.ok(Math.abs(erroreStimato(r, { scartoOre: 0 })) < 0.005, 'in orario');
+  const casi = [[{ scartoOre: 0, lievitoGrammi: 1.14 }, -10.9, 'dose senza puntata'], [{ scartoOre: 1, tReale: 18 }, 9.6, '1 h di ritardo a 18 °C'],
+    [{ scartoOre: -7 }, 220.2, 'anticipo di 7 h']];
+  // reinterpretato dopo la prima esecuzione (design.md, esito del punto 6): i valori letterali valgono per la formula,
+  // con le quantità esatte; la ricetta dell'app ha il lievito arrotondato a 0,01 g (1,02 invece di 1,0179 g), che sposta
+  // 1 + errore dello 0,2%: entro lo 0,5% da quella esatta
+  const c = calcola(r.ingressi);
+  const esatta = { ...r, quantita: { ...r.quantita, farina: c.grammi.farina, lievito: c.grammi.fresco } };
+  for (const [o, atteso, msg] of casi) {
+    vicinoPct(erroreStimato(esatta, o), atteso, msg + ' (quantità esatte)');
+    const rel = (1 + erroreStimato(r, o)) / (1 + erroreStimato(esatta, o)) - 1;
+    assert.ok(Math.abs(rel) <= 0.005, msg + ': ' + rel);
+  }
+  casi.forEach(([o], n) => { l = aggiungiOsservazione(l, r.id, { esito: 'giusto', ...o }, new Date(Date.UTC(2026, 11, 1 + n))); });
+  const righe = esportaCSV(l).slice(1).trim().split('\r\n');
+  const k = righe[0].split(',').indexOf('errore_dose_modello_pct');
+  assert.deepEqual(righe.slice(1).map((x) => +x.split(',')[k]), [-10.9, 9.6, 220.2].map((v, n) => Math.round(1000 * erroreStimato(l[0], l[0].osservazioni.find((o) => o.registrata === new Date(Date.UTC(2026, 11, 1 + n)).toISOString()))) / 10));
+  const errori = l[0].osservazioni.map((o) => erroreStimato(l[0], o));
+  assert.ok(Math.abs(riepilogo(l[0]).erroreMedio - errori.reduce((a, b) => a + b, 0) / 3) < 1e-12, 'errore medio');
+  vicinoPct(riepilogo(l[0]).erroreMedio, (-10.9 + 9.6 + 220.2) / 3, 'errore medio');
+});
+
+test('C16 punto 7: la puntata nei dati', async () => {
+  const { ingressiValidi } = await import('../app/ricette.js');
+  const p = P(1.5, 3, 25), con = { ...tonda, puntata: p };
+  const t1 = new Date('2026-12-01T10:00:00Z'), t2 = new Date('2026-12-02T10:00:00Z');
+  // non regressione: un file precedente, senza puntata, si importa senza scarti e si rilegge identico
+  let vecchie = salva([], 'Vecchia', tonda, t1);
+  vecchie = aggiungiOsservazione(vecchie, vecchie[0].id, { esito: 'giusto', scartoOre: 0 }, t2);
+  const fileVecchio = esportaJSON(vecchie);
+  const iv = importa([], fileVecchio);
+  assert.deepEqual([iv.nuove, iv.scartate], [1, 0]);
+  assert.deepEqual([iv.lista[0].ingressi, iv.lista[0].quantita, iv.lista[0].osservazioni.map((o) => o.id)], [vecchie[0].ingressi, vecchie[0].quantita, vecchie[0].osservazioni.map((o) => o.id)]);
+  // nuove: salva e rilettura
+  const l = salva([], 'Con', con, t1);
+  assert.deepEqual(l[0].ingressi.puntata, p);
+  assert.deepEqual(ricetta(JSON.parse(JSON.stringify(l[0]))).ingressi.puntata, p);
+  // JSON in una lista vuota
+  assert.deepEqual(importa([], esportaJSON(l)).lista[0].ingressi.puntata, p);
+  // sopra la stessa ricetta senza puntata: il file più recente vince, il più vecchio no
+  const senza = salva([], 'S', tonda, t1);
+  const nuova = salva(senza, 'S', con, t2);
+  const ra = importa(senza, esportaJSON(nuova));
+  assert.equal(ra.aggiornate, 1);
+  assert.deepEqual(ra.lista[0].ingressi.puntata, p);
+  const vecchiaCon = salva([], 'S', con, t1);
+  const recenteSenza = salva(vecchiaCon, 'S', tonda, t2);
+  const rb = importa(recenteSenza, esportaJSON(vecchiaCon));
+  assert.equal(rb.aggiornate, 0);
+  assert.equal(rb.lista[0].ingressi.puntata, undefined);
+  // stringhe convertite, chiavi in più scartate
+  assert.deepEqual(ingressiValidi({ ...tonda, puntata: { ore: '1.5', pieghe: '3', intervallo: '25', extra: 1 } }).puntata, p);
+  // CSV: tre colonne dopo farina_w2
+  let due = salva(salva([], 'A', con, t1), 'B', tonda, t2);
+  for (const r of due) due = aggiungiOsservazione(due, r.id, { esito: 'giusto' }, t2);
+  const righe = esportaCSV(due).slice(1).trim().split('\r\n').map((x) => x.split(','));
+  const k = righe[0].indexOf('farina_w2');
+  assert.deepEqual(righe[0].slice(k + 1, k + 4), ['puntata_ore', 'pieghe_serie', 'pieghe_intervallo_min']);
+  const riga = (n) => righe.find((x) => x[0] === n);
+  assert.deepEqual(riga('A').slice(k + 1, k + 4), ['1.5', '3', '25']);
+  assert.deepEqual(riga('B').slice(k + 1, k + 4), ['', '', '']);
+  // puntata non valida per le ore della ricetta: si rilegge senza, con le osservazioni e le quantità ricalcolate
+  const finta = { farina: 600, acqua: 390, sale: 17, olio: 0, lievito: 0.5 };
+  const rotta = ricetta({ nome: 'R', ingressi: { ...tonda, oreFrigo: 2, puntata: p }, quantita: finta, salvata: t1.toISOString(),
+    osservazioni: [{ id: 'o1', esito: 'giusto', data: t2.toISOString() }] });
+  assert.ok(rotta);
+  assert.equal(rotta.ingressi.puntata, undefined);
+  assert.deepEqual(rotta.osservazioni.map((o) => o.id), ['o1']);
+  assert.deepEqual(rotta.quantita, quantita({ ...tonda, oreFrigo: 2 }));
+});

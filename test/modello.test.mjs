@@ -1,7 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { calcola, CONVERSIONI, wConsigliato, miscela } from '../app/modello.js';
+import { gunzipSync } from 'node:zlib';
+import * as M from '../app/modello.js';
+import { griglia } from './dati/griglia-c16.mjs';
+const { calcola, CONVERSIONI, wConsigliato, miscela } = M;
 
 const base = { tipo: 'tonda', impasto: 1000, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6 };
 const ore = (r, c) => r.eventi.find((e) => e.codice === c)?.ore;
@@ -140,5 +143,146 @@ test('miscela nel piano: facoltativa, sulla farina del piano, mai sulle dosi', (
     assert.deepEqual(r.avvisi.map((a) => a.codice), ['w-non-valido']);
     assert.equal(r.miscela, undefined);
     assert.deepEqual(r.grammi, senza.grammi);
+  }
+});
+
+// --- C16 puntata-modello (D23, Q35): criterio in openspec/changes/puntata-modello/design.md ---
+const P = (ore, pieghe, intervallo) => ({ ore, pieghe, intervallo });
+const vicino = (a, b, tol, msg = '') => assert.ok(Math.abs(a - b) <= tol, `${msg} ${a} contro ${b}`);
+const codici = (r) => r.avvisi.map((a) => a.codice);
+const proposta = (...a) => (typeof M.puntataProposta === 'function' ? M.puntataProposta(...a) : undefined);
+
+test('C16 punto 1: senza puntata il risultato è quello del codice com\'era (f77aa08)', () => {
+  const rif = JSON.parse(gunzipSync(readFileSync(new URL('./dati/calcola-f77aa08.json.gz', import.meta.url))));
+  const g = griglia();
+  assert.equal(rif.length, g.length);
+  g.forEach((i, n) => {
+    assert.deepEqual(calcola(i), rif[n]);
+    for (const puntata of [null, undefined]) assert.deepEqual(calcola({ ...i, puntata }), rif[n]);
+  });
+});
+
+test('C16 punto 2: dose e W con la puntata contata a temperatura ambiente', () => {
+  const teglia = { ...base, tipo: 'teglia', idratazione: 80, tAmbiente: 22, oreAmbiente: 5 };
+  // non regressione
+  vicino(calcola(base).grammi.fresco, 1.14, 0.005);
+  vicino(calcola(teglia).grammi.fresco, 3.58, 0.005);
+  assert.ok(!codici(calcola({ ...base, oreFrigo: 72, oreAmbiente: 9 })).includes('farina-oltre'));
+  // nuove
+  let r = calcola({ ...base, puntata: P(1, 2, 20) });
+  vicino(r.grammi.fresco, 1.02, 0.005, 'fresco'); vicino(r.teq, 9.611, 0.001, 'teq');
+  assert.deepEqual([r.farinaW.min, r.farinaW.max], [303, 353]);
+  r = calcola({ ...base, puntata: P(2.5, 3, 25) });
+  vicino(r.grammi.fresco, 0.87, 0.005, 'fresco'); vicino(r.teq, 10.941, 0.001, 'teq');
+  assert.deepEqual([r.farinaW.min, r.farinaW.max], [308, 358]);
+  r = calcola({ ...teglia, puntata: P(2, 4, 20) });
+  vicino(r.grammi.fresco, 2.74, 0.005, 'fresco'); vicino(r.teq, 11.291, 0.001, 'teq');
+  assert.deepEqual([r.farinaW.min, r.farinaW.max], [301, 351]);
+  const m = calcola({ ...base, w1: 240, w2: 400, puntata: P(1, 2, 20) }).miscela;
+  assert.deepEqual([m.g1, m.g2], [268, 327]);
+  assert.ok(codici(calcola({ ...base, oreFrigo: 72, oreAmbiente: 9, puntata: P(3, 0, 20) })).includes('farina-oltre'));
+});
+
+const fuoriEventi = (r) => r.eventi.filter((e) => e.codice !== 'impasto' && e.codice !== 'frigo');
+const avvisiBase = (r) => codici(r).filter((c) => c !== 'dose-piccola' && c !== 'farina-oltre').sort();
+function eventiConPuntata(i, p, dettaglio) {
+  const s = calcola(i), c = calcola({ ...i, puntata: p });
+  const ctx = JSON.stringify([i, p]);
+  assert.deepEqual(fuoriEventi(c), fuoriEventi(s), ctx);
+  assert.equal(c.eventi.length, s.eventi.length + 1, ctx);
+  assert.deepEqual(c.eventi[0], { codice: 'impasto', nome: 'Impasto e puntata', ore: 0, dettaglio }, ctx);
+  assert.deepEqual(c.eventi[1], { codice: 'frigo', nome: 'In frigo', ore: p.ore }, ctx);
+  assert.deepEqual(c.puntata, p, ctx);
+  assert.deepEqual(avvisiBase(c), [...avvisiBase(s), 'puntata-indicativa'].sort(), ctx);
+}
+const dettaglio = (p) => (p.pieghe ? p.pieghe + ' serie di pieghe ogni ' + p.intervallo + ' min' : 'senza pieghe');
+
+test('C16 punto 3: eventi e uscite con la puntata', () => {
+  // non regressione: senza puntata il primo evento è «Impasto e frigo», nessun evento frigo
+  assert.equal(calcola(base).eventi[0].nome, 'Impasto e frigo');
+  assert.ok(!calcola(base).eventi.some((e) => e.codice === 'frigo'));
+  // nuove
+  eventiConPuntata(base, P(1, 2, 20), '2 serie di pieghe ogni 20 min');
+  eventiConPuntata(base, P(2.5, 3, 25), '3 serie di pieghe ogni 25 min');
+  eventiConPuntata(base, P(1, 1, 25), '1 serie di pieghe ogni 25 min');
+  eventiConPuntata(base, P(3, 0, 20), 'senza pieghe');
+  eventiConPuntata({ ...base, tipo: 'teglia', idratazione: 80, tAmbiente: 22, oreAmbiente: 5 }, P(2, 4, 20), '4 serie di pieghe ogni 20 min');
+  eventiConPuntata({ ...base, w1: 240, w2: 400 }, P(1, 2, 20), '2 serie di pieghe ogni 20 min');
+  let n = 0;
+  for (const i of griglia().filter((x) => x.oreFrigo >= 6)) {
+    const pr = proposta(i.idratazione, i.oreFrigo);
+    assert.ok(pr, 'proposta mancante ' + JSON.stringify(i));
+    eventiConPuntata(i, pr, dettaglio(pr));
+    eventiConPuntata(i, P(3, 6, 25), '6 serie di pieghe ogni 25 min');
+    n++;
+  }
+  assert.equal(n, 1296);
+});
+
+const VALIDE = [
+  [{}, P(0.5, 1, 15)], [{}, P(3, 2, 20)], [{ oreFrigo: 3 }, P(2, 2, 20)], [{}, P(1, 0, 20)], [{}, P(3, 6, 25)],
+  [{}, P(1, 2, 10)], [{}, P(1, 1, 45)], [{}, P(1, 2, 25)],
+];
+const NON_VALIDE = [
+  [{ oreFrigo: 0, oreAmbiente: 8 }, P(1, 2, 20), /frigo/], [{ oreFrigo: 2 }, P(1.5, 2, 20), /frigo/], [{ oreFrigo: 2.25 }, P(1.5, 2, 20), /frigo/],
+  [{}, P(0.4, 0, 20), /durata/], [{}, P(3.5, 2, 20), /durata/], [{}, P(1.25, 1, 20), /durata/],
+  [{}, P(2, 7, 10), /numero di serie/], [{}, P(1, -1, 20), /numero di serie/], [{}, P(1, 1.5, 20), /numero di serie/],
+  [{}, P(1, 1, 50), /intervallo/], [{}, P(1, 1, 9), /intervallo/], [{}, P(1, 1, 12), /intervallo/],
+  [{}, P(1, 3, 20), /oltre la puntata/],
+  [{}, P('1', 2, 20), /formato/], [{}, P(NaN, 2, 20), /formato/], [{}, P(Infinity, 2, 20), /formato/], [{}, { pieghe: 2, intervallo: 20 }, /formato/],
+  [{}, 1, /formato/], [{}, 'x', /formato/], [{}, [1, 2, 20], /formato/],
+];
+
+test('C16 punto 4: puntate valide e non valide', () => {
+  // non regressione: gli stessi ingressi senza puntata non lanciano e non hanno avvisi della puntata
+  for (const [i] of [...VALIDE, ...NON_VALIDE]) assert.ok(!codici(calcola({ ...base, ...i })).some((c) => c.startsWith('puntata')));
+  // nuove
+  for (const [i, p] of VALIDE) {
+    const r = calcola({ ...base, ...i, puntata: p });
+    assert.ok(codici(r).includes('puntata-indicativa') && !codici(r).includes('puntata-non-valida'), JSON.stringify([i, p]));
+    assert.deepEqual(r.puntata, p);
+  }
+  for (const [i, p, motivo] of NON_VALIDE) {
+    const ctx = JSON.stringify([i, p, String(motivo)]);
+    const s = calcola({ ...base, ...i });
+    let r;
+    assert.doesNotThrow(() => { r = calcola({ ...base, ...i, puntata: p }); }, ctx);
+    const nv = r.avvisi.filter((a) => a.codice === 'puntata-non-valida');
+    assert.equal(nv.length, 1, ctx);
+    assert.match(nv[0].testo, motivo, ctx);
+    assert.ok(!codici(r).includes('puntata-indicativa'), ctx);
+    assert.equal(r.puntata, undefined, ctx);
+    assert.ok(!r.eventi.some((e) => e.codice === 'frigo'), ctx);
+    assert.deepEqual([r.grammi, r.teq, r.farinaW, r.eventi], [s.grammi, s.teq, s.farinaW, s.eventi], ctx);
+  }
+});
+
+/** Regola di §7 scritta a parte: fascia, poi la puntata scende a mezz'ore finché restano 1 h di frigo, poi le serie. */
+function regola(idr, frigo) {
+  const [ore, pieghe, intervallo] = idr < 62 ? [0.5, 1, 15] : idr < 70 ? [1, 2, 20] : idr < 78 ? [1.5, 3, 20] : [2, 4, 20];
+  let p = ore;
+  while (p >= 0.5 && frigo - p < 1) p -= 0.5;
+  if (p < 0.5) return null;
+  let s = pieghe;
+  while (s > 0 && s * intervallo >= p * 60) s--;
+  return { ore: p, pieghe: s, intervallo };
+}
+
+test('C16 punto 5: puntata proposta dalla regola di §7', () => {
+  // non regressione: il calcolo senza puntata non dipende dalla proposta
+  assert.deepEqual(calcola(base).avvisi, []);
+  // nuove
+  assert.equal(typeof M.puntataProposta, 'function');
+  const casi = [[61.9, 24, P(0.5, 1, 15)], [62, 24, P(1, 2, 20)], [69.9, 24, P(1, 2, 20)], [70, 24, P(1.5, 3, 20)], [77.9, 24, P(1.5, 3, 20)],
+    [78, 24, P(2, 4, 20)], [80, 2, P(1, 2, 20)], [65, 1.5, P(0.5, 1, 20)], [65, 1.4, null], [65, 0, null]];
+  for (const [idr, f, atteso] of casi) assert.deepEqual(M.puntataProposta(idr, f), atteso, idr + '% ' + f + ' h');
+  for (let idr = 50; idr <= 90; idr += 0.5) for (let min = 0; min <= 72 * 60; min++) {
+    const f = min / 60, pr = M.puntataProposta(idr, f);
+    assert.deepEqual(pr, regola(idr, f), idr + '% ' + min + ' min');
+    assert.equal(pr != null, f >= 1.5, idr + '% ' + min + ' min');
+    if (pr) {
+      const r = calcola({ ...base, idratazione: idr, oreFrigo: f, puntata: pr });
+      assert.ok(codici(r).includes('puntata-indicativa') && !codici(r).includes('puntata-non-valida'), idr + '% ' + min + ' min');
+    }
   }
 });

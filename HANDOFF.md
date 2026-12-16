@@ -7,7 +7,7 @@ PWA offline su https://impasto-pizza.pages.dev, con quaderno di esperienze
 (I1), account facoltativo con Telegram (I2), W consigliato e miscela (I3).
 In affinamento con il metodo Spirale (skill 1.14) l'incremento **I4**:
 puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
-`docs/architettura.md` (bozza 50); traguardi, backlog, domande e rischi in
+`docs/architettura.md` (bozza 52); traguardi, backlog, domande e rischi in
 `docs/affinamento/stato.md`; cronologia in `docs/affinamento/diario.md`.
 
 **Fatto e verificato (I4, solo specifica e prototipi, nulla nell'app)**
@@ -22,26 +22,27 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
   manuali non pubblicano i numeri di puntata e pieghe; la guida propone una
   regola provvisoria modificabile, tenuta dall'utente (U20); Q32 rinviata. I criteri 1–4
   del LCA di I4 sono soddisfatti.
-- C15 `orari-cambio-ora` (Q37) implementata e archiviata: gli orari del
-  programma restano giusti al cambio dell'ora (7 casi Europe/Rome, falliti
-  sul codice vecchio); cache `impasto-v10`; `npm test` 67/67. **Pubblicata
-  il 2026-12-16** (versione 10 sul sito, provata con il fuso
-  Europe/Rome).
+- C15 `orari-cambio-ora` (Q37) pubblicata il 2026-12-16 (versione 10, provata sul
+  sito con il fuso Europe/Rome).
+- C16 `puntata-modello` (D23, Q35) implementata e archiviata: puntata facoltativa
+  nel calcolo (contata a temperatura ambiente dentro le ore di frigo, anche
+  nel W: Q35 chiusa), sezione «Puntata con pieghe», evento «In frigo», dati
+  (preferite, JSON, CSV, sync, errore stimato); cache `impasto-v11`;
+  `npm test` 78/78. Punto 6 del criterio reinterpretato (arrotondamento del
+  lievito), scritto nel design.
 
 **Non fatto / non verificato**
-- R07 confermata (2026-12-16): **LCA di I4 raggiunto**; piano delle change di
-  I4 scritto (C15–C18, D23); C15 archiviata, C16–C18 da fare.
-- Q34 (prova d'uso della guida), Q35 (puntata nel W), Q36 (.ics sul
+- C17 `guida-tempo-reale` e C18 `prova-guida` da fare.
+- Q34 (prova d'uso della guida), Q36 (.ics sul
   telefono), Q38 (testi della guida).
 - Da prima: telefono vero (Q17), Telegram vero (Q25), CPU delle Functions
   (Q27), C9 non archiviata, impasto reale (U3, C11).
 
 ## 2. Git
 
-- `main` e `affinamento` a f77aa08 (I4 unito in due commit: affinamento e
-  C15); `main` pushato il 2026-12-16 e pubblicato. `origin/affinamento` è
-  ancora a 6e13ce4 (il push sarebbe un avanzamento semplice, nessuna riscrittura). Il commit di
-  questa nota e del diario è solo locale.
+- `affinamento` e `main` allineati e pushati con il commit di C16
+  (vedi `git log -1`); la pubblicazione della versione 11 è nel commit
+  successivo con il diario.
 - Backup locali della storia per iterazione: `affinamento-pre-squash`,
   `affinamento-pre-squash-i4`.
 
@@ -60,8 +61,8 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 
 ## 5. Prossimi passi
 
-1. Proporre con OpenSpec la change C16 `puntata-modello`, poi C17
-   `guida-tempo-reale`, C18 `prova-guida`.
+1. Proporre con OpenSpec la change C17 `guida-tempo-reale`, poi C18
+   `prova-guida`.
 2. Utente: prove dal telefono (Q17 con `docs/prova-telefono.md`, Q25) e
    impasto reale con la puntata (C11).
 3. Push solo su richiesta.
