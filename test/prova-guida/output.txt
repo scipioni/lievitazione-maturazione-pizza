@@ -1,0 +1,337 @@
+== punto 0, inizio
+{
+ "quando": "inizio",
+ "file": 16,
+ "diversi": [],
+ "porcelain": "(vuoto)",
+ "origin_main": "563908f",
+ "deploy": "c9289231-4c62-4c44-9029-8a759b03e6ed\nc9289231-4c62-4c44-9029-8a759b03e6ed",
+ "ok": true
+}
+== punto 1 (banco di P-016)
+{
+ "ok": true,
+ "prodotto": {
+  "casi": 42,
+  "esecuzioni": 126,
+  "mano": {
+   "H1": true,
+   "H2": true,
+   "H3": true,
+   "H4": true,
+   "H5": true,
+   "H6": true,
+   "H7": true
+  },
+  "errori": 0,
+  "primi": [],
+  "confini": false,
+  "soloStato": false
+ },
+ "varianti": {
+  "ora ingenua": {
+   "cadute": [
+    "H4",
+    "H5",
+    "H6"
+   ],
+   "confini": true,
+   "solo_stato": false,
+   "errori": 172,
+   "come_atteso": true
+  },
+  "piega mancante": {
+   "cadute": [
+    "H1",
+    "H4",
+    "H7"
+   ],
+   "confini": false,
+   "solo_stato": false,
+   "errori": 75,
+   "come_atteso": true
+  },
+  "sposta 15 min": {
+   "cadute": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6",
+    "H7"
+   ],
+   "confini": true,
+   "solo_stato": false,
+   "errori": 663,
+   "come_atteso": true
+  },
+  "confine vecchio": {
+   "cadute": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6",
+    "H7"
+   ],
+   "confini": true,
+   "solo_stato": true,
+   "errori": 133,
+   "come_atteso": true
+  }
+ }
+}
+== punti 2 sul sito https://impasto-pizza.pages.dev/
+{
+ "esiti": {
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "e": true,
+  "f": true,
+  "g": true,
+  "h": true,
+  "i": true
+ },
+ "ripetuti": []
+}
+== punto 3: .ics del sito e file guasto di P-016
+{
+ "sito": {
+  "nome": "impasto.ics",
+  "icalendar": "6.3.1",
+  "ok": true,
+  "difetti": []
+ },
+ "guasto": {
+  "icalendar": "6.3.1",
+  "ok": false,
+  "difetti": [
+   "riga senza CRLF: b'UID:h1-0-1797354420000@impasto-pizza\\nDTS'",
+   "VEVENT 0: ACTION None"
+  ]
+ }
+}
+== punto 4 sul sito
+{
+ "ok": true,
+ "chromium": "Chrome/159.0.8154.58",
+ "sessione": "wayland",
+ "passi": [
+  [
+   "spunta",
+   {
+    "r": 1,
+    "ril": 0,
+    "attivo": true,
+    "vis": "visible",
+    "spunta": true
+   }
+  ],
+  [
+   "altra scheda",
+   {
+    "r": 1,
+    "ril": 1,
+    "attivo": false,
+    "vis": "hidden",
+    "spunta": true
+   }
+  ],
+  [
+   "ritorno",
+   {
+    "r": 2,
+    "ril": 1,
+    "attivo": true,
+    "vis": "visible",
+    "spunta": true
+   }
+  ],
+  [
+   "spunta tolta",
+   {
+    "r": 2,
+    "ril": 2,
+    "attivo": false,
+    "vis": "visible",
+    "spunta": false
+   }
+  ],
+  [
+   "ciclo dopo la spunta tolta",
+   {
+    "r": 2,
+    "ril": 2,
+    "attivo": false,
+    "vis": "visible",
+    "spunta": false
+   }
+  ]
+ ]
+}
+== copia locale intatta (deve passare tutto)
+{
+ "esiti": {
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "e": true,
+  "f": true,
+  "g": true,
+  "h": true,
+  "i": true
+ },
+ "ics": true,
+ "wakelock": true
+}
+== varianti sbagliate (ciascuna deve fallire nella sua sotto-verifica)
+{
+ "senza timer": {
+  "esiti": {
+   "a": "[2a] 30 s prima del passo 1: [\"fase\",\"Puntata\",\"Impasta, copri e lascia riposare a temperatura ambiente.\",\"15 min\",1] invece di [\"fase\",\"Puntata\",\"Impasta, copri e lascia riposare a temperatura ambiente.\",\"meno di 1 min\",1]",
+   "b": "[2b] 30 s prima del passo 1: [\"fase\",\"In frigo\",\"Impasta, copri il contenitore e mettilo in frigo.\",\"48 h 00 min\",1] invece di [\"fase\",\"In frigo\",\"Impasta, copri il contenitore e mettilo in frigo.\",\"meno di 1 min\",1]",
+   "d": true
+  },
+  "deve_fallire": [
+   "a",
+   "b"
+  ],
+  "deve_passare": [
+   "d"
+  ],
+  "come_atteso": true
+ },
+ "senza visibilitychange": {
+  "esiti": {
+   "d": "[2d] dopo la sospensione, entro 1 s: [\"fase\",\"Puntata\",\"Impasta, copri e lascia riposare a temperatura ambiente.\",\"15 min\"] invece di [\"fase\",\"In frigo\",\"Copri bene e metti l'impasto in frigo.\",\"21 h 00 min\"]"
+  },
+  "deve_fallire": [
+   "d"
+  ],
+  "deve_passare": [],
+  "come_atteso": true
+ },
+ "senza salvataggio": {
+  "esiti": {
+   "e": "[2e] ingressi e inizio salvati: [null,null,null,null,null] invece di [\"tonda\",24,4,{\"ore\":1,\"pieghe\":3,\"intervallo\":15},1797354420000]"
+  },
+  "deve_fallire": [
+   "e"
+  ],
+  "deve_passare": [],
+  "come_atteso": true
+ },
+ "guida.js fuori dalla lista": {
+  "esiti": {
+   "e": "[2e-cache] guida.js non è nella cache impasto-v12 subito dopo l'installazione"
+  },
+  "deve_fallire": [
+   "e-cache"
+  ],
+  "deve_passare": [],
+  "come_atteso": true
+ },
+ "ora ingenua": {
+  "esiti": {
+   "c": "[2c] H4 istanti: [1806080820000,1806081720000,1806082620000,1806083520000,1806084420000,1806250020000,1806261720000,1806264420000] invece di [1806080820000,1806081720000,1806082620000,1806083520000,1806084420000,1806253620000,1806265320000,1806268020000]"
+  },
+  "deve_fallire": [
+   "c"
+  ],
+  "deve_passare": [],
+  "come_atteso": true
+ },
+ "avvio dall'ora del modulo": {
+  "esiti": {
+   "f": "[2f] ingressi e inizio salvati: [\"tonda\",24,4,{\"ore\":1,\"pieghe\":3,\"intervallo\":15},1797354420000] invece di [\"tonda\",24,4,{\"ore\":1,\"pieghe\":3,\"intervallo\":15},1797356820000]"
+  },
+  "deve_fallire": [
+   "f"
+  ],
+  "deve_passare": [],
+  "come_atteso": true
+ },
+ "orari nel fuso fisso Europe/Rome": {
+  "esiti": {
+   "g": "[2g] orari mostrati a Londra: [\"mar 18:07\",\"mar 18:22\",\"mar 18:37\",\"mar 18:52\",\"mar 19:07\",\"mer 18:07\",\"mer 21:22\",\"mer 22:07\"] invece di [\"mar 17:07\",\"mar 17:22\",\"mar 17:37\",\"mar 17:52\",\"mar 18:07\",\"mer 17:07\",\"mer 20:22\",\"mer 21:07\"]"
+  },
+  "deve_fallire": [
+   "g"
+  ],
+  "deve_passare": [],
+  "come_atteso": true
+ },
+ "Termina che non cancella": {
+  "esiti": {
+   "h": "[2h] Termina accettato non ha tolto l'impasto in corso"
+  },
+  "deve_fallire": [
+   "h"
+  ],
+  "deve_passare": [],
+  "come_atteso": true
+ },
+ "larghezza fissa 400 px": {
+  "esiti": {
+   "i": "[2i] scorrimento orizzontale"
+  },
+  "deve_fallire": [
+   "i"
+  ],
+  "deve_passare": [],
+  "come_atteso": true
+ },
+ "senza visibilitychange (punto 4)": {
+  "esito": "[4-ritorno] {\"r\":1,\"ril\":1,\"attivo\":false,\"vis\":\"visible\",\"spunta\":true}",
+  "deve_fallire": "4-ritorno",
+  "come_atteso": true
+ },
+ "richiede anche senza spunta (punto 4)": {
+  "esito": "[4-ciclo] {\"r\":3,\"ril\":2,\"attivo\":true,\"vis\":\"visible\",\"spunta\":false}",
+  "deve_fallire": "4-ciclo",
+  "come_atteso": true
+ },
+ "senza ACTION:DISPLAY (punto 3)": {
+  "esito": {
+   "icalendar": "6.3.1",
+   "ok": false,
+   "difetti": [
+    "VEVENT 0: ACTION None",
+    "VEVENT 1: ACTION None",
+    "VEVENT 2: ACTION None",
+    "VEVENT 3: ACTION None",
+    "VEVENT 4: ACTION None",
+    "VEVENT 5: ACTION None",
+    "VEVENT 6: ACTION None",
+    "VEVENT 7: ACTION None"
+   ]
+  },
+  "come_atteso": true
+ }
+}
+== punto 0, fine
+{
+ "quando": "fine",
+ "file": 16,
+ "diversi": [],
+ "porcelain": "(vuoto)",
+ "origin_main": "563908f",
+ "deploy": "c9289231-4c62-4c44-9029-8a759b03e6ed\nc9289231-4c62-4c44-9029-8a759b03e6ed",
+ "ok": true
+}
+== sintesi dei punti 0–4
+{
+ "punti": {
+  "0": true,
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true
+ },
+ "non_concluso": false
+}
