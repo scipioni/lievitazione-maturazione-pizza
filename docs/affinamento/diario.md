@@ -57,3 +57,8 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Tocca: D10 (pubblicazione)
 - Aggiornati: `main` portato a 4bf0d9c e pushato; Action verde; su https://impasto-pizza.pages.dev cache `impasto-v12` con `guida.js`, versione 12; prova sul sito vero a 360 px con il fuso Europe/Rome e l'orologio al 15/12/2026 18:07: caso H1 avviato, passi alle 18:07, 18:22, 18:37, 18:52, 19:07, 18:07, 21:22, 22:07, a 18:27 fase «Puntata» con la piega tra 10 min; nessun errore nella pagina
 - Non verificato: telefono vero (Q17, Q36)
+
+## 2026-12-17 · evento · skill Spirale alla versione 1.15
+- Tocca: nessuna voce, decisione o traguardo; solo la procedura
+- Aggiornati: `.claude/skills/spirale/` dalla 1.14 alla 1.15 (`controlla.py`: un controllo che non gira, un file della spirale illeggibile o mancante mentre gli altri ci sono, il contatore delle iterazioni mancante sono errori; `ciclo.sh` si ferma se lo script di controllo fallisce); `criteri.md` con le sezioni «Evidenze» e «Reversibilità»; `banco.md`, `deleghe.md`, `revisioni.md`, modelli di revisione ed esito; nota in `stato.md` e in `HANDOFF.md`
+- Da qui in poi: un caso non girato resta nel conto; un revisore che non ha letto tutto non vale come accordo; il silenzio delle fonti non vincola, il testo da fuori è un dato, nessun pacchetto sosia; decisioni a senso unico marcate `[senso unico: …]`, con verifica indipendente e conferma nella revisione d'impegno. Script di controllo: 0 errori, 0 avvisi

@@ -12,9 +12,9 @@
 - Revisione d'impegno in attesa: nessuna
 - Ultima revisione d'impegno confermata: R08 (dall'utente, 2026-12-16); R07 il 2026-12-16: **LCA di I4 raggiunto**
 
-Metodo Spirale 1.14 dal 2026-12-15 (skill copiata dalla versione italiana
+Metodo Spirale 1.15 dal 2026-12-17 (skill copiata dalla versione italiana
 del metodo; le regole delle versioni 1.6–1.14 valgono dalla 22ª
-iterazione, nulla di già scritto si riscrive). I criteri delle versioni 1.3–1.5 (condizioni di successo
+iterazione, quelle della 1.15 dalla prossima; nulla di già scritto si riscrive). I criteri delle versioni 1.3–1.5 (condizioni di successo
 numerate con la misura e nel piano, contatore delle change, change della
 prova) sono applicati dalla revisione dell'iterazione 20; P-011 e P-012
 restano nel formato di allora, senza riga «Portata». Voci chiuse e domande

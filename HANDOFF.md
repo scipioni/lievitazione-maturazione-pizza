@@ -5,10 +5,16 @@
 **Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia),
 PWA offline su https://impasto-pizza.pages.dev, con quaderno di esperienze
 (I1), account facoltativo con Telegram (I2), W consigliato e miscela (I3).
-In affinamento con il metodo Spirale (skill 1.14) l'incremento **I4**:
+In affinamento con il metodo Spirale (skill 1.15) l'incremento **I4**:
 puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 `docs/architettura.md` (bozza 54); traguardi, backlog, domande e rischi in
 `docs/affinamento/stato.md`; cronologia in `docs/affinamento/diario.md`.
+
+**Aggiornamento del 2026-12-17**: skill Spirale dalla 1.14 alla 1.15, portata
+dalla sessione del metodo: solo procedura, nessun file del prodotto né della
+specifica toccato. Un controllo non eseguito è un errore; in `criteri.md`
+«Evidenze» e «Reversibilità» (decisioni a senso unico da confermare nella
+revisione d'impegno). Script di controllo: 0 errori, 0 avvisi.
 
 **Fatto e verificato (I4)**
 - U17–U20 decise: guida con l'app aperta (senza avvisi ad app chiusa,
@@ -47,7 +53,7 @@ puntata con pieghe prima del frigo, fasi e guida in tempo reale. Specifica
 ## 2. Git
 
 - `affinamento` pushato con C18 applicata (solo prova, documenti e
-  change). `main` resta a 563908f (versione 12 pubblicata il 2026-12-16):
+  change) e la skill 1.15. `main` resta a 563908f (versione 12 pubblicata il 2026-12-16):
   non unito per non ripubblicare il sito durante la prova sul prodotto
   congelato; l'app non cambia.
 - Backup locali della storia per iterazione: `affinamento-pre-squash`,
