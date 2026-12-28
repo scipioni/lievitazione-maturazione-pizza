@@ -1,0 +1,59 @@
+programmi 360 | dentro il campo di D24 358
+== punti 1 e 2, m 1.189
+frigo 12 h | U gas perso 1.00…2.08 | U gas conservato 1.00…1.95 | U <= 1,8 in 43/88 no | F 1.51…2.14 | scarto max F 0.49 U 1.00 sì
+frigo 24 h | U gas perso 1.00…2.02 | U gas conservato 1.00…1.87 | U <= 1,8 in 65/90 no | F 1.51…2.13 | scarto max F 0.49 U 1.00 sì
+frigo 48 h | U gas perso 1.00…1.93 | U gas conservato 1.00…1.74 | U <= 1,8 in 80/90 sì | F 1.64…2.11 | scarto max F 0.36 U 1.00 sì
+frigo 72 h | U gas perso 1.00…1.84 | U gas conservato 1.00…1.64 | U <= 1,8 in 89/90 sì | F 1.72…2.09 | scarto max F 0.28 U 1.00 sì
+== punti 1 e 2, m 1.58
+frigo 12 h | U gas perso 1.00…2.30 | U gas conservato 1.00…2.14 | U <= 1,8 in 19/88 no | F 1.41…2.20 | scarto max F 0.59 U 1.00 sì
+frigo 24 h | U gas perso 1.00…2.20 | U gas conservato 1.00…2.07 | U <= 1,8 in 36/90 no | F 1.41…2.18 | scarto max F 0.59 U 1.00 sì
+frigo 48 h | U gas perso 1.00…2.09 | U gas conservato 1.00…1.93 | U <= 1,8 in 59/90 no | F 1.55…2.15 | scarto max F 0.45 U 1.00 sì
+frigo 72 h | U gas perso 1.00…2.01 | U gas conservato 1.00…1.82 | U <= 1,8 in 74/90 sì | F 1.64…2.13 | scarto max F 0.36 U 1.00 sì
+== punto 3: ora del 2x, barattolo F meno impasto (min; negativo = il barattolo anticipa)
+frigo 12 h | -46.23…504.42 | entro 30 min 743/2816
+frigo 24 h | -49.16…668.57 | entro 30 min 760/2880
+frigo 48 h | -49.27…683.07 | entro 30 min 761/2880
+frigo 72 h | -49.27…683.11 | entro 30 min 761/2880
+peggiore {"frigo":72,"Tf":2,"amb":4,"Ta":18,"punt":1,"dose":0.16516432793223582} {"alto":0.1,"k":0.25,"hi":5,"hb":10,"T0":26} 683.11 min
+  per T0 22: -49.27…161.82 | 26: -26.31…683.11
+  per h impasto 5: -49.27…683.11 | 10: 5.02…118.87
+  per h barattolo 5: 15.62…656.17 | 10: -49.27…683.11
+  per altezza 0.06: -49.27…452.92 | 0.1: -42.31…683.11
+  per k 0.25: -49.27…683.11 | 0.4: -48.56…490.62
+  per punt 1: -49.27…683.11 | 0: -46.35…458.59
+  per amb 4: -38.28…683.11 | 6: -45.95…229.69 | 8: -49.27…183.92
+  per Ta 18: 15.62…683.11 | 20: 0.03…288.53 | 22: -20.18…131.60 | 24: -36.72…90.08 | 26: -49.27…79.06
+  per Tf 2: -49.27…683.11 | 4: -41.40…643.64 | 8: -26.63…517.51
+== controlli del punto 3
+identico: scarto max 0.00 min | tolto 45 min nominali prima: entro 30 min in 110/358 cade
+== impasto con il calore, ora del 2x meno ora del forno (min) -695.48…132.40
+== U': obiettivo 2 - g a temperature nominali, differenza tra i due m
+frigo 12 h | obiettivo 1.57…1.96 (m 1,189) 1.68…1.99 (m 1,58) | differenza 0.02…0.10
+frigo 24 h | obiettivo 1.42…1.92 (m 1,189) 1.51…1.97 (m 1,58) | differenza 0.04…0.10
+frigo 48 h | obiettivo 1.27…1.84 (m 1,189) 1.34…1.91 (m 1,58) | differenza 0.07…0.10
+frigo 72 h | obiettivo 1.20…1.77 (m 1,189) 1.26…1.86 (m 1,58) | differenza 0.06…0.10
+== errore di lettura ±0,1 in ore (m 1,189) 0.38…2.31
+== controllo del codice (identità): errore vero della dose → stimato con F a temperature nominali
+-0.25 → -0.25
+0 → 0.00
+0.43 → 0.43
+== teglia, solo riportato (fattore 3,6, oltre 2x fuori da D24)
+24+5 h: 2x da fine impasto al 34% di t_eq | V uscita 2.04 | al forno, dal segno all'uscita: gas perso 3.56 conservato 2.25
+48+5 h: 2x da fine impasto al 34% di t_eq | V uscita 2.66 | al forno, dal segno all'uscita: gas perso 2.94 conservato 1.73
+24+3 h: 2x da fine impasto al 34% di t_eq | V uscita 2.49 | al forno, dal segno all'uscita: gas perso 3.11 conservato 1.85
+
+[exited with code 0]
+
+programmi × varianti 288 | 2x già in frigo secondo il modello termico 4
+paniello da 250 g nudo, come gli altri | spia meno panielli, min: 0 … 0 | entro 30 min 284/284
+250 g in contenitore di plastica (60 g), diametro 9 cm | spia meno panielli, min: 2 … 15 | entro 30 min 284/284
+30 g in vetro da 100 g (campione di P-009) | spia meno panielli, min: -8 … -0 | entro 30 min 284/284
+impasto con il calore: ora del 2x meno ora del forno (min), minimo / mediana / massimo
+  h 5, alto 6 cm, impasto a 22 °C -49 / 58 / 104
+  h 5, alto 6 cm, impasto a 26 °C -181 / 10 / 74
+  h 5, alto 10 cm, impasto a 22 °C -72 / 47 / 97
+  h 5, alto 10 cm, impasto a 26 °C -305 / -5 / 64
+  h 10, alto 6 cm, impasto a 22 °C -13 / 33 / 56
+  h 10, alto 6 cm, impasto a 26 °C -55 / 8 / 40
+  h 10, alto 10 cm, impasto a 22 °C -23 / 26 / 52
+  h 10, alto 10 cm, impasto a 26 °C -72 / -2 / 33

@@ -1,0 +1,225 @@
+inizio: 2026-12-28 18:48:27 CET, commit cef87ca
+git diff cef87ca -- app server functions migrations: vuoto
+file non tracciati: nessuno
+
+== Punto 0: prodotto congelato (0 s)
+all'inizio: git diff cef87ca vuoto; file non tracciati: nessuno; ignorati da git (non usati dalla prova): app/stile.css
+conto contro P-021: 999 casi su 999, diversi 0, scarto massimo dell'ora 0 min; gruppi di casi diversi: nessuno; righe diverse: 1
+  const K =, riga 1
+    P-021: const K = 1.189, C = 2.520330132546815, CONV = { fresco: 1, secco: 0.4, istantaneo: 0.33 }, LIEV = Object.keys(CONV);
+    qui:   const K = 1.189, C = 2.520330132546815, CONV = { fresco: 1, secco: 0.4, istantaneo: 0.33 };
+Chromium 159.0.8154.112, Node v24.22.3
+
+== Punti 1–4: casi impostati nella pagina (1 s)
+P-021 (999 + 36 modificati + 33 ai bordi): eseguiti 1068 di 1068; errori: nessuno
+  scarti massimi: ora 0 min, fascia 0 min, differenza spiegata 0.5 min, volume 0.005, larghezza 360 px
+cambio dell'ora: eseguiti 6 di 6; errori: nessuno
+  scarti massimi: ora 0 min, fascia 0 min, differenza spiegata 0.0 min, volume 0.005, larghezza 360 px
+aggiunti dal revisore di P-021: eseguiti 30 di 30; errori: nessuno
+  scarti massimi: ora 0 min, fascia 0 min, differenza spiegata 0.0 min, volume 0.005, larghezza 360 px
+36 NUOVI: eseguiti 36 di 36; errori: nessuno
+  scarti massimi: ora 0 min, fascia 0 min, differenza spiegata 0.5 min, volume 0.005, larghezza 360 px
+CS9 con i grammi proposti, P-021: 999 casi, entro 1 h 980, oltre 1 h 19, oltre 15 min 176, scarto massimo 113 min
+CS9 con i grammi proposti, aggiunti: 30 casi, entro 1 h 30, oltre 1 h 0, oltre 15 min 0, scarto massimo 14 min
+CS9 con i grammi proposti, 36 nuovi: 36 casi, entro 1 h 35, oltre 1 h 1, oltre 15 min 8, scarto massimo 156 min
+  nuovo 7+2.5 h | 22/6 °C | 460 g | 59% | puntata 0 | 05:40 | fresco | 1,3 g | pronto 15:09 | scarto -1 min | cuore 6,4–7,8 °C, 17,5–20,4 °C | fuori campo
+  nuovo 7+2.5 h | 22/6 °C | 460 g | 59% | puntata 0 | 05:40 | secco | 0,52 g | pronto 15:09 | scarto -1 min | cuore 6,4–7,8 °C, 17,5–20,4 °C | fuori campo
+  nuovo 7+2.5 h | 22/6 °C | 460 g | 59% | puntata 0 | 05:40 | istantaneo | 0,43 g | pronto 15:09 | scarto -1 min | cuore 6,4–7,8 °C, 17,5–20,4 °C | fuori campo
+  nuovo 10.5+4 h | 19/4.5 °C | 1270 g | 64% | puntata 0.5 | 20:50 | fresco | 2,7 g | pronto 11:18 +1 g | scarto -2 min | cuore 5,0–6,6 °C, 17,3–18,7 °C
+  nuovo 10.5+4 h | 19/4.5 °C | 1270 g | 64% | puntata 0.5 | 20:50 | secco | 1,1 g | pronto 11:13 +1 g | scarto -7 min | cuore 5,0–6,6 °C, 17,3–18,7 °C
+  nuovo 10.5+4 h | 19/4.5 °C | 1270 g | 64% | puntata 0.5 | 20:50 | istantaneo | 0,89 g | pronto 11:19 +1 g | scarto -1 min | cuore 5,0–6,6 °C, 17,3–18,7 °C
+  nuovo 18+7.5 h | 25/3 °C | 830 g | 69% | puntata 1 | 10:25 | fresco | 0,44 g | pronto 11:57 +1 g | scarto 2 min | cuore 3,0–3,2 °C, 24,7–25,0 °C
+  nuovo 18+7.5 h | 25/3 °C | 830 g | 69% | puntata 1 | 10:25 | secco | 0,18 g | pronto 11:47 +1 g | scarto -8 min | cuore 3,0–3,2 °C, 24,7–25,0 °C
+  nuovo 18+7.5 h | 25/3 °C | 830 g | 69% | puntata 1 | 10:25 | istantaneo | 0,15 g | pronto 11:42 +1 g | scarto -13 min | cuore 3,0–3,2 °C, 24,7–25,0 °C
+  nuovo 28+4.5 h | 20.5/5 °C | 690 g | 74% | puntata 1.5 | 08:35 | fresco | 0,65 g | pronto 17:03 +1 g | scarto -2 min | cuore 5,0–5,0 °C, 19,1–20,3 °C
+  nuovo 28+4.5 h | 20.5/5 °C | 690 g | 74% | puntata 1.5 | 08:35 | secco | 0,26 g | pronto 17:03 +1 g | scarto -2 min | cuore 5,0–5,0 °C, 19,1–20,3 °C
+  nuovo 28+4.5 h | 20.5/5 °C | 690 g | 74% | puntata 1.5 | 08:35 | istantaneo | 0,21 g | pronto 17:13 +1 g | scarto 8 min | cuore 5,0–5,0 °C, 19,1–20,3 °C
+  nuovo 34+6 h | 23/2.5 °C | 2250 g | 61% | puntata 2 | 17:15 | fresco | 1,5 g | pronto 09:11 +2 g | scarto -4 min | cuore 2,5–2,6 °C, 22,3–22,9 °C
+  nuovo 34+6 h | 23/2.5 °C | 2250 g | 61% | puntata 2 | 17:15 | secco | 0,60 g | pronto 09:11 +2 g | scarto -4 min | cuore 2,5–2,6 °C, 22,3–22,9 °C
+  nuovo 34+6 h | 23/2.5 °C | 2250 g | 61% | puntata 2 | 17:15 | istantaneo | 0,49 g | pronto 09:16 +2 g | scarto 1 min | cuore 2,5–2,6 °C, 22,3–22,9 °C
+  nuovo 44+9.5 h | 18.5/7 °C | 340 g | 73% | puntata 0 | 14:05 | fresco | 0,18 g | pronto 19:57 +2 g | scarto 22 min | cuore 7,0–7,0 °C, 18,4–18,5 °C
+  nuovo 44+9.5 h | 18.5/7 °C | 340 g | 73% | puntata 0 | 14:05 | secco | 0,07 g | pronto 20:25 +2 g | scarto 50 min | cuore 7,0–7,0 °C, 18,4–18,5 °C
+  nuovo 44+9.5 h | 18.5/7 °C | 340 g | 73% | puntata 0 | 14:05 | istantaneo | 0,06 g | pronto 19:48 +2 g | scarto 13 min | cuore 7,0–7,0 °C, 18,4–18,5 °C
+  nuovo 56+3.5 h | 24/4 °C | 1620 g | 67% | puntata 3 | 23:10 | fresco | 0,88 g | pronto 10:41 +3 g | scarto 1 min | cuore 4,0–4,0 °C, 20,8–23,2 °C
+  nuovo 56+3.5 h | 24/4 °C | 1620 g | 67% | puntata 3 | 23:10 | secco | 0,35 g | pronto 10:44 +3 g | scarto 4 min | cuore 4,0–4,0 °C, 20,8–23,2 °C
+  nuovo 56+3.5 h | 24/4 °C | 1620 g | 67% | puntata 3 | 23:10 | istantaneo | 0,29 g | pronto 10:42 +3 g | scarto 2 min | cuore 4,0–4,0 °C, 20,8–23,2 °C
+  nuovo 64+8.5 h | 21.5/3.5 °C | 570 g | 77% | puntata 2.5 | 09:45 | fresco | 0,23 g | pronto 10:26 +3 g | scarto 11 min | cuore 3,5–3,5 °C, 21,3–21,5 °C
+  nuovo 64+8.5 h | 21.5/3.5 °C | 570 g | 77% | puntata 2.5 | 09:45 | secco | 0,09 g | pronto 10:44 +3 g | scarto 29 min | cuore 3,5–3,5 °C, 21,3–21,5 °C
+  nuovo 64+8.5 h | 21.5/3.5 °C | 570 g | 77% | puntata 2.5 | 09:45 | istantaneo | 0,08 g | pronto 09:42 +3 g | scarto -33 min | cuore 3,5–3,5 °C, 21,3–21,5 °C
+  nuovo 0+6.5 h | 25.5/– °C | 910 g | 63% | puntata 0 | 16:20 | fresco | 0,74 g | pronto 22:51 | scarto 1 min | cuore 24,0–24,1 °C, 25,5–25,5 °C
+  nuovo 0+6.5 h | 25.5/– °C | 910 g | 63% | puntata 0 | 16:20 | secco | 0,30 g | pronto 22:46 | scarto -4 min | cuore 24,0–24,1 °C, 25,5–25,5 °C
+  nuovo 0+6.5 h | 25.5/– °C | 910 g | 63% | puntata 0 | 16:20 | istantaneo | 0,24 g | pronto 22:57 | scarto 7 min | cuore 24,0–24,1 °C, 25,5–25,5 °C
+  nuovo 0+11 h | 19.5/– °C | 1540 g | 56% | puntata 0 | 06:55 | fresco | 1,5 g | pronto 18:00 | scarto 5 min | cuore 23,9–23,9 °C, 19,5–19,5 °C
+  nuovo 0+11 h | 19.5/– °C | 1540 g | 56% | puntata 0 | 06:55 | secco | 0,61 g | pronto 17:51 | scarto -4 min | cuore 23,9–23,9 °C, 19,5–19,5 °C
+  nuovo 0+11 h | 19.5/– °C | 1540 g | 56% | puntata 0 | 06:55 | istantaneo | 0,50 g | pronto 17:54 | scarto -1 min | cuore 23,9–23,9 °C, 19,5–19,5 °C
+  nuovo 0+20 h | 22.5/– °C | 290 g | 68% | puntata 0 | 21:35 | fresco | 0,09 g | pronto 16:58 +1 g | scarto -37 min | cuore 23,7–23,8 °C, 22,5–22,5 °C
+  nuovo 0+20 h | 22.5/– °C | 290 g | 68% | puntata 0 | 21:35 | secco | 0,03 g | pronto 20:11 +1 g | scarto 156 min | cuore 23,7–23,8 °C, 22,5–22,5 °C
+  nuovo 0+20 h | 22.5/– °C | 290 g | 68% | puntata 0 | 21:35 | istantaneo | 0,03 g | pronto 16:49 +1 g | scarto -46 min | cuore 23,7–23,8 °C, 22,5–22,5 °C
+  nuovo 68+5.5 h | 20/5.5 °C | 3450 g | 60% | puntata 0.5 | 13:30 | fresco | 2,0 g | pronto 15:16 +3 g | scarto 16 min | cuore 5,5–5,5 °C, 19,3–19,9 °C
+  nuovo 68+5.5 h | 20/5.5 °C | 3450 g | 60% | puntata 0.5 | 13:30 | secco | 0,82 g | pronto 14:56 +3 g | scarto -4 min | cuore 5,5–5,5 °C, 19,3–19,9 °C
+  nuovo 68+5.5 h | 20/5.5 °C | 3450 g | 60% | puntata 0.5 | 13:30 | istantaneo | 0,67 g | pronto 15:04 +3 g | scarto 4 min | cuore 5,5–5,5 °C, 19,3–19,9 °C
+grammi non validi (5), ritorno alla proposta, teglia: eseguiti 7 di 7; errori: nessuno
+cuore: eseguiti 12 di 12 (soglia 0,5 °C), scarto massimo 0.05 °C; 15 di 15 (soglia 0,2 °C), scarto massimo 0.15 °C; 12 programmi nuovi, controllo in più: 12 di 12 (soglia 0,5 °C), scarto massimo 0.05 °C
+
+== Punto 6: valori digitati (53 s)
+programmi digitati: eseguiti 15 di 15; posizioni del cursore: 45 di 45; errori: nessuno
+  scarti massimi: ora 0 min, fascia 0 min, differenza spiegata 0.5 min, volume 0.005, larghezza 360 px
+
+== Punto 4: niente rotto (81 s)
+ricarica senza rete, testi uguali: sì ["0,54","13:58 +1 g","tra 12:22 +1 g e 15:33 +1 g","da 1,75× a più del doppio","4,0–4,1 °C","18,1–19,6 °C","Farina consigliata W 292–342 (indicativo): una più debole può cedere prima."]; navigator.onLine: false
+dose, ingredienti, lieviti, programma, avvisi e W diversi da f3369fd: 0
+larghezza massima della pagina a 360 px: 360
+carico della macchina prima di npm test, che misura anche la velocità: 3.92, 3.35, 3.57
+npm test sulla copia: uscita 0, test 323, passati 323, falliti 0, annullati 0, saltati 0
+  con i tre guasti, modello: passati 15, falliti 11, di cui non per tempo scaduto 10 → cade
+  con i tre guasti, interfaccia: passati 59, falliti 28, di cui non per tempo scaduto 23 → cade
+  con i tre guasti, guida: passati 4, falliti 1, di cui non per tempo scaduto 1 → cade
+  con i tre guasti, guida-pagina: passati 7, falliti 4, di cui non per tempo scaduto 4 → cade
+  con i tre guasti, ricette: passati 12, falliti 18, di cui non per tempo scaduto 17 → cade
+  con i tre guasti, offline: passati 2, falliti 1, di cui non per tempo scaduto 1 → cade
+  con i tre guasti, simulatore: passati 76, falliti 75, di cui non per tempo scaduto 72 → cade
+  con i tre guasti, sync: passati 4, falliti 5, di cui non per tempo scaduto 5 (non richiesto dal criterio)
+  con i tre guasti, account: passati 1, falliti 0, di cui non per tempo scaduto 0 (non richiesto dal criterio)
+
+== Varianti sbagliate (311 s)
+frigo-ambiente (ora): cade — ora 258; tutte le chiavi: ora 258, fascia 258, differenza 258, volume 1275, cursore-rifiuta 369, presenza 174, CS9 30
+    {"f":18,"a":6,"T":18,"Tf":4,"g":1000,"p":0,"y":"fresco"} 08:49 ≠ 00:13 +1 g
+senza-puntata (ora): cade — ora 129; tutte le chiavi: ora 129, fascia 129, presenza 83, differenza 128, volume 531, CS9 11
+    {"f":12,"a":4,"T":18,"Tf":4,"g":250,"p":1,"y":"fresco"} 16:52 ≠ 16:00
+puntata-intera (ora): cade — ora 18; tutte le chiavi: ora 18, fascia 18, presenza 16, differenza 16, volume 72
+    {"f":24,"a":5,"T":21.5,"Tf":2,"g":733,"p":0.5,"idr":55,"ini":"18:37","y":"fresco"} 00:04 +2 g ≠ 23:36 +1 g
+idratazione-65 (ora): cade — ora 30; tutte le chiavi: ora 30, fascia 30, presenza 21, differenza 22, volume 55
+    {"f":24,"a":5,"T":21.5,"Tf":2,"g":733,"p":0.5,"idr":55,"ini":"18:37","y":"fresco"} 23:14 +1 g ≠ 23:36 +1 g
+da-mezzanotte (ora): cade — ora 30; tutte le chiavi: ora 30
+    {"f":24,"a":5,"T":21.5,"Tf":2,"g":733,"p":0.5,"idr":55,"ini":"18:37","y":"fresco"} 04:59 +1 g ≠ 23:36 +1 g
+teq-cuore (ora): cade — ora 321; tutte le chiavi: ora 321, presenza 222, differenza 303, cursore-rifiuta 82, CS9 40
+    {"f":0,"a":6,"T":18,"Tf":4,"g":1000,"p":0,"y":"fresco"} 03:30 ≠ 05:56
+causa-fissa (causa): cade — causa 39; tutte le chiavi: causa 39, CS9 35
+    {"f":24,"a":4,"T":20,"Tf":4,"g":1000,"p":0,"mod":"meta","y":"fresco"} 5 h 2 min dopo l'ora del forno: è l'arrotondamento dei grammi alla precisione della bilancia.
+spiega-oltre-1h (presenza): cade — presenza 45; tutte le chiavi: presenza 45
+    {"f":0,"a":24,"T":18,"Tf":4,"g":1000,"p":0,"y":"secco"} nessuna, scarto 18.8
+solo-m (volume): cade — volume 1220; tutte le chiavi: volume 1220
+    {"f":0,"a":6,"T":18,"Tf":4,"g":1000,"p":0,"y":"fresco"} 89 min: da 1,11× a 1,19× ≠ 1.08–1.25
+solo-q (volume): cade — volume 1257; tutte le chiavi: volume 1257
+    {"f":0,"a":6,"T":18,"Tf":4,"g":1000,"p":0,"y":"fresco"} 89 min: da 1,15× a 1,25× ≠ 1.08–1.25
+da-uscita (volume): cade — volume 1050; tutte le chiavi: volume 1050
+    {"f":18,"a":6,"T":18,"Tf":4,"g":1000,"p":0,"y":"fresco"} 363 min: da 1,00× a 1,00× ≠ 1.02–1.08
+senza-tetto (volume): cade — volume 642; tutte le chiavi: volume 642
+    {"f":0,"a":6,"T":18,"Tf":4,"g":1000,"p":0,"y":"fresco"} 356 min: da 1,74× a 2,45× ≠ 1.74–2.45
+cuore-media (cuore): cade — cuore 5; tutte le chiavi: cuore 5
+    {"f":0,"a":4,"p":0,"T":20,"Tf":4,"g":250,"y":"fresco"} staglio 22,3–23,0 °C ≠ 23.2,23.5
+h-scambiati (cuore): cade — cuore 5; tutte le chiavi: cuore 5
+    {"f":24,"a":4,"p":1,"T":20,"Tf":4,"g":250,"y":"fresco"} forno 17,0–19,1 °C ≠ 18.1,19.6
+senza-staglio (cuore): cade — cuore 8; tutte le chiavi: cuore 8
+    {"f":24,"a":4,"p":1,"T":26,"Tf":4,"g":1000,"y":"fresco"} forno 18,4–22,2 °C ≠ 23.4,25.5
+cuore-senza-puntata (cuore): cade — cuore 13; tutte le chiavi: cuore 13
+    {"f":6,"a":4,"p":2.5,"Tf":2,"g":100,"T":22,"y":"fresco","soglia":0.2} staglio 2,0–2,6 °C ≠ 2.5,4.5
+panielli-dal-cuore (cuore): cade — cuore 7; tutte le chiavi: cuore 7
+    {"f":6,"a":4,"p":2.5,"Tf":2,"g":1000,"T":22,"y":"fresco","soglia":0.2} forno 20,4–21,8 °C ≠ 20.2,21.7
+cuore-frigo-4 (cuore): cade — cuore 13; tutte le chiavi: cuore 13
+    {"f":6,"a":4,"p":2.5,"Tf":2,"g":100,"T":22,"y":"fresco","soglia":0.2} staglio 4,5–6,3 °C ≠ 2.5,4.5
+grammi-riscritti (testo): cade — testo 12; tutte le chiavi: testo 12, ora 1, fascia 1, presenza 1, CS9 1, volume 5, avvisi 1, non-girato 1
+    {"f":24,"a":4,"T":20,"Tf":4,"g":1000,"p":0,"y":"fresco"} digitato «3», nel campo «3,0»
+cursore-al-forno (cursore): cade — cursore 12; tutte le chiavi: cursore 12
+    {"f":24,"a":4,"T":20,"Tf":4,"g":1000,"p":0,"y":"fresco"} dopo «3» da 2497 a 1680 min
+
+== Punto 5: velocità, da sola (508 s)
+carico della macchina prima della misura (1, 5, 15 min): 3.50, 4.01, 3.91
+CPU 4 volte più lenta, 72 h di frigo, 1 kg: ricalcoli 20 di 20, mediana 59.8 ms, minimo 55.1, massimo 65.8 ms
+CPU 4 volte più lenta, 72 h di frigo, 10 kg: ricalcoli 20 di 20, mediana 69.6 ms, minimo 62.8, massimo 72.7 ms
+errori di pagina e di console in tutte le pagine del prodotto: 0
+
+== Punto 0, alla fine (513 s)
+alla fine: git diff cef87ca vuoto; file non tracciati: nessuno; ignorati da git (non usati dalla prova): app/stile.css
+
+== Esiti (513 s)
+PUNTO 0: sì
+PUNTO 1: sì
+PUNTO 2: sì
+PUNTO 3: sì
+PUNTO 4: sì
+PUNTO 5: sì
+PUNTO 6: sì
+VARIANTI: cadono 20 di 20
+
+== Punto 7: account.mjs
+sequenza senza 1: 12 passi, 6 corpi, 0 usi del simulatore, 25 s
+sequenza senza 2: 12 passi, 6 corpi, 0 usi del simulatore, 23 s
+sequenza con: 12 passi, 6 corpi, 12 usi del simulatore, 24 s
+righe di D1: accessi_in_corso 0, d1_migrations 1, meta 1, ricette 2, sessioni 2, utenti 1
+sequenza ultimi senza: 12 passi, 6 corpi, 0 usi del simulatore, 27 s
+sequenza ultimi con: 12 passi, 6 corpi, 12 usi del simulatore, 27 s
+sequenza ricetta senza: 12 passi, 6 corpi, 0 usi del simulatore, 25 s
+sequenza ricetta con: 12 passi, 6 corpi, 12 usi del simulatore, 25 s
+campi sostituiti (del criterio):
+  id: id
+  epoca: epoca
+  scarto: scarto
+  maxVisto: maxVisto
+  ultima: ultima
+  date di creazione e modifica: salvata, nomeIl, statoIl, cancellataIl, registrata, ripristinata, creato, applied_at
+  cookie: sessioni.hash, sessioni.scade (opzione --sessione-come-cookie)
+  trovati: applied_at 8, meta.valore (chiave epoca) 8, id 272, nomeIl 168, salvata 184, statoIl 168, registrata 72, sessioni.hash 16, sessioni.scade 16, creato 8, epoca 112, scarto 80, maxVisto 80, ultima 80
+controllo (senza 1 e senza 2):
+  localStorage uguale: sì
+  corpi uguale: sì
+  D1 uguale: sì
+  esportazione JSON uguale: sì
+  esportazione CSV uguale: sì
+  secondo dispositivo uguale: sì
+  7,77 assente: sì
+  7,77 assente negli indirizzi di tutte le richieste (60): sì
+  ricetta con osservazione presente: sì
+  errori di pagina e console: sì
+  simulatore usato a ogni passo: sì
+prova (senza 1 e con):
+  localStorage uguale: sì
+  corpi uguale: sì
+  D1 uguale: sì
+  esportazione JSON uguale: sì
+  esportazione CSV uguale: sì
+  secondo dispositivo uguale: sì
+  7,77 assente: sì
+  7,77 assente negli indirizzi di tutte le richieste (60): sì
+  ricetta con osservazione presente: sì
+  errori di pagina e console: sì
+  simulatore usato a ogni passo: sì
+variante ultimi (deve cadere: ultimi)
+  localStorage uguale: NO (12)
+    [ultimi] localStorage › A apertura › impasto:ultimi › sim: "1,1" ≠ "7,77"
+    [ultimi] localStorage › A accesso › impasto:ultimi › sim: "1,1" ≠ "7,77"
+  7,77 assente: NO (12)
+    [ultimi] localStorage › A apertura › impasto:ultimi › sim: "7,77"
+    [ultimi] localStorage › A accesso › impasto:ultimi › sim: "7,77"
+variante ricetta (deve cadere: ricetta)
+  localStorage uguale: NO (14)
+    [ricetta] localStorage › A ricetta Sabato › impasto:preferite › 0 › quantita › lievito: 1.1 ≠ 7.77
+    [ricetta] localStorage › A programma 2 › impasto:preferite › 0 › quantita › lievito: 1.1 ≠ 7.77
+  corpi uguale: NO (3)
+    [ricetta] corpi › 1 › corpo › ricette › 0 › quantita › lievito: 1.1 ≠ 7.77
+    [ricetta] corpi › 2 › corpo › ricette › 0 › quantita › lievito: 0.78 ≠ 7.77
+  D1 uguale: NO (2)
+    [ricetta] D1 › ricette › 0 › dati › quantita › lievito: 0.78 ≠ 7.77
+    [ricetta] D1 › ricette › 1 › dati › quantita › lievito: 1.1 ≠ 7.77
+  esportazione JSON uguale: NO (2)
+    [ricetta] esportazione JSON › dati › ricette › 0 › quantita › lievito: 0.78 ≠ 7.77
+    [ricetta] esportazione JSON › dati › ricette › 1 › quantita › lievito: 1.1 ≠ 7.77
+  esportazione CSV uguale: NO (3)
+    [ricetta] esportazione CSV › righe › 0 › lievito_g_ricetta: "1.1" ≠ "7.77"
+    [ricetta] esportazione CSV › righe › 0 › lievito_g_usato: "1.1" ≠ "7.77"
+  secondo dispositivo uguale: NO (4)
+    [ricetta] secondo dispositivo › ricette › 0 › quantita › lievito: 0.78 ≠ 7.77
+    [ricetta] secondo dispositivo › ricette › 1 › quantita › lievito: 1.1 ≠ 7.77
+  7,77 assente: NO (25)
+    [ricetta] localStorage › A ricetta Sabato › impasto:preferite › 0 › quantita › lievito: 7.77
+    [ricetta] localStorage › A programma 2 › impasto:preferite › 0 › quantita › lievito: 7.77
+informazione, alla lettera: punto 7 non concluso, varianti ultimi cade, ricetta cade
+PUNTO 7: sì
+variante ultimi: cade — chiavi: ultimi
+variante ricetta: cade — chiavi: ricetta
+
+fine: 2026-12-28 18:59:59 CET, commit cef87ca
+git diff cef87ca -- app server functions migrations: vuoto
+file non tracciati: nessuno
+cartelle rimaste: 
+USCITA: 0

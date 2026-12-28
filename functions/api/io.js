@@ -3,7 +3,7 @@ import { utente, json, testo, COOKIE } from '../../server/auth.js';
 /** Chi ha fatto l'accesso; 401 senza sessione (la pagina usa la risposta anche per sapere che il server c'è). */
 export async function onRequestGet({ request, env }) {
   const u = await utente(request, env);
-  return u ? json({ nome: u.nome, username: u.username }) : testo(401, 'Non hai fatto l\'accesso');
+  return u ? json({ nome: u.nome }) : testo(401, 'Non hai fatto l\'accesso');
 }
 
 /** Cancella l'account: utente, sessioni e ricette sul server (U6). I dati nel browser restano. */

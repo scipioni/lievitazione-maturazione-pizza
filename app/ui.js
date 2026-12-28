@@ -1,4 +1,5 @@
-import { calcola, TIPI, puntataProposta } from './modello.js';
+import { calcola, TIPI, puntataProposta, grammiDaPesare } from './modello.js';
+import { simula, volume, cuore } from './simulatore.js';
 import { passi, stato as statoGuida, conto, ics } from './guida.js';
 import { Sincronia } from './sincronia.js';
 import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta } from './ricette.js';
@@ -6,7 +7,7 @@ import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esp
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']; // le ore di frigo e di ambiente vengono dall'ora del forno e dallo slider (C13)
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
-const VERSIONE = { n: 12, data: '2026-12-16' }; // n = numero della cache in sw.js (lo controlla un test)
+const VERSIONE = { n: 15, data: '2026-12-28' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
@@ -33,6 +34,9 @@ const scrivi = (k, v) => {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const num1 = (x) => x.toLocaleString('it-IT', { maximumFractionDigits: 1 });
 const num = (x, d = 0) => x.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
+// grammi di lievito da pesare, con i decimali che servono (D27)
+const decimaliLievito = (g) => (grammiDaPesare(g) < 1 ? 2 : 1);
+const numLievito = (g) => num(grammiDaPesare(g), decimaliLievito(g));
 
 function tipo() { return document.querySelector('input[name="tipo"]:checked').value; }
 
@@ -164,6 +168,55 @@ function rendiMaturazione(t) {
   s.setAttribute('aria-valuetext', senza ? 'niente frigo' : 'togli dal frigo ' + fine(t.frigo) + ', ' + durata(t.frigo) + ' di frigo e ' + durata(t.ambiente) + ' di ambiente');
 }
 
+// --- simulatore (I5, D24, D26, D27): solo tonda, dai grammi pesati; non cambia il piano e non si salva ---
+const sim = { r: null, chiave: null, esito: null }; // chiave: ingressi dell'ultimo calcolo riuscito, senza i W
+const mostra = (sel, si) => $(sel).classList.toggle('hidden', !si);
+const grammiScritti = () => { const t = $('#s-grammi').value.trim().replace(',', '.'); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN; };
+const oreMinuti = (min) => [Math.floor(min / 60) ? Math.floor(min / 60) + ' h' : '', min % 60 ? (min % 60) + ' min' : ''].filter(Boolean).join(' ');
+
+function rendiVolume() {
+  const minuti = Number($('#s-ora').value), v = volume(sim.esito, minuti), x = (n) => num(n, 2) + '×';
+  $('#s-ora-testo').innerHTML = orario(minuti / 60);
+  $('#s-volume').textContent = v.min > 2 ? 'più del doppio' : 'da ' + x(v.min) + ' a ' + (v.max > 2 ? 'più del doppio' : x(v.max));
+  $('#s-ora').setAttribute('aria-valuetext', $('#s-ora-testo').textContent + ', ' + $('#s-volume').textContent);
+}
+function rendiGrammi() {
+  const s = sim.esito = simula(sim.r, sim.r.ingressi.lievito, grammiScritti());
+  mostra('#s-motivo', !s); mostra('#s-ore', s); mostra('#s-campo', s?.fuoriCampo);
+  if (!s) return;
+  $('#s-pronta').innerHTML = orario(s.pronta / 60);
+  $('#s-fascia').innerHTML = 'tra ' + orario(s.fascia[0] / 60) + ' e ' + orario(s.fascia[1] / 60);
+  mostra('#s-causa', s.causa);
+  $('#s-causa').textContent = !s.causa ? '' : oreMinuti(Math.abs(s.scarto)) + (s.scarto > 0 ? " dopo l'ora" : " prima dell'ora") + ' del forno: '
+    + (s.causa === 'grammi' ? 'hai cambiato i grammi di lievito.' : "è l'arrotondamento dei grammi alla precisione della bilancia.");
+  // il cursore non si sposta: il massimo non scende sotto il valore attuale, altrimenti il browser lo taglia
+  const c = $('#s-ora');
+  c.max = String(Math.max(s.forno, Number(c.value), Math.min(Math.ceil(s.pronta * 1.5), s.forno + 72 * 60)));
+  rendiVolume();
+}
+/** r = risultato di calcola, oppure null con ingressi non validi. */
+function rendiSimulatore(r) {
+  mostra('#simulatore', r);
+  if (!r) return;
+  const { w1, w2, ...ingr } = r.ingressi, chiave = JSON.stringify(ingr), nuovo = chiave !== sim.chiave, tonda = ingr.tipo === 'tonda';
+  sim.r = r; sim.chiave = chiave;
+  mostra('#s-corpo', tonda); mostra('#s-teglia', !tonda);
+  if (!tonda) return;
+  if (nuovo) {
+    $('#s-lievito').textContent = 'lievito ' + LIEVITI[ingr.lievito].toLowerCase();
+    $('#s-grammi').value = numLievito(r.grammi[ingr.lievito]);
+    const c = $('#s-ora'), forno = String(Math.round((ingr.oreFrigo + ingr.oreAmbiente) * 60));
+    c.max = forno; c.value = forno;
+    $('#s-tenuta').textContent = `Farina consigliata W ${r.farinaW.min}–${r.farinaW.max} (indicativo): una più debole può cedere prima.` + (r.farinaW.oltre ? ' Il programma è oltre la scala delle farine.' : '');
+    const t = cuore(r), gradi = ([a, b]) => num(a, 1) + '–' + num(b, 1) + ' °C';
+    $('#s-cuore-staglio').textContent = gradi(t.staglio);
+    $('#s-cuore-forno').textContent = gradi(t.forno);
+  }
+  rendiGrammi();
+}
+$('#s-grammi').addEventListener('input', rendiGrammi);
+$('#s-ora').addEventListener('input', rendiVolume);
+
 function rendi() {
   const t = tempi();
   rendiMaturazione(t);
@@ -180,12 +233,17 @@ function rendi() {
     $('#errore').classList.remove('hidden');
     $('#risultati').classList.add('hidden');
     motivoAvvio('Per avviare la guida: ' + e.message);
+    rendiSimulatore(null);
     return;
   }
   $('#errore').classList.add('hidden');
   $('#risultati').classList.remove('hidden');
   $('#fine').textContent = fine(r.eventi[r.eventi.length - 1].ore);
   $('#temp-forno').textContent = 'Forno ' + r.forno.gradi;
+  // dal programma, non dalla casella: una puntata non valida è ignorata
+  $('#nota-frigo').textContent = r.ingressi.oreFrigo > 0
+    ? "L'impasto va in frigo " + (r.eventi.some((e) => e.codice === 'frigo') ? 'dopo la puntata' : "subito dopo l'impastamento") + ', poi a temperatura ambiente fino al forno.'
+    : "L'impasto resta a temperatura ambiente fino al forno.";
   const g = r.grammi, p = r.percentuali;
   document.body.dataset.lievito = p.lievito;
   const riga = (nome, val, pct) => `
@@ -202,7 +260,7 @@ function rendi() {
   const lv = (nome, val, id) => `
     <div class="rounded-xl px-1 py-2 ${({ 'l-fresco': 'fresco', 'l-secco': 'secco', 'l-ist': 'istantaneo' })[id] === scelto ? 'bg-white ring-2 ring-basilico-500' : 'bg-white/60'}">
       <dt class="text-[11px] font-medium text-stone-500">${nome}</dt>
-      <dd class="text-lg font-bold tabular-nums text-basilico-600" id="${id}">${num(val, 1)} g</dd>
+      <dd class="text-lg font-bold tabular-nums text-basilico-600" id="${id}">${numLievito(val)} g</dd>
     </div>`;
   $('#lieviti').innerHTML = lv('Fresco', g.fresco, 'l-fresco') + lv('Secco attivo', g.secco, 'l-secco') + lv('Istantaneo', g.istantaneo, 'l-ist');
   $('#programma').innerHTML = r.eventi.map((e, k) => `
@@ -231,6 +289,7 @@ function rendi() {
       <span aria-hidden="true">⚠️</span><span>${esc(a.testo)}</span>
     </li>`).join('');
   motivoAvvio(r.avvisi.some((a) => a.codice === 'puntata-non-valida') ? 'Correggi o spegni la puntata per avviare la guida.' : '');
+  rendiSimulatore(r);
 }
 
 // --- sincronizzazione (C9, D17): ogni modifica passa dall'orologio e segna le ricette da inviare ---
@@ -272,11 +331,18 @@ function testoRiepilogo(r) {
     + ' · ultima: ' + ESITI[s.ultimoEsito].toLowerCase();
 }
 
+// come si misura «Pronta»: D25 per la tonda (con le pieghe si conta dall'ultima serie), D28 per la teglia
+const AIUTO_PRONTA = {
+  tonda: 'Pronta = impasto al doppio del volume di fine impasto, frigo compreso.',
+  pieghe: "Pronta = impasto al doppio del volume che aveva dopo l'ultima serie di pieghe, frigo compreso.",
+  teglia: "Pronta = panetti pronti da stendere, secondo te. Se li hai visti raddoppiare, scrivi l'ora nelle note.",
+};
+
 function pannello(r, k) {
   const storia = [...r.osservazioni].sort((a, b) => b.data.localeCompare(a.data)).map((s) => {
     const e = erroreStimato(r, s);
     const dettagli = [
-      s.lievitoGrammi ? num(s.lievitoGrammi, 1) + ' g ' + LIEVITI[s.lievitoTipo ?? r.ingressi.lievito].toLowerCase() : null,
+      s.lievitoGrammi ? s.lievitoGrammi.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' g ' + LIEVITI[s.lievitoTipo ?? r.ingressi.lievito].toLowerCase() : null,
       s.scartoOre == null ? null : s.scartoOre === 0 ? 'pronta in orario' : (s.scartoOre < 0 ? 'pronta ' + num1(-s.scartoOre) + ' h prima' : 'pronta ' + num1(s.scartoOre) + ' h dopo'),
       s.tReale == null ? null : num1(s.tReale) + ' °C',
       s.farina || null,
@@ -291,16 +357,18 @@ function pannello(r, k) {
         </div>
         ${dettagli ? '<p class="mt-1 text-xs text-stone-600">' + esc(dettagli) + '</p>' : ''}
         ${e != null ? '<p class="mt-1 text-xs font-medium text-basilico-600">' + esc(descrDose(e)) + '</p>' : ''}
+        ${r.ingressi.tipo === 'teglia' && s.scartoOre != null ? '<p class="mt-1 text-xs text-stone-500" data-nota-teglia>Per la teglia la dose non si corregge da quest\'ora.</p>' : ''}
         ${s.note ? '<p class="mt-1 text-sm text-stone-700">' + esc(s.note) + '</p>' : ''}
       </li>`;
   }).join('');
   const campo = 'h-11 w-full rounded-xl border border-farina-200 bg-white px-3 text-base outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100';
   const esiti = Object.entries(ESITI).map(([v, t]) => '<label class="cursor-pointer"><input type="radio" name="esito" value="' + v + '" class="peer sr-only"' + (v === 'giusto' ? ' checked' : '') + '><span class="flex h-10 items-center justify-center rounded-lg text-center text-xs font-semibold leading-tight text-stone-600 peer-checked:bg-white peer-checked:text-pomodoro-600 peer-checked:shadow-sm">' + t + '</span></label>').join('');
   const voti = [5, 4, 3, 2, 1].map((v) => '<option value="' + v + '">' + '★'.repeat(v) + '</option>').join('');
+  const proposto = grammiDaPesare(r.quantita.lievito).toFixed(decimaliLievito(r.quantita.lievito));
   const tipi = Object.entries(LIEVITI).map(([v, t]) => '<option value="' + v + '"' + (v === r.ingressi.lievito ? ' selected' : '') + '>' + t + '</option>').join('');
   return `
     <div class="space-y-3 border-t border-farina-200 p-3" data-pannello="${k}">
-      <p class="text-xs text-stone-500">Ricetta: farina ${num(r.quantita.farina)} g, acqua ${num(r.quantita.acqua)} g, sale ${num(r.quantita.sale, 1)} g${r.quantita.olio ? ', olio ' + num(r.quantita.olio, 1) + ' g' : ''}, lievito ${esc(LIEVITI[r.ingressi.lievito].toLowerCase())} ${num(r.quantita.lievito, 1)} g · ${num1(r.ingressi.oreFrigo)} h a ${num1(r.ingressi.tFrigo)} °C + ${num1(r.ingressi.oreAmbiente)} h a ${num1(r.ingressi.tAmbiente)} °C</p>
+      <p class="text-xs text-stone-500">Ricetta: farina ${num(r.quantita.farina)} g, acqua ${num(r.quantita.acqua)} g, sale ${num(r.quantita.sale, 1)} g${r.quantita.olio ? ', olio ' + num(r.quantita.olio, 1) + ' g' : ''}, lievito ${esc(LIEVITI[r.ingressi.lievito].toLowerCase())} ${numLievito(r.quantita.lievito)} g · ${num1(r.ingressi.oreFrigo)} h a ${num1(r.ingressi.tFrigo)} °C + ${num1(r.ingressi.oreAmbiente)} h a ${num1(r.ingressi.tAmbiente)} °C</p>
       <form class="space-y-3" data-osserva-form="${k}">
         <fieldset>
           <legend class="text-xs font-medium uppercase tracking-wide text-stone-500">Nuova osservazione: com'è venuta?</legend>
@@ -312,13 +380,14 @@ function pannello(r, k) {
           <label class="block"><span class="text-xs text-stone-500">Data</span>
             <input name="data" type="date" value="${oggiISO()}" class="${campo}"></label>
           <label class="block"><span class="text-xs text-stone-500">Lievito usato (g)</span>
-            <input name="lievitoGrammi" type="number" inputmode="decimal" min="0" step="0.1" value="${r.quantita.lievito.toFixed(1)}" data-predefinito="${r.quantita.lievito.toFixed(1)}" class="${campo}"></label>
+            <input name="lievitoGrammi" type="number" inputmode="decimal" min="0" step="0.01" value="${proposto}" data-predefinito="${proposto}" class="${campo}"></label>
           <label class="block"><span class="text-xs text-stone-500">Tipo</span>
             <select name="lievitoTipo" class="${campo}">${tipi}</select></label>
           <label class="block"><span class="text-xs text-stone-500">Pronta</span>
             <select name="quando" class="${campo}"><option value="">non so</option><option value="0">in orario</option><option value="-1">prima</option><option value="1">dopo</option></select></label>
           <label class="block"><span class="text-xs text-stone-500">di quante ore</span>
             <input name="ore" type="number" inputmode="decimal" min="0" step="0.5" placeholder="es. 1,5" class="${campo}"></label>
+          <p class="col-span-2 text-xs text-stone-500" data-aiuto-pronta>${AIUTO_PRONTA[r.ingressi.tipo === 'tonda' && r.ingressi.puntata?.pieghe > 0 ? 'pieghe' : r.ingressi.tipo]}</p>
           <label class="block"><span class="text-xs text-stone-500">T ambiente reale °C</span>
             <input name="tReale" type="number" inputmode="decimal" step="0.5" placeholder="${esc(num1(r.ingressi.tAmbiente))}" class="${campo}"></label>
           <label class="block"><span class="text-xs text-stone-500">Farina usata</span>
@@ -338,7 +407,7 @@ function rendiPreferite() {
       <div class="flex items-center gap-1 p-1">
         <button type="button" data-carica="${k}" class="flex min-h-12 min-w-0 flex-1 flex-col items-start justify-center rounded-xl px-3 py-2 text-left transition hover:bg-farina-100 active:scale-[0.99]">
           <span class="font-semibold text-stone-800">${esc(r.nome)}</span>
-          <span class="text-xs text-stone-500">${esc(TIPI[r.ingressi.tipo].nome)} · ${num(r.ingressi.impasto)} g · ${num1(r.ingressi.oreFrigo)}+${num1(r.ingressi.oreAmbiente)} h${r.ingressi.puntata ? ' · puntata ' + num1(r.ingressi.puntata.ore) + ' h' : ''} · ${num(r.quantita.lievito, 1)} g ${esc(LIEVITI[r.ingressi.lievito].toLowerCase())}</span>
+          <span class="text-xs text-stone-500">${esc(TIPI[r.ingressi.tipo].nome)} · ${num(r.ingressi.impasto)} g · ${num1(r.ingressi.oreFrigo)}+${num1(r.ingressi.oreAmbiente)} h${r.ingressi.puntata ? ' · puntata ' + num1(r.ingressi.puntata.ore) + ' h' : ''} · ${numLievito(r.quantita.lievito)} g ${esc(LIEVITI[r.ingressi.lievito].toLowerCase())}</span>
           <span class="text-xs font-medium text-basilico-600" data-riepilogo>${esc(testoRiepilogo(r))}</span>
         </button>
         <button type="button" data-osserva="${k}" aria-expanded="${aperta === r.id}" aria-label="Osservazioni di ${esc(r.nome)}" class="flex size-12 shrink-0 items-center justify-center rounded-xl text-lg transition hover:bg-farina-100 ${aperta === r.id ? 'bg-farina-100' : ''}">📝</button>
@@ -358,7 +427,7 @@ function rendiAnalisi(lista = preferite()) {
       <div class="min-w-0 flex-1">
         <p class="font-semibold text-stone-900">${esc(x.ricetta.nome)} <span class="text-xs font-normal text-stone-500">${esc(TIPI[x.ricetta.ingressi.tipo].nome)}</span></p>
         <p class="text-sm">${stelle(x.votoMedio)} <span class="text-xs text-stone-500">${num1(x.votoMedio)} su ${x.voti} ${x.voti === 1 ? 'voto' : 'voti'}</span></p>
-        <p class="text-xs text-stone-500">${num1(x.ricetta.ingressi.idratazione)}% · ${num1(x.ricetta.ingressi.oreFrigo)} h frigo + ${num1(x.ricetta.ingressi.oreAmbiente)} h · ${num(x.ricetta.quantita.lievito, 1)} g ${esc(LIEVITI[x.ricetta.ingressi.lievito].toLowerCase())} · esiti ${x.esiti.poco}/${x.esiti.giusto}/${x.esiti.troppo} (poco/giusta/troppo)</p>
+        <p class="text-xs text-stone-500">${num1(x.ricetta.ingressi.idratazione)}% · ${num1(x.ricetta.ingressi.oreFrigo)} h frigo + ${num1(x.ricetta.ingressi.oreAmbiente)} h · ${numLievito(x.ricetta.quantita.lievito)} g ${esc(LIEVITI[x.ricetta.ingressi.lievito].toLowerCase())} · esiti ${x.esiti.poco}/${x.esiti.giusto}/${x.esiti.troppo} (poco/giusta/troppo)</p>
         ${x.erroreMedio != null ? '<p class="text-xs font-medium text-basilico-600">Dose: ' + esc(descrDose(x.erroreMedio)) + '</p>' : ''}
       </div>
     </li>`).join('') : '<li class="text-sm text-stone-400">Nessuna ricetta con voti: registra le osservazioni con un voto per vedere la classifica.</li>';
@@ -565,7 +634,7 @@ document.addEventListener('visibilitychange', guidaVisibile);
 aggiornaGuida();
 
 // --- account facoltativo con Telegram (I2, C9, U6) ---
-let utente = leggi(K_ACCOUNT, null);   // {nome, username} se collegato; resta noto anche offline
+let utente = leggi(K_ACCOUNT, null);   // {nome} se collegato; resta noto anche offline
 let serverPresente = false, statoSync = '', inCorso = false, timer = null;
 const oraBreve = (ms) => new Date(ms).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
 
@@ -601,7 +670,7 @@ function rendiAccount() {
   el.classList.remove('hidden');
   const conflitti = Object.keys(sync.stato.conflitti).length;
   $('#account-corpo').innerHTML = utente ? `
-    <p class="text-stone-800">Collegato come <strong data-utente>${esc(utente.nome ?? utente.username ?? 'utente Telegram')}</strong></p>
+    <p class="text-stone-800">Collegato come <strong data-utente>${esc(utente.nome ?? 'utente Telegram')}</strong></p>
     <p class="mt-1 text-sm text-stone-500" data-stato-sync>${esc(statoSync)}</p>
     ${conflitti ? '<p class="mt-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">' + conflitti + (conflitti === 1 ? ' ricetta è troppo grande' : ' ricette sono troppo grandi') + ' per il server: resta solo in questo browser.</p>' : ''}
     <div class="mt-3 flex flex-wrap gap-2">

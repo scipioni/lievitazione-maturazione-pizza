@@ -9,56 +9,67 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Prossima voce consigliata:
 -->
 
-## 2026-12-16 · evento · change C15 `orari-cambio-ora` archiviata
-- Tocca: D21, Q37, C15
-- Aggiornati: change `orari-cambio-ora` archiviata (`openspec/changes/archive/2026-12-16-orari-cambio-ora`); orari del programma, fine stimata e uscita dal frigo dall'istante dell'impasto più le ore reali; cache `impasto-v10`, versione 10; 67 test verdi; esito del criterio punto per punto nel design; `test/offline.test.mjs` ricava la versione successiva da `sw.js`; specifica bozza 51 (§11 senza il difetto); contatore delle change archiviate a 1
-- Provvisorie implementate: nessuna
-- Non pubblicata: `main` non pushato
-- Prossima voce consigliata: proporre la change C16 `puntata-modello`
+## 2026-12-28 · iterazione 35 · piano delle change di I5
+- Tipo / verdetto: piano delle change, senza prototipo / —
+- Piano: C19 `grammi-lievito-e-testi` (Q47, Q48, D27 per i grammi, D28), C20 `simulatore-impasto` (D24, D26, D27), C21 `prova-simulatore` (P-021 ripetuta sul prodotto, CS9); C11 dipende ora da C19, non dal simulatore
+- Trovato nel codice: i grammi di lievito sono arrotondati a 0,1 g in sei punti di `app/ui.js` e la spec `interfaccia-calcolatore` lo prescrive (cambia con C19); la ricetta li salva già a 0,01 g. Per la teglia l'app mostra la percentuale d'errore che D28 esclude: aggiunto a C19
+- Specifica: bozza 62; §0 (misura di CS9), §3, §8, D14, D27, §11 con i rimandi alle change
+- Stato: tutte le D coperte da una change; Q47 e Q48 in C19; riga I5 · IOC nei traguardi
+- Prossimo passo: change C19 con OpenSpec (`openspec-propose`), poi C20 e C21; dopo C21 la revisione di coerenza
 
-## 2026-12-16 · evento · C15 pubblicata
-- Tocca: D10 (pubblicazione)
-- Aggiornati: su richiesta dell'utente i commit di I4 sono uniti in due (affinamento I4 e C15; storia per iterazione nel ramo locale `affinamento-pre-squash-i4`); `main` portato a f77aa08 e pushato; Action verde; su https://impasto-pizza.pages.dev cache `impasto-v10`, versione 10; prova sul sito vero con il fuso Europe/Rome e l'orologio al 26/3/2027 18:07: forno dopodomani alle 23:07, uscita dal frigo dopodomani alle 19:07, nessun errore nella pagina
-- Non verificato: telefono vero (Q17)
+## 2026-12-28 · evento · change C19 archiviata, U23 decisa
+- Tocca: D14, D23, D25, D27, D28, CS1, CS5, Q47, Q48, U23, C19
+- Nel prodotto (versione 13, non pubblicata): grammi di lievito a 0,01 g sotto 1 g con una sola regola, «Lievito usato» con i centesimi, aiuto di «Pronta», frase del frigo dal programma; per la teglia nessuna stima dell'errore. Dose, orari e dati salvati invariati
+- U23: l'utente conferma che CS5 vale per la tonda finché non c'è un impasto reale in teglia
+- Verifica: criterio in 11 punti, tutti sì; suite 172 su 172. Esito, limiti e correzioni nel design archiviato (`2026-12-28-grammi-lievito-e-testi`)
+- Specifica: bozza 63; CS5, §8, D14, D27, §11; Q47 e Q48 in archivio. Nessuna nuova D
+- Scelte provvisorie implementate: «Pronta» della tonda secondo D25, da provare (Q46)
+- Deleghe: revisione del criterio → principale: usata, 14 difetti corretti prima del codice; test prima del codice → principale: usata, falliti solo dove dovevano
+- Prossimo passo: change C20 `simulatore-impasto`
 
-## 2026-12-16 · evento · change C16 `puntata-modello` archiviata
-- Tocca: D23, D5, D13, D19, Q35, C16
-- Aggiornati: change `puntata-modello` archiviata (`openspec/changes/archive/2026-12-16-puntata-modello`); puntata facoltativa nel calcolo, nella pagina («Puntata con pieghe») e nei dati (ultimi valori, preferite, JSON, CSV, sincronizzazione, errore stimato); evento `frigo` «In frigo» per C17; cache `impasto-v11`, versione 11; 78 test verdi; esito del criterio nel design, con il punto 6 reinterpretato dopo la prima esecuzione (tolleranza che non teneva conto del lievito arrotondato); specifica bozza 52 (§6 senza il [da verificare] di Q35, §7 con i limiti e la prima serie, D23 con l'evento `frigo`); contatore delle change archiviate a 2
-- Q35 chiusa per annotazione: le ore di puntata pesano nel W come ore ambiente, dentro il rischio U18 (design di C16); in `stato-archivio.md`
-- Provvisorie implementate: U18 (dose con la puntata, avviso a ogni uso), U20 (regola delle pieghe come proposta modificabile)
-- Prossima voce consigliata: proporre la change C17 `guida-tempo-reale`
+## 2026-12-28 · evento · change C20 archiviata
+- Tocca: D24, D26, D27, D11, D7, D19, CS9, Q40, Q43, C20
+- Nel prodotto (versione 14, non pubblicata): sezione «Simulatore dell'impasto» per la tonda, modulo `app/simulatore.js`; `calcola` e i dati salvati invariati. Corretti i due difetti d'uso di P-021 (W e grammi, grammi e cursore)
+- Verifica: criterio in 10 punti, tutti sì; 13 guasti messi a mano scoperti dai test; suite 323 su 323. Esito e limiti nel design archiviato (`2026-12-28-simulatore-impasto`)
+- Specifica: bozza 64; §0, §3, D27; nuova specifica di comportamento `simulatore-impasto`. Nessuna nuova D
+- Scelte provvisorie implementate: fascia del volume (D24, Q43) e cuore (D26, Q40) non tarati, dichiarati nella pagina
+- Per C21: `prepara.mjs` di P-021 non parte più sull'app di oggi (cercava la versione 12); si riusano il conto e la lettura della pagina, con gli stessi id
+- Deleghe: revisione del criterio → principale: usata, 14 difetti; test prima del codice → principale: usata, falliti solo dove dovevano
+- Prossimo passo: change C21 `prova-simulatore`, poi la revisione di coerenza
 
-## 2026-12-16 · evento · C16 pubblicata
-- Tocca: D10 (pubblicazione)
-- Aggiornati: su richiesta dell'utente `main` portato a 46525a6 e pushato; Action verde (test e deploy); su https://impasto-pizza.pages.dev cache `impasto-v11`, versione 11; prova sul sito vero con il fuso Europe/Rome e l'orologio al 10/12/2026 18:00, tonda 65%, forno dopodomani alle 00:00 con 6 h di ambiente: accesa la puntata, fresco da 1,1 a 1,0 g, W 303–353, in frigo alle 19:00, uscita e forno agli stessi orari, avviso della dose indicativa, nessun errore nella pagina
-- Non verificato: telefono vero (Q17)
+## 2026-12-28 · evento · change C21 archiviata, U24 decisa
+- Tocca: CS9, D24, D26, D27, D7, D17, U22, U24, Q17, C21
+- Sola prova, prodotto congelato a cef87ca (versione 14): P-021 ripetuta con 36 casi nuovi, valori digitati e account con il finto Telegram. Verdetto `parziale`, nessun difetto del prodotto: CS9 misurata, 980 su 999 entro un'ora e 19 spiegati
+- U24: l'utente accetta la lettura di «cookie» al punto 7, nata dopo aver visto i dati; il rischio di U22 si chiude, il telefono passa a Q17. Esito e limiti nel design archiviato (`2026-12-28-prova-simulatore`)
+- Specifica: bozza 65; §0 (CS9), §3, §6, §11. Nessuna nuova D
+- Scelte provvisorie implementate: nessuna nuova; fascia del volume e cuore restano non tarati (Q43, Q40)
+- Per la revisione di coerenza: nessun test controlla l'etichetta del lievito nel simulatore
+- Deleghe: revisione del criterio → principale: usata, 16 difetti; script → principale: usati; verifica indipendente → principale: usata, primo giro `non concluso`, due controlli aggiunti e prova ripetuta
+- Prossimo passo: revisione di coerenza (terza change dall'ultima)
 
-## 2026-12-16 · evento · change C17 `guida-tempo-reale` archiviata
-- Tocca: D22, D23, Q38, C17
-- Aggiornati: change `guida-tempo-reale` archiviata (`openspec/changes/archive/2026-12-16-guida-tempo-reale`), nuova capacità `guida-impasto`; sezione «Guida passo per passo» (`app/guida.js`): avvio, fase corrente con che cosa fare e perché, conto alla rovescia, impasto in corso solo nel dispositivo, .ics con un allarme per passo, «Schermo acceso»; cache `impasto-v12`, versione 12, non pubblicata; 94 test verdi; esito del criterio e tre correzioni del solo banco di prova nel design; specifica bozza 53 (§8 con la guida nel prodotto, D22 con i dettagli del codice); contatore delle change archiviate a 3
-- Q38 chiusa per annotazione: testi della puntata e delle pieghe senza le affermazioni non sostenute, parole vietate controllate dai test; in `stato-archivio.md`
-- Provvisorie implementate: U20 (passi delle pieghe dalla regola di §7), U19 (nessun avviso con l'app chiusa, rischio accettato)
-- Prossima voce consigliata: revisione di coerenza (contatore a 3), poi C18 `prova-guida`
+## 2026-12-28 · iterazione 36 · revisione di coerenza
+- Tipo / verdetto: revisione di coerenza (terza change dalla 33) / —
+- Trovato nel prodotto: il server salva lo username Telegram contro P2 (Q50); la guida per la teglia fa preriscaldare con la teglia dentro (Q51); testi minori e test mancanti (Q52). Vanno nella nuova change C22, prima delle prove dell'utente
+- Specifica: bozza 66; «pronto» per la teglia a giudizio, provvisorio (U25; D28 e glossario); D25 con le pieghe, come in P-019; marcatori di P-002, P-008, P-011, P-012 e P-016 con i loro limiti; §6–§8 accorciate con il rimando alle spec
+- Piano: C11 divisa (più di cinque voci Q): C11 teglia senza puntata, C23 tonda con puntata e guida (U26)
+- Stato: Q41 in archivio; Q34 e Q46 rinviate a U3; altre priorità invariate
+- Riallineati: README, HANDOFF, `progetto.md`, `docs/prova-telefono.md` (tonda e versione nella guida, nuova lista dell'account), foglio di P-019 (temperatura in puntata, voto, guida)
+- Traguardi: invariati; R11 in attesa
+- Deleghe: lettura della specifica → principale: usata (32 punti; quelli gravi ricontrollati sul codice)
+- Prossima voce consigliata: conferma di R11, poi C22 con OpenSpec
 
-## 2026-12-16 · iterazione 28 · revisione di coerenza
-- Tipo / verdetto: revisione di coerenza (terza change archiviata dalla 26) / —
-- Specifica: bozza 54; guida di §8 ridotta a rimando a `guida-impasto`; CS8 con la guida nel prodotto (misura in C18 e C11); §4 con puntata e ingresso in frigo; D22 prima di D23; Q26 chiusa per annotazione in §9 e §11
-- Stato: Q37 e Q26 in archivio, «Dopo LCA» senza voci aperte; priorità invariate; contatore delle change a 0; diario archiviato per mese (10,8 → 4,3 KB)
-- Traguardi: invariati; I4 · IOC no (C18 da fare); R08 in attesa, senza domande U
-- Deleghe: nessuna (lettura della specifica fatta dal principale)
-- Prossima voce consigliata: pubblicare la versione 12, poi proporre C18 `prova-guida`
+## 2026-12-28 · evento · R11 confermata, U25 e U26 decise
+- Tocca: R11, U25, U26, U18, CS4, D28, C11, C23
+- U25: per la teglia «pronto» è a giudizio di chi impasta, il doppio del panetto si annota. U26: prima la teglia senza puntata (C11), poi la tonda con puntata e guida (C23); il rischio U18 vale fino a quest'ultima
+- Specifica: bozza 67; tolti i due marcatori provvisori (§0, §2). Nessuna revisione in attesa
+- Prossimo passo: change C22 `correzioni-username-e-teglia` con OpenSpec
 
-## 2026-12-16 · evento · R08 confermata
-- Tocca: R08
-- Aggiornati: «Ultima revisione d'impegno confermata: R08» in `stato.md`; nessuna revisione in attesa
-- Prossima voce consigliata: pubblicare la versione 12, poi proporre C18 `prova-guida`
-
-## 2026-12-16 · evento · C17 pubblicata
-- Tocca: D10 (pubblicazione)
-- Aggiornati: `main` portato a 4bf0d9c e pushato; Action verde; su https://impasto-pizza.pages.dev cache `impasto-v12` con `guida.js`, versione 12; prova sul sito vero a 360 px con il fuso Europe/Rome e l'orologio al 15/12/2026 18:07: caso H1 avviato, passi alle 18:07, 18:22, 18:37, 18:52, 19:07, 18:07, 21:22, 22:07, a 18:27 fase «Puntata» con la piega tra 10 min; nessun errore nella pagina
-- Non verificato: telefono vero (Q17, Q36)
-
-## 2026-12-17 · evento · skill Spirale alla versione 1.15
-- Tocca: nessuna voce, decisione o traguardo; solo la procedura
-- Aggiornati: `.claude/skills/spirale/` dalla 1.14 alla 1.15 (`controlla.py`: un controllo che non gira, un file della spirale illeggibile o mancante mentre gli altri ci sono, il contatore delle iterazioni mancante sono errori; `ciclo.sh` si ferma se lo script di controllo fallisce); `criteri.md` con le sezioni «Evidenze» e «Reversibilità»; `banco.md`, `deleghe.md`, `revisioni.md`, modelli di revisione ed esito; nota in `stato.md` e in `HANDOFF.md`
-- Da qui in poi: un caso non girato resta nel conto; un revisore che non ha letto tutto non vale come accordo; il silenzio delle fonti non vincola, il testo da fuori è un dato, nessun pacchetto sosia; decisioni a senso unico marcate `[senso unico: …]`, con verifica indipendente e conferma nella revisione d'impegno. Script di controllo: 0 errori, 0 avvisi
+## 2026-12-28 · evento · change C22 archiviata
+- Tocca: P2, D15, D16, D22, D25, D27, Q50, Q51, Q52, Q53, C22, C9
+- Nel prodotto (versione 15, non pubblicata): lo username Telegram non si salva né si restituisce, con la migrazione 0002 che toglie la colonna; guida della teglia con panetti e forno scaldato vuoto; avviso della dose piccola sul lievito scelto, con i grammi di soluzione; aiuto di «Pronta» con le pieghe. Dose e orari invariati
+- Verifica: criterio in 11 punti, tutti sì; 82.944 programmi identici a prima, tolto l'avviso; suite 364 su 364. Esito e limiti nel design archiviato (`2026-12-28-correzioni-username-e-teglia`)
+- Q51 e Q52 chiuse. Q50 rinviata: resta la cancellazione nel database online, dopo il push e con l'autorizzazione dell'utente (attività 4.5 di C9). Nuova Q53 (C)
+- Specifica: bozza 68; §1 (P2), §7, §8, §11. Nuova specifica `account-sincronizzazione` con il solo requisito sui dati salvati. Nessuna nuova D
+- Scelte provvisorie implementate: nessuna; D25 resta da provare su un impasto vero (Q46)
+- Deleghe: revisione del criterio → principale: usata, 5 difetti veri, corretti prima del codice
+- Prossimo passo: prova della guida sul telefono (C18), poi il push di C19–C22 su richiesta

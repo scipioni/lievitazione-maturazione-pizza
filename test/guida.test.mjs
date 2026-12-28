@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { calcola } from '../app/modello.js';
-import { T, ing, FARE, PERCHE_PUNTATA, PERCHE_PIEGA, VIETATI, P1, P2, MANO, fmtConto } from './dati/guida-attesi.mjs';
+import { T, ing, FARE, PERCHE_PUNTATA, PERCHE_PIEGA, VIETATI, VIETATI_TEGLIA, testiDi, P1, P2, MANO, fmtConto } from './dati/guida-attesi.mjs';
 
 const GUIDA = new URL('../app/guida.js', import.meta.url);
 const MIN = 60000;
@@ -53,8 +53,7 @@ export function difettiPassi(G) {
       const p = ps[k];
       if (!p.codici.length) err.push('passo vuoto');
       if (k && !(p.ms > ps[k - 1].ms)) err.push('ordine');
-      const ultimo = p.codici[p.codici.length - 1];
-      if (p.fase !== G.TESTI[ultimo].fase || p.perche !== G.TESTI[ultimo].perche || p.fare !== p.codici.map((c) => G.TESTI[c].fare).join(' ')) err.push('testi ' + p.codici);
+      if (p.fase !== G.TESTI[p.codici[p.codici.length - 1]].fase) err.push('fase ' + p.codici);
     }
     if (ps.length !== new Set(att.map(([, m]) => Math.floor(m / MIN))).size) err.push('passi uniti fuori minuto');
   }
@@ -158,6 +157,46 @@ test('punto 8: testi della guida (Q38)', async () => {
     assert.equal(t.fare, FARE[c], c);
   }
   assert.deepEqual(Object.keys(G.TESTI).sort(), Object.keys(FARE).sort());
+});
+
+// --- C22 (Q51): testi secondo il tipo; criterio in openspec/changes/correzioni-username-e-teglia/design.md ---
+/** Testi di ogni passo di un tipo, sui casi a mano e sulla griglia, contro le costanti: difetti trovati e passi letti. */
+function difettiTesti(G, tipo) {
+  const casi = [...Object.values(MANO).map(([i, ini]) => [i, T(ini)]), ...griglia()].filter(([i]) => i.tipo === tipo);
+  const err = new Set(); let letti = 0;
+  for (const [i, ini] of casi) for (const p of G.passi(calcola(i), ini)) {
+    const a = testiDi(tipo, p.codici); letti++;
+    if (p.fare !== a.fare) err.add(p.codici + ' fare: ' + p.fare);
+    if (p.perche !== a.perche) err.add(p.codici + ' perche: ' + p.perche);
+    if (tipo === 'teglia' && VIETATI_TEGLIA.test(p.fare + ' ' + p.perche)) err.add(p.codici + ' parola della tonda');
+  }
+  return { err: [...err], letti };
+}
+function difettiTestiIcs(G, casi) {
+  const err = [];
+  for (const nome of casi) {
+    const [i, ini, att] = MANO[nome], { err: e, ev } = difettiIcs(G.ics(G.passi(calcola(i), T(ini)), { adesso: T(ini), id: nome }));
+    err.push(...e);
+    if (ev.length !== att.length) { err.push(nome + ' eventi'); continue; }
+    ev.forEach((x, k) => {
+      const a = testiDi(i.tipo, att[k][1]);
+      if (togli(x.SUMMARY) !== a.fare || togli(x.al[0].DESCRIPTION) !== a.fare) err.push(nome + ' ' + att[k][1] + ': ' + togli(x.SUMMARY));
+      if (togli(x.DESCRIPTION) !== a.perche) err.push(nome + ' ' + att[k][1] + ': ' + togli(x.DESCRIPTION));
+    });
+  }
+  return err;
+}
+test('C22 punto 5 (F): testi della teglia nei passi e nel calendario', async (t) => {
+  const G = await import(GUIDA), { err, letti } = difettiTesti(G, 'teglia');
+  assert.ok(letti > 100, 'passi letti: ' + letti);
+  await t.test('passi', () => assert.deepEqual(err, []));
+  await t.test('calendario', () => assert.deepEqual(difettiTestiIcs(G, ['H2', 'H7', 'B1', 'B4', 'B5']), []));
+});
+test('C22 punto 6: testi della tonda come prima', async () => {
+  const G = await import(GUIDA), { err, letti } = difettiTesti(G, 'tonda');
+  assert.ok(letti > 100, 'passi letti: ' + letti);
+  assert.deepEqual(err, []);
+  assert.deepEqual(difettiTestiIcs(G, ['H1', 'H3', 'B2']), []);
 });
 
 // --- varianti sbagliate (punto 9): copie di guida.js modificate, mai il prodotto ---

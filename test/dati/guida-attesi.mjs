@@ -19,6 +19,31 @@ export const FARE = {
 };
 export const PERCHE_PUNTATA = 'Il lievito comincia a lavorare e l\'impasto riposa prima del frigo.';
 export const PERCHE_PIEGA = 'Le pieghe danno forza all\'impasto senza impastarlo di nuovo.';
+export const PERCHE = {
+  'impasto-frigo': 'Al freddo il lievito lavora piano: gli enzimi della farina hanno il tempo di maturare l\'impasto.',
+  'impasto-puntata': PERCHE_PUNTATA,
+  'impasto-ambiente': 'Un breve riposo prima di dividere rende l\'impasto più facile da formare.',
+  piega: PERCHE_PIEGA,
+  frigo: 'Al freddo il lievito lavora piano: gli enzimi della farina hanno il tempo di maturare l\'impasto.',
+  uscita: 'L\'impasto deve tornare verso la temperatura ambiente prima di essere steso.',
+  staglio: 'Nell\'appretto ogni paniello lievita e si rilassa: così si stende senza strapparsi.',
+  stesura: 'L\'ultima ora in teglia fa recuperare all\'impasto il gas perso nella stesura.',
+  accensione: 'Pietra e forno devono essere ben caldi perché la base cuocia prima che il bordo si secchi.',
+  forno: 'L\'impasto è pronto: buona pizza!',
+};
+// teglia (C22, Q51): cambiano solo staglio e accensione
+export const TESTI_TIPO = {
+  tonda: { fare: FARE, perche: PERCHE },
+  teglia: {
+    fare: { ...FARE, staglio: 'Dividi l\'impasto in panetti, chiudili bene e mettili coperti a lievitare.',
+      accensione: 'Accendi il forno vuoto: la teglia con l\'impasto entra solo quando è caldo.' },
+    perche: { ...PERCHE, staglio: 'Nell\'appretto ogni panetto lievita e si rilassa: così si stende senza strapparsi.',
+      accensione: 'Il forno deve essere ben caldo perché la base cuocia prima che il bordo si secchi.' },
+  },
+};
+/** Testi attesi di un passo: le istruzioni di tutte le azioni in ordine, il perché dell'ultima. */
+export const testiDi = (tipo, codici) => ({ fare: codici.map((c) => TESTI_TIPO[tipo].fare[c]).join(' '), perche: TESTI_TIPO[tipo].perche[codici[codici.length - 1]] });
+export const VIETATI_TEGLIA = /paniell|pietra|teglia dentro/i;
 export const VIETATI = /estensibil|alveolatur|più liscio|trattiene meglio/i;
 
 // --- casi a mano: [ingressi, inizio, [[istante, codici]]] ---
@@ -49,6 +74,11 @@ export const MANO = {
     ['2026-12-15T18:22+01:00', ['uscita', 'staglio']], ['2026-12-15T18:52+01:00', ['forno']]]],
   B3: [ing('tonda', 24, 1), '2026-12-15T18:07+01:00', [['2026-12-15T18:07+01:00', ['impasto-frigo']], ['2026-12-16T18:07+01:00', ['uscita', 'staglio']],
     ['2026-12-16T18:22+01:00', ['accensione']], ['2026-12-16T19:07+01:00', ['forno']]]],
+  // C22: teglia con poco ambiente (preriscaldo 30 min): forno acceso prima dello staglio; staglio, stesura e accensione insieme
+  B4: [ing('teglia', 24, 0.25), '2026-12-15T18:07+01:00', [['2026-12-15T18:07+01:00', ['impasto-frigo']], ['2026-12-16T17:52+01:00', ['accensione']],
+    ['2026-12-16T18:07+01:00', ['uscita', 'staglio', 'stesura']], ['2026-12-16T18:22+01:00', ['forno']]]],
+  B5: [ing('teglia', 24, 0.5), '2026-12-15T18:07+01:00', [['2026-12-15T18:07+01:00', ['impasto-frigo']],
+    ['2026-12-16T18:07+01:00', ['uscita', 'staglio', 'stesura', 'accensione']], ['2026-12-16T18:37+01:00', ['forno']]]],
 };
 
 /** Conto alla rovescia atteso, scritto a parte: per difetto al minuto. */

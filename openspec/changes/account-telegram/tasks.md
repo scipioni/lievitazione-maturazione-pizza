@@ -21,3 +21,4 @@
 - [x] 4.2 Push su `main`: test e deploy dalla GitHub Action
 - [ ] 4.3 Prima prova con il Telegram vero dal telefono dell'utente (Q25)
 - [ ] 4.4 CPU per richiesta nelle analitiche di Cloudflare (Q27)
+- [ ] 4.5 Migrazione 0002 sul D1 online (toglie lo username, Q50), con l'autorizzazione dell'utente e solo dopo che il sito serve la versione 15; poi controllare che la colonna non ci sia più e che l'accesso funzioni (da C22, `openspec/changes/archive/2026-12-28-correzioni-username-e-teglia/design.md`)

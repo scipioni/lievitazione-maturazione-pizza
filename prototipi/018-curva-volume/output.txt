@@ -1,0 +1,168 @@
+== serie
+covino-2023 | Foods 12:1407 (PMC10093465) Fig.1A | fresco 0.066 % | 22 °C | punti 49 | t2 15.23 h | max 3.304 | origine formatura dei panetti dopo 20 min di riposo
+dalvi-fresco | Dalvi 2016 | fresco 4.5 % | 28 °C | punti 15 | t2 0.20 h | max 4.225 | origine fine impasto (provette riempite)
+dalvi-secco | Dalvi 2016 | fresco 4.55 % | 28 °C | punti 20 | t2 0.54 h | max 3.725 | origine fine impasto (provette riempite)
+ucd-fig11 | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.923 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-fig17A | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.981 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-fig17B | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 1.18 h | max 2.121 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Bio | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 1.49 h | max 2.004 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Cen | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.832 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Gal | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.956 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Link | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.754 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Pat | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.864 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Snow | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.712 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Sur | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.91 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Ing | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 1.39 h | max 2.073 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Mon | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.855 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-T112 | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.826 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-T114 | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.763 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-UC | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.674 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Hard | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.707 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-HP | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.982 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-tab11-Zen | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 1.36 h | max 2.095 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+gally-35 | Gally 2017 tesi Oniris (theses.fr 2017ONIR102F) Fig.81B curva nera | fresco 4.13 % | 35 °C | punti 30 | t2 1.35 h | max 3.702 | origine inizio lievitazione (dopo impasto e 15 min di riposo)
+== punto 1: forma
+H1                     1/7 fonti 4 cade covino-2023 0.161 no; dalvi-secco -0.109 no; ucd-fig17B 0.265 no; ucd-tab11-Bio 0.084 sì; ucd-tab11-Ing 0.111 no; ucd-tab11-Zen 0.141 no; gally-35 0.105 no
+retta                  0/7 fonti 4 cade covino-2023 0.221 no; dalvi-secco -0.046 incerta; ucd-fig17B 0.310 no; ucd-tab11-Bio 0.147 no; ucd-tab11-Ing 0.174 no; ucd-tab11-Zen 0.205 no; gally-35 0.161 no
+controllo 0,75         0/7 fonti 4 cade covino-2023 0.313 no; dalvi-secco 0.091 incerta; ucd-fig17B 0.375 no; ucd-tab11-Bio 0.252 no; ucd-tab11-Ing 0.279 no; ucd-tab11-Zen 0.309 no; gally-35 0.256 no
+controllo 1,75         3/7 fonti 4 cade covino-2023 -0.081 sì; dalvi-secco -0.249 no; ucd-fig17B 0.148 no; ucd-tab11-Bio -0.115 no; ucd-tab11-Ing -0.105 no; ucd-tab11-Zen -0.089 sì; gally-35 -0.076 sì
+controllo ritardo 20%  3/7 fonti 4 cade covino-2023 0.103 no; dalvi-secco -0.187 no; ucd-fig17B 0.236 no; ucd-tab11-Bio -0.030 sì; ucd-tab11-Ing -0.026 sì; ucd-tab11-Zen 0.051 sì; gally-35 -0.068 incerta
+== punto 2: ora assoluta (t2 previsto / osservato)
+covino-2023 previsto 17.04 h rapporto 1.12
+dalvi-fresco previsto 0.27 h rapporto 1.35
+dalvi-secco previsto 0.27 h rapporto 0.51
+ucd-fig11 previsto 0.17 h mai 2x: fallita
+ucd-fig17A previsto 0.17 h mai 2x: fallita
+ucd-fig17B previsto 0.17 h rapporto 0.14
+ucd-tab11-Bio previsto 0.17 h rapporto 0.11
+ucd-tab11-Cen previsto 0.17 h mai 2x: fallita
+ucd-tab11-Gal previsto 0.17 h mai 2x: fallita
+ucd-tab11-Link previsto 0.17 h mai 2x: fallita
+ucd-tab11-Pat previsto 0.17 h mai 2x: fallita
+ucd-tab11-Snow previsto 0.17 h mai 2x: fallita
+ucd-tab11-Sur previsto 0.17 h mai 2x: fallita
+ucd-tab11-Ing previsto 0.17 h rapporto 0.12
+ucd-tab11-Mon previsto 0.17 h mai 2x: fallita
+ucd-tab11-T112 previsto 0.17 h mai 2x: fallita
+ucd-tab11-T114 previsto 0.17 h mai 2x: fallita
+ucd-tab11-UC previsto 0.17 h mai 2x: fallita
+ucd-tab11-Hard previsto 0.17 h mai 2x: fallita
+ucd-tab11-HP previsto 0.17 h mai 2x: fallita
+ucd-tab11-Zen previsto 0.17 h rapporto 0.12
+gally-35 previsto 0.22 h rapporto 0.16
+1/22 cade
+== punto 3: dose
+H1                     0 coppie cade 
+controllo nessun eff.  0 coppie cade 
+controllo esp. -1,5    0 coppie cade 
+esponente -1           0 coppie cade 
+== punto 4: temperatura
+H1                     0 coppie cade 
+controllo nessun eff.  0 coppie cade 
+Q10 = 2                0 coppie cade 
+== punto 5: massimi (plateau o calo finale entro la serie)
+covino-2023 3.304 valido
+dalvi-fresco 4.225 valido
+dalvi-secco 3.725 valido
+ucd-fig11 1.923 serie ancora in salita
+ucd-fig17A 1.981 serie ancora in salita
+ucd-fig17B 2.121 valido
+ucd-tab11-Bio 2.004 serie ancora in salita
+ucd-tab11-Cen 1.832 serie ancora in salita
+ucd-tab11-Gal 1.956 serie ancora in salita
+ucd-tab11-Link 1.754 serie ancora in salita
+ucd-tab11-Pat 1.864 serie ancora in salita
+ucd-tab11-Snow 1.712 serie ancora in salita
+ucd-tab11-Sur 1.91 serie ancora in salita
+ucd-tab11-Ing 2.073 serie ancora in salita
+ucd-tab11-Mon 1.855 serie ancora in salita
+ucd-tab11-T112 1.826 serie ancora in salita
+ucd-tab11-T114 1.763 serie ancora in salita
+ucd-tab11-UC 1.674 serie ancora in salita
+ucd-tab11-Hard 1.707 serie ancora in salita
+ucd-tab11-HP 1.982 serie ancora in salita
+ucd-tab11-Zen 2.095 serie ancora in salita
+gally-35 3.702 serie ancora in salita
+== H2: taratura su UC Davis 4 serie, r 0.07 m 1.68 scarto in campione 0.132
+verifica covino-2023 -0.106; dalvi-secco -0.274; gally-35 -0.102 | 3 serie (ne servono 4) cade
+== esplorazione, fuori dal criterio
+covino-2023 forma migliore: r 0.00 m 1.58 scarto 0.058
+dalvi-secco forma migliore: r 0.00 m 0.94 scarto 0.027
+ucd-fig17B forma migliore: r 0.00 m 2.18 scarto 0.072
+ucd-tab11-Bio forma migliore: r 0.22 m 0.90 scarto 0.014
+ucd-tab11-Ing forma migliore: r 0.26 m 0.88 scarto 0.018
+ucd-tab11-Zen forma migliore: r 0.28 m 0.90 scarto 0.019
+gally-35 forma migliore: r 0.00 m 1.48 scarto 0.032
+covino, V osservato − H1 con le ore del modello (nessuna normalizzazione): 0h 0.00; 2h 0.05; 4h -0.00; 6h -0.07; 8h -0.10; 10h -0.06; 12h -0.02; 14h 0.07; 16h 0.17; 18h 0.26
+covino, rapporto con i 20 min di riposo contati: 1.09
+  fuori fascia 1 h 1.087 1.01 1.04
+  fuori fascia 2 h 1.125 1.03 1.10
+covino nella fascia (esponente 1,189-1,58, ora ±21%), in campione: 15/17 punti, larghezza massima 0.54
+barattolo di P-009 (segno all'uscita dal frigo), V al forno, 20 °C, frigo 4 °C:
+12+6 h: all'uscita 1.13 | barattolo al forno 1.76
+24+6 h: all'uscita 1.25 | barattolo al forno 1.60
+48+4 h: all'uscita 1.52 | barattolo al forno 1.32
+72+6 h: all'uscita 1.52 | barattolo al forno 1.32
+== controllo del codice (CS9, per costruzione)
+176 programmi, scarto massimo 0.25 min sì
+
+##### senza le 15 serie da equazione (non indipendenti)
+== serie
+covino-2023 | Foods 12:1407 (PMC10093465) Fig.1A | fresco 0.066 % | 22 °C | punti 49 | t2 15.23 h | max 3.304 | origine formatura dei panetti dopo 20 min di riposo
+dalvi-fresco | Dalvi 2016 | fresco 4.5 % | 28 °C | punti 15 | t2 0.20 h | max 4.225 | origine fine impasto (provette riempite)
+dalvi-secco | Dalvi 2016 | fresco 4.55 % | 28 °C | punti 20 | t2 0.54 h | max 3.725 | origine fine impasto (provette riempite)
+ucd-fig11 | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.923 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-fig17A | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 - h | max 1.981 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+ucd-fig17B | UC Davis | fresco 6.06 % | 32 °C | punti 10 | t2 1.18 h | max 2.121 | origine inizio appretto (7 min dopo fine impasto; dopo sfogliatura e formatura)
+gally-35 | Gally 2017 tesi Oniris (theses.fr 2017ONIR102F) Fig.81B curva nera | fresco 4.13 % | 35 °C | punti 30 | t2 1.35 h | max 3.702 | origine inizio lievitazione (dopo impasto e 15 min di riposo)
+== punto 1: forma
+H1                     0/4 fonti 4 cade covino-2023 0.161 no; dalvi-secco -0.109 no; ucd-fig17B 0.265 no; gally-35 0.105 no
+retta                  0/4 fonti 4 cade covino-2023 0.221 no; dalvi-secco -0.046 incerta; ucd-fig17B 0.310 no; gally-35 0.161 no
+controllo 0,75         0/4 fonti 4 cade covino-2023 0.313 no; dalvi-secco 0.091 incerta; ucd-fig17B 0.375 no; gally-35 0.256 no
+controllo 1,75         2/4 fonti 4 cade covino-2023 -0.081 sì; dalvi-secco -0.249 no; ucd-fig17B 0.148 no; gally-35 -0.076 sì
+controllo ritardo 20%  0/4 fonti 4 cade covino-2023 0.103 no; dalvi-secco -0.187 no; ucd-fig17B 0.236 no; gally-35 -0.068 incerta
+== punto 2: ora assoluta (t2 previsto / osservato)
+covino-2023 previsto 17.04 h rapporto 1.12
+dalvi-fresco previsto 0.27 h rapporto 1.35
+dalvi-secco previsto 0.27 h rapporto 0.51
+ucd-fig11 previsto 0.17 h mai 2x: fallita
+ucd-fig17A previsto 0.17 h mai 2x: fallita
+ucd-fig17B previsto 0.17 h rapporto 0.14
+gally-35 previsto 0.22 h rapporto 0.16
+1/7 cade
+== punto 3: dose
+H1                     0 coppie cade 
+controllo nessun eff.  0 coppie cade 
+controllo esp. -1,5    0 coppie cade 
+esponente -1           0 coppie cade 
+== punto 4: temperatura
+H1                     0 coppie cade 
+controllo nessun eff.  0 coppie cade 
+Q10 = 2                0 coppie cade 
+== punto 5: massimi (plateau o calo finale entro la serie)
+covino-2023 3.304 valido
+dalvi-fresco 4.225 valido
+dalvi-secco 3.725 valido
+ucd-fig11 1.923 serie ancora in salita
+ucd-fig17A 1.981 serie ancora in salita
+ucd-fig17B 2.121 valido
+gally-35 3.702 serie ancora in salita
+== H2: taratura su Foods 12:1407 (PMC10093465) Fig.1A 1 serie, r 0.00 m 1.58 scarto in campione 0.058
+verifica dalvi-secco -0.213; ucd-fig17B 0.181; gally-35 -0.048 | 3 serie (ne servono 4) cade
+== esplorazione, fuori dal criterio
+covino-2023 forma migliore: r 0.00 m 1.58 scarto 0.058
+dalvi-secco forma migliore: r 0.00 m 0.94 scarto 0.027
+ucd-fig17B forma migliore: r 0.00 m 2.18 scarto 0.072
+gally-35 forma migliore: r 0.00 m 1.48 scarto 0.032
+covino, V osservato − H1 con le ore del modello (nessuna normalizzazione): 0h 0.00; 2h 0.05; 4h -0.00; 6h -0.07; 8h -0.10; 10h -0.06; 12h -0.02; 14h 0.07; 16h 0.17; 18h 0.26
+covino, rapporto con i 20 min di riposo contati: 1.09
+  fuori fascia 1 h 1.087 1.01 1.04
+  fuori fascia 2 h 1.125 1.03 1.10
+covino nella fascia (esponente 1,189-1,58, ora ±21%), in campione: 15/17 punti, larghezza massima 0.54
+barattolo di P-009 (segno all'uscita dal frigo), V al forno, 20 °C, frigo 4 °C:
+12+6 h: all'uscita 1.13 | barattolo al forno 1.76
+24+6 h: all'uscita 1.25 | barattolo al forno 1.60
+48+4 h: all'uscita 1.52 | barattolo al forno 1.32
+72+6 h: all'uscita 1.52 | barattolo al forno 1.32
+== controllo del codice (CS9, per costruzione)
+176 programmi, scarto massimo 0.25 min sì

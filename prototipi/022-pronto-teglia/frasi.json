@@ -1,0 +1,439 @@
+[
+ {
+  "id": "a",
+  "gruppo": "APITER",
+  "pagine": "#22 (#33, #13, #8, #54)",
+  "schema": "con",
+  "prima": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "non detto",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "non detto",
+   "legata": "si"
+  },
+  "frase": "Dopo il frigo si divide e si forma l'impasto con le pieghe. «l'appretto consiste in una seconda lievitazione fatta a temperatura ambiente e per un tempo minimo di 3 e massimo di 4 ore e deve esser fatto in un contenitore chiuso […] La durata dell'appretto varia a seconda della formazione del glutine e comunque prevede che l'impasto raddoppi di volume.» Poi si stende."
+ },
+ {
+  "id": "b",
+  "gruppo": "Molini Pivetti",
+  "pagine": "#59",
+  "schema": "senza",
+  "prima": {
+   "segno": "doppio",
+   "fase": "massa dopo il frigo",
+   "riferimento": "non detto",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "doppio",
+   "fase": "massa dopo il frigo",
+   "riferimento": "non detto",
+   "legata": "si"
+  },
+  "frase": "«Cover the dough and let it ferment in the fridge for 18–24 hours. Then bring it to room temperature and wait for it to double in volume; Lightly oil the pan and stretch the dough with your fingers»"
+ },
+ {
+  "id": "c",
+  "gruppo": "Trezzi",
+  "pagine": "#0, #1",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo si porziona l'impasto in pagnotte. «Lo scopo dell'appretto è quello di rendere possibile l'ultima lievitazione e maturazione, oltre a permettere l'estensibilità necessaria alla stesura. Può avvenire a temperatura ambiente (20-24 °C) per 4-6 ore o in frigorifero per altre 24 ore.» Poi si stende."
+ },
+ {
+  "id": "d",
+  "gruppo": "PizzaeFocaccia",
+  "pagine": "#23, #25 (#24, #2)",
+  "schema": "con",
+  "prima": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "formatura",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "formatura",
+   "legata": "si"
+  },
+  "frase": "Dopo il frigo si pesano le porzioni e si chiudono i panetti in contenitori. «Questa è l'ultima lievitazione e può variare dalle 2 ore a 6 ore […] Un consiglio che vi voglio dare è quello di segnare con un pennarello sul contenitore la posizione iniziale e poi al raddoppiarsi o al massimo triplicarsi i panetti quando sono pronti di segnarvi il punto di arrivo. Questi segni spia servono per regolarsi al di la del tempo prestabilito e regolarsi a occhio per capire quando l'impasto è pronto.» Poi si stende."
+ },
+ {
+  "id": "e",
+  "gruppo": "Lioniello (Scatti di Gusto)",
+  "pagine": "#14",
+  "schema": "con",
+  "prima": {
+   "segno": "non di volume",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "non di volume",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo si divide in panetti. «Tenere i panetti a temperatura ambiente per qualche ora, per far risalire la temperatura da 4 a 16°.» Poi si stende e «Lasciare riposare ancora un po' prima di condire e infornare.»"
+ },
+ {
+  "id": "f",
+  "gruppo": "ziogio",
+  "pagine": "#19, #18",
+  "schema": "senza",
+  "prima": {
+   "segno": "non di volume",
+   "fase": "massa dopo il frigo",
+   "riferimento": "-",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "non di volume",
+   "fase": "massa dopo il frigo",
+   "riferimento": "-",
+   "legata": "si"
+  },
+  "frase": "«Tira fuori la ciotola due ore prima di infornare e lasciala a temperatura ambiente, coperta, finché l'impasto non è visibilmente gonfio e pieno di bolle sotto la superficie.» Poi si rovescia l'impasto nella teglia."
+ },
+ {
+  "id": "g",
+  "gruppo": "Mulino Padano",
+  "pagine": "#7",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo: «cut it into portions […] fold the dough over several times, manipulate the portions into oval shapes and place them in airtight containers […] Leave to rise for about 2.5–3 hours, at room temperature.» Poi si stende."
+ },
+ {
+  "id": "h",
+  "gruppo": "Spadella la Padella",
+  "pagine": "#4",
+  "schema": "con",
+  "prima": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "formatura",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "formatura",
+   "legata": "si"
+  },
+  "frase": "Dopo il frigo si divide in panetti e si fanno le pieghe. «Mettete i panetti in singoli contenitori […] e fateli lievitare fino al raddoppio a temperatura ambiente di circa 26° (in base alla stagione ci possono volere dalle 3 alle 5 ore)» Poi si stende."
+ },
+ {
+  "id": "i",
+  "gruppo": "Molino Vigevano",
+  "pagine": "#26",
+  "schema": "senza",
+  "prima": {
+   "segno": "non di volume",
+   "fase": "massa dopo il frigo",
+   "riferimento": "-",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "non di volume",
+   "fase": "massa dopo il frigo",
+   "riferimento": "-",
+   "legata": "si"
+  },
+  "frase": "«togli l'impasto dal frigorifero e lascialo a temperatura ambiente per 1-2 ore, finché non risulta più rilassato e lavorabile.» Poi si stende in teglia: «copri la teglia e lascia riposare per 30-40 minuti a temperatura ambiente.»"
+ },
+ {
+  "id": "j",
+  "gruppo": "Cucina Ignorante",
+  "pagine": "#17",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo si fa un giro di pieghe e si mette il panetto in un recipiente. «Attendo 5 ore per la lievitazione del panetto a temperatura ambiente (circa 18/20 gradi). Terminato l'appretto, possiamo prendere l'impasto e stenderlo per poi metterlo in teglia (e passare all'ultima lievitazione di un ora).»"
+ },
+ {
+  "id": "k",
+  "gruppo": "The Fresh Loaf",
+  "pagine": "#10",
+  "schema": "con",
+  "prima": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "formatura",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "formatura",
+   "legata": "si"
+  },
+  "frase": "«in the fridge for 24 hours. Divide and shape oval loaf, final proof for 4/5 hours ( double volume )»"
+ },
+ {
+  "id": "l",
+  "gruppo": "Vinci Coppolas",
+  "pagine": "#15",
+  "schema": "senza",
+  "prima": {
+   "segno": "non di volume",
+   "fase": "massa dopo il frigo",
+   "riferimento": "-",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "non di volume",
+   "fase": "massa dopo il frigo",
+   "riferimento": "-",
+   "legata": "si"
+  },
+  "frase": "«Remove the dough from refrigeration approximately 2–3 hours before baking, using its actual condition to determine the necessary time. […] The dough should become more extensible and show signs of renewed fermentation activity.» Poi si stende in teglia, con un riposo di 45–90 minuti."
+ },
+ {
+  "id": "m",
+  "gruppo": "Termometro Politico",
+  "pagine": "#50",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo si tagliano i panetti. «Mettete i panetti […] nel forno spento con la luce accesa per farli lievitare ancora per 5-6 ore a una temperatura di circa 22°. Dopo l'ultima lievitazione è possibile procedere con la cottura della pizza. Quindi stendete la pizza»"
+ },
+ {
+  "id": "n",
+  "gruppo": "Bake-Street",
+  "pagine": "#9",
+  "schema": "con",
+  "prima": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "non detto",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "non detto",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo si divide e si preforma. «Place each dough piece in a bowl or container […] Let it rest for 4-5 hours at 24ºC (75ºF). The dough should double in size or a little more.» Poi si stende."
+ },
+ {
+  "id": "o",
+  "gruppo": "Una Famiglia in Cucina",
+  "pagine": "#38",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo si formano le pagnotte. «Coprite con una ciotola o un canovaccio e lasciatele a temperatura ambiente per circa 4 o 5 ore (dipende dalla temperatura di casa vostra). Passate le 4 ore, prendete una pagnotta» e si stende."
+ },
+ {
+  "id": "p",
+  "gruppo": "Millegrammi",
+  "pagine": "#34",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "«tirate l'impasto fuori dal frigorifero e riportatelo a temperatura ambiente per tre ore. […] Ora potete dividerlo in due panetti […] Coprite con un canovaccio e lasciate ancora per un'ora. L'impasto è pronto. Stendetelo»"
+ },
+ {
+  "id": "q",
+  "gruppo": "Tonia in cucina",
+  "pagine": "#35",
+  "schema": "con",
+  "prima": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "non detto",
+   "legata": "si"
+  },
+  "seconda": {
+   "segno": "doppio",
+   "fase": "panetto",
+   "riferimento": "non detto",
+   "legata": "si"
+  },
+  "frase": "Dopo il frigo si spezza l'impasto in due pezzi. «A questo punto fate le pieghe agli impasti. Fate lievitare un'oretta abbondante, deve raddoppiare e risultare morbido. Stendete l'impasto nella teglia […] lasciate lievitare per altre 2 o 3 ore.»"
+ },
+ {
+  "id": "r",
+  "gruppo": "Molino Grassi",
+  "pagine": "#63",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo si formano i panetti. «Se desiderate utilizzare la pasta nelle 8 ore successive, lasciate i panetti in “appretto” a temperatura ambiente di 24 °C proteggendoli dall'aria.»"
+ },
+ {
+  "id": "s",
+  "gruppo": "Cucina Imperfetta",
+  "pagine": "#21 (#20)",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo: «Stagliatura: Dividere l'impasto (per due teglie). Appretto: Lasciare l'impasto a lievitare per 3 ore. Stesura: Stendere l'impasto su semola»"
+ },
+ {
+  "id": "t",
+  "gruppo": "Farina Petra 3 (La Lenticchia)",
+  "pagine": "#30",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "«riprendere l'impasto dal frigo, dividerlo in panetti da circa 300 g l'uno […] e farli rinvenire a temperatura ambiente per 2-3 ore, coperti da un canovaccio umido.» Poi si stende."
+ },
+ {
+  "id": "u",
+  "gruppo": "Babbo Sommelier",
+  "pagine": "#51",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo si formano due panetti. «Riponete in un contenitore da lievitazione […] Fate lievitare per tre ore.» Poi si stende."
+ },
+ {
+  "id": "v",
+  "gruppo": "Sunday Food",
+  "pagine": "#53",
+  "schema": "con",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "Dopo il frigo: «dividiamolo in due panetti e facciamoli riposare separatamente 1 ora coperti con un canovaccio.» Poi si stende."
+ },
+ {
+  "id": "w",
+  "gruppo": "Profumo di Lievito",
+  "pagine": "#11",
+  "schema": "senza",
+  "prima": {
+   "segno": "solo ore",
+   "fase": "massa dopo il frigo",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "seconda": {
+   "segno": "solo ore",
+   "fase": "panetto",
+   "riferimento": "-",
+   "legata": "no"
+  },
+  "frase": "«Alle 18 mettiamo a temp. ambiente, e dopo ca. 90' spezziamo in due pezzi. […] Dopo 20' stendiamo […] Trasferiamo in due teglie grandicelle unte e lasciamo lievitare a 26' per 30'.»"
+ }
+]

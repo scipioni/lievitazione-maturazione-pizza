@@ -82,7 +82,7 @@ prodotto: non c'è un LLM.
 
 Le quattro voci che seguono, compilate il 2026-12-15 al passaggio alla
 versione 1.14 del metodo, sono state riviste alla revisione di coerenza
-dell'iterazione 26 (2026-12-16).
+delle iterazioni 26 (2026-12-16), 33 (2026-12-27) e 36 (2026-12-28).
 
 - **Garanzie del prodotto**: il banco passa dal modello di calcolo del
   prodotto attraverso l'interfaccia, senza rete. Non attiva l'account e la
@@ -90,10 +90,12 @@ dell'iterazione 26 (2026-12-16).
   wrangler: per quelli il verdetto del banco ha un limite di portata. Il
   banco del W (P-013) passa solo dal modello (`test/modello.test.mjs`); il
   banco non ha ricette con la puntata e la guida (I4) è nel prodotto con i
-  test di C17, ma la sua prova sul prodotto è C18: per I4 valgono i rischi
-  accettati U18 e U19.
+  test di C17, provata sul sito con C18 (punti 0–4; manca il telefono): per I4
+  valgono i rischi accettati U18 e U19. Il simulatore (I5) è provato sul
+  prodotto con C21 (`parziale`, U24), per coerenza con il calcolo: restano il
+  telefono (Q17) e la taratura rimandata (rischio accettato).
 - **Scorta dei casi di verifica**: nessuna per dose e orari, il banco è tutto
-  di taratura e la verifica è l'impasto reale (U3, change C11); per il W, 7
+  di taratura e la verifica è l'impasto reale (U3, change C11 e C23); per il W, 7
   ricette mai usate per la stima (P-013), già lette.
 - **Scala**: il primo uso vero è una persona con un telefono e qualche
   decina di ricette salvate; il banco ha la stessa scala per il calcolo. La

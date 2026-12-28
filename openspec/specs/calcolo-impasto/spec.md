@@ -55,7 +55,7 @@ Il calcolo SHALL restituire in ore dall'impasto: ingresso in frigo (0), uscita d
 - **THEN** staglio a 0,5 h
 
 ### Requirement: Avvisi
-Il calcolo SHALL restituire avvisi testuali quando: la fase ambiente è sotto 3 h (tonda) o 2 h (teglia); i valori escono dall'intervallo verificato (frigo oltre 72 h, ambiente oltre 24 h, temperatura ambiente fuori 18–26 °C, frigo fuori 2–8 °C); il tipo è teglia (dose provvisoria); il W consigliato esce dalla scala delle farine (curva oltre W 390); il lievito fresco è sotto 1 g.
+Il calcolo SHALL restituire avvisi testuali quando: la fase ambiente è sotto 3 h (tonda) o 2 h (teglia); i valori escono dall'intervallo verificato (frigo oltre 72 h, ambiente oltre 24 h, temperatura ambiente fuori 18–26 °C, frigo fuori 2–8 °C); il tipo è teglia (dose provvisoria); il W consigliato esce dalla scala delle farine (curva oltre W 390); i grammi da pesare del lievito scelto (fresco, se non è indicato) sono sotto 1 g.
 
 #### Scenario: Ambiente troppo corto
 - **WHEN** tonda con 2 h di ambiente
@@ -177,3 +177,18 @@ Il calcolo SHALL proporre una puntata di partenza dall'idratazione e dalle ore d
 #### Scenario: Frigo troppo corto
 - **WHEN** idratazione 65% e 1,4 h di frigo
 - **THEN** non c'è nessuna proposta
+
+### Requirement: Avviso della dose piccola
+L'avviso della dose piccola SHALL nominare il lievito scelto e consigliare una bilancia da 0,01 g. Quando la soluzione di 1 g di lievito in 99 g d'acqua che serve è almeno 1 g e non supera l'acqua della ricetta, SHALL anche dire quanti grammi usarne, e che altrettanti si tolgono dall'acqua della ricetta.
+
+#### Scenario: Dose piccola con la soluzione
+- **WHEN** tonda al 65%, 300 g, 24 h a 4 °C e 6 h a 20 °C con il lievito fresco (0,34 g)
+- **THEN** l'avviso dice di usare 34 g di soluzione e di togliere 34 g dall'acqua della ricetta
+
+#### Scenario: Dose piccola del lievito scelto
+- **WHEN** tonda al 65%, 1000 g, 24 h a 4 °C e 6 h a 20 °C con il lievito secco attivo (0,46 g; il fresco sarebbe 1,1 g)
+- **THEN** c'è l'avviso, nomina il lievito secco attivo e dice 46 g di soluzione
+
+#### Scenario: Soluzione più grande dell'acqua della ricetta
+- **WHEN** tonda al 55%, 100 g, senza frigo e 1 h a 26 °C con il lievito fresco (0,75 g, con 34,6 g d'acqua)
+- **THEN** l'avviso consiglia solo la bilancia e non parla di soluzione

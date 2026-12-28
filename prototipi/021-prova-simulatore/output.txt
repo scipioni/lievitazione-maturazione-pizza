@@ -1,0 +1,39 @@
+casi: 999 + 36 modificati + 33 ai bordi; cuore 12 (36 s)
+errori: nessuno
+CS9 con i grammi proposti: entro 1 h 980, oltre 1 h (spiegati) 19; con spiegazione (oltre 15 min) 176; scarto massimo 113 min
+  fresco: oltre 1 h 0 di 333; per impasto 250 g: 0, 500 g: 0, 1000 g: 0, 3000 g: 0
+  secco: oltre 1 h 7 di 333; per impasto 250 g: 6, 500 g: 0, 1000 g: 1, 3000 g: 0
+  istantaneo: oltre 1 h 12 di 333; per impasto 250 g: 10, 500 g: 1, 1000 g: 1, 3000 g: 0
+informazione: con i grammi che l'app mostra oggi (0,1 g) oltre 1 h 372 di 999, di cui 47 mostrati «0,0 g»
+fuori campo mostrato in 43 casi, farina oltre scala in 3
+cuore: scarto massimo 0.05 °C
+grammi non validi, ritorno, teglia: sì
+cambio dell'ora (marzo e ottobre, 6 casi): nessuno
+casi aggiunti: 30 programmi, cuore 15 (soglia 0,2 °C): errori nessuno; cuore scarto massimo 0.15 °C
+variante aggiunta da-mezzanotte (deve cadere: ora): cade — ora 30, fascia 30
+variante aggiunta idratazione-65 (deve cadere: ora): cade — ora 30, fascia 30, presenza 21, differenza 22, volume 55
+variante aggiunta puntata-intera (deve cadere: ora): cade — ora 18, fascia 18, presenza 16, differenza 16, volume 72
+variante aggiunta cuore-senza-puntata (deve cadere: cuore): cade — cuore 13
+variante aggiunta panielli-dal-cuore (deve cadere: cuore): cade — cuore 7
+variante aggiunta cuore-frigo-4 (deve cadere: cuore): cade — cuore 13
+variante frigo-ambiente (deve cadere: ora): cade — ora 258, fascia 258, differenza 258, volume 1275, presenza 174, CS9 30
+variante senza-puntata (deve cadere: ora): cade — ora 129, fascia 129, presenza 83, differenza 128, volume 531, CS9 11
+variante causa-fissa (deve cadere: causa): cade — causa 39, CS9 35
+variante spiega-oltre-1h (deve cadere: presenza): cade — presenza 45
+variante solo-m (deve cadere: volume): cade — volume 1220
+variante solo-q (deve cadere: volume): cade — volume 1257
+variante da-uscita (deve cadere: volume): cade — volume 1050
+variante senza-tetto (deve cadere: volume): cade — volume 642
+variante cuore-media (deve cadere: cuore): cade — cuore 5
+variante h-scambiati (deve cadere: cuore): cade — cuore 5
+variante senza-staglio (deve cadere: cuore): cade — cuore 8
+variante teq-cuore (deve cadere: ora): cade — ora 321, presenza 222, differenza 303, CS9 40
+test del prodotto sulla copia [passati, falliti]: {"modello":[18,0],"interfaccia":[32,0],"guida":[5,0],"guida-pagina":[11,0],"ricette":[15,0],"offline":[3,0]}
+test del prodotto sulla copia con guasti [passati, falliti]: {"modello":[14,4],"interfaccia":[29,3],"guida":[4,1],"guida-pagina":[7,4],"ricette":[6,9],"offline":[2,1]}
+offline uguale: true ["0,54","13:58 +1 g","tra 12:22 +1 g e 15:33 +1 g","da 1,75× a più del doppio","4,0–4,1 °C","18,1–19,6 °C","Farina consigliata W 292–342 (indicativo): una più debole può cedere prima."]
+larghezza della pagina a 360 px: 360; errori in console: 0 
+ricalcolo con CPU 4× più lenta, 1 kg, 72 h: mediana 56.3 ms, massimo 64.6 ms
+ricalcolo con CPU 4× più lenta, 10 kg, 72 h: mediana 63.6 ms, massimo 69.2 ms
+(aggiunto) ricalcolo con CPU 4× più lenta, 0.1 kg, 72 h: mediana 44.9 ms, massimo 49.8 ms
+(aggiunto) ricalcolo con CPU 4× più lenta, 0.25 kg, 72 h: mediana 65.9 ms, massimo 72.7 ms
+ESITI {"1":true,"2":true,"3":true,"4":true,"5":true,"varianti":true,"aggiunti":true}

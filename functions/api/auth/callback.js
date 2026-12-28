@@ -17,10 +17,11 @@ export async function onRequestGet({ request, env }) {
   if (!r.ok) return testo(401, 'Telegram non ha confermato l\'accesso: riprova.');
   let c;
   try { c = await verificaIdToken((await r.json()).id_token, cfg); } catch { return testo(401, 'Accesso non valido: riprova.'); }
+  // Telegram manda anche altri dati del profilo: si salva solo il nome (P2)
   const tok = casuale(32);
   await env.DB.batch([
-    env.DB.prepare('INSERT INTO utenti (sub, nome, username, creato) VALUES (?, ?, ?, ?) ON CONFLICT(sub) DO UPDATE SET nome = excluded.nome, username = excluded.username')
-      .bind(c.sub, c.name ?? null, c.preferred_username ?? null, Date.now()),
+    env.DB.prepare('INSERT INTO utenti (sub, nome, creato) VALUES (?, ?, ?) ON CONFLICT(sub) DO UPDATE SET nome = excluded.nome')
+      .bind(c.sub, c.name ?? null, Date.now()),
     env.DB.prepare('INSERT INTO sessioni (hash, sub, scade) VALUES (?, ?, ?)').bind(await sha256(tok), c.sub, Date.now() + DURATA),
   ]);
   const h = new Headers({ Location: '/', 'Cache-Control': 'no-store' });

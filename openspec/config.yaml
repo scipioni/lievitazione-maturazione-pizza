@@ -2,7 +2,9 @@ schema: spec-driven
 
 context: |
   Calcolatore domestico per impasti da pizza (tonda napoletana e teglia):
-  web app statica per smartphone, offline, senza server; modello di calcolo
+  web app statica per smartphone, offline; il server (Pages Functions e D1)
+  serve solo a chi accede con l'account facoltativo, per sincronizzare le
+  ricette; modello di calcolo
   in app/modello.js, pagina e PWA in app/, pubblicata su Cloudflare Pages.
   L'architettura è decisa e provata in docs/architettura.md (principi P,
   decisioni D, traguardo LCA raggiunto): le change la implementano, non la

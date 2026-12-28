@@ -1,11 +1,11 @@
 // Finto server OpenID Connect con gli endpoint e i claim documentati da Telegram
 // (core.telegram.org/bots/telegram-login, 2026-11-29). Solo per i test (da P-010).
-// /prova/utente?u=N sceglie l'utente dei prossimi accessi.
+// /prova/utente?u=N sceglie l'utente dei prossimi accessi, con &senzanome=1 senza il claim name; /prova/ultimo dà i claim dell'ultimo token.
 import { createServer } from 'node:http';
 import { generateKeyPairSync, sign, createHash, randomBytes } from 'node:crypto';
 
 const PORTA = Number(process.env.PORTA_TG ?? 8799), ISS = 'http://127.0.0.1:' + PORTA, ID = '123456', SEGRETO = 'segreto-di-prova';
-let utenteCorrente = '1001';
+let utenteCorrente = '1001', senzaNome = false, ultimo = null;
 const buona = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const altra = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const jwk = { ...buona.publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256', use: 'sig' };
@@ -15,6 +15,8 @@ const codici = new Map();
 function idToken(utente, difetto) {
   const ora = Math.floor(Date.now() / 1000);
   const c = { iss: ISS, aud: ID, sub: 'sub-' + utente, iat: ora, exp: ora + 3600, id: Number(utente), name: 'Utente ' + utente, preferred_username: 'u' + utente };
+  if (senzaNome) delete c.name;
+  ultimo = c;
   if (difetto === 'aud') c.aud = '999999';
   if (difetto === 'scaduto') c.exp = ora - 10;
   if (difetto === 'iss') c.iss = 'https://falso.example';
@@ -27,7 +29,8 @@ function idToken(utente, difetto) {
 createServer(async (req, res) => {
   const u = new URL(req.url, ISS);
   const fine = (s, corpo, h = {}) => { res.writeHead(s, h); res.end(corpo); };
-  if (u.pathname === '/prova/utente') { utenteCorrente = u.searchParams.get('u'); return fine(200, 'ok'); }
+  if (u.pathname === '/prova/utente') { utenteCorrente = u.searchParams.get('u'); senzaNome = u.searchParams.has('senzanome'); return fine(200, 'ok'); }
+  if (u.pathname === '/prova/ultimo') return fine(200, JSON.stringify(ultimo), { 'Content-Type': 'application/json' });
   if (u.pathname === '/.well-known/jwks.json') return fine(200, JSON.stringify({ keys: [jwk] }), { 'Content-Type': 'application/json' });
   if (u.pathname === '/auth') {
     const q = Object.fromEntries(u.searchParams);

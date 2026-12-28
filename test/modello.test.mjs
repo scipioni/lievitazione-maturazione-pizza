@@ -150,6 +150,7 @@ test('miscela nel piano: facoltativa, sulla farina del piano, mai sulle dosi', (
 const P = (ore, pieghe, intervallo) => ({ ore, pieghe, intervallo });
 const vicino = (a, b, tol, msg = '') => assert.ok(Math.abs(a - b) <= tol, `${msg} ${a} contro ${b}`);
 const codici = (r) => r.avvisi.map((a) => a.codice);
+const senzaDosePiccola = (r) => ({ ...r, avvisi: r.avvisi.filter((a) => a.codice !== 'dose-piccola') });
 const proposta = (...a) => (typeof M.puntataProposta === 'function' ? M.puntataProposta(...a) : undefined);
 
 test('C16 punto 1: senza puntata il risultato è quello del codice com\'era (f77aa08)', () => {
@@ -157,8 +158,10 @@ test('C16 punto 1: senza puntata il risultato è quello del codice com\'era (f77
   const g = griglia();
   assert.equal(rif.length, g.length);
   g.forEach((i, n) => {
-    assert.deepEqual(calcola(i), rif[n]);
-    for (const puntata of [null, undefined]) assert.deepEqual(calcola({ ...i, puntata }), rif[n]);
+    // C22: l'avviso della dose piccola ha soglia e testo nuovi, provati a parte
+    const atteso = senzaDosePiccola(rif[n]);
+    assert.deepEqual(senzaDosePiccola(calcola(i)), atteso);
+    for (const puntata of [null, undefined]) assert.deepEqual(senzaDosePiccola(calcola({ ...i, puntata })), atteso);
   });
 });
 
@@ -283,6 +286,139 @@ test('C16 punto 5: puntata proposta dalla regola di §7', () => {
     if (pr) {
       const r = calcola({ ...base, idratazione: idr, oreFrigo: f, puntata: pr });
       assert.ok(codici(r).includes('puntata-indicativa') && !codici(r).includes('puntata-non-valida'), idr + '% ' + min + ' min');
+    }
+  }
+});
+
+// --- C19 grammi-lievito-e-testi: criterio in openspec/changes/grammi-lievito-e-testi/design.md ---
+test('C19 punto 1 (F): grammi da pesare, 0,01 g sotto 1 g e 0,1 g da 1 g in su', async () => {
+  const { grammiDaPesare } = await import('../app/modello.js');
+  assert.equal(typeof grammiDaPesare, 'function');
+  assert.deepEqual([0.0294, 0.994, 0.996, 1.0484, 1.06, 4.291].map((g) => grammiDaPesare(g)), [0.03, 0.99, 1, 1, 1.1, 4.3]);
+});
+
+/** Uscita intera di calcola al commit di partenza (f0cf954), casi A–E del criterio e B con la puntata. */
+const USCITE_F0CF954 = [
+  { nome: 'A', ingressi: { tipo: 'tonda', impasto: 300, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6 },
+    uscita: { ingressi: { tFrigo: 4, tipo: 'tonda', impasto: 300, idratazione: 65, tAmbiente: 20, oreFrigo: 24, oreAmbiente: 6 }, teq: 8.724786496038583,
+      percentuali: { idratazione: 65, sale: 2.8, olio: 0, lievito: 0.19182268466831517 },
+      grammi: { farina: 178.5801208688114, acqua: 116.07707856472742, sale: 5.000243384326719, olio: 0, fresco: 0.3425571821344762, secco: 0.1370228728537905, istantaneo: 0.11304387010437716 },
+      forno: { gradi: 'al massimo (250–300 °C)', modo: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min', preriscaldo: 0.75 },
+      farinaW: { min: 300, max: 350, centro: 325, oltre: false },
+      eventi: [
+        { codice: 'impasto', nome: 'Impasto e frigo', ore: 0 },
+        { codice: 'uscita', nome: 'Uscita dal frigo', ore: 24 },
+        { codice: 'staglio', nome: 'Staglio dei panielli', ore: 24 },
+        { codice: 'accensione', nome: 'Accendi il forno al massimo (250–300 °C)', ore: 29.25 },
+        { codice: 'forno', nome: 'In forno al massimo (250–300 °C)', ore: 30, dettaglio: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min' },
+      ],
+      avvisi: [{ codice: 'dose-piccola', testo: "Meno di 1 g di lievito fresco: usa una bilancia da 0,01 g. Oppure sciogli 1 g di lievito in 99 g d'acqua, mescola, usa 34 g di questa soluzione e togli 34 g dall'acqua della ricetta." }] } },
+  { nome: 'B', ingressi: { tipo: 'tonda', impasto: 1000, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6 },
+    uscita: { ingressi: { tFrigo: 4, tipo: 'tonda', impasto: 1000, idratazione: 65, tAmbiente: 20, oreFrigo: 24, oreAmbiente: 6 }, teq: 8.724786496038583,
+      percentuali: { idratazione: 65, sale: 2.8, olio: 0, lievito: 0.19182268466831517 },
+      grammi: { farina: 595.2670695627047, acqua: 386.92359521575804, sale: 16.66747794775573, olio: 0, fresco: 1.1418572737815875, secco: 0.456742909512635, istantaneo: 0.3768129003479239 },
+      forno: { gradi: 'al massimo (250–300 °C)', modo: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min', preriscaldo: 0.75 },
+      farinaW: { min: 300, max: 350, centro: 325, oltre: false },
+      eventi: [
+        { codice: 'impasto', nome: 'Impasto e frigo', ore: 0 },
+        { codice: 'uscita', nome: 'Uscita dal frigo', ore: 24 },
+        { codice: 'staglio', nome: 'Staglio dei panielli', ore: 24 },
+        { codice: 'accensione', nome: 'Accendi il forno al massimo (250–300 °C)', ore: 29.25 },
+        { codice: 'forno', nome: 'In forno al massimo (250–300 °C)', ore: 30, dettaglio: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min' },
+      ],
+      avvisi: [] } },
+  { nome: 'C', ingressi: { tipo: 'tonda', impasto: 250, idratazione: 65, tAmbiente: 26, oreFrigo: 72, tFrigo: 4, oreAmbiente: 8 },
+    uscita: { ingressi: { tFrigo: 4, tipo: 'tonda', impasto: 250, idratazione: 65, tAmbiente: 26, oreFrigo: 72, oreAmbiente: 8 }, teq: 23.26649357937,
+      percentuali: { idratazione: 65, sale: 2.8, olio: 0, lievito: 0.05976051722686393 },
+      grammi: { farina: 148.93384765334713, acqua: 96.80700097467563, sale: 4.170147734293719, olio: 0, fresco: 0.0890036376835098, secco: 0.03560145507340392, istantaneo: 0.029371200435558235 },
+      forno: { gradi: 'al massimo (250–300 °C)', modo: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min', preriscaldo: 0.75 },
+      farinaW: { min: 350, max: 400, centro: 375, oltre: false },
+      eventi: [
+        { codice: 'impasto', nome: 'Impasto e frigo', ore: 0 },
+        { codice: 'uscita', nome: 'Uscita dal frigo', ore: 72 },
+        { codice: 'staglio', nome: 'Staglio dei panielli', ore: 72 },
+        { codice: 'accensione', nome: 'Accendi il forno al massimo (250–300 °C)', ore: 79.25 },
+        { codice: 'forno', nome: 'In forno al massimo (250–300 °C)', ore: 80, dettaglio: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min' },
+      ],
+      avvisi: [{ codice: 'dose-piccola', testo: "Meno di 1 g di lievito fresco: usa una bilancia da 0,01 g. Oppure sciogli 1 g di lievito in 99 g d'acqua, mescola, usa 9 g di questa soluzione e togli 9 g dall'acqua della ricetta." }] } },
+  { nome: 'D', ingressi: { tipo: 'teglia', impasto: 1000, idratazione: 80, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 5 },
+    uscita: { ingressi: { tFrigo: 4, tipo: 'teglia', impasto: 1000, idratazione: 80, tAmbiente: 20, oreFrigo: 24, oreAmbiente: 5 }, teq: 7.724786496038583,
+      percentuali: { idratazione: 80, sale: 2.2, olio: 3, lievito: 0.7981102750398327 },
+      grammi: { farina: 537.6398709219552, acqua: 430.11189673756417, sale: 11.828077160283014, olio: 16.129196127658656, fresco: 4.290959052539018, secco: 1.7163836210156074, istantaneo: 1.4160164873378762 },
+      forno: { gradi: 'a 250 °C', modo: 'statico, teglia sul fondo per i primi 5 min, poi sul ripiano basso; cottura 15–20 min', preriscaldo: 0.5 },
+      farinaW: { min: 294, max: 344, centro: 319, oltre: false },
+      eventi: [
+        { codice: 'impasto', nome: 'Impasto e frigo', ore: 0 },
+        { codice: 'uscita', nome: 'Uscita dal frigo', ore: 24 },
+        { codice: 'staglio', nome: 'Staglio in panetti', ore: 24 },
+        { codice: 'stesura', nome: 'Stesura in teglia', ore: 28 },
+        { codice: 'accensione', nome: 'Accendi il forno a 250 °C', ore: 28.5 },
+        { codice: 'forno', nome: 'In forno a 250 °C', ore: 29, dettaglio: 'statico, teglia sul fondo per i primi 5 min, poi sul ripiano basso; cottura 15–20 min' },
+      ],
+      avvisi: [{ codice: 'teglia-provvisoria', testo: "Dose della teglia provvisoria: le ricette pubblicate vanno da 2 a 6 volte la tonda. Annota com'è andata." }] } },
+  { nome: 'E', ingressi: { tipo: 'tonda', impasto: 873, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6 },
+    uscita: { ingressi: { tFrigo: 4, tipo: 'tonda', impasto: 873, idratazione: 65, tAmbiente: 20, oreFrigo: 24, oreAmbiente: 6 }, teq: 8.724786496038583,
+      percentuali: { idratazione: 65, sale: 2.8, olio: 0, lievito: 0.19182268466831517 },
+      grammi: { farina: 519.6681517282412, acqua: 337.7842986233568, sale: 14.550708248390753, olio: 0, fresco: 0.9968414000113259, secco: 0.3987365600045304, istantaneo: 0.32895766200373755 },
+      forno: { gradi: 'al massimo (250–300 °C)', modo: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min', preriscaldo: 0.75 },
+      farinaW: { min: 300, max: 350, centro: 325, oltre: false },
+      eventi: [
+        { codice: 'impasto', nome: 'Impasto e frigo', ore: 0 },
+        { codice: 'uscita', nome: 'Uscita dal frigo', ore: 24 },
+        { codice: 'staglio', nome: 'Staglio dei panielli', ore: 24 },
+        { codice: 'accensione', nome: 'Accendi il forno al massimo (250–300 °C)', ore: 29.25 },
+        { codice: 'forno', nome: 'In forno al massimo (250–300 °C)', ore: 30, dettaglio: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min' },
+      ],
+      avvisi: [] } },
+  { nome: 'B con puntata', ingressi: { tipo: 'tonda', impasto: 1000, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6, puntata: { ore: 1, pieghe: 2, intervallo: 20 } },
+    uscita: { ingressi: { tFrigo: 4, tipo: 'tonda', impasto: 1000, idratazione: 65, tAmbiente: 20, oreFrigo: 24, oreAmbiente: 6, puntata: { ore: 1, pieghe: 2, intervallo: 20 } }, teq: 9.611253725370307,
+      percentuali: { idratazione: 65, sale: 2.8, olio: 0, lievito: 0.17097474377384803 },
+      grammi: { farina: 595.3409519266166, acqua: 386.9716187523008, sale: 16.669546653945265, olio: 0, fresco: 1.0178826671373207, secco: 0.4071530668549283, istantaneo: 0.33590128015531584 },
+      forno: { gradi: 'al massimo (250–300 °C)', modo: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min', preriscaldo: 0.75 },
+      farinaW: { min: 303, max: 353, centro: 328, oltre: false },
+      puntata: { ore: 1, pieghe: 2, intervallo: 20 },
+      eventi: [
+        { codice: 'impasto', nome: 'Impasto e puntata', ore: 0, dettaglio: '2 serie di pieghe ogni 20 min' },
+        { codice: 'frigo', nome: 'In frigo', ore: 1 },
+        { codice: 'uscita', nome: 'Uscita dal frigo', ore: 24 },
+        { codice: 'staglio', nome: 'Staglio dei panielli', ore: 24 },
+        { codice: 'accensione', nome: 'Accendi il forno al massimo (250–300 °C)', ore: 29.25 },
+        { codice: 'forno', nome: 'In forno al massimo (250–300 °C)', ore: 30, dettaglio: 'pietra o acciaio sul ripiano alto, preriscaldati 45 min; cottura 6–8 min' },
+      ],
+      avvisi: [{ codice: 'puntata-indicativa', testo: "Con la puntata la dose è indicativa: le ore di puntata contano come ore a temperatura ambiente, non ancora provato su un impasto reale. Annota com'è andata." }] } },
+];
+test('C19 punto 9: l\'uscita di calcola è quella del commit di partenza (f0cf954), con l\'avviso della dose piccola di C22', async (t) => {
+  for (const c of USCITE_F0CF954) await t.test('caso ' + c.nome, () => assert.deepEqual(calcola(c.ingressi), c.uscita));
+});
+
+// --- C22 correzioni-username-e-teglia (Q52): criterio in openspec/changes/correzioni-username-e-teglia/design.md ---
+const BILANCIA = (lievito) => `Meno di 1 g di lievito ${lievito}: usa una bilancia da 0,01 g.`;
+const SOLUZIONE = (lievito, g) => BILANCIA(lievito) + ` Oppure sciogli 1 g di lievito in 99 g d'acqua, mescola, usa ${g} g di questa soluzione e togli ${g} g dall'acqua della ricetta.`;
+test('C22 punto 7: avviso della dose piccola per il lievito scelto, con la soluzione', async (t) => {
+  const caso = (nome, i, atteso) => t.test(nome, () => assert.deepEqual(calcola({ ...base, ...i }).avvisi.filter((a) => a.codice === 'dose-piccola').map((a) => a.testo), atteso));
+  await caso('(F) 300 g fresco', { impasto: 300, lievito: 'fresco' }, [SOLUZIONE('fresco', 34)]);
+  await caso('(F) 300 g secco', { impasto: 300, lievito: 'secco' }, [SOLUZIONE('secco attivo', 14)]);
+  await caso('(F) 300 g istantaneo', { impasto: 300, lievito: 'istantaneo' }, [SOLUZIONE('istantaneo', 11)]);
+  await caso('(F) 300 g senza lievito indicato', { impasto: 300 }, [SOLUZIONE('fresco', 34)]);
+  await caso('(F) 250 g fresco', { impasto: 250, lievito: 'fresco' }, [SOLUZIONE('fresco', 29)]);
+  await caso('(F) 500 g fresco', { impasto: 500, lievito: 'fresco' }, [SOLUZIONE('fresco', 57)]);
+  await caso('1000 g fresco: nessun avviso', { lievito: 'fresco' }, []);
+  await caso('(F) 1000 g secco', { lievito: 'secco' }, [SOLUZIONE('secco attivo', 46)]);
+  await caso('(F) 1000 g istantaneo', { lievito: 'istantaneo' }, [SOLUZIONE('istantaneo', 38)]);
+  await caso('(F) 873 g fresco, mostrato 1,0 g: nessun avviso', { impasto: 873, lievito: 'fresco' }, []);
+  const breve = { impasto: 100, oreFrigo: 0, lievito: 'fresco' };
+  await caso('(F) soluzione oltre l\'acqua', { ...breve, idratazione: 55, oreAmbiente: 1, tAmbiente: 26 }, [BILANCIA('fresco')]);
+  await caso('(F) 39 g contro 38,59 g d\'acqua', { ...breve, oreAmbiente: 2, tAmbiente: 24 }, [BILANCIA('fresco')]);
+  await caso('(F) meno di 1 g di soluzione', { impasto: 100, oreFrigo: 72, oreAmbiente: 24, tAmbiente: 26, lievito: 'istantaneo' }, [BILANCIA('istantaneo')]);
+});
+test('C22 punto 8: il lievito scelto cambia solo l\'avviso della dose piccola', () => {
+  const resto = (r) => { const { ingressi: { lievito, ...ingressi }, ...x } = senzaDosePiccola(r); return { ...x, ingressi }; };
+  for (const i of griglia()) for (const puntata of [undefined, P(1, 2, 20)]) {
+    const rif = resto(calcola({ ...i, puntata }));
+    for (const lievito of ['fresco', 'secco', 'istantaneo']) {
+      const r = calcola({ ...i, puntata, lievito });
+      assert.equal(r.ingressi.lievito, lievito);
+      assert.deepEqual(resto(r), rif);
     }
   }
 });

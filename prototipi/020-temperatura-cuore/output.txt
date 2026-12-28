@@ -1,0 +1,207 @@
+== punto 1: ammissione
+tsj_650 frigo | letture 21 | esclusa: manca dimensioni
+danayo_81F frigo | letture 14 | esclusa: manca massa, dimensioni
+danayo_75F frigo | letture 9 | esclusa: manca massa, dimensioni
+bbah_1500 frigo | letture 5 | esclusa: manca dimensioni, temperatura dell'aria
+serie in aria (fuori dal frigo): 0
+== esplorazione: h che segue meglio la curva, con forma e aria assunte
+tsj_650 aria 1.7 °C, alto 6 cm, 2D | h 5.5 | scarto medio 1.3 max 2.4 °C
+tsj_650 aria 1.7 °C, alto 6 cm, uniforme | h 3.5 | scarto medio 0.7 max 1.4 °C
+tsj_650 aria 1.7 °C, alto 8 cm, 2D | h 6 | scarto medio 1.4 max 2.5 °C
+tsj_650 aria 1.7 °C, alto 8 cm, uniforme | h 3.5 | scarto medio 0.8 max 1.7 °C
+tsj_650 aria 1.7 °C, alto 10 cm, 2D | h 6 | scarto medio 1.4 max 2.4 °C
+tsj_650 aria 1.7 °C, alto 10 cm, uniforme | h 3.5 | scarto medio 0.8 max 1.7 °C
+tsj_650 aria 3.9 °C, alto 6 cm, 2D | h 7.5 | scarto medio 0.7 max 1.5 °C
+tsj_650 aria 3.9 °C, alto 6 cm, uniforme | h 4.5 | scarto medio 0.6 max 1.6 °C
+tsj_650 aria 3.9 °C, alto 8 cm, 2D | h 8.5 | scarto medio 0.8 max 1.6 °C
+tsj_650 aria 3.9 °C, alto 8 cm, uniforme | h 4.5 | scarto medio 0.6 max 1.4 °C
+tsj_650 aria 3.9 °C, alto 10 cm, 2D | h 8.5 | scarto medio 0.8 max 1.5 °C
+tsj_650 aria 3.9 °C, alto 10 cm, uniforme | h 4.5 | scarto medio 0.7 max 1.4 °C
+bbah_1500 aria 2 °C, alto 6 cm, 2D | h 4.5 | scarto medio 0.9 max 1.4 °C
+bbah_1500 aria 2 °C, alto 6 cm, uniforme | h 3 | scarto medio 1.1 max 1.4 °C
+bbah_1500 aria 2 °C, alto 8 cm, 2D | h 5 | scarto medio 1.0 max 1.8 °C
+bbah_1500 aria 2 °C, alto 8 cm, uniforme | h 3 | scarto medio 1.1 max 1.6 °C
+bbah_1500 aria 2 °C, alto 10 cm, 2D | h 5 | scarto medio 1.0 max 1.8 °C
+bbah_1500 aria 2 °C, alto 10 cm, uniforme | h 3 | scarto medio 1.1 max 1.7 °C
+bbah_1500 aria 4 °C, alto 6 cm, 2D | h 5.5 | scarto medio 1.1 max 1.3 °C
+bbah_1500 aria 4 °C, alto 6 cm, uniforme | h 3.5 | scarto medio 1.4 max 2.0 °C
+bbah_1500 aria 4 °C, alto 8 cm, 2D | h 6 | scarto medio 1.2 max 1.7 °C
+bbah_1500 aria 4 °C, alto 8 cm, uniforme | h 3.5 | scarto medio 1.4 max 2.3 °C
+bbah_1500 aria 4 °C, alto 10 cm, 2D | h 6.5 | scarto medio 1.2 max 1.5 °C
+bbah_1500 aria 4 °C, alto 10 cm, uniforme | h 4 | scarto medio 1.4 max 2.1 °C
+
+##### punti 2 e 3
+H1: K 1.162 C 2.347 | ambiente max 12.2% | frigo rms 0.066 max 12.6%
+H1 con le costanti dell'app: frigo rms 0.064 max 12.6%
+{"m":1,"alto":0.08,"T0":22,"hf":5,"ha":5} | K 1.228 C 2.844 | amb max 12.7% | frigo rms 0.128 max 25.6% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.7%)
+{"m":1,"alto":0.08,"T0":22,"hf":5,"ha":10} | K 1.206 C 2.667 | amb max 9.6% | frigo rms 0.129 max 20.2% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":22,"hf":5,"ha":15} | K 1.197 C 2.596 | amb max 10.1% | frigo rms 0.155 max 23.1% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.1%)
+{"m":1,"alto":0.08,"T0":22,"hf":10,"ha":5} | K 1.228 C 2.844 | amb max 12.7% | frigo rms 0.199 max 44.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.7%)
+{"m":1,"alto":0.08,"T0":22,"hf":10,"ha":10} | K 1.206 C 2.667 | amb max 9.6% | frigo rms 0.098 max 17.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":22,"hf":10,"ha":15} | K 1.197 C 2.596 | amb max 10.1% | frigo rms 0.092 max 15.9% | finte pari H2 | H1 vince nel 100% | esclusa (ambiente 10.1%)
+{"m":1,"alto":0.08,"T0":22,"hf":15,"ha":5} | K 1.228 C 2.844 | amb max 12.7% | frigo rms 0.234 max 52.7% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.7%)
+{"m":1,"alto":0.08,"T0":22,"hf":15,"ha":10} | K 1.206 C 2.667 | amb max 9.6% | frigo rms 0.111 max 22.9% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":22,"hf":15,"ha":15} | K 1.197 C 2.596 | amb max 10.1% | frigo rms 0.088 max 14.1% | finte pari H2 | H1 vince nel 100% | esclusa (ambiente 10.1%)
+{"m":1,"alto":0.08,"T0":24,"hf":5,"ha":5} | K 1.276 C 3.432 | amb max 12.2% | frigo rms 0.134 max 27.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.2%)
+{"m":1,"alto":0.08,"T0":24,"hf":5,"ha":10} | K 1.236 C 2.993 | amb max 9.4% | frigo rms 0.135 max 20.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":24,"hf":5,"ha":15} | K 1.220 C 2.836 | amb max 10.0% | frigo rms 0.170 max 25.3% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":24,"hf":10,"ha":5} | K 1.276 C 3.432 | amb max 12.2% | frigo rms 0.232 max 51.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.2%)
+{"m":1,"alto":0.08,"T0":24,"hf":10,"ha":10} | K 1.236 C 2.993 | amb max 9.4% | frigo rms 0.101 max 19.0% | finte H1 pari | H1 vince nel 100% | non distinguibile
+{"m":1,"alto":0.08,"T0":24,"hf":10,"ha":15} | K 1.220 C 2.836 | amb max 10.0% | frigo rms 0.092 max 15.6% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":24,"hf":15,"ha":5} | K 1.276 C 3.432 | amb max 12.2% | frigo rms 0.277 max 61.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.2%)
+{"m":1,"alto":0.08,"T0":24,"hf":15,"ha":10} | K 1.236 C 2.993 | amb max 9.4% | frigo rms 0.122 max 25.5% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":24,"hf":15,"ha":15} | K 1.220 C 2.836 | amb max 10.0% | frigo rms 0.089 max 15.1% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":26,"hf":5,"ha":5} | K 1.327 C 4.195 | amb max 11.8% | frigo rms 0.141 max 29.1% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 11.8%)
+{"m":1,"alto":0.08,"T0":26,"hf":5,"ha":10} | K 1.268 C 3.387 | amb max 10.2% | frigo rms 0.145 max 22.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.2%)
+{"m":1,"alto":0.08,"T0":26,"hf":5,"ha":15} | K 1.244 C 3.119 | amb max 9.8% | frigo rms 0.188 max 27.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":26,"hf":10,"ha":5} | K 1.327 C 4.195 | amb max 11.8% | frigo rms 0.267 max 58.3% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 11.8%)
+{"m":1,"alto":0.08,"T0":26,"hf":10,"ha":10} | K 1.268 C 3.387 | amb max 10.2% | frigo rms 0.105 max 20.3% | finte H1 pari | H1 vince nel 100% | esclusa (ambiente 10.2%)
+{"m":1,"alto":0.08,"T0":26,"hf":10,"ha":15} | K 1.244 C 3.119 | amb max 9.8% | frigo rms 0.093 max 15.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.08,"T0":26,"hf":15,"ha":5} | K 1.327 C 4.195 | amb max 11.8% | frigo rms 0.324 max 70.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 11.8%)
+{"m":1,"alto":0.08,"T0":26,"hf":15,"ha":10} | K 1.268 C 3.387 | amb max 10.2% | frigo rms 0.134 max 28.0% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.2%)
+{"m":1,"alto":0.08,"T0":26,"hf":15,"ha":15} | K 1.244 C 3.119 | amb max 9.8% | frigo rms 0.091 max 16.1% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":22,"hf":5,"ha":5} | K 1.228 C 2.845 | amb max 12.7% | frigo rms 0.126 max 25.0% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.7%)
+{"m":1,"alto":0.12,"T0":22,"hf":5,"ha":10} | K 1.206 C 2.668 | amb max 9.6% | frigo rms 0.131 max 20.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":22,"hf":5,"ha":15} | K 1.197 C 2.597 | amb max 10.1% | frigo rms 0.158 max 23.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.1%)
+{"m":1,"alto":0.12,"T0":22,"hf":10,"ha":5} | K 1.228 C 2.845 | amb max 12.7% | frigo rms 0.197 max 44.6% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.7%)
+{"m":1,"alto":0.12,"T0":22,"hf":10,"ha":10} | K 1.206 C 2.668 | amb max 9.6% | frigo rms 0.098 max 17.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":22,"hf":10,"ha":15} | K 1.197 C 2.597 | amb max 10.1% | frigo rms 0.093 max 16.0% | finte pari H2 | H1 vince nel 100% | esclusa (ambiente 10.1%)
+{"m":1,"alto":0.12,"T0":22,"hf":15,"ha":5} | K 1.228 C 2.845 | amb max 12.7% | frigo rms 0.232 max 52.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.7%)
+{"m":1,"alto":0.12,"T0":22,"hf":15,"ha":10} | K 1.206 C 2.668 | amb max 9.6% | frigo rms 0.111 max 22.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":22,"hf":15,"ha":15} | K 1.197 C 2.597 | amb max 10.1% | frigo rms 0.088 max 13.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.1%)
+{"m":1,"alto":0.12,"T0":24,"hf":5,"ha":5} | K 1.276 C 3.434 | amb max 12.2% | frigo rms 0.132 max 26.8% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.2%)
+{"m":1,"alto":0.12,"T0":24,"hf":5,"ha":10} | K 1.236 C 2.996 | amb max 9.4% | frigo rms 0.138 max 21.2% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":24,"hf":5,"ha":15} | K 1.220 C 2.838 | amb max 10.0% | frigo rms 0.173 max 25.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":24,"hf":10,"ha":5} | K 1.276 C 3.434 | amb max 12.2% | frigo rms 0.230 max 51.0% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.2%)
+{"m":1,"alto":0.12,"T0":24,"hf":10,"ha":10} | K 1.236 C 2.996 | amb max 9.4% | frigo rms 0.101 max 18.7% | finte H1 pari | H1 vince nel 100% | non distinguibile
+{"m":1,"alto":0.12,"T0":24,"hf":10,"ha":15} | K 1.220 C 2.838 | amb max 10.0% | frigo rms 0.093 max 15.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":24,"hf":15,"ha":5} | K 1.276 C 3.434 | amb max 12.2% | frigo rms 0.276 max 61.1% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.2%)
+{"m":1,"alto":0.12,"T0":24,"hf":15,"ha":10} | K 1.236 C 2.996 | amb max 9.4% | frigo rms 0.121 max 25.2% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":24,"hf":15,"ha":15} | K 1.220 C 2.838 | amb max 10.0% | frigo rms 0.089 max 14.9% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":26,"hf":5,"ha":5} | K 1.327 C 4.199 | amb max 11.8% | frigo rms 0.139 max 28.2% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 11.8%)
+{"m":1,"alto":0.12,"T0":26,"hf":5,"ha":10} | K 1.268 C 3.391 | amb max 10.2% | frigo rms 0.148 max 23.0% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.2%)
+{"m":1,"alto":0.12,"T0":26,"hf":5,"ha":15} | K 1.245 C 3.122 | amb max 9.8% | frigo rms 0.192 max 28.2% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":26,"hf":10,"ha":5} | K 1.327 C 4.199 | amb max 11.8% | frigo rms 0.265 max 57.8% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 11.8%)
+{"m":1,"alto":0.12,"T0":26,"hf":10,"ha":10} | K 1.268 C 3.391 | amb max 10.2% | frigo rms 0.104 max 19.9% | finte H1 pari | H1 vince nel 100% | esclusa (ambiente 10.2%)
+{"m":1,"alto":0.12,"T0":26,"hf":10,"ha":15} | K 1.245 C 3.122 | amb max 9.8% | frigo rms 0.094 max 15.5% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":1,"alto":0.12,"T0":26,"hf":15,"ha":5} | K 1.327 C 4.199 | amb max 11.8% | frigo rms 0.322 max 70.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 11.8%)
+{"m":1,"alto":0.12,"T0":26,"hf":15,"ha":10} | K 1.268 C 3.391 | amb max 10.2% | frigo rms 0.133 max 27.8% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.2%)
+{"m":1,"alto":0.12,"T0":26,"hf":15,"ha":15} | K 1.245 C 3.122 | amb max 9.8% | frigo rms 0.091 max 15.9% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":22,"hf":5,"ha":5} | K 1.230 C 2.854 | amb max 13.2% | frigo rms 0.123 max 17.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.2%)
+{"m":2,"alto":0.08,"T0":22,"hf":5,"ha":10} | K 1.208 C 2.680 | amb max 9.5% | frigo rms 0.169 max 25.1% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":22,"hf":5,"ha":15} | K 1.199 C 2.609 | amb max 10.0% | frigo rms 0.199 max 28.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.0%)
+{"m":2,"alto":0.08,"T0":22,"hf":10,"ha":5} | K 1.230 C 2.854 | amb max 13.2% | frigo rms 0.167 max 37.6% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.2%)
+{"m":2,"alto":0.08,"T0":22,"hf":10,"ha":10} | K 1.208 C 2.680 | amb max 9.5% | frigo rms 0.098 max 16.0% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":22,"hf":10,"ha":15} | K 1.199 C 2.609 | amb max 10.0% | frigo rms 0.109 max 18.2% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.0%)
+{"m":2,"alto":0.08,"T0":22,"hf":15,"ha":5} | K 1.230 C 2.854 | amb max 13.2% | frigo rms 0.205 max 46.3% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.2%)
+{"m":2,"alto":0.08,"T0":22,"hf":15,"ha":10} | K 1.208 C 2.680 | amb max 9.5% | frigo rms 0.100 max 18.6% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":22,"hf":15,"ha":15} | K 1.199 C 2.609 | amb max 10.0% | frigo rms 0.090 max 15.5% | finte pari H2 | H1 vince nel 100% | esclusa (ambiente 10.0%)
+{"m":2,"alto":0.08,"T0":24,"hf":5,"ha":5} | K 1.279 C 3.461 | amb max 12.7% | frigo rms 0.123 max 17.1% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.7%)
+{"m":2,"alto":0.08,"T0":24,"hf":5,"ha":10} | K 1.239 C 3.023 | amb max 9.4% | frigo rms 0.184 max 27.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":24,"hf":5,"ha":15} | K 1.223 C 2.864 | amb max 9.9% | frigo rms 0.223 max 31.2% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":24,"hf":10,"ha":5} | K 1.279 C 3.461 | amb max 12.7% | frigo rms 0.191 max 42.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.7%)
+{"m":2,"alto":0.08,"T0":24,"hf":10,"ha":10} | K 1.239 C 3.023 | amb max 9.4% | frigo rms 0.098 max 15.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":24,"hf":10,"ha":15} | K 1.223 C 2.864 | amb max 9.9% | frigo rms 0.112 max 18.3% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":24,"hf":15,"ha":5} | K 1.279 C 3.461 | amb max 12.7% | frigo rms 0.241 max 53.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.7%)
+{"m":2,"alto":0.08,"T0":24,"hf":15,"ha":10} | K 1.239 C 3.023 | amb max 9.4% | frigo rms 0.104 max 20.4% | finte H1 pari | H1 vince nel 100% | non distinguibile
+{"m":2,"alto":0.08,"T0":24,"hf":15,"ha":15} | K 1.223 C 2.864 | amb max 9.9% | frigo rms 0.090 max 15.0% | finte pari H2 | H1 vince nel 100% | non distinguibile
+{"m":2,"alto":0.08,"T0":26,"hf":5,"ha":5} | K 1.331 C 4.253 | amb max 12.3% | frigo rms 0.124 max 16.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.3%)
+{"m":2,"alto":0.08,"T0":26,"hf":5,"ha":10} | K 1.272 C 3.439 | amb max 10.3% | frigo rms 0.203 max 29.8% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.3%)
+{"m":2,"alto":0.08,"T0":26,"hf":5,"ha":15} | K 1.249 C 3.168 | amb max 9.7% | frigo rms 0.250 max 34.2% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":26,"hf":10,"ha":5} | K 1.331 C 4.253 | amb max 12.3% | frigo rms 0.217 max 47.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.3%)
+{"m":2,"alto":0.08,"T0":26,"hf":10,"ha":10} | K 1.272 C 3.439 | amb max 10.3% | frigo rms 0.098 max 14.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.3%)
+{"m":2,"alto":0.08,"T0":26,"hf":10,"ha":15} | K 1.249 C 3.168 | amb max 9.7% | frigo rms 0.116 max 18.5% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.08,"T0":26,"hf":15,"ha":5} | K 1.331 C 4.253 | amb max 12.3% | frigo rms 0.280 max 61.1% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.3%)
+{"m":2,"alto":0.08,"T0":26,"hf":15,"ha":10} | K 1.272 C 3.439 | amb max 10.3% | frigo rms 0.110 max 22.1% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.3%)
+{"m":2,"alto":0.08,"T0":26,"hf":15,"ha":15} | K 1.249 C 3.168 | amb max 9.7% | frigo rms 0.090 max 14.5% | finte pari H2 | H1 vince nel 100% | non distinguibile
+{"m":2,"alto":0.12,"T0":22,"hf":5,"ha":5} | K 1.230 C 2.857 | amb max 13.3% | frigo rms 0.130 max 19.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.3%)
+{"m":2,"alto":0.12,"T0":22,"hf":5,"ha":10} | K 1.208 C 2.684 | amb max 9.4% | frigo rms 0.188 max 27.5% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":22,"hf":5,"ha":15} | K 1.199 C 2.613 | amb max 10.0% | frigo rms 0.219 max 30.6% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":22,"hf":10,"ha":5} | K 1.230 C 2.857 | amb max 13.3% | frigo rms 0.154 max 34.2% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.3%)
+{"m":2,"alto":0.12,"T0":22,"hf":10,"ha":10} | K 1.208 C 2.684 | amb max 9.4% | frigo rms 0.103 max 17.2% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":22,"hf":10,"ha":15} | K 1.199 C 2.613 | amb max 10.0% | frigo rms 0.120 max 19.3% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":22,"hf":15,"ha":5} | K 1.230 C 2.857 | amb max 13.3% | frigo rms 0.190 max 43.0% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.3%)
+{"m":2,"alto":0.12,"T0":22,"hf":15,"ha":10} | K 1.208 C 2.684 | amb max 9.4% | frigo rms 0.097 max 16.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":22,"hf":15,"ha":15} | K 1.199 C 2.613 | amb max 10.0% | frigo rms 0.095 max 16.5% | finte H1 pari | H1 vince nel 100% | non distinguibile
+{"m":2,"alto":0.12,"T0":24,"hf":5,"ha":5} | K 1.279 C 3.470 | amb max 12.9% | frigo rms 0.130 max 19.0% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.9%)
+{"m":2,"alto":0.12,"T0":24,"hf":5,"ha":10} | K 1.240 C 3.032 | amb max 9.5% | frigo rms 0.207 max 30.0% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":24,"hf":5,"ha":15} | K 1.224 C 2.874 | amb max 9.8% | frigo rms 0.246 max 33.6% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":24,"hf":10,"ha":5} | K 1.279 C 3.470 | amb max 12.9% | frigo rms 0.173 max 38.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.9%)
+{"m":2,"alto":0.12,"T0":24,"hf":10,"ha":10} | K 1.240 C 3.032 | amb max 9.5% | frigo rms 0.103 max 16.8% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":24,"hf":10,"ha":15} | K 1.224 C 2.874 | amb max 9.8% | frigo rms 0.125 max 19.6% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":24,"hf":15,"ha":5} | K 1.279 C 3.470 | amb max 12.9% | frigo rms 0.222 max 49.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.9%)
+{"m":2,"alto":0.12,"T0":24,"hf":15,"ha":10} | K 1.240 C 3.032 | amb max 9.5% | frigo rms 0.099 max 17.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":24,"hf":15,"ha":15} | K 1.224 C 2.874 | amb max 9.8% | frigo rms 0.095 max 16.2% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":26,"hf":5,"ha":5} | K 1.332 C 4.271 | amb max 12.5% | frigo rms 0.132 max 19.8% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.5%)
+{"m":2,"alto":0.12,"T0":26,"hf":5,"ha":10} | K 1.274 C 3.457 | amb max 10.4% | frigo rms 0.230 max 32.7% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.4%)
+{"m":2,"alto":0.12,"T0":26,"hf":5,"ha":15} | K 1.250 C 3.184 | amb max 9.8% | frigo rms 0.277 max 36.8% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":26,"hf":10,"ha":5} | K 1.332 C 4.271 | amb max 12.5% | frigo rms 0.194 max 42.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.5%)
+{"m":2,"alto":0.12,"T0":26,"hf":10,"ha":10} | K 1.274 C 3.457 | amb max 10.4% | frigo rms 0.104 max 16.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.4%)
+{"m":2,"alto":0.12,"T0":26,"hf":10,"ha":15} | K 1.250 C 3.184 | amb max 9.8% | frigo rms 0.132 max 20.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":2,"alto":0.12,"T0":26,"hf":15,"ha":5} | K 1.332 C 4.271 | amb max 12.5% | frigo rms 0.257 max 56.1% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.5%)
+{"m":2,"alto":0.12,"T0":26,"hf":15,"ha":10} | K 1.274 C 3.457 | amb max 10.4% | frigo rms 0.102 max 19.0% | finte H1 pari | H1 vince nel 100% | esclusa (ambiente 10.4%)
+{"m":2,"alto":0.12,"T0":26,"hf":15,"ha":15} | K 1.250 C 3.184 | amb max 9.8% | frigo rms 0.096 max 15.9% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":22,"hf":5,"ha":5} | K 1.231 C 2.863 | amb max 13.6% | frigo rms 0.153 max 23.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.6%)
+{"m":5,"alto":0.08,"T0":22,"hf":5,"ha":10} | K 1.209 C 2.691 | amb max 9.4% | frigo rms 0.225 max 31.6% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":22,"hf":5,"ha":15} | K 1.200 C 2.621 | amb max 9.9% | frigo rms 0.257 max 34.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":22,"hf":10,"ha":5} | K 1.231 C 2.863 | amb max 13.6% | frigo rms 0.137 max 29.2% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.6%)
+{"m":5,"alto":0.08,"T0":22,"hf":10,"ha":10} | K 1.209 C 2.691 | amb max 9.4% | frigo rms 0.116 max 18.9% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":22,"hf":10,"ha":15} | K 1.200 C 2.621 | amb max 9.9% | frigo rms 0.139 max 20.9% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":22,"hf":15,"ha":5} | K 1.231 C 2.863 | amb max 13.6% | frigo rms 0.173 max 39.0% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.6%)
+{"m":5,"alto":0.08,"T0":22,"hf":15,"ha":10} | K 1.209 C 2.691 | amb max 9.4% | frigo rms 0.097 max 15.5% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":22,"hf":15,"ha":15} | K 1.200 C 2.621 | amb max 9.9% | frigo rms 0.105 max 17.8% | finte H1 pari | H1 vince nel 100% | non distinguibile
+{"m":5,"alto":0.08,"T0":24,"hf":5,"ha":5} | K 1.281 C 3.487 | amb max 13.2% | frigo rms 0.158 max 24.7% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.2%)
+{"m":5,"alto":0.08,"T0":24,"hf":5,"ha":10} | K 1.242 C 3.049 | amb max 9.5% | frigo rms 0.251 max 34.5% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":24,"hf":5,"ha":15} | K 1.226 C 2.890 | amb max 9.8% | frigo rms 0.290 max 37.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":24,"hf":10,"ha":5} | K 1.281 C 3.487 | amb max 13.2% | frigo rms 0.150 max 32.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.2%)
+{"m":5,"alto":0.08,"T0":24,"hf":10,"ha":10} | K 1.242 C 3.049 | amb max 9.5% | frigo rms 0.118 max 18.8% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":24,"hf":10,"ha":15} | K 1.226 C 2.890 | amb max 9.8% | frigo rms 0.148 max 22.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":24,"hf":15,"ha":5} | K 1.281 C 3.487 | amb max 13.2% | frigo rms 0.200 max 44.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.2%)
+{"m":5,"alto":0.08,"T0":24,"hf":15,"ha":10} | K 1.242 C 3.049 | amb max 9.5% | frigo rms 0.097 max 14.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":24,"hf":15,"ha":15} | K 1.226 C 2.890 | amb max 9.8% | frigo rms 0.106 max 17.6% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":26,"hf":5,"ha":5} | K 1.334 C 4.305 | amb max 12.8% | frigo rms 0.166 max 26.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.8%)
+{"m":5,"alto":0.08,"T0":26,"hf":5,"ha":10} | K 1.276 C 3.487 | amb max 10.4% | frigo rms 0.282 max 37.6% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.4%)
+{"m":5,"alto":0.08,"T0":26,"hf":5,"ha":15} | K 1.253 C 3.212 | amb max 9.8% | frigo rms 0.328 max 41.1% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":26,"hf":10,"ha":5} | K 1.334 C 4.305 | amb max 12.8% | frigo rms 0.164 max 35.3% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.8%)
+{"m":5,"alto":0.08,"T0":26,"hf":10,"ha":10} | K 1.276 C 3.487 | amb max 10.4% | frigo rms 0.121 max 18.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.4%)
+{"m":5,"alto":0.08,"T0":26,"hf":10,"ha":15} | K 1.253 C 3.212 | amb max 9.8% | frigo rms 0.160 max 24.2% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.08,"T0":26,"hf":15,"ha":5} | K 1.334 C 4.305 | amb max 12.8% | frigo rms 0.229 max 50.1% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 12.8%)
+{"m":5,"alto":0.08,"T0":26,"hf":15,"ha":10} | K 1.276 C 3.487 | amb max 10.4% | frigo rms 0.098 max 15.2% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.4%)
+{"m":5,"alto":0.08,"T0":26,"hf":15,"ha":15} | K 1.253 C 3.212 | amb max 9.8% | frigo rms 0.108 max 17.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":22,"hf":5,"ha":5} | K 1.231 C 2.869 | amb max 13.9% | frigo rms 0.203 max 30.2% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.9%)
+{"m":5,"alto":0.12,"T0":22,"hf":5,"ha":10} | K 1.210 C 2.698 | amb max 9.4% | frigo rms 0.282 max 37.0% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":22,"hf":5,"ha":15} | K 1.201 C 2.628 | amb max 9.9% | frigo rms 0.313 max 39.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":22,"hf":10,"ha":5} | K 1.231 C 2.869 | amb max 13.9% | frigo rms 0.121 max 20.1% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.9%)
+{"m":5,"alto":0.12,"T0":22,"hf":10,"ha":10} | K 1.210 C 2.698 | amb max 9.4% | frigo rms 0.151 max 22.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":22,"hf":10,"ha":15} | K 1.201 C 2.628 | amb max 9.9% | frigo rms 0.181 max 26.3% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":22,"hf":15,"ha":5} | K 1.231 C 2.869 | amb max 13.9% | frigo rms 0.139 max 29.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.9%)
+{"m":5,"alto":0.12,"T0":22,"hf":15,"ha":10} | K 1.210 C 2.698 | amb max 9.4% | frigo rms 0.114 max 18.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":22,"hf":15,"ha":15} | K 1.201 C 2.628 | amb max 9.9% | frigo rms 0.136 max 20.7% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":24,"hf":5,"ha":5} | K 1.282 C 3.503 | amb max 13.4% | frigo rms 0.218 max 32.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.4%)
+{"m":5,"alto":0.12,"T0":24,"hf":5,"ha":10} | K 1.243 C 3.066 | amb max 9.5% | frigo rms 0.318 max 40.4% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":24,"hf":5,"ha":15} | K 1.227 C 2.907 | amb max 9.7% | frigo rms 0.355 max 43.0% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":24,"hf":10,"ha":5} | K 1.282 C 3.503 | amb max 13.4% | frigo rms 0.123 max 21.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.4%)
+{"m":5,"alto":0.12,"T0":24,"hf":10,"ha":10} | K 1.243 C 3.066 | amb max 9.5% | frigo rms 0.161 max 24.5% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":24,"hf":10,"ha":15} | K 1.227 C 2.907 | amb max 9.7% | frigo rms 0.199 max 28.6% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":24,"hf":15,"ha":5} | K 1.282 C 3.503 | amb max 13.4% | frigo rms 0.153 max 33.3% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.4%)
+{"m":5,"alto":0.12,"T0":24,"hf":15,"ha":10} | K 1.243 C 3.066 | amb max 9.5% | frigo rms 0.115 max 18.5% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":24,"hf":15,"ha":15} | K 1.227 C 2.907 | amb max 9.7% | frigo rms 0.144 max 21.8% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":26,"hf":5,"ha":5} | K 1.336 C 4.337 | amb max 13.1% | frigo rms 0.239 max 34.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.1%)
+{"m":5,"alto":0.12,"T0":26,"hf":5,"ha":10} | K 1.279 C 3.517 | amb max 10.5% | frigo rms 0.359 max 43.9% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.5%)
+{"m":5,"alto":0.12,"T0":26,"hf":5,"ha":15} | K 1.256 C 3.242 | amb max 9.9% | frigo rms 0.403 max 46.8% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":26,"hf":10,"ha":5} | K 1.336 C 4.337 | amb max 13.1% | frigo rms 0.126 max 22.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.1%)
+{"m":5,"alto":0.12,"T0":26,"hf":10,"ha":10} | K 1.279 C 3.517 | amb max 10.5% | frigo rms 0.174 max 26.4% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.5%)
+{"m":5,"alto":0.12,"T0":26,"hf":10,"ha":15} | K 1.256 C 3.242 | amb max 9.9% | frigo rms 0.220 max 31.1% | finte H1 H2 | H1 vince nel 100% | vince H1
+{"m":5,"alto":0.12,"T0":26,"hf":15,"ha":5} | K 1.336 C 4.337 | amb max 13.1% | frigo rms 0.169 max 36.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 13.1%)
+{"m":5,"alto":0.12,"T0":26,"hf":15,"ha":10} | K 1.279 C 3.517 | amb max 10.5% | frigo rms 0.117 max 18.5% | finte H1 H2 | H1 vince nel 100% | esclusa (ambiente 10.5%)
+{"m":5,"alto":0.12,"T0":26,"hf":15,"ha":15} | K 1.256 C 3.242 | amb max 9.9% | frigo rms 0.154 max 23.5% | finte H1 H2 | H1 vince nel 100% | vince H1
+varianti 162 {"esclusa":81,"vince H1":74,"non distinguibile":7}
+== punto 3 (riportato): ora del 2x H2 meno H1, h, stessa dose; massa 1 e 2 kg
+frigo 12 h, massa 1 kg | -2.3 / 0.7 / 2.9 | entro 1 h 121/216
+frigo 24 h, massa 1 kg | -2.6 / 0.6 / 2.9 | entro 1 h 137/243
+frigo 48 h, massa 1 kg | -2.5 / 0.6 / 2.9 | entro 1 h 140/243
+frigo 72 h, massa 1 kg | -2.4 / 0.5 / 2.8 | entro 1 h 147/243
+frigo 12 h, massa 2 kg | -3.2 / 0.4 / 2.8 | entro 1 h 131/216
+frigo 24 h, massa 2 kg | -3.9 / 0.3 / 2.7 | entro 1 h 144/243
+frigo 48 h, massa 2 kg | -3.9 / 0.3 / 2.7 | entro 1 h 146/243
+frigo 72 h, massa 2 kg | -3.9 / 0.3 / 2.6 | entro 1 h 145/243

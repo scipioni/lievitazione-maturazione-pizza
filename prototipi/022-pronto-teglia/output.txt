@@ -1,0 +1,141 @@
+disaccordo Lioniello (Scatti di Gusto) (con panetto), legata: si / no
+disaccordo Profumo di Lievito (senza panetto), fase: massa dopo il frigo / panetto
+gruppi con panetto 18, con un segno 7: APITER, PizzaeFocaccia, Lioniello (Scatti di Gusto), Spadella la Padella, The Fresh Loaf, Bake-Street, Tonia in cucina
+
+lettura stretta (decide): il testo parla del pezzo formato
+  H1: PizzaeFocaccia, Spadella la Padella, The Fresh Loaf
+  1 sì | 2 3/7 = 43% no | 3 3/18 = 17% no | 4 3/3 = 100% sì
+  verdetto: parziale
+
+lettura larga: anche "l'impasto" detto nell'appretto dei panetti
+  H1: APITER, PizzaeFocaccia, Spadella la Padella, The Fresh Loaf, Bake-Street, Tonia in cucina
+  1 sì | 2 6/7 = 86% sì | 3 6/18 = 33% no | 4 5/6 = 83% sì
+  verdetto: parziale
+
+k = 1.189, C = 2.520, F dell'app = 3.6; ore relative alla stesura (forno − 1 h); staglio all'uscita dal frigo
+gas = F·(t_eq/t_eq al forno)^m; "tolto": lo staglio toglie tutto il gas; "tenuto": nessuno
+
+m = 1.189, F = 2.1
+programma                  2x da impasto | panetto alla stesura: tolto tenuto | ora del suo 2x: tolto tenuto
+N1 Trezzi                   -3.6 h           |  1.93  1.48 |   0.3   3.9
+N2 PizzaeFocaccia           -2.0 h           |  2.06  1.64 |  -0.2   1.6
+T4 APITER                   -7.3 h (in frigo)|  1.69  1.33 |   1.1   4.7
+24 h a 4 °C + 3 h a 20 °C   -1.7 h           |  1.80  1.43 |   0.5   2.4
+24 h a 4 °C + 3 h a 24 °C   -1.2 h           |  1.94  1.58 |   0.1   1.3
+24 h a 4 °C + 4 h a 20 °C   -2.1 h           |  2.02  1.59 |  -0.0   1.9
+24 h a 4 °C + 4 h a 24 °C   -1.7 h           |  2.16  1.77 |  -0.4   0.8
+24 h a 4 °C + 6 h a 20 °C   -3.1 h           |  2.29  1.85 |  -1.1   0.8
+24 h a 4 °C + 6 h a 24 °C   -2.6 h           |  2.42  2.05 |  -1.4  -0.2
+48 h a 4 °C + 3 h a 20 °C  -10.1 h (in frigo)|  1.56  1.25 |   1.5   5.5
+48 h a 4 °C + 3 h a 24 °C   -2.3 h (in frigo)|  1.72  1.36 |   0.8   3.3
+48 h a 4 °C + 4 h a 20 °C   -6.4 h (in frigo)|  1.75  1.36 |   1.0   5.0
+48 h a 4 °C + 4 h a 24 °C   -2.5 h           |  1.92  1.50 |   0.2   2.8
+48 h a 4 °C + 6 h a 20 °C   -4.3 h           |  2.02  1.54 |  -0.1   3.9
+48 h a 4 °C + 6 h a 24 °C   -3.4 h           |  2.20  1.73 |  -0.8   1.7
+
+m = 1.189, F = 3.6
+programma                  2x da impasto | panetto alla stesura: tolto tenuto | ora del suo 2x: tolto tenuto
+N1 Trezzi                  -19.3 h (in frigo)|  2.59  1.62 |  -1.4   2.3
+N2 PizzaeFocaccia           -5.4 h (in frigo)|  2.81  1.85 |  -1.3   0.5
+T4 APITER                  -25.6 h (in frigo)|  2.19  1.41 |  -0.4   3.4
+24 h a 4 °C + 3 h a 20 °C   -8.8 h (in frigo)|  2.38  1.55 |  -0.5   1.5
+24 h a 4 °C + 3 h a 24 °C   -3.8 h (in frigo)|  2.62  1.77 |  -0.7   0.6
+24 h a 4 °C + 4 h a 20 °C   -6.8 h (in frigo)|  2.74  1.78 |  -1.2   0.8
+24 h a 4 °C + 4 h a 24 °C   -2.8 h           |  2.99  2.06 |  -1.4  -0.2
+24 h a 4 °C + 6 h a 20 °C   -4.8 h           |  3.21  2.16 |  -2.6  -0.7
+24 h a 4 °C + 6 h a 24 °C   -4.1 h           |  3.44  2.51 |  -2.8  -1.6
+48 h a 4 °C + 3 h a 20 °C  -24.7 h (in frigo)|  1.96  1.31 |   0.1   4.2
+48 h a 4 °C + 3 h a 24 °C  -19.7 h (in frigo)|  2.23  1.45 |  -0.4   2.3
+48 h a 4 °C + 4 h a 20 °C  -22.7 h (in frigo)|  2.28  1.45 |  -0.6   3.5
+48 h a 4 °C + 4 h a 24 °C  -16.0 h (in frigo)|  2.58  1.64 |  -1.1   1.5
+48 h a 4 °C + 6 h a 20 °C  -18.7 h (in frigo)|  2.74  1.70 |  -2.1   2.0
+48 h a 4 °C + 6 h a 24 °C   -8.7 h (in frigo)|  3.05  1.98 |  -2.5   0.1
+
+m = 1.189, F = 5.7
+programma                  2x da impasto | panetto alla stesura: tolto tenuto | ora del suo 2x: tolto tenuto
+N1 Trezzi                  -28.2 h (in frigo)|  3.52  1.72 |  -2.4   1.5
+N2 PizzaeFocaccia          -12.3 h (in frigo)|  3.87  2.03 |  -1.9  -0.1
+T4 APITER                  -35.9 h (in frigo)|  2.88  1.47 |  -1.1   2.7
+24 h a 4 °C + 3 h a 20 °C  -14.3 h (in frigo)|  3.18  1.65 |  -1.1   1.0
+24 h a 4 °C + 3 h a 24 °C  -10.9 h (in frigo)|  3.56  1.93 |  -1.2   0.1
+24 h a 4 °C + 4 h a 20 °C  -13.3 h (in frigo)|  3.76  1.94 |  -1.9   0.2
+24 h a 4 °C + 4 h a 24 °C   -8.8 h (in frigo)|  4.15  2.32 |  -2.0  -0.7
+24 h a 4 °C + 6 h a 20 °C  -11.2 h (in frigo)|  4.50  2.44 |  -3.5  -1.4
+24 h a 4 °C + 6 h a 24 °C   -5.0 h           |  4.86  2.96 |  -3.6  -2.3
+48 h a 4 °C + 3 h a 20 °C  -32.8 h (in frigo)|  2.52  1.35 |  -0.7   3.5
+48 h a 4 °C + 3 h a 24 °C  -29.4 h (in frigo)|  2.94  1.52 |  -0.9   1.7
+48 h a 4 °C + 4 h a 20 °C  -31.7 h (in frigo)|  3.03  1.51 |  -1.5   2.7
+48 h a 4 °C + 4 h a 24 °C  -27.2 h (in frigo)|  3.50  1.76 |  -1.8   0.9
+48 h a 4 °C + 6 h a 20 °C  -29.7 h (in frigo)|  3.76  1.82 |  -3.1   1.0
+48 h a 4 °C + 6 h a 24 °C  -22.9 h (in frigo)|  4.25  2.19 |  -3.4  -0.7
+
+m = 1.58, F = 2.1
+programma                  2x da impasto | panetto alla stesura: tolto tenuto | ora del suo 2x: tolto tenuto
+N1 Trezzi                   -2.8 h           |  2.07  1.63 |  -0.2   1.9
+N2 PizzaeFocaccia           -1.4 h           |  2.16  1.80 |  -0.3   0.6
+T4 APITER                   -2.2 h           |  1.82  1.43 |   0.5   2.7
+24 h a 4 °C + 3 h a 20 °C   -1.1 h           |  1.90  1.55 |   0.2   1.3
+24 h a 4 °C + 3 h a 24 °C   -0.8 h           |  2.01  1.71 |  -0.0   0.7
+24 h a 4 °C + 4 h a 20 °C   -1.5 h           |  2.12  1.75 |  -0.3   0.8
+24 h a 4 °C + 4 h a 24 °C   -1.2 h           |  2.23  1.93 |  -0.5   0.2
+24 h a 4 °C + 6 h a 20 °C   -2.3 h           |  2.40  2.05 |  -1.2  -0.2
+24 h a 4 °C + 6 h a 24 °C   -1.9 h           |  2.49  2.24 |  -1.3  -0.8
+48 h a 4 °C + 3 h a 20 °C   -3.5 h (in frigo)|  1.67  1.33 |   0.9   3.4
+48 h a 4 °C + 3 h a 24 °C   -1.4 h           |  1.82  1.46 |   0.4   1.9
+48 h a 4 °C + 4 h a 20 °C   -2.5 h           |  1.88  1.47 |   0.4   2.8
+48 h a 4 °C + 4 h a 24 °C   -1.8 h           |  2.04  1.64 |  -0.1   1.4
+48 h a 4 °C + 6 h a 20 °C   -3.3 h           |  2.17  1.71 |  -0.6   1.7
+48 h a 4 °C + 6 h a 24 °C   -2.6 h           |  2.33  1.93 |  -1.0   0.3
+
+m = 1.58, F = 3.6
+programma                  2x da impasto | panetto alla stesura: tolto tenuto | ora del suo 2x: tolto tenuto
+N1 Trezzi                   -9.4 h (in frigo)|  2.84  1.83 |  -1.7   0.7
+N2 PizzaeFocaccia           -2.6 h           |  2.98  2.12 |  -1.3  -0.3
+T4 APITER                  -15.9 h (in frigo)|  2.40  1.55 |  -0.7   1.7
+24 h a 4 °C + 3 h a 20 °C   -3.6 h (in frigo)|  2.54  1.73 |  -0.6   0.6
+24 h a 4 °C + 3 h a 24 °C   -1.6 h           |  2.73  1.99 |  -0.7   0.0
+24 h a 4 °C + 4 h a 20 °C   -2.7 h           |  2.93  2.03 |  -1.3  -0.1
+24 h a 4 °C + 4 h a 24 °C   -2.2 h           |  3.11  2.36 |  -1.4  -0.7
+24 h a 4 °C + 6 h a 20 °C   -3.8 h           |  3.40  2.52 |  -2.6  -1.4
+24 h a 4 °C + 6 h a 24 °C   -3.3 h           |  3.55  2.90 |  -2.6  -2.0
+48 h a 4 °C + 3 h a 20 °C  -16.9 h (in frigo)|  2.15  1.41 |  -0.2   2.4
+48 h a 4 °C + 3 h a 24 °C  -10.4 h (in frigo)|  2.41  1.60 |  -0.5   1.1
+48 h a 4 °C + 4 h a 20 °C  -14.0 h (in frigo)|  2.51  1.60 |  -0.9   1.7
+48 h a 4 °C + 4 h a 24 °C   -5.3 h (in frigo)|  2.79  1.86 |  -1.2   0.4
+48 h a 4 °C + 6 h a 20 °C   -8.2 h (in frigo)|  3.00  1.95 |  -2.3   0.2
+48 h a 4 °C + 6 h a 24 °C   -4.3 h           |  3.28  2.30 |  -2.5  -1.0
+
+m = 1.58, F = 5.7
+programma                  2x da impasto | panetto alla stesura: tolto tenuto | ora del suo 2x: tolto tenuto
+N1 Trezzi                  -20.1 h (in frigo)|  3.92  2.00 |  -2.5  -0.0
+N2 PizzaeFocaccia           -5.9 h (in frigo)|  4.14  2.41 |  -1.9  -0.8
+T4 APITER                  -26.4 h (in frigo)|  3.22  1.64 |  -1.3   1.2
+24 h a 4 °C + 3 h a 20 °C   -9.2 h (in frigo)|  3.44  1.88 |  -1.1   0.2
+24 h a 4 °C + 3 h a 24 °C   -4.4 h (in frigo)|  3.75  2.26 |  -1.2  -0.4
+24 h a 4 °C + 4 h a 20 °C   -7.3 h (in frigo)|  4.05  2.29 |  -1.9  -0.6
+24 h a 4 °C + 4 h a 24 °C   -2.8 h           |  4.34  2.79 |  -1.9  -1.1
+24 h a 4 °C + 6 h a 20 °C   -4.8 h           |  4.80  2.99 |  -3.4  -2.1
+24 h a 4 °C + 6 h a 24 °C   -4.2 h           |  5.04  3.61 |  -3.4  -2.6
+48 h a 4 °C + 3 h a 20 °C  -25.3 h (in frigo)|  2.82  1.47 |  -0.9   1.9
+48 h a 4 °C + 3 h a 24 °C  -20.4 h (in frigo)|  3.23  1.71 |  -1.0   0.7
+48 h a 4 °C + 4 h a 20 °C  -23.3 h (in frigo)|  3.39  1.70 |  -1.7   1.1
+48 h a 4 °C + 4 h a 24 °C  -16.9 h (in frigo)|  3.83  2.05 |  -1.8  -0.1
+48 h a 4 °C + 6 h a 20 °C  -19.5 h (in frigo)|  4.17  2.15 |  -3.2  -0.6
+48 h a 4 °C + 6 h a 24 °C   -9.8 h (in frigo)|  4.60  2.65 |  -3.3  -1.7
+
+Riassunto (15 programmi)
+m 1.189 F 2.1: (a) 2x da impasto prima della stesura in 15/15, ore -10.1 … -1.2; (b) panetto alla stesura tolto 1.56 … 2.42, tenuto 1.25 … 2.05; suo 2x entro 1 h dalla stesura: tolto 11/15, tenuto 3/15; ore tolto -1.4 … 1.5, tenuto -0.2 … 5.5
+m 1.189 F 3.6: (a) 2x da impasto prima della stesura in 15/15, ore -25.6 … -2.8; (b) panetto alla stesura tolto 1.96 … 3.44, tenuto 1.31 … 2.51; suo 2x entro 1 h dalla stesura: tolto 6/15, tenuto 6/15; ore tolto -2.8 … 0.1, tenuto -1.6 … 4.2
+m 1.189 F 5.7: (a) 2x da impasto prima della stesura in 15/15, ore -35.9 … -5.0; (b) panetto alla stesura tolto 2.52 … 4.86, tenuto 1.35 … 2.96; suo 2x entro 1 h dalla stesura: tolto 2/15, tenuto 6/15; ore tolto -3.6 … -0.7, tenuto -2.3 … 3.5
+m 1.58 F 2.1: (a) 2x da impasto prima della stesura in 15/15, ore -3.5 … -0.8; (b) panetto alla stesura tolto 1.67 … 2.49, tenuto 1.33 … 2.24; suo 2x entro 1 h dalla stesura: tolto 12/15, tenuto 7/15; ore tolto -1.3 … 0.9, tenuto -0.8 … 3.4
+m 1.58 F 3.6: (a) 2x da impasto prima della stesura in 15/15, ore -16.9 … -1.6; (b) panetto alla stesura tolto 2.15 … 3.55, tenuto 1.41 … 2.90; suo 2x entro 1 h dalla stesura: tolto 6/15, tenuto 9/15; ore tolto -2.6 … -0.2, tenuto -2.0 … 2.4
+m 1.58 F 5.7: (a) 2x da impasto prima della stesura in 15/15, ore -26.4 … -2.8; (b) panetto alla stesura tolto 2.82 … 5.04, tenuto 1.47 … 3.61; suo 2x entro 1 h dalla stesura: tolto 1/15, tenuto 8/15; ore tolto -3.4 … -0.9, tenuto -2.6 … 1.9
+
+(c) stima dell'errore di dose se "pronto" è il doppio dei panetti alla stesura (gas tolto, k = m = 1.189)
+    app: (t_eq prev/t_eq oss)^k − 1, all'ora del forno come fa l'app; panetti: (G_prev − G_s)/(G_oss − G_s) − 1, all'ora della stesura
+  scarto   -2 h: app 26 … 91 % | panetti 71 … 416 % | celle senza senso 4/15
+  scarto   -1 h: app 11 … 32 % | panetti 26 … 107 % | celle senza senso 0/15
+  scarto -0.5 h: app 5 … 14 % | panetti 12 … 36 % | celle senza senso 0/15
+  scarto  0.5 h: app -11 … -5 % | panetti -21 … -10 % | celle senza senso 0/15
+  scarto    1 h: app -20 … -9 % | panetti -35 … -18 % | celle senza senso 0/15
+  scarto    2 h: app -34 … -17 % | panetti -53 … -30 % | celle senza senso 0/15

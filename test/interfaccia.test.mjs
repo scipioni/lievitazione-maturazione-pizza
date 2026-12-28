@@ -107,7 +107,7 @@ test('passaggio a teglia: idratazione 80% e stesura', async () => {
 test('arrotondamento e avviso della dose piccola', async () => {
   const { p, ctx } = await pagina();
   await imposta(p, 'impasto', 300);
-  assert.match(await p.textContent('#l-fresco'), /^\d+,\d g$/);
+  assert.match(await p.textContent('#l-fresco'), /^0,\d\d g$/);
   assert.match(await p.textContent('[data-ing="farina"]'), /^\d+ g$/);
   assert.equal(await p.locator('[data-avviso="dose-piccola"]').count(), 1);
   await ctx.close();
@@ -236,7 +236,7 @@ test('la ricetta ricorda il lievito scelto e le quantità', async () => {
   await salvaRicetta(p, 'Secco');
   const r = await p.evaluate(() => JSON.parse(localStorage.getItem('impasto:preferite'))[0]);
   assert.equal(r.ingressi.lievito, 'secco');
-  assert.equal(r.quantita.lievito.toFixed(1).replace('.', ',') + ' g', secco);
+  assert.equal(r.quantita.lievito.toFixed(2).replace('.', ',') + ' g', secco); // sotto 1 g: centesimi (C19)
   assert.match(await p.textContent('[data-carica="0"]'), /secco attivo/);
   await ctx.close();
 });
@@ -249,10 +249,10 @@ test('osservazioni multiple, stima della dose e classifica', async () => {
   await osserva(p, 0, { esito: 'troppo', voto: 3, quando: '-1', ore: 2 });
   await osserva(p, 0, { esito: 'giusto', voto: 5, quando: '0' });
   assert.equal(await p.locator('[data-pannello="0"] [data-osservazione]').count(), 2);
-  assert.match(await p.textContent('[data-pannello="0"]'), /\+43%/);
   await p.click('text=Tonda napoletana');
   await salvaRicetta(p, 'Tonda 12');
-  await osserva(p, 0, { esito: 'poco', voto: 2 });
+  await osserva(p, 0, { esito: 'poco', voto: 2, quando: '-1', ore: 2 });
+  assert.match(await p.textContent('[data-pannello="0"]'), /il calcolo dava \+\d+% di lievito/); // solo la tonda (C19)
   await p.reload();
   const nomi = await p.locator('[data-classifica]').evaluateAll((els) => els.map((e) => e.dataset.classifica));
   assert.deepEqual(nomi, ['Teglia 24', 'Tonda 12']);
@@ -649,5 +649,328 @@ test('C16 pagina: ricette con e senza puntata, importazione, Ripristina, 360 px'
   for (const s of ['#puntata-ore', '#puntata-pieghe', '#puntata-intervallo', 'label:has(#puntata-attiva)', '#puntata summary'])
     assert.ok((await p.locator(s).boundingBox()).height >= 44, s);
   assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+// --- C19 grammi-lievito-e-testi: criterio in openspec/changes/grammi-lievito-e-testi/design.md ---
+// I testi si leggono con allTextContents/evaluate: un elemento che manca dà una lista vuota, non un'attesa.
+const AIUTO_TONDA = 'Pronta = impasto al doppio del volume di fine impasto, frigo compreso.';
+const AIUTO_TEGLIA = "Pronta = panetti pronti da stendere, secondo te. Se li hai visti raddoppiare, scrivi l'ora nelle note.";
+const NOTA_TEGLIA = "Per la teglia la dose non si corregge da quest'ora.";
+const FRIGO_SUBITO = "L'impasto va in frigo subito dopo l'impastamento, poi a temperatura ambiente fino al forno.";
+const FRIGO_PUNTATA = "L'impasto va in frigo dopo la puntata, poi a temperatura ambiente fino al forno.";
+const FRIGO_NIENTE = "L'impasto resta a temperatura ambiente fino al forno.";
+const NOTA_CLASSIFICA = 'Classifica per voto medio ponderato (due voti fittizi da 3: una sola prova da 5 non vince). «Dose», solo per la tonda, è la stima di quanto il calcolo era sopra o sotto il lievito giusto, dalle ore di anticipo o ritardo.';
+// ricette come le scrive la versione 12: caso A con il secco, caso D (teglia), caso B (tonda), teglia senza «Pronta»
+const SECCO_V12 = '{"id":"c19-secco","nome":"Secco A","nomeIl":"2026-12-01T10:00:00.000Z","ingressi":{"tipo":"tonda","lievito":"secco","impasto":300,"idratazione":65,"tAmbiente":20,"oreFrigo":24,"tFrigo":4,"oreAmbiente":6},"quantita":{"farina":178.6,"acqua":116.1,"sale":5,"olio":0,"lievito":0.14},"salvata":"2026-12-01T10:00:00.000Z","eliminata":false,"statoIl":"2026-12-01T10:00:00.000Z","cancellataIl":null,"osservazioni":[{"id":"voto","data":"2026-12-03T11:00:00.000Z","esito":"giusto","voto":4,"lievitoTipo":"secco","lievitoGrammi":null,"scartoOre":null,"tReale":null,"farina":"","note":"","registrata":"2026-12-03T20:00:00.000Z"},{"id":"centesimi","data":"2026-12-05T11:00:00.000Z","esito":"giusto","voto":null,"lievitoTipo":"secco","lievitoGrammi":1.25,"scartoOre":null,"tReale":null,"farina":"","note":"","registrata":"2026-12-05T20:00:00.000Z"}],"eliminate":{}}';
+const TEGLIA_V12 = '{"id":"c19-teglia","nome":"Teglia D","nomeIl":"2026-12-01T10:00:00.000Z","ingressi":{"tipo":"teglia","lievito":"fresco","impasto":1000,"idratazione":80,"tAmbiente":20,"oreFrigo":24,"tFrigo":4,"oreAmbiente":5},"quantita":{"farina":537.6,"acqua":430.1,"sale":11.83,"olio":16.13,"lievito":4.29},"salvata":"2026-12-01T10:00:00.000Z","eliminata":false,"statoIl":"2026-12-01T10:00:00.000Z","cancellataIl":null,"osservazioni":[{"id":"prima","data":"2026-12-03T11:00:00.000Z","esito":"troppo","voto":3,"lievitoTipo":"fresco","lievitoGrammi":null,"scartoOre":-2,"tReale":null,"farina":"","note":"","registrata":"2026-12-03T20:00:00.000Z"},{"id":"orario","data":"2026-12-05T11:00:00.000Z","esito":"giusto","voto":5,"lievitoTipo":"fresco","lievitoGrammi":null,"scartoOre":0,"tReale":null,"farina":"","note":"","registrata":"2026-12-05T20:00:00.000Z"}],"eliminate":{}}';
+const TONDA_V12 = '{"id":"c19-tonda","nome":"Tonda B","nomeIl":"2026-12-01T10:00:00.000Z","ingressi":{"tipo":"tonda","lievito":"fresco","impasto":1000,"idratazione":65,"tAmbiente":20,"oreFrigo":24,"tFrigo":4,"oreAmbiente":6},"quantita":{"farina":595.3,"acqua":386.9,"sale":16.67,"olio":0,"lievito":1.14},"salvata":"2026-12-01T10:00:00.000Z","eliminata":false,"statoIl":"2026-12-01T10:00:00.000Z","cancellataIl":null,"osservazioni":[{"id":"prima","data":"2026-12-03T11:00:00.000Z","esito":"troppo","voto":3,"lievitoTipo":"fresco","lievitoGrammi":null,"scartoOre":-2,"tReale":null,"farina":"","note":"","registrata":"2026-12-03T20:00:00.000Z"},{"id":"dopo","data":"2026-12-05T11:00:00.000Z","esito":"poco","voto":4,"lievitoTipo":"fresco","lievitoGrammi":null,"scartoOre":2,"tReale":null,"farina":"","note":"","registrata":"2026-12-05T20:00:00.000Z"},{"id":"doppio","data":"2026-12-07T11:00:00.000Z","esito":"giusto","voto":5,"lievitoTipo":"fresco","lievitoGrammi":2.28,"scartoOre":0,"tReale":null,"farina":"","note":"","registrata":"2026-12-07T20:00:00.000Z"}],"eliminate":{}}';
+const TEGLIA_SENZA_V12 = '{"id":"c19-senza","nome":"Teglia senza ora","nomeIl":"2026-12-01T10:00:00.000Z","ingressi":{"tipo":"teglia","lievito":"fresco","impasto":1000,"idratazione":80,"tAmbiente":20,"oreFrigo":24,"tFrigo":4,"oreAmbiente":5},"quantita":{"farina":537.6,"acqua":430.1,"sale":11.83,"olio":16.13,"lievito":4.29},"salvata":"2026-12-01T10:00:00.000Z","eliminata":false,"statoIl":"2026-12-01T10:00:00.000Z","cancellataIl":null,"osservazioni":[{"id":"senza","data":"2026-12-03T11:00:00.000Z","esito":"giusto","voto":4,"lievitoTipo":"fresco","lievitoGrammi":null,"scartoOre":null,"tReale":null,"farina":"","note":"","registrata":"2026-12-03T20:00:00.000Z"}],"eliminate":{}}';
+
+/** Pagina con una sola ricetta già nel localStorage. */
+async function paginaV12(json) {
+  const x = await pagina();
+  await x.p.evaluate((v) => localStorage.setItem('impasto:preferite', v), '[' + json + ']');
+  await x.p.reload();
+  return x;
+}
+const apri = (p) => p.click('[data-osserva="0"]');
+const testi = async (p, sel) => (await p.locator(sel).allTextContents()).map((s) => s.trim().replace(/\s+/g, ' '));
+/** Testo di ogni osservazione del pannello aperto, per id. */
+const testiOsservazioni = (p) => p.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-osservazione]')].map((li) => [li.dataset.osservazione, li.textContent.trim().replace(/\s+/g, ' ')])));
+const osservazioniSalvate = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('impasto:preferite'))[0].osservazioni);
+
+const CASI19 = {
+  A: { tipo: 'tonda', impasto: 300, idratazione: 65, frigo: 24, ambiente: 6, tAmbiente: 20 },
+  B: { tipo: 'tonda', impasto: 1000, idratazione: 65, frigo: 24, ambiente: 6, tAmbiente: 20 },
+  C: { tipo: 'tonda', impasto: 250, idratazione: 65, frigo: 72, ambiente: 8, tAmbiente: 26 },
+  D: { tipo: 'teglia', impasto: 1000, idratazione: 80, frigo: 24, ambiente: 5, tAmbiente: 20 },
+  E: { tipo: 'tonda', impasto: 873, idratazione: 65, frigo: 24, ambiente: 6, tAmbiente: 20 },
+};
+async function caso19(p, nome) {
+  const c = CASI19[nome];
+  await p.check(`input[name="tipo"][value="${c.tipo}"]`, { force: true });
+  for (const k of ['impasto', 'idratazione', 'tAmbiente']) await imposta(p, k, c[k]);
+  await imposta(p, 'tFrigo', 4);
+  await programma(p, c.frigo, c.ambiente);
+  assert.deepEqual(await ore(p), [c.frigo, c.ambiente]);
+}
+async function verificaPiano(t, attesi) {
+  const { p, ctx, errori } = await pagina();
+  for (const [nome, lieviti] of attesi) {
+    await caso19(p, nome);
+    for (const [id, testo] of Object.entries(lieviti)) {
+      const letto = await testi(p, '#' + id);
+      await t.test(`caso ${nome}, #${id}: ${testo}`, () => assert.deepEqual(letto, [testo]));
+    }
+  }
+  assert.deepEqual(errori, []);
+  await ctx.close();
+}
+
+test('C19 punto 2 (F): nel piano due decimali sotto 1 g, per ogni tipo di lievito', (t) => verificaPiano(t, [
+  ['A', { 'l-fresco': '0,34 g', 'l-secco': '0,14 g', 'l-ist': '0,11 g' }],
+  ['B', { 'l-secco': '0,46 g', 'l-ist': '0,38 g' }],
+  ['C', { 'l-fresco': '0,09 g', 'l-secco': '0,04 g', 'l-ist': '0,03 g' }],
+]));
+
+test('C19 punto 2: nel piano un decimale da 1 g in su', (t) => verificaPiano(t, [
+  ['B', { 'l-fresco': '1,1 g' }],
+  ['D', { 'l-fresco': '4,3 g', 'l-secco': '1,7 g', 'l-ist': '1,4 g' }],
+  ['E', { 'l-fresco': '1,0 g' }],
+]));
+
+/** Elenco, dettaglio, classifica e campo della prima ricetta, con il pannello aperto. */
+async function verificaRicetta(t, p) {
+  const letti = { elenco: await testi(p, '[data-carica="0"]'), dettaglio: await testi(p, '[data-pannello="0"] > p'), classifica: await testi(p, '[data-classifica]') };
+  const campo = await p.locator('[data-osserva-form="0"] [name="lievitoGrammi"]').evaluateAll((l) => l.map((x) => x.value));
+  for (const [dove, l] of Object.entries(letti)) await t.test(dove + ' con «0,14 g»', () => {
+    assert.equal(l.length, 1);
+    assert.ok(l[0].includes('0,14 g'), l[0]);
+  });
+  await t.test('il campo propone 0.14', () => assert.deepEqual(campo, ['0.14']));
+}
+
+test('C19 punto 3 (F): ricetta salvata con 0,14 g di secco', async (t) => {
+  const { p, ctx } = await pagina();
+  await caso19(p, 'A');
+  await p.check('input[name="lievito"][value="secco"]', { force: true });
+  await salvaRicetta(p, 'Secco A');
+  await osserva(p, 0, { esito: 'giusto', voto: 4 });
+  await verificaRicetta(t, p);
+  await ctx.close();
+});
+
+test('C19 punto 3 (F): la stessa ricetta scritta dalla versione 12', async (t) => {
+  const { p, ctx } = await paginaV12(SECCO_V12);
+  await apri(p);
+  await verificaRicetta(t, p);
+  await ctx.close();
+});
+
+test('C19 punto 4 (F): 0,17 g si registrano con il clic e restano', async (t) => {
+  const { p, ctx } = await paginaV12(SECCO_V12);
+  await osserva(p, 0, { grammi: 0.17 });
+  const nuove = (await osservazioniSalvate(p)).filter((o) => !['voto', 'centesimi'].includes(o.id));
+  await t.test('0.17 nel localStorage', () => assert.deepEqual(nuove.map((o) => [o.lievitoGrammi, o.lievitoTipo]), [[0.17, 'secco']]));
+  await p.reload();
+  await apri(p);
+  const dopo = Object.entries(await testiOsservazioni(p)).filter(([id]) => !['voto', 'centesimi'].includes(id)).map(([, s]) => s);
+  await t.test('«0,17 g» dopo un ricaricamento', () => {
+    assert.equal(dopo.length, 1, 'osservazioni nuove: ' + dopo.length);
+    assert.ok(dopo[0].includes('0,17 g secco attivo'), dopo[0]);
+  });
+  await ctx.close();
+});
+
+test('C19 punto 4 (F): 1,25 g registrati si mostrano come sono', async () => {
+  const { p, ctx } = await paginaV12(SECCO_V12);
+  await apri(p);
+  const { centesimi } = await testiOsservazioni(p);
+  assert.ok(centesimi.includes('1,25 g secco attivo'), centesimi);
+  await ctx.close();
+});
+
+test('C19 punto 4: la validazione del browser è attiva nel modulo', async () => {
+  const { p, ctx } = await paginaV12(SECCO_V12);
+  await apri(p);
+  assert.deepEqual(await p.evaluate(() => {
+    const f = document.querySelector('[data-osserva-form="0"]');
+    return [f.noValidate, f.querySelector('button[type="submit"]').formNoValidate];
+  }), [false, false]);
+  await ctx.close();
+});
+
+test('C19 punto 5: campo non toccato: grammi nulli e dose giusta in orario', async () => {
+  const { p, ctx, errori } = await pagina();
+  await caso19(p, 'B');
+  await salvaRicetta(p, 'Tonda B');
+  await osserva(p, 0, { esito: 'giusto', quando: '0' });
+  const o = await osservazioniSalvate(p);
+  assert.deepEqual(o.map((x) => [x.lievitoGrammi, x.scartoOre]), [[null, 0]]);
+  assert.ok((await testiOsservazioni(p))[o[0].id].includes('dose del calcolo giusta (0%)'));
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C19 punto 6 (F): teglia senza percentuale, con la frase', async (t) => {
+  const { p, ctx } = await paginaV12(TEGLIA_V12);
+  await apri(p);
+  const oss = await testiOsservazioni(p), classifica = await testi(p, '[data-classifica]');
+  for (const [id, nome] of [['prima', '2 h prima'], ['orario', 'in orario']]) {
+    const nota = await testi(p, `[data-osservazione="${id}"] [data-nota-teglia]`);
+    await t.test(nome + ': frase della teglia', () => assert.deepEqual(nota, [NOTA_TEGLIA]));
+    await t.test(nome + ': nessun «%»', () => assert.ok(!oss[id].includes('%'), oss[id]));
+  }
+  await t.test('nessun «Dose:» in classifica', () => {
+    assert.equal(classifica.length, 1);
+    assert.ok(!classifica[0].includes('Dose:'), classifica[0]);
+  });
+  await ctx.close();
+});
+
+test('C19 punto 6: per la teglia restano l\'ora, il voto e gli esiti; senza «Pronta» nessuna frase', async () => {
+  const { p, ctx, errori } = await paginaV12(TEGLIA_V12);
+  await apri(p);
+  const oss = await testiOsservazioni(p), [classifica] = await testi(p, '[data-classifica]');
+  assert.ok(oss.prima.includes('pronta 2 h prima'), oss.prima);
+  assert.ok(oss.orario.includes('pronta in orario'), oss.orario);
+  assert.ok(classifica.includes('4 su 2 voti') && classifica.includes('esiti 0/1/1'), classifica);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+  const altra = await paginaV12(TEGLIA_SENZA_V12);
+  await apri(altra.p);
+  const { senza } = await testiOsservazioni(altra.p);
+  assert.ok(senza.includes('Giusta') && !senza.includes(NOTA_TEGLIA), senza);
+  await altra.ctx.close();
+});
+
+test('C19 punto 7: tonda invariata, percentuale in osservazione e classifica', async () => {
+  const { p, ctx, errori } = await paginaV12(TONDA_V12);
+  await apri(p);
+  const oss = await testiOsservazioni(p), [classifica] = await testi(p, '[data-classifica]');
+  assert.ok(oss.prima.includes('il calcolo dava +37% di lievito: prova -27%'), oss.prima);
+  assert.ok(oss.dopo.includes('il calcolo dava -22% di lievito: prova +28%'), oss.dopo);
+  assert.ok(oss.doppio.includes('il calcolo dava -50% di lievito: prova +100%'), oss.doppio);
+  assert.ok(classifica.includes('Dose: il calcolo dava -12% di lievito: prova +13%'), classifica);
+  assert.ok(!Object.values(oss).some((s) => s.includes(NOTA_TEGLIA)));
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C19 punto 8 (F): aiuto di «Pronta» secondo il tipo e nota sotto la classifica', async (t) => {
+  for (const [tipo, json, atteso] of [['tonda', TONDA_V12, AIUTO_TONDA], ['teglia', TEGLIA_V12, AIUTO_TEGLIA]]) {
+    const { p, ctx } = await paginaV12(json);
+    await apri(p);
+    const letti = await testi(p, '[data-osserva-form="0"] [data-aiuto-pronta]');
+    await t.test('aiuto, ' + tipo, () => assert.deepEqual(letti, [atteso]));
+    await ctx.close();
+  }
+  const { p, ctx } = await pagina();
+  const nota = await testi(p, '#nota-classifica');
+  await t.test('nota sotto la classifica', () => assert.deepEqual(nota, [NOTA_CLASSIFICA]));
+  await ctx.close();
+});
+
+/** Nella stessa pagina: frigo, puntata valida, puntata non valida, niente frigo, di nuovo frigo. A ogni passo il paragrafo
+ *  per id, quali delle tre frasi si leggono nella pagina e il programma mostrato. */
+async function percorsoFrigo(p) {
+  const passi = {};
+  const leggi = async (nome) => {
+    const pagina = (await p.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+    passi[nome] = {
+      id: await testi(p, '#nota-frigo'),
+      frasi: [FRIGO_SUBITO, FRIGO_PUNTATA, FRIGO_NIENTE].filter((f) => pagina.includes(f)),
+      programma: [(await ore(p))[0], await p.locator('[data-ev="frigo"]').count(), await avvisiPuntata(p)],
+    };
+  };
+  await programma(p, 24, 6);
+  await leggi('frigo');
+  await accendi(p);
+  await puntata(p, 1, 2, 20);
+  await leggi('puntata valida');
+  await puntata(p, 1, 3, 20);
+  await leggi('puntata non valida');
+  await programma(p, 0, 30);
+  await leggi('niente frigo');
+  await programma(p, 24, 6);
+  await p.uncheck('#puntata-attiva');
+  await leggi('di nuovo frigo');
+  return passi;
+}
+
+test('C19 punto 8 (F): frase del frigo dal programma', async (t) => {
+  const { p, ctx } = await pagina();
+  const passi = await percorsoFrigo(p);
+  for (const [nome, frase] of [['puntata valida', FRIGO_PUNTATA], ['niente frigo', FRIGO_NIENTE]])
+    await t.test(nome + ', nel testo della pagina', () => assert.deepEqual(passi[nome].frasi, [frase]));
+  for (const [nome, frase] of [['frigo', FRIGO_SUBITO], ['puntata valida', FRIGO_PUNTATA], ['puntata non valida', FRIGO_SUBITO], ['niente frigo', FRIGO_NIENTE], ['di nuovo frigo', FRIGO_SUBITO]])
+    await t.test(nome + ', #nota-frigo', () => assert.deepEqual(passi[nome].id, [frase]));
+  await ctx.close();
+});
+
+test('C19 punto 8: frase «subito» con il frigo e con la puntata non valida', async () => {
+  const { p, ctx, errori } = await pagina();
+  const passi = await percorsoFrigo(p);
+  for (const nome of ['frigo', 'puntata non valida', 'di nuovo frigo']) assert.deepEqual(passi[nome].frasi, [FRIGO_SUBITO], nome);
+  assert.deepEqual(Object.values(passi).map((x) => x.programma),
+    [[24, 0, []], [24, 1, ['puntata-indicativa']], [24, 0, ['puntata-non-valida']], [0, 0, []], [24, 0, []]]);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C19 punto 10: senza account la ricetta salvata non esce dal browser', async () => {
+  const { p, ctx, errori } = await pagina();
+  const richieste = [];
+  ctx.on('request', (r) => richieste.push(decodeURIComponent(r.url()) + ' ' + (r.postData() ?? '')));
+  await caso19(p, 'B');
+  await imposta(p, 'impasto', 7391.5); // riconoscibile anche negli ultimi valori
+  await salvaRicetta(p, 'Zibaldone7391');
+  await p.waitForTimeout(2000); // l'invio al server, con l'account, parte dopo 1,5 s
+  await p.reload();
+  await p.waitForTimeout(2000);
+  assert.ok((await testi(p, '[data-carica="0"]'))[0].includes('Zibaldone7391'));
+  assert.ok(richieste.some((r) => r.includes('/api/io')), 'richieste osservate: ' + richieste.length);
+  assert.deepEqual(richieste.filter((r) => r.includes('Zibaldone7391') || r.includes('7391.5')), []);
+  assert.ok((await p.evaluate(() => localStorage.getItem('impasto:ultimi'))).includes('7391.5'));
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C22 punto 11 (F): versione 15 in sw.js e ui.js', async () => {
+  const leggi = (f) => readFile(new URL('../app/' + f, import.meta.url), 'utf8');
+  assert.deepEqual([(await leggi('sw.js')).match(/'impasto-v(\d+)'/)?.[1], (await leggi('ui.js')).match(/VERSIONE = \{ n: (\d+)/)?.[1]], ['15', '15']);
+});
+
+test('C19 punto 11: 360 px con il modulo aperto, senza scorrimento orizzontale', async () => {
+  for (const json of [TONDA_V12, TEGLIA_V12, SECCO_V12]) {
+    const { p, ctx, errori } = await paginaV12(json);
+    await apri(p);
+    assert.equal(await p.locator('[data-osserva-form="0"]').count(), 1);
+    const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    assert.ok(cw === 360 && sw <= cw, sw + ' > ' + cw);
+    assert.deepEqual(errori, []);
+    await ctx.close();
+  }
+});
+
+// --- C22 correzioni-username-e-teglia: criterio in openspec/changes/correzioni-username-e-teglia/design.md ---
+test('C22 punto 7 (F): l\'avviso della dose piccola segue il lievito scelto', async () => {
+  const { p, ctx, errori } = await pagina();
+  await programma(p, 24, 6);
+  const avviso = async (lievito) => {
+    await p.check('input[name="lievito"][value="' + lievito + '"]', { force: true });
+    const l = await testi(p, '[data-avviso="dose-piccola"]');
+    return l.map((s) => /lievito (.+?): .* usa (\d+) g di questa soluzione e togli (\d+) g/.exec(s)?.slice(1) ?? s);
+  };
+  const letti = [];
+  for (const l of ['fresco', 'secco', 'istantaneo', 'fresco']) letti.push(await avviso(l));
+  assert.deepEqual(letti, [[], [['secco attivo', '46', '46']], [['istantaneo', '38', '38']], []]);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+
+test('C22 punto 9: aiuto di «Pronta» con le pieghe', async (t) => {
+  const PIEGHE = "Pronta = impasto al doppio del volume che aveva dopo l'ultima serie di pieghe, frigo compreso.";
+  for (const [nome, json, puntata, atteso] of [
+    ['(F) tonda con 3 serie', TONDA_V12, { ore: 1, pieghe: 3, intervallo: 15 }, PIEGHE],
+    ['tonda con puntata senza pieghe', TONDA_V12, { ore: 1, pieghe: 0, intervallo: 15 }, AIUTO_TONDA],
+    ['tonda senza puntata', TONDA_V12, undefined, AIUTO_TONDA],
+    ['teglia con 3 serie', TEGLIA_V12, { ore: 1, pieghe: 3, intervallo: 15 }, AIUTO_TEGLIA],
+  ]) {
+    const r = JSON.parse(json);
+    if (puntata) r.ingressi.puntata = puntata;
+    const { p, ctx } = await paginaV12(JSON.stringify(r));
+    await apri(p);
+    const letti = await testi(p, '[data-osserva-form="0"] [data-aiuto-pronta]');
+    const conPuntata = (await testi(p, '[data-carica="0"]'))[0].includes('puntata');
+    await t.test(nome, () => { assert.equal(conPuntata, !!puntata, 'la ricetta ha la puntata'); assert.deepEqual(letti, [atteso]); });
+    await ctx.close();
+  }
+});
+
+test('C22 punto 10: nomi dei pulsanti usati nelle specifiche', async () => {
+  const { p, ctx } = await pagina();
+  assert.deepEqual([await testi(p, '#predefiniti'), await testi(p, '#esporta-json'), await testi(p, '#esporta-csv')], [['Valori predefiniti'], ['↓ JSON'], ['↓ CSV']]);
   await ctx.close();
 });

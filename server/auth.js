@@ -60,6 +60,6 @@ export async function verificaIdToken(token, cfg) {
 export async function utente(request, env) {
   const tok = cookie(request, COOKIE);
   if (!tok) return null;
-  return env.DB.prepare('SELECT u.sub, u.nome, u.username FROM sessioni s JOIN utenti u ON u.sub = s.sub WHERE s.hash = ? AND s.scade > ?')
+  return env.DB.prepare('SELECT u.sub, u.nome FROM sessioni s JOIN utenti u ON u.sub = s.sub WHERE s.hash = ? AND s.scade > ?')
     .bind(await sha256(tok), Date.now()).first();
 }

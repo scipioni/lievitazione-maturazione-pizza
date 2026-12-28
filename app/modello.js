@@ -94,6 +94,10 @@ export function puntataProposta(idratazione, oreFrigo) {
 /** Fresco : secco attivo : istantaneo (P-001). */
 export const CONVERSIONI = { secco: 0.4, istantaneo: 0.33 };
 
+/** Grammi di lievito da pesare (D27): al decimo, al centesimo sotto 1 g; un solo arrotondamento, dal valore esatto. */
+export const grammiDaPesare = (g) => (g < 1 ? Math.round(g * 100) / 100 : Math.round(g * 10) / 10);
+const NOMI_LIEVITO = { fresco: 'fresco', secco: 'secco attivo', istantaneo: 'istantaneo' };
+
 function verifica(i) {
   if (!TIPI[i.tipo]) throw new RangeError(`Tipo di pizza sconosciuto: ${i.tipo}`);
   for (const k of ['impasto', 'idratazione', 'tAmbiente', 'oreFrigo', 'tFrigo', 'oreAmbiente']) {
@@ -163,22 +167,28 @@ export function calcola(ingressi) {
   if ([i.w1, i.w2].some((v) => dato(v) && !wValido(v)))
     a('w-non-valido', `Il W di una farina deve stare tra ${W_FARINA.wMin} e ${W_FARINA.wMax}.`);
   const mix = wValido(i.w1) && wValido(i.w2) ? miscela(farina, Math.round(i.w1), Math.round(i.w2), farinaW.centro) : null;
-  if (fresco < 1)
-    a('dose-piccola', 'Meno di 1 g di lievito fresco: usa una bilancia da 0,01 g, oppure sciogli 1 g in 100 g d\'acqua e prendine la parte indicata.');
+  const grammi = {
+    farina,
+    acqua: (farina * i.idratazione) / 100,
+    sale: (farina * t.sale) / 100,
+    olio: (farina * t.olio) / 100,
+    fresco,
+    secco: fresco * CONVERSIONI.secco,
+    istantaneo: fresco * CONVERSIONI.istantaneo,
+  };
+  // Q52: vale il lievito scelto, con i grammi che la pagina mostra (D27)
+  const lievito = NOMI_LIEVITO[i.lievito] ? i.lievito : 'fresco', daPesare = grammiDaPesare(grammi[lievito]);
+  if (daPesare < 1) {
+    const s = Math.round(daPesare * 100);   // soluzione all'1%: 1 g in 99 g d'acqua
+    a('dose-piccola', `Meno di 1 g di lievito ${NOMI_LIEVITO[lievito]}: usa una bilancia da 0,01 g.`
+      + (s >= 1 && s <= grammi.acqua ? ` Oppure sciogli 1 g di lievito in 99 g d'acqua, mescola, usa ${s} g di questa soluzione e togli ${s} g dall'acqua della ricetta.` : ''));
+  }
 
   return {
     ingressi: i,
     teq,
     percentuali: { idratazione: i.idratazione, sale: t.sale, olio: t.olio, lievito: lievitoPct },
-    grammi: {
-      farina,
-      acqua: (farina * i.idratazione) / 100,
-      sale: (farina * t.sale) / 100,
-      olio: (farina * t.olio) / 100,
-      fresco,
-      secco: fresco * CONVERSIONI.secco,
-      istantaneo: fresco * CONVERSIONI.istantaneo,
-    },
+    grammi,
     forno: { ...t.forno },
     farinaW,
     ...(mix ? { miscela: mix } : {}),

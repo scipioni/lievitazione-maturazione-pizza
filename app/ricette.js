@@ -138,9 +138,10 @@ const pctFresco = (r, tipo, grammi) => (100 * grammi * A_FRESCO[tipo]) / r.quant
  * con dose usata d e pronta a t_eq osservato, la dose giusta per il programma è
  * d · (t_eq oss / t_eq prev)^K; errore = dose del modello / dose giusta − 1.
  * Positivo: il modello dà troppo lievito; negativo: troppo poco.
+ * Teglia: null, l'ora in cui i panetti sono pronti non basta a correggere la dose (D28).
  */
 export function erroreStimato(r, s) {
-  if (s.scartoOre == null) return null;
+  if (s.scartoOre == null || r.ingressi.tipo === 'teglia') return null;
   const c = calcola(r.ingressi);
   const prev = c.teq;
   // la puntata (D23) è passata a temperatura reale, dentro le ore di frigo

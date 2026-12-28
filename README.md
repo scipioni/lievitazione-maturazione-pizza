@@ -1,12 +1,15 @@
 # Lievitazione e maturazione pizza
 
 Calcolatore domestico per impasti da pizza, **tonda napoletana** e **in
-teglia**. Dati il peso dell'impasto, l'idratazione, la temperatura ambiente,
-le ore in frigo e quelle a temperatura ambiente, indica farina, acqua, sale,
-olio e lievito (fresco, secco attivo, istantaneo), gli orari di staglio e
-stesura, la temperatura del forno e quando accenderlo. Programma fisso: impasto → frigo subito → ambiente → forno.
+teglia**. Dati il peso dell'impasto, l'idratazione, le temperature, l'ora
+dell'impasto e quella del forno, indica farina (con la forza W consigliata),
+acqua, sale, olio e lievito (fresco, secco attivo, istantaneo), gli orari di
+staglio e stesura, la temperatura del forno e quando accenderlo; una guida
+segue l'impasto fase per fase. Programma: impasto → (puntata con pieghe,
+facoltativa) → frigo → ambiente → forno.
 
-Web app per smartphone, offline, senza server né raccolta di dati.
+Web app per smartphone, offline e senza raccolta di dati; il server serve solo
+a chi vuole l'account.
 
 ## Stato
 
@@ -18,6 +21,12 @@ quanto il calcolo sbaglia la dose. Dati solo nel browser, esportabili in
 JSON (reimportabile) e CSV. Chi vuole accede con **Telegram** e ritrova ricette
 e osservazioni sugli altri dispositivi (Cloudflare Pages Functions + D1);
 senza accesso nulla lascia il browser.
+
+Nel codice, fino alla versione 15 non ancora pubblicata (online c'è la 12): grammi di
+lievito a 0,01 g sotto 1 g, stima dell'errore della dose solo per la tonda, e il
+simulatore. Per la tonda il **simulatore** parte dai grammi di lievito pesati davvero e
+stima quando l'impasto raddoppia, quanto è cresciuto a un'ora scelta e la
+temperatura al cuore. Non è tarato su impasti reali; per la teglia non c'è.
 
 Il modello della dose riproduce la tabella De Santis entro il 12,6%, ma non
 è ancora validato su impasti reali; la dose della teglia è provvisoria.
@@ -36,15 +45,15 @@ Dettagli, fonti e decisioni in [`docs/architettura.md`](docs/architettura.md).
 
 | Percorso | Contenuto |
 |---|---|
-| `app/` | la web app: `modello.js` (calcolo), `ricette.js` (ricette, osservazioni, analisi, scambio), `unione.js` (identità e cancellazioni), `sincronia.js` (sincronizzazione), `ui.js`, `index.html`, `sw.js` |
+| `app/` | la web app: `modello.js` (calcolo), `ricette.js` (ricette, osservazioni, analisi, scambio), `unione.js` (identità e cancellazioni), `sincronia.js` (sincronizzazione), `guida.js` (guida passo per passo), `simulatore.js` (simulatore della tonda), `ui.js`, `index.html`, `sw.js` |
 | `server/`, `functions/`, `migrations/` | account facoltativo: accesso con Telegram, sincronizzazione, schema D1 (`wrangler.toml`) |
-| `test/` | test del modello, delle ricette, dell'interfaccia, offline, della sincronizzazione e dell'account (wrangler) |
+| `test/` | test del modello, del simulatore, delle ricette, dell'interfaccia, offline, della sincronizzazione e dell'account (wrangler) |
 | `openspec/` | specifiche di comportamento e change archiviate |
 | `docs/architettura.md` | specifica: scopo, principi, modello, decisioni |
 | `docs/affinamento/` | stato, backlog, diario e revisioni del metodo Spirale |
 | `docs/schemi/` | tavola A3: come Spirale ha guidato la progettazione |
 | `prototipi/NNN-*/` | prove con codice, misure ed `ESITO.md` |
-| `prototipi/009-foglio-registrazione/` | foglio per registrare un impasto reale |
+| `prototipi/019-segno-raddoppio/foglio.md` | foglio per registrare un impasto reale |
 
 ## Sviluppo
 

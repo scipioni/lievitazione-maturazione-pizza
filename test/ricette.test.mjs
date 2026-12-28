@@ -16,9 +16,9 @@ test('la ricetta salvata ricorda quantità e lievito nel tipo scelto', () => {
   assert.equal(quantita({ ...teglia, lievito: 'istantaneo' }).lievito, Math.round(g.istantaneo * 100) / 100);
 });
 
-test('errore stimato: teglia pronta 2 h prima = +42,8%, in orario = 0, lievito usato diverso', () => {
-  const r = R();
-  assert.ok(Math.abs(100 * erroreStimato(r, { scartoOre: -2 }) - 42.8) < 0.2);
+test('errore stimato: tonda pronta 2 h prima = +36,5%, in orario = 0, lievito usato diverso', () => {
+  const r = R('x', { ...teglia, tipo: 'tonda', idratazione: 65, oreAmbiente: 6 }); // la teglia non si stima (D28, C19)
+  assert.ok(Math.abs(100 * erroreStimato(r, { scartoOre: -2 }) - 36.5) < 0.2);
   assert.ok(Math.abs(erroreStimato(r, { scartoOre: 0 })) < 0.005);
   assert.equal(erroreStimato(r, { scartoOre: null }), null);
   assert.ok(erroreStimato(r, { scartoOre: 2 }) < 0, 'in ritardo: il modello dà poco lievito');
@@ -61,15 +61,15 @@ test('osservazioni e ricette non valide si scartano', () => {
 });
 
 test('CSV: intestazione, una riga per osservazione, virgolette', () => {
-  let l = salva([], 'Teglia, "la mia"', teglia);
+  let l = salva([], 'Tonda, "la mia"', { ...teglia, tipo: 'tonda', idratazione: 65, oreAmbiente: 6 });
   l = aggiungiOsservazione(l, l[0].id, { esito: 'troppo', voto: 3, scartoOre: -2, farina: 'Petra 5', note: 'bolle,\ngrandi' }, new Date('2026-11-01'));
   l = aggiungiOsservazione(l, l[0].id, { esito: 'giusto' }, new Date('2026-11-02'));
   const csv = esportaCSV(l);
   assert.ok(csv.startsWith('﻿ricetta,tipo,'));
   const righe = csv.slice(1).trim().split('\r\n');
   assert.equal(righe.length, 3);
-  assert.ok(righe[1].startsWith('"Teglia, ""la mia""",teglia,1000,80,24,4,5,20,'));
-  assert.ok(/,42\.\d,/.test(righe[1]));
+  assert.ok(righe[1].startsWith('"Tonda, ""la mia""",tonda,1000,65,24,4,6,20,'));
+  assert.ok(/,36\.\d,/.test(righe[1]));
   assert.ok(righe[1].includes(',Petra 5,'));
   assert.ok(righe[1].endsWith('"bolle,\ngrandi"'));
 });
@@ -265,4 +265,97 @@ test('C16 punto 7: la puntata nei dati', async () => {
   assert.equal(rotta.ingressi.puntata, undefined);
   assert.deepEqual(rotta.osservazioni.map((o) => o.id), ['o1']);
   assert.deepEqual(rotta.quantita, quantita({ ...tonda, oreFrigo: 2 }));
+});
+
+// --- C19 grammi-lievito-e-testi: criterio in openspec/changes/grammi-lievito-e-testi/design.md ---
+// ricette come le scrive la versione 12 nel localStorage: caso D (teglia) e caso B (tonda, fresco)
+const TEGLIA_V12 = '{"id":"c19-teglia","nome":"Teglia D","nomeIl":"2026-12-01T10:00:00.000Z","ingressi":{"tipo":"teglia","lievito":"fresco","impasto":1000,"idratazione":80,"tAmbiente":20,"oreFrigo":24,"tFrigo":4,"oreAmbiente":5},"quantita":{"farina":537.6,"acqua":430.1,"sale":11.83,"olio":16.13,"lievito":4.29},"salvata":"2026-12-01T10:00:00.000Z","eliminata":false,"statoIl":"2026-12-01T10:00:00.000Z","cancellataIl":null,"osservazioni":[{"id":"prima","data":"2026-12-03T11:00:00.000Z","esito":"troppo","voto":3,"lievitoTipo":"fresco","lievitoGrammi":null,"scartoOre":-2,"tReale":null,"farina":"","note":"","registrata":"2026-12-03T20:00:00.000Z"},{"id":"orario","data":"2026-12-05T11:00:00.000Z","esito":"giusto","voto":5,"lievitoTipo":"fresco","lievitoGrammi":null,"scartoOre":0,"tReale":null,"farina":"","note":"","registrata":"2026-12-05T20:00:00.000Z"}],"eliminate":{}}';
+const TONDA_V12 = '{"id":"c19-tonda","nome":"Tonda B","nomeIl":"2026-12-01T10:00:00.000Z","ingressi":{"tipo":"tonda","lievito":"fresco","impasto":1000,"idratazione":65,"tAmbiente":20,"oreFrigo":24,"tFrigo":4,"oreAmbiente":6},"quantita":{"farina":595.3,"acqua":386.9,"sale":16.67,"olio":0,"lievito":1.14},"salvata":"2026-12-01T10:00:00.000Z","eliminata":false,"statoIl":"2026-12-01T10:00:00.000Z","cancellataIl":null,"osservazioni":[{"id":"prima","data":"2026-12-03T11:00:00.000Z","esito":"troppo","voto":3,"lievitoTipo":"fresco","lievitoGrammi":null,"scartoOre":-2,"tReale":null,"farina":"","note":"","registrata":"2026-12-03T20:00:00.000Z"},{"id":"dopo","data":"2026-12-05T11:00:00.000Z","esito":"poco","voto":4,"lievitoTipo":"fresco","lievitoGrammi":null,"scartoOre":2,"tReale":null,"farina":"","note":"","registrata":"2026-12-05T20:00:00.000Z"},{"id":"doppio","data":"2026-12-07T11:00:00.000Z","esito":"giusto","voto":5,"lievitoTipo":"fresco","lievitoGrammi":2.28,"scartoOre":0,"tReale":null,"farina":"","note":"","registrata":"2026-12-07T20:00:00.000Z"}],"eliminate":{}}';
+const oss19 = (r, id) => r.osservazioni.find((o) => o.id === id);
+/** Valori di una colonna del CSV, letta per nome (nessun campo di queste ricette ha virgole). */
+const colonna = (r, nome) => {
+  const righe = esportaCSV([r]).slice(1).trim().split('\r\n').map((x) => x.split(','));
+  const k = righe[0].indexOf(nome);
+  assert.ok(k >= 0, 'colonna ' + nome);
+  return righe.slice(1).map((x) => x[k]);
+};
+const entro = (x, atteso, tol) => {
+  assert.equal(typeof x, 'number');
+  assert.ok(Math.abs(x - atteso) <= tol, x + ' contro ' + atteso);
+};
+
+test('C19 punto 5: campo non toccato, tonda in orario: grammi nulli ed errore entro ±0,5%', () => {
+  let l = salva([], 'B', { ...tonda, lievito: 'fresco' }, new Date('2026-12-01'));
+  l = aggiungiOsservazione(l, l[0].id, { esito: 'giusto', lievitoTipo: 'fresco', lievitoGrammi: null, scartoOre: 0 }, new Date('2026-12-02'));
+  const [o] = l[0].osservazioni;
+  assert.equal(o.lievitoGrammi, null);
+  entro(100 * erroreStimato(l[0], o), 0, 0.5);
+});
+
+test('C19 punto 6 (F): teglia senza errore della dose', async (t) => {
+  const r = ricetta(JSON.parse(TEGLIA_V12));
+  await t.test('stima nulla 2 h prima', () => assert.equal(erroreStimato(r, oss19(r, 'prima')), null));
+  await t.test('stima nulla in orario', () => assert.equal(erroreStimato(r, oss19(r, 'orario')), null));
+  await t.test('errore medio nullo', () => assert.equal(riepilogo(r).erroreMedio, null));
+  await t.test('errore_dose_modello_pct vuoto nel CSV', () => assert.deepEqual(colonna(r, 'errore_dose_modello_pct'), ['', '']));
+});
+
+test('C19 punto 6: per la teglia restano scarto, intestazione del CSV, voti ed esiti', () => {
+  const r = ricetta(JSON.parse(TEGLIA_V12));
+  assert.deepEqual(colonna(r, 'scarto_ore'), ['-2', '0']);
+  assert.equal(esportaCSV([r]).split('\r\n')[0], '\uFEFFricetta,tipo,impasto_g,idratazione_pct,ore_frigo,t_frigo_c,ore_ambiente,t_ambiente_c,farina_w1,farina_w2,'
+    + 'puntata_ore,pieghe_serie,pieghe_intervallo_min,farina_g,lievito_tipo,lievito_g_ricetta,lievito_modello_fresco_pct,data,esito,voto,lievito_tipo_usato,'
+    + 'lievito_g_usato,scarto_ore,t_reale_c,farina_usata,errore_dose_modello_pct,note');
+  const s = riepilogo(r);
+  assert.deepEqual([s.votoMedio, s.punteggio, s.esiti], [4, 3.5, { poco: 0, giusto: 1, troppo: 1 }]);
+});
+
+test('C19 punto 7: tonda invariata, stima, errore medio e CSV', () => {
+  const r = ricetta(JSON.parse(TONDA_V12));
+  entro(100 * erroreStimato(r, oss19(r, 'prima')), 36.5, 0.2);
+  entro(100 * erroreStimato(r, oss19(r, 'dopo')), -21.6, 0.2);
+  entro(100 * erroreStimato(r, oss19(r, 'doppio')), -50, 1);
+  entro(100 * riepilogo(r).erroreMedio, -11.7, 0.5);
+  const csv = colonna(r, 'errore_dose_modello_pct');
+  assert.ok(csv.length === 3 && csv.every((x) => x !== ''), csv.join(' | '));
+  [[36.5, 0.2], [-21.6, 0.2], [-50, 1]].forEach(([v, tol], n) => entro(+csv[n], v, tol));
+});
+
+/** Quantità salvate al commit di partenza (f0cf954) per i casi del criterio, con ciascun lievito. */
+const QUANTITA_F0CF954 = [
+  ['A', { tipo: 'tonda', impasto: 300, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6 }, {
+    fresco: { farina: 178.6, acqua: 116.1, sale: 5, olio: 0, lievito: 0.34 },
+    secco: { farina: 178.6, acqua: 116.1, sale: 5, olio: 0, lievito: 0.14 },
+    istantaneo: { farina: 178.6, acqua: 116.1, sale: 5, olio: 0, lievito: 0.11 },
+  }],
+  ['B', { tipo: 'tonda', impasto: 1000, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6 }, {
+    fresco: { farina: 595.3, acqua: 386.9, sale: 16.67, olio: 0, lievito: 1.14 },
+    secco: { farina: 595.3, acqua: 386.9, sale: 16.67, olio: 0, lievito: 0.46 },
+    istantaneo: { farina: 595.3, acqua: 386.9, sale: 16.67, olio: 0, lievito: 0.38 },
+  }],
+  ['C', { tipo: 'tonda', impasto: 250, idratazione: 65, tAmbiente: 26, oreFrigo: 72, tFrigo: 4, oreAmbiente: 8 }, {
+    fresco: { farina: 148.9, acqua: 96.8, sale: 4.17, olio: 0, lievito: 0.09 },
+    secco: { farina: 148.9, acqua: 96.8, sale: 4.17, olio: 0, lievito: 0.04 },
+    istantaneo: { farina: 148.9, acqua: 96.8, sale: 4.17, olio: 0, lievito: 0.03 },
+  }],
+  ['D', { tipo: 'teglia', impasto: 1000, idratazione: 80, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 5 }, {
+    fresco: { farina: 537.6, acqua: 430.1, sale: 11.83, olio: 16.13, lievito: 4.29 },
+    secco: { farina: 537.6, acqua: 430.1, sale: 11.83, olio: 16.13, lievito: 1.72 },
+    istantaneo: { farina: 537.6, acqua: 430.1, sale: 11.83, olio: 16.13, lievito: 1.42 },
+  }],
+  ['E', { tipo: 'tonda', impasto: 873, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6 }, {
+    fresco: { farina: 519.7, acqua: 337.8, sale: 14.55, olio: 0, lievito: 1 },
+    secco: { farina: 519.7, acqua: 337.8, sale: 14.55, olio: 0, lievito: 0.4 },
+    istantaneo: { farina: 519.7, acqua: 337.8, sale: 14.55, olio: 0, lievito: 0.33 },
+  }],
+  ['B con puntata', { tipo: 'tonda', impasto: 1000, idratazione: 65, tAmbiente: 20, oreFrigo: 24, tFrigo: 4, oreAmbiente: 6, puntata: { ore: 1, pieghe: 2, intervallo: 20 } }, {
+    fresco: { farina: 595.3, acqua: 387, sale: 16.67, olio: 0, lievito: 1.02 },
+    secco: { farina: 595.3, acqua: 387, sale: 16.67, olio: 0, lievito: 0.41 },
+    istantaneo: { farina: 595.3, acqua: 387, sale: 16.67, olio: 0, lievito: 0.34 },
+  }],
+];
+test('C19 punto 9: le quantità della ricetta salvata sono quelle del commit di partenza (f0cf954)', async (t) => {
+  for (const [nome, ingressi, attese] of QUANTITA_F0CF954) await t.test('caso ' + nome, () => {
+    for (const lievito of ['fresco', 'secco', 'istantaneo']) assert.deepEqual(salva([], nome, { ...ingressi, lievito })[0].quantita, attese[lievito], lievito);
+  });
 });

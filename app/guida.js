@@ -26,6 +26,14 @@ export const TESTI = {
   forno: { fase: 'Finito', fare: 'Condisci e inforna.', perche: 'L\'impasto è pronto: buona pizza!' },
 };
 
+/** Teglia (Q51): panetti, e forno scaldato vuoto perché l'impasto è già steso nella teglia (§7). Il resto è comune. */
+const TESTI_TEGLIA = {
+  staglio: { fare: 'Dividi l\'impasto in panetti, chiudili bene e mettili coperti a lievitare.',
+    perche: 'Nell\'appretto ogni panetto lievita e si rilassa: così si stende senza strapparsi.' },
+  accensione: { fare: 'Accendi il forno vuoto: la teglia con l\'impasto entra solo quando è caldo.',
+    perche: 'Il forno deve essere ben caldo perché la base cuocia prima che il bordo si secchi.' },
+};
+
 /** Istante di un'azione: inizio più le sue ore reali, al minuto. */
 const istante = (inizio, ore) => inizio + Math.round(ore * 60) * MIN;
 
@@ -50,9 +58,10 @@ export function passi(r, inizio) {
     if (ult && Math.floor(ult.ms / MIN) === Math.floor(ms / MIN)) ult.codici.push(codice);
     else ps.push({ ms, codici: [codice] });
   }
+  const testi = (c) => ({ ...TESTI[c], ...(r.ingressi.tipo === 'teglia' ? TESTI_TEGLIA[c] : {}) });
   return ps.map(({ ms, codici }) => {
-    const t = TESTI[codici[codici.length - 1]];
-    return { ms, codici, fase: t.fase, fare: codici.map((c) => TESTI[c].fare).join(' '), perche: t.perche };
+    const t = testi(codici[codici.length - 1]);
+    return { ms, codici, fase: t.fase, fare: codici.map((c) => testi(c).fare).join(' '), perche: t.perche };
   });
 }
 

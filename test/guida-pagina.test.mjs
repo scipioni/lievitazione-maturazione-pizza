@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { avvia } from './server.mjs';
 import { calcola } from '../app/modello.js';
-import { T, FARE, PERCHE_PUNTATA, PERCHE_PIEGA, VIETATI, MANO, fmtConto } from './dati/guida-attesi.mjs';
+import { T, FARE, PERCHE_PUNTATA, PERCHE_PIEGA, VIETATI, VIETATI_TEGLIA, testiDi, MANO, fmtConto } from './dati/guida-attesi.mjs';
 
 const APP = new URL('../app/', import.meta.url).pathname;
 let srv, browser;
@@ -86,7 +86,6 @@ const vista = (p) => p.evaluate(() => {
 });
 const visibile = (p) => p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
 const corso = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('impasto:in-corso')));
-const fareDi = (codici) => codici.map((c) => FARE[c]).join(' ');
 
 // --- scenari (lanciano se il punto fallisce) ---
 
@@ -96,7 +95,7 @@ async function scenarioConfini(url, caso = 'H1') {
   try {
     await modulo(p, caso === 'H1' ? H1 : H2);
     await p.click('#g-avvia');
-    const att = MANO[caso][2].map(([s, c]) => [T(s), c]);
+    const att = MANO[caso][2].map(([s, c]) => [T(s), c]), fareDi = (codici) => testiDi(MANO[caso][0].tipo, codici).fare;
     let v = await vista(p);
     assert.deepEqual(v.ms, att.map(([m]) => m), 'istanti dei passi');
     for (let k = 1; k < att.length; k++) {
@@ -195,7 +194,7 @@ async function scenarioDispositivo(url) {
   const corpi = [];
   let n = 0;
   const prima = async (ctx) => {
-    await ctx.route('**/api/io', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ nome: 'Prova', username: 'prova' }) }));
+    await ctx.route('**/api/io', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ nome: 'Prova' }) }));
     await ctx.route('**/api/sync', (r) => {
       corpi.push(r.request().postData());
       n++;
@@ -227,6 +226,24 @@ async function scenarioDispositivo(url) {
 
 test('punto 4 (a), (m): H1 dal modulo, ogni confine senza tocchi', () => scenarioConfini(srv.url, 'H1'));
 test('punto 4 (b): H2 della teglia dal modulo', () => scenarioConfini(srv.url, 'H2'));
+test('C22 punto 5 (F): un impasto in corso salvato dalla versione 14 mostra i testi della teglia', async (t) => {
+  for (const caso of ['H2', 'H7', 'B1', 'B4', 'B5']) await t.test(caso, async () => {
+    const [i, ini, att] = MANO[caso], { ctx, p, errori } = await apri(srv.url, { ora: T(ini) });
+    try {
+      await p.evaluate((c) => localStorage.setItem('impasto:in-corso', JSON.stringify(c)), { inizio: T(ini), ingressi: { ...i, lievito: 'fresco' } });
+      await p.reload();
+      for (const [s, codici] of att) {
+        await p.clock.setSystemTime(T(s));
+        await visibile(p);
+        const v = await vista(p);
+        assert.deepEqual(v.ms, att.map(([x]) => T(x)));
+        assert.doesNotMatch(v.testo, VIETATI_TEGLIA);
+        if (codici[0] !== 'forno') assert.deepEqual({ fare: v.fare, perche: v.perche }, testiDi('teglia', codici), codici.join('+'));
+      }
+      assert.deepEqual(errori, []);
+    } finally { await ctx.close(); }
+  });
+});
 test('punto 4 (c): orari attraverso il cambio dell\'ora', () => scenarioCambioOra(srv.url));
 test('punto 4 (d): ritorno dopo la sospensione', () => scenarioSospensione(srv.url));
 test('punto 4 (e): ricarica senza rete', () => scenarioOffline(srv.url));
