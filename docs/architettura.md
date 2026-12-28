@@ -1,11 +1,11 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 68**, 2026-12-28 (change C22 archiviata). Traguardi, piano delle
+> Stato: **bozza 69**, 2026-12-28 (versione 15 pubblicata). Traguardi, piano delle
 > change (C1–C23), backlog e domande in `docs/affinamento/stato.md`; il
 > comportamento del prodotto in `openspec/specs/`; le evidenze in
 > `prototipi/`. Online su https://impasto-pizza.pages.dev con C1–C10 e
-> C12–C17 (C9 non archiviata); C19, C20 (simulatore) e C22 sono nel codice, versione 15,
-> non ancora pubblicate. I punti marcati
+> C12–C17 (C9 non archiviata); C19, C20 (simulatore) e C22 dal 2026-12-28,
+> versione 15. I punti marcati
 > **[da verificare]** sono ipotesi non ancora provate, ognuna con la sua voce.
 > Scopo, principi, condizioni di successo e fuori ambito sono confermati
 > dall'utente (LCO, 2026-11-28; incrementi I1 e I2 il 2026-11-29, I3 il
@@ -104,7 +104,7 @@ la dose **[da verificare]** (Q49). Errore sulla dose, per la tonda,
 | # | Principio | Conseguenza |
 |---|---|---|
 | P1 | Funziona offline e senza account | tutto il calcolo nel browser; il server (I2) serve solo a chi accede, e l'app non ne dipende |
-| P2 | Nessun dato raccolto oltre a quelli che l'utente sceglie di salvare | nessuna telemetria; senza accesso tutto resta sul dispositivo; con l'accesso solo identificativo Telegram, nome, ricette e osservazioni, cancellabili dall'utente (I2, U6). Dal C22 il codice non salva più lo username; quello già nel database online si cancella con la migrazione 0002, dopo la pubblicazione (Q50) |
+| P2 | Nessun dato raccolto oltre a quelli che l'utente sceglie di salvare | nessuna telemetria; senza accesso tutto resta sul dispositivo; con l'accesso solo identificativo Telegram, nome, ricette e osservazioni, cancellabili dall'utente (I2, U6). Lo username, salvato fino alla versione 12, è stato tolto da codice e database (C22, Q50) |
 | P3 | Modello trasparente e con fonti | ogni coefficiente cita la fonte o il prototipo che lo stima; il piano mostra le ipotesi usate |
 | P4 | Pochi ingressi | solo quelli di §4; tutto il resto ha un valore predefinito per tipo di pizza; i due W della miscela (I3) sono facoltativi e non cambiano dosi né orari (U12, decisa dall'utente il 2026-12-03) |
 | P5 | Unità metriche, in italiano | grammi, °C, ore; percentuali sul peso della farina |
@@ -508,8 +508,6 @@ Il backlog completo, con il rischio di ciascuna voce, è in
 - (I2) L'accesso con il Telegram vero e la CPU reale delle Functions sul
   piano gratuito (Q25, Q27).
 
-- (I2) Lo username già salvato nel database online, da cancellare dopo la
-  pubblicazione della versione 15 (Q50).
 - (I4) Nella guida, con la teglia e poco ambiente, un solo passo dice di far
   lievitare e di stendere (Q53).
 

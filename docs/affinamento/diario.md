@@ -73,3 +73,11 @@ Una voce per iterazione, in coda. Non si riscrivono le voci precedenti.
 - Scelte provvisorie implementate: nessuna; D25 resta da provare su un impasto vero (Q46)
 - Deleghe: revisione del criterio → principale: usata, 5 difetti veri, corretti prima del codice
 - Prossimo passo: prova della guida sul telefono (C18), poi il push di C19–C22 su richiesta
+
+## 2026-12-28 · evento · versione 15 pubblicata, migrazione 0002 applicata
+- Tocca: P2, D16, Q50, Q17, Q36, C9, C18, C19, C20, C22
+- Push di I5 e C19–C22 in un solo commit (a5a5ccd), su richiesta dell'utente; GitHub Action verde, 364 test su 364; il sito serve la versione 15
+- Migrazione 0002 sul D1 online, autorizzata dall'utente: colonna `username` tolta, 2 utenti, 2 sessioni e 1 ricetta come prima; senza sessione le rotte rispondono 401, il login rimanda a Telegram. Accesso completo non provato (Q25). Q50 chiusa
+- La prova di C18 sul telefono si fa sulla versione 15; `test/prova-guida/run.sh` resta legata alla 12
+- Specifica: bozza 69; P2, §11
+- Prossimo passo: liste sul telefono (C18, Q17, Q25), poi l'impasto in teglia (C11)

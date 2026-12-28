@@ -43,9 +43,7 @@ non è un errore da correggere subito, ma una voce nuova o una domanda.
 ## Account (C9, Q25)
 
 Accesso con il Telegram vero, su un telefono e poi su un secondo dispositivo.
-Usa una ricetta di prova: il passo 5 cancella i dati sul server. Finché sul
-database online non si applica la migrazione 0002, dopo la pubblicazione della
-versione 15, il tuo username Telegram già salvato resta lì (Q50).
+Usa una ricetta di prova: il passo 5 cancella i dati sul server.
 
 | # | Passo | Atteso | Android | iPhone |
 |---|---|---|---|---|

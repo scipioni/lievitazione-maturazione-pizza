@@ -44,12 +44,12 @@ decise in `stato-archivio.md`.
 | I4 · IOC | criteri IOC limitati a I4 | no: C15–C17 archiviate e pubblicate (versione 12); C18 applicata, punti 0–4 sì sul sito, manca il telefono (punto 5); CS8 con Q34 in C23; rischi U18, U19 |
 | I5 · LCO | scopo allargato al simulatore dell'impasto: temperatura al cuore, volume, avviso sulla tenuta (§0 punto 6); toglie il calcolo al contrario dal fuori ambito di §12 | sì: scopo e condizione di successo CS9 (U21) confermati dall'utente il 2026-12-26 |
 | I5 · LCA | criteri LCA limitati alle voci di I5 | **sì** (2026-12-27): 1 sì (Q45 chiusa, Q40 rinviata con il rischio accettato); 2 sì (Q40, Q43 e, dalla revisione dell'iterazione 33 che ha portato I5 in §3–§8, Q47); 3 sì (D24 da P-018, D25 da P-019, D26 da P-020 con il rischio accettato, D27 da P-021); 4 sì con rischi accettati (P-021 `parziale`, U22; taratura rimandata); 5 R09 confermata dall'utente |
-| I5 · IOC | criteri IOC limitati a I5 | no: C19–C21 archiviate, prova ripetuta sul prodotto (C21 `parziale`, lettura del punto 7 accettata con U24), CS9 misurata; mancano la prova d'uso sul telefono (Q17, con la versione 15 pubblicata) e la conferma dell'utente; taratura rimandata (Q40, Q43, rischio accettato) |
+| I5 · IOC | criteri IOC limitati a I5 | no: C19–C21 archiviate, prova ripetuta sul prodotto (C21 `parziale`, lettura del punto 7 accettata con U24), CS9 misurata; mancano la prova d'uso sul telefono (Q17, sulla versione 15, pubblicata) e la conferma dell'utente; taratura rimandata (Q40, Q43, rischio accettato) |
 
 ## Backlog
 
 Stati: `aperta`, `in corso`, `chiusa`, `bloccata`, `non conclusa`, `rinviata`.
-Priorità riviste alla revisione dell'iterazione 36: invariate; Q50, Q51 (B) e Q52 (C) nella change C22, archiviata (Q51 e Q52 in archivio, Q50 aspetta la migrazione online); nuova Q53 (C); Q41 in archivio; Q34 e Q46 `rinviata` come le altre che aspettano l'impasto (U3). Q36 aspetta C18, Q25 e Q27 le attività 4.3 e 4.4 di C9.
+Priorità riviste alla revisione dell'iterazione 36: invariate; Q50, Q51 (B) e Q52 (C) nella change C22, archiviata (tutte in archivio); nuova Q53 (C); Q41 in archivio; Q34 e Q46 `rinviata` come le altre che aspettano l'impasto (U3). Q36 aspetta C18, Q25 e Q27 le attività 4.3 e 4.4 di C9.
 `RE = P × I` (P probabilità che l'ipotesi sia falsa, I impatto sulla specifica,
 entrambi da 1 a 3). Priorità: A se blocca altre voci o un criterio LCA, oppure `RE ≥ 6`, B se `RE` 3–4, C se
 `RE ≤ 2`. Una riga sta sotto i 200 caratteri: i dettagli stanno in `ESITO.md`.
@@ -73,7 +73,6 @@ A ogni revisione di coerenza le voci chiuse e le domande decise passano in
 | Q43 | (I5) Fascia di D24 a dosi casalinghe: forma, ora, effetto di dose, temperatura e frigo (§0). Tocca: D24, D4 | Prototipo | 2 | 2 | 4 | B | U3 | rinviata | alla taratura rimandata dall'utente (2026-12-26): una sola serie pubblicata (P-018) |
 | Q49 | (I5) Teglia: il 2× dei panetti su un impasto vero, la sua ora, e la stima dell'errore dell'app per la teglia. Nella change C11. Tocca: D28, D14, Q30 | Prototipo | 2 | 2 | 4 | B | U3 | rinviata | a U3: serve l'impasto dell'utente; foglio di P-019, parte 5b |
 | Q46 | (I5) Le due letture di D25 su un impasto vero: Vu sulla massa, spia schiacciata, freddo e CO₂. Nella change C23. Tocca: D25, D14 | Prototipo | 2 | 1 | 2 | C | U3 | rinviata | a U3: serve l'impasto dell'utente (C23) |
-| Q50 | Lo username Telegram già salvato è ancora nel database online, contro P2 e l'informativa (§1, §9). Il codice non lo salva più (C22). Attività 4.5 di C9. Tocca: P2, D16 | Annotazione | 3 | 1 | 3 | B | — | rinviata | alla pubblicazione della versione 15: migrazione `0002_senza_username.sql` dopo il push e con l'autorizzazione dell'utente; provata su un D1 locale con dati (C22) |
 | Q53 | Guida, teglia con al massimo 1 h di ambiente: staglio e stesura cadono nello stesso passo, che dice «mettili coperti a lievitare» e subito dopo «Stendi l'impasto» (§7). Tocca: D22 | Annotazione | 2 | 1 | 2 | C | — | aperta | revisione del criterio di C22; oggi c'è solo l'avviso `ambiente-corto` |
 
 ## Implementazione
@@ -113,8 +112,8 @@ traguardo contiene solo la prova. Stati: `da fare`, `in corso`, `archiviata`, `r
 Change di I4 (C15–C18) nel piano dall'iterazione 27, di I5 (C19–C21) dall'iterazione 35. Dall'iterazione 36:
 C22 raccoglie i difetti trovati alla revisione e precede le prove dell'utente; C11 è divisa in due (più
 di cinque voci Q), prima la teglia senza puntata e poi la tonda con la puntata e la guida (C23), così il
-fattore della teglia e la puntata non si confondono (U26). C19–C22 si pubblicano insieme, dopo la prova
-di C18 sul telefono, oppure la prova annota la versione.
+fattore della teglia e la puntata non si confondono (U26). C19–C22 sono pubblicate insieme (versione 15,
+2026-12-28): la prova di C18 sul telefono annota la versione.
 
 ## Dopo LCA
 
@@ -124,7 +123,6 @@ contraddicono una vanno in un incremento, con i suoi traguardi in testa.
 
 | # | Questione | Tipo | Pri. | Stato |
 |---|---|---|---|---|
-| Q50 | Username ancora nel database online: migrazione dopo il push (C9, attività 4.5) | Annotazione | B | rinviata |
 | Q53 | Guida, teglia con poco ambiente: lievitare e stendere nello stesso passo | Annotazione | C | aperta |
 
 ## Incremento I2

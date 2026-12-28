@@ -22,7 +22,7 @@ JSON (reimportabile) e CSV. Chi vuole accede con **Telegram** e ritrova ricette
 e osservazioni sugli altri dispositivi (Cloudflare Pages Functions + D1);
 senza accesso nulla lascia il browser.
 
-Nel codice, fino alla versione 15 non ancora pubblicata (online c'è la 12): grammi di
+Dalla versione 15: grammi di
 lievito a 0,01 g sotto 1 g, stima dell'errore della dose solo per la tonda, e il
 simulatore. Per la tonda il **simulatore** parte dai grammi di lievito pesati davvero e
 stima quando l'impasto raddoppia, quanto è cresciuto a un'ora scelta e la

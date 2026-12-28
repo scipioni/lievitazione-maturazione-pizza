@@ -3,9 +3,9 @@
 ## 1. Stato al 2026-12-28
 
 **Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia),
-PWA offline su https://impasto-pizza.pages.dev (versione 12; la 15 è solo nel codice). In corso
+PWA offline su https://impasto-pizza.pages.dev (versione 15, dal 2026-12-28). In corso
 l'incremento **I5**, simulatore dell'impasto (tonda), con il metodo Spirale
-(skill 1.15). Specifica `docs/architettura.md` (bozza 68); traguardi, backlog,
+(skill 1.15). Specifica `docs/architettura.md` (bozza 69); traguardi, backlog,
 domande e rischi in `docs/affinamento/stato.md`; cronologia in
 `docs/affinamento/diario.md`.
 
@@ -26,23 +26,22 @@ domande e rischi in `docs/affinamento/stato.md`; cronologia in
   un'ora, 19 spiegati), verdetto `parziale` con il limite accettato (U24); U22 chiuso.
 - C22 `correzioni-username-e-teglia` archiviata (versione 15): il codice non salva
   più lo username; testi della guida per la teglia; avviso della dose piccola sul
-  lievito scelto, con i grammi di soluzione. Suite 364 su 364, solo in locale.
+  lievito scelto, con i grammi di soluzione. Suite 364 su 364 in locale e nella GitHub
+  Action. Migrazione 0002 applicata al D1 online il 2026-12-28: username cancellati
+  (Q50 chiusa). **Non tornare a una versione prima della 15**: l'account si romperebbe.
 - I4 (puntata e guida) pubblicato; C18 prova la guida sul sito, punti 0–4 sì.
 
 **Non fatto / non verificato**
-- **Il server online salva ancora lo username Telegram** (Q50) e la guida online
-  sbaglia il preriscaldo della teglia: corretti nel codice (C22), non pubblicati.
-  Dopo il push serve anche la migrazione 0002 sul D1 online (C9, attività 4.5).
 - IOC di I5: mancano la prova d'uso sul telefono (Q17, versione 15) e la
   conferma dell'utente.
-- L'app pubblicata ha ancora i difetti corretti da C19 e C22, fino al push.
 - Simulatore mai tarato su impasti reali (Q40, Q43, Q46, Q49).
 - Telefono: guida (C18, Q36), uso in generale (Q17), Telegram vero (Q25). CPU
   delle Functions (Q27); C9 non archiviata. Impasti reali (U3, C11 e C23).
 
 ## 2. Git
 
-- `affinamento` e `main` allineati: I5, P-018–P-022 e C19–C22 uniti in un solo commit
+- `affinamento` ha un commit di soli documenti non pushato (pubblicazione e migrazione);
+  per il resto è allineato a `main`: I5, P-018–P-022 e C19–C22 uniti in un solo commit
   dopo 56d6be5. Il push di `main` ripubblica il sito.
 - Backup locali: `affinamento-pre-squash`, `affinamento-pre-squash-i4`,
   `affinamento-pre-squash-i5`. **Non cancellare l'ultimo**: contiene i commit citati nei
@@ -63,13 +62,9 @@ domande e rischi in `docs/affinamento/stato.md`; cronologia in
 
 ## 5. Prossimi passi
 
-1. Utente: `docs/prova-telefono.md`, lista della guida (C18), con la 12 online.
-2. Push di C19–C22, solo su richiesta (prima proporre lo squash). Poi, **in
-   quest'ordine**: controllare che il sito serva la versione 15; con
-   l'autorizzazione dell'utente `npx wrangler d1 migrations apply impasto --remote`
-   (prima del deploy romperebbe l'account); controllare l'accesso.
-3. Utente: liste «Account» e «Simulatore» di `docs/prova-telefono.md` (Q25, Q17).
-4. Utente, con la versione 15: impasti reali con
+1. Utente: `docs/prova-telefono.md`, tutte le liste sulla versione 15: guida (C18,
+   annotando la versione), «Account» (Q25), «Simulatore» (Q17).
+2. Utente: impasti reali con
    `prototipi/019-segno-raddoppio/foglio.md`, prima la teglia (C11), poi la tonda (C23).
 
 ## 6. Decisioni prese
@@ -91,6 +86,6 @@ python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-d
 python3 .claude/skills/spirale/modelli/controlla.py --contesto   # avvio di un'iterazione
 prototipi/021-prova-simulatore/run.sh       # prova di P-021 (~5 min): solo con l'app al commit 9ca103f
 test/prova-simulatore/run.sh                # prova del simulatore sul prodotto (C21, ~12 min): codice di cef87ca
-test/prova-guida/run.sh                     # prova della guida (C18): solo finché online c'è la 12
+test/prova-guida/run.sh                     # prova della guida (C18): non più eseguibile: online c'è la 15
 gh run list -L3                             # deploy
 ```
