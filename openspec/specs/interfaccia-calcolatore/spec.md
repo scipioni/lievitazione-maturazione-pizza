@@ -210,3 +210,29 @@ La frase sotto gli ingressi SHALL dire quando l'impasto va in frigo secondo il p
 #### Scenario: Puntata non valida
 - **WHEN** la puntata accesa non è valida e il programma la ignora
 - **THEN** la frase è quella senza puntata
+
+### Requirement: Disposizione su schermo largo
+Da 1024 px di larghezza la pagina SHALL disporsi in due colonne, con gli ingressi a sinistra; da 1280 px in tre: ingressi, simulatore, piano. Sotto 1024 px SHALL restare una colonna sola, come sul telefono. Nessun contenuto SHALL uscire dalla sua scheda né far scorrere la pagina in orizzontale.
+
+#### Scenario: Schermo da 1440 px
+- **WHEN** la pagina è aperta a 1440 px
+- **THEN** ingressi, simulatore e piano sono affiancati e cominciano alla stessa altezza
+
+#### Scenario: Finestra ristretta
+- **WHEN** la finestra passa da 1440 a 800 px
+- **THEN** la pagina torna a una colonna e i grafici spariscono
+
+### Requirement: Grafici su schermo largo
+Da 1024 px la pagina SHALL mostrare la crescita dell'impasto e la temperatura al cuore nel tempo, sullo stesso asse, con le fasi e gli eventi del programma, la composizione dell'impasto e le ore di frigo e di ambiente accanto al lavoro del lievito. I grafici SHALL dire gli stessi valori dei testi, seguire ogni modifica e non dare numeri di volume sopra 2×; i valori SHALL essere leggibili anche in tabella.
+
+#### Scenario: Clic nel grafico
+- **WHEN** l'utente tocca un punto del grafico della crescita
+- **THEN** il cursore dell'ora va in quel punto e il volume scritto è quello del grafico
+
+#### Scenario: Grammi illeggibili
+- **WHEN** il campo dei grammi non è un numero
+- **THEN** i grafici nel tempo spariscono; tornano con un valore valido
+
+#### Scenario: Senza rete
+- **WHEN** l'utente ricarica la pagina senza rete dopo la prima visita
+- **THEN** i grafici ci sono ancora

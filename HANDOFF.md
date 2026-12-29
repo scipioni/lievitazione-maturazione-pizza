@@ -2,10 +2,15 @@
 
 ## 1. Stato al 2026-12-29
 
+**Versione 16** (C24, D29, D30), push su `main` il 2026-12-29: simulatore anche per la teglia,
+colonne e grafici su desktop. Suite 390 su 390 in locale; provata solo su Chromium, non sul
+telefono. Rischio della teglia senza impasto reale accettato (U27) fino a C11. Esito del
+deploy: `gh run list -L3`.
+
 **Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia), PWA
-offline su https://impasto-pizza.pages.dev, **versione 15 online** dal 2026-12-28.
+offline su https://impasto-pizza.pages.dev, versione 15 online dal 2026-12-28, poi la 16.
 In corso l'incremento **I5**, simulatore dell'impasto (tonda), con il metodo
-Spirale (skill 1.15). Specifica `docs/architettura.md` (bozza 69); traguardi,
+Spirale (skill 1.15). Specifica `docs/architettura.md` (bozza 70); traguardi,
 backlog, domande e rischi in `docs/affinamento/stato.md`; cronologia in
 `docs/affinamento/diario.md`.
 
@@ -29,9 +34,8 @@ backlog, domande e rischi in `docs/affinamento/stato.md`; cronologia in
 
 ## 2. Git
 
-- Albero pulito. `main` e `origin/main` a a5a5ccd (I5 e C19–C22 in un solo commit).
-- `affinamento` è avanti di soli documenti, **non pushati**: 45aa0ac e questa nota.
-  Il push di `main` ripubblica il sito.
+- `main`, `origin/main` e `affinamento` allo stesso commit, quello della versione 16. Il push di
+  `main` ripubblica il sito.
 - Rami di backup solo locali: `affinamento-pre-squash`, `-i4` e `-i5`. **Non
   cancellare `affinamento-pre-squash-i5`**: ha i commit citati nei documenti, e
   `test/prova-simulatore/run.sh` usa cef87ca e f3369fd.
@@ -59,7 +63,7 @@ backlog, domande e rischi in `docs/affinamento/stato.md`; cronologia in
 
 ## 6. Decisioni prese
 
-- Registro con i perché in `docs/architettura.md` §10 (D1–D28); domande decise
+- Registro con i perché in `docs/architettura.md` §10 (D1–D30); domande decise
   (fino a U26) in `docs/affinamento/stato-archivio.md`.
 - **Non tornare online a una versione prima della 15**: legge la colonna
   `username`, che non c'è più, e l'account si romperebbe.

@@ -1,5 +1,6 @@
 import { calcola, TIPI, puntataProposta, grammiDaPesare } from './modello.js';
-import { simula, volume, cuore } from './simulatore.js';
+import { simula, volume, cuore, curvaCuore, lavoro } from './simulatore.js';
+import { graficiTempo, barra } from './grafici.js';
 import { passi, stato as statoGuida, conto, ics } from './guida.js';
 import { Sincronia } from './sincronia.js';
 import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta } from './ricette.js';
@@ -7,7 +8,7 @@ import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esp
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']; // le ore di frigo e di ambiente vengono dall'ora del forno e dallo slider (C13)
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
-const VERSIONE = { n: 15, data: '2026-12-28' }; // n = numero della cache in sw.js (lo controlla un test)
+const VERSIONE = { n: 16, data: '2026-12-29' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
@@ -168,22 +169,28 @@ function rendiMaturazione(t) {
   s.setAttribute('aria-valuetext', senza ? 'niente frigo' : 'togli dal frigo ' + fine(t.frigo) + ', ' + durata(t.frigo) + ' di frigo e ' + durata(t.ambiente) + ' di ambiente');
 }
 
-// --- simulatore (I5, D24, D26, D27): solo tonda, dai grammi pesati; non cambia il piano e non si salva ---
+// --- simulatore (I5, D24, D26, D27, D29): dai grammi pesati; non cambia il piano e non si salva ---
 const sim = { r: null, chiave: null, esito: null }; // chiave: ingressi dell'ultimo calcolo riuscito, senza i W
 const mostra = (sel, si) => $(sel).classList.toggle('hidden', !si);
 const grammiScritti = () => { const t = $('#s-grammi').value.trim().replace(',', '.'); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN; };
 const oreMinuti = (min) => [Math.floor(min / 60) ? Math.floor(min / 60) + ' h' : '', min % 60 ? (min % 60) + ' min' : ''].filter(Boolean).join(' ');
 
+const x2 = (n) => num(n, 2) + '×';
+const testoVolume = (v) => (v.min > 2 ? 'più del doppio' : 'da ' + x2(v.min) + ' a ' + (v.max > 2 ? 'più del doppio' : x2(v.max)));
+const gradi = ([a, b]) => num(a, 1) + '–' + num(b, 1) + ' °C';
 function rendiVolume() {
-  const minuti = Number($('#s-ora').value), v = volume(sim.esito, minuti), x = (n) => num(n, 2) + '×';
+  const minuti = Number($('#s-ora').value), v = volume(sim.esito, minuti), teglia = sim.esito.staglio != null;
   $('#s-ora-testo').innerHTML = orario(minuti / 60);
-  $('#s-volume').textContent = v.min > 2 ? 'più del doppio' : 'da ' + x(v.min) + ' a ' + (v.max > 2 ? 'più del doppio' : x(v.max));
+  $('#s-volume').textContent = testoVolume(v);
+  mostra('#s-volume-rif', teglia);
+  $('#s-volume-rif').textContent = !teglia ? '' : v.panetti ? 'Panetti, rispetto allo staglio; il gas tolto dalla stesura non è contato.' : 'Massa intera, rispetto a fine impasto.';
+  muoviGrafici?.(minuti);
   $('#s-ora').setAttribute('aria-valuetext', $('#s-ora-testo').textContent + ', ' + $('#s-volume').textContent);
 }
 function rendiGrammi() {
   const s = sim.esito = simula(sim.r, sim.r.ingressi.lievito, grammiScritti());
   mostra('#s-motivo', !s); mostra('#s-ore', s); mostra('#s-campo', s?.fuoriCampo);
-  if (!s) return;
+  if (!s) { disegnaTempo(); return; }
   $('#s-pronta').innerHTML = orario(s.pronta / 60);
   $('#s-fascia').innerHTML = 'tra ' + orario(s.fascia[0] / 60) + ' e ' + orario(s.fascia[1] / 60);
   mostra('#s-causa', s.causa);
@@ -193,27 +200,90 @@ function rendiGrammi() {
   const c = $('#s-ora');
   c.max = String(Math.max(s.forno, Number(c.value), Math.min(Math.ceil(s.pronta * 1.5), s.forno + 72 * 60)));
   rendiVolume();
+  disegnaTempo();
 }
 /** r = risultato di calcola, oppure null con ingressi non validi. */
 function rendiSimulatore(r) {
   mostra('#simulatore', r);
   if (!r) return;
-  const { w1, w2, ...ingr } = r.ingressi, chiave = JSON.stringify(ingr), nuovo = chiave !== sim.chiave, tonda = ingr.tipo === 'tonda';
+  const { w1, w2, ...ingr } = r.ingressi, chiave = JSON.stringify(ingr), nuovo = chiave !== sim.chiave, teglia = ingr.tipo === 'teglia';
   sim.r = r; sim.chiave = chiave;
-  mostra('#s-corpo', tonda); mostra('#s-teglia', !tonda);
-  if (!tonda) return;
+  mostra('#s-corpo', true); mostra('#s-teglia', teglia);
   if (nuovo) {
     $('#s-lievito').textContent = 'lievito ' + LIEVITI[ingr.lievito].toLowerCase();
     $('#s-grammi').value = numLievito(r.grammi[ingr.lievito]);
     const c = $('#s-ora'), forno = String(Math.round((ingr.oreFrigo + ingr.oreAmbiente) * 60));
     c.max = forno; c.value = forno;
     $('#s-tenuta').textContent = `Farina consigliata W ${r.farinaW.min}–${r.farinaW.max} (indicativo): una più debole può cedere prima.` + (r.farinaW.oltre ? ' Il programma è oltre la scala delle farine.' : '');
-    const t = cuore(r), gradi = ([a, b]) => num(a, 1) + '–' + num(b, 1) + ' °C';
+    $('#s-pronta-che').textContent = teglia ? 'Impasto pronto per il forno alle' : 'Impasto pronto, cioè raddoppiato, alle';
+    $('#s-cuore-quando').textContent = teglia ? 'alla stesura' : 'al forno';
+    $('#s-campo-dose').textContent = teglia ? '0,11–1,44' : '0,03–0,4';
+    const t = cuore(r);
+    sim.curva = null; // la curva del cuore si calcola solo se il grafico si vede
     $('#s-cuore-staglio').textContent = gradi(t.staglio);
-    $('#s-cuore-forno').textContent = gradi(t.forno);
+    $('#s-cuore-forno').textContent = gradi(t.forno ?? t.stesura);
   }
   rendiGrammi();
 }
+
+// --- grafici (D30): solo da 1024 px in su; sul telefono non si disegna né si calcola nulla ---
+const largo = matchMedia('(min-width: 64rem)');
+let muoviGrafici = null;
+const giornoBreve = new Intl.DateTimeFormat('it-IT', { weekday: 'short', day: 'numeric' });
+const quando = (minuti) => { if (!$('#inizio').value) return orario(minuti / 60); const d = istanteDopo(minuti / 60); return giornoBreve.format(d) + ', ' + oraMinuti(d); };
+/** Tacche a ore tonde dell'orologio; senza ora d'impasto, ore dall'inizio. */
+function tacche(max) {
+  const ore = max / 60, passo = [3, 6, 12, 24, 48].find((p) => ore / p <= 9) ?? 96, out = [];
+  if (!$('#inizio').value) { for (let h = 0; h <= ore; h += passo) out.push({ m: h * 60, testo: '+' + h + ' h' }); return out; }
+  const da = inizioData(), d = new Date(da); d.setHours(0, 0, 0, 0);
+  for (let m = (d - da) / 60000; m <= max; d.setHours(d.getHours() + passo), m = (d - da) / 60000)
+    if (m >= 0) { const notte = d.getHours() === 0; out.push({ m, testo: notte ? giornoBreve.format(d) : oraMinuti(d), forte: notte }); }
+  return out;
+}
+const NOMI_BREVI = { frigo: 'In frigo', uscita: 'Fuori dal frigo', staglio: 'Staglio', stesura: 'Stesura', forno: 'Forno' };
+function disegnaTempo() {
+  muoviGrafici = null;
+  if (!largo.matches || !sim.r || !sim.esito) { for (const id of ['#gr-volume', '#gr-cuore', '#gr-righe']) $(id).replaceChildren(); return; }
+  const r = sim.r, s = sim.esito, i = r.ingressi, max = Number($('#s-ora').max), teglia = s.staglio != null;
+  const curva = sim.curva ??= curvaCuore(r);
+  const tratto = (da, a, massa) => Array.from({ length: 91 }, (_, k) => { const m = da + ((a - da) * k) / 90; return { m, ...volume(s, m, massa) }; });
+  const p = (i.puntata?.ore ?? 0) * 60, f = i.oreFrigo * 60;
+  const cuoreA = (m) => { const k = curva.findIndex((c) => c.m >= m - 0.5); return k < 0 ? null : [curva[k].min, curva[k].max]; };
+  // staglio all'uscita dal frigo: una sola etichetta
+  const ev = r.eventi.filter((e) => NOMI_BREVI[e.codice] && !(e.codice === 'uscita' && r.eventi.some((x) => x.codice === 'staglio' && x.ore === e.ore)));
+  muoviGrafici = graficiTempo($('#gr-volume'), $('#gr-cuore'), {
+    max, tacche: tacche(max), pronta: s.pronta, fascia: s.fascia, scelta: Number($('#s-ora').value), cuore: curva,
+    volume: teglia && s.staglio > 0 ? [tratto(0, s.staglio, true), tratto(s.staglio, max)] : [tratto(0, max)],
+    fasi: [{ da: 0, a: f ? p : max, tipo: 'ambiente' }, { da: p, a: f, tipo: 'frigo' }, { da: f || max, a: max, tipo: 'ambiente' }],
+    eventi: ev.map((e) => ({ m: e.ore * 60, icona: ICONE[e.codice], nome: NOMI_BREVI[e.codice] })),
+    nomeVolume: 'Volume nel tempo, fascia tra 1 e 2 volte: ' + $('#s-pronta-che').textContent + ' ' + $('#s-pronta').textContent,
+    nomeCuore: 'Temperatura al cuore nel tempo: allo staglio ' + $('#s-cuore-staglio').textContent + ', ' + $('#s-cuore-quando').textContent + ' ' + $('#s-cuore-forno').textContent,
+    leggi: (m) => {
+      const v = volume(s, m), c = cuoreA(m);
+      return { quando: quando(m), valori: [['gr-c-volume', testoVolume(v), teglia ? (v.panetti ? 'panetti' : 'massa') : 'volume'], ...(c ? [['gr-c-cuore', gradi(c), 'al cuore']] : [])] };
+    },
+    scegli: (m) => { $('#s-ora').value = String(m); rendiVolume(); },
+  });
+  $('#gr-volume-rif').textContent = teglia ? 'massa fino allo staglio, poi panetti rispetto allo staglio' : 'rispetto a fine impasto';
+  $('#gr-righe').innerHTML = ev.map((e) => { const m = Math.round(e.ore * 60), c = cuoreA(m); return `<tr><td class="py-1.5">${NOMI_BREVI[e.codice]}</td><td>${orario(e.ore)}</td><td>${testoVolume(volume(s, m))}</td><td>${c ? gradi(c) : '–'}</td></tr>`; }).join('');
+}
+/** Barre del piano: composizione dell'impasto e lavoro del lievito tra frigo e ambiente. */
+function disegnaPiano(r) {
+  if (!largo.matches) return;
+  const g = r.grammi, i = r.ingressi, fresco = i.lievito === 'fresco' || !(i.lievito in g) ? g.fresco : g[i.lievito];
+  const tot = g.farina + g.acqua + g.sale + g.olio + fresco;
+  barra($('#gr-dosi'), "Composizione dell'impasto", [['farina', 'Farina', g.farina], ['acqua', 'Acqua', g.acqua], ['sale', 'Sale', g.sale], ['olio', 'Olio', g.olio], ['lievito', 'Lievito', fresco]]
+    .filter(([, , v]) => v > 0).map(([k, nome, v]) => ({ classe: 'gr-d-' + k, quota: v / tot, testo: nome + ' ' + num((100 * v) / tot) + '%', titolo: nome + ' ' + num((100 * v) / tot, 1) + '%' })));
+  const l = lavoro(r);
+  for (const [id, k, nome] of [['#gr-ore', 'ore', "Ore sull'orologio"], ['#gr-teq', 'teq', 'Lavoro del lievito']]) {
+    const somma = l.frigo[k] + l.ambiente[k];
+    barra($(id), nome, [['frigo', l.frigo[k]], ['ambiente', l.ambiente[k]]].map(([f, v]) => ({ classe: 'gr-b-' + f, quota: v / somma, testo: num1(v) + ' h', titolo: f + ' ' + num1(v) + ' h, ' + num((100 * v) / somma) + '%' })));
+  }
+}
+const ridisegna = () => { if (sim.r) disegnaPiano(sim.r); disegnaTempo(); };
+largo.addEventListener('change', ridisegna);
+{ let prima = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w && w !== prima) { prima = w; disegnaTempo(); } }).observe($('#s-corpo')); }
+
 $('#s-grammi').addEventListener('input', rendiGrammi);
 $('#s-ora').addEventListener('input', rendiVolume);
 
@@ -248,7 +318,7 @@ function rendi() {
   document.body.dataset.lievito = p.lievito;
   const riga = (nome, val, pct) => `
     <div class="flex items-baseline justify-between py-2.5">
-      <dt class="text-stone-600">${nome} <span class="text-xs text-stone-400">${pct}</span></dt>
+      <dt class="text-stone-600"><i class="gr-pallino gr-d-${esc(nome.toLowerCase())} hidden lg:inline-block"></i> ${nome} <span class="text-xs text-stone-400">${pct}</span></dt>
       <dd class="text-xl font-bold tabular-nums text-stone-900" data-ing="${esc(nome.toLowerCase())}">${val}</dd>
     </div>`;
   $('#ingredienti').innerHTML =
@@ -289,6 +359,7 @@ function rendi() {
       <span aria-hidden="true">⚠️</span><span>${esc(a.testo)}</span>
     </li>`).join('');
   motivoAvvio(r.avvisi.some((a) => a.codice === 'puntata-non-valida') ? 'Correggi o spegni la puntata per avviare la guida.' : '');
+  disegnaPiano(r);
   rendiSimulatore(r);
 }
 

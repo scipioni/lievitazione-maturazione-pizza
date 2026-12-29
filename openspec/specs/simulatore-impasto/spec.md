@@ -2,12 +2,12 @@
 
 ## Purpose
 
-Simulare la lievitazione di un impasto tondo a partire dai grammi di lievito pesati davvero: quando sarà pronto, quanto sarà cresciuto a un'ora scelta e quanto sarà freddo al cuore, dichiarando i limiti della stima.
+Simulare la lievitazione dell'impasto, tondo o in teglia, a partire dai grammi di lievito pesati davvero: quando sarà pronto, quanto sarà cresciuto a un'ora scelta e quanto sarà freddo al cuore, dichiarando i limiti della stima.
 
 ## Requirements
 
 ### Requirement: Sezione del simulatore
-La pagina SHALL avere una sezione «Simulatore dell'impasto» che segue il piano a ogni modifica. Per la teglia SHALL dire che non è disponibile, senza altri valori. Con ingressi non validi la sezione SHALL sparire insieme al piano.
+La pagina SHALL avere una sezione «Simulatore dell'impasto» che segue il piano a ogni modifica, per la tonda e per la teglia. Con ingressi non validi la sezione SHALL sparire insieme al piano.
 
 #### Scenario: Tonda
 - **WHEN** il piano è di una tonda
@@ -15,7 +15,7 @@ La pagina SHALL avere una sezione «Simulatore dell'impasto» che segue il piano
 
 #### Scenario: Teglia
 - **WHEN** l'utente passa alla teglia
-- **THEN** la sezione dice che il simulatore non è disponibile per la teglia e non mostra ore, volume o temperature
+- **THEN** la sezione mostra i grammi della teglia, l'ora in cui è pronta per il forno, il volume, il cuore allo staglio e alla stesura e la nota che la stima è più incerta
 
 #### Scenario: Ingressi non validi
 - **WHEN** l'ora del forno viene prima dell'impasto
@@ -41,7 +41,7 @@ Il simulatore SHALL proporre gli stessi grammi che il piano mostra per il lievit
 - **THEN** la sezione chiede quanti grammi si pesano e non mostra ora né volume
 
 ### Requirement: Ora di «pronto»
-Il simulatore SHALL mostrare l'ora in cui l'impasto raddoppia il volume di fine impasto con i grammi scritti, con la fascia di incertezza (dal 79% al 121% del tempo equivalente al raddoppio). Il conto SHALL usare le temperature del piano, la puntata a temperatura ambiente e, dopo l'ora del forno, la temperatura ambiente.
+Per la tonda il simulatore SHALL mostrare l'ora in cui l'impasto raddoppia il volume di fine impasto con i grammi scritti, con la fascia di incertezza (dal 79% al 121% del tempo equivalente al raddoppio). Il conto SHALL usare le temperature del piano, la puntata a temperatura ambiente e, dopo l'ora del forno, la temperatura ambiente.
 
 #### Scenario: Grammi proposti
 - **WHEN** tonda di 1000 g al 65%, impasto alle 18:07, 24 h di frigo a 4 °C e 6 h a 20 °C, 1,1 g di fresco
@@ -54,6 +54,17 @@ Il simulatore SHALL mostrare l'ora in cui l'impasto raddoppia il volume di fine 
 #### Scenario: Cambio dell'ora
 - **WHEN** tra l'impasto e il forno passa il cambio dell'ora
 - **THEN** le ore mostrate sono istanti reali, coerenti con quelle del piano
+
+### Requirement: Ora di «pronto» della teglia
+Per la teglia il simulatore SHALL mostrare l'ora in cui l'impasto è pronto per il forno secondo la dose del piano (fattore 3,6 sulla tonda), senza chiamarla raddoppio, con la fascia che si ottiene con i fattori 2,1 e 5,7 delle ricette pubblicate.
+
+#### Scenario: Grammi esatti
+- **WHEN** i grammi sono quelli del calcolo, senza arrotondamento
+- **THEN** l'ora coincide con quella del forno
+
+#### Scenario: Doppio del lievito
+- **WHEN** l'utente raddoppia i grammi
+- **THEN** l'ora viene prima del forno e la pagina dice che i grammi sono cambiati
 
 ### Requirement: Spiegazione dello scarto
 Se l'ora di «pronto», al minuto, dista più di 15 min da quella del forno, il simulatore SHALL dire di quanto, se prima o dopo, e perché: l'arrotondamento, con i grammi proposti; i grammi cambiati, con grammi diversi. Entro 15 min non SHALL mostrare spiegazioni.
@@ -85,8 +96,15 @@ Il simulatore SHALL mostrare il volume all'ora scelta con un cursore, dall'impas
 - **WHEN** il cursore è all'uscita dal frigo e l'utente scrive 2,2 g
 - **THEN** il cursore resta a quell'ora e il volume diventa da 1,28× a 1,64×
 
+### Requirement: Volume della teglia
+Per la teglia il volume SHALL riferirsi alla massa da fine impasto fino allo staglio, e ai panetti dallo staglio in poi, ripartendo da 1×; la pagina SHALL dire quale dei due mostra e che il gas tolto dalla stesura non è contato.
+
+#### Scenario: Allo staglio
+- **WHEN** il cursore passa dallo staglio
+- **THEN** il volume riparte da 1× e il testo passa da «Massa intera» a «Panetti»
+
 ### Requirement: Temperatura al cuore
-Il simulatore SHALL mostrare la temperatura stimata al cuore dell'impasto, come fascia, allo staglio e al forno, dicendo che non cambia l'ora di «pronto».
+Il simulatore SHALL mostrare la temperatura stimata al cuore dell'impasto, come fascia, allo staglio e al forno (per la teglia alla stesura), dicendo che non cambia l'ora di «pronto».
 
 #### Scenario: Impasto grande con poco frigo
 - **WHEN** tonda di 3000 g, 6 h di frigo a 4 °C e 4 h a 20 °C
@@ -97,7 +115,7 @@ Il simulatore SHALL mostrare la temperatura stimata al cuore dell'impasto, come 
 - **THEN** le temperature al cuore restano le stesse
 
 ### Requirement: Limiti dichiarati
-Per la tonda il simulatore SHALL dire sempre che non è tarato su impasti reali e che una farina più debole del W consigliato può cedere prima, e quando il programma è oltre la scala delle farine. SHALL avvisare fuori dal campo del modello: lievito pesato sotto 0,03% o sopra 0,4% della farina in fresco equivalente, ambiente sotto 18 o sopra 26 °C.
+Il simulatore SHALL dire sempre che non è tarato su impasti reali e che una farina più debole del W consigliato può cedere prima, e quando il programma è oltre la scala delle farine. SHALL avvisare fuori dal campo del modello: lievito pesato sotto 0,03% o sopra 0,4% della farina in fresco equivalente, ambiente sotto 18 o sopra 26 °C; per la teglia i limiti del lievito sono 3,6 volte tanto. Per la teglia SHALL dire sempre che la stima è più incerta e perché.
 
 #### Scenario: Dose fuori campo
 - **WHEN** su 1000 g di impasto al 65% l'utente scrive 2,39 g di fresco

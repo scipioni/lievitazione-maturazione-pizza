@@ -8,7 +8,7 @@ staglio e stesura, la temperatura del forno e quando accenderlo; una guida
 segue l'impasto fase per fase. Programma: impasto → (puntata con pieghe,
 facoltativa) → frigo → ambiente → forno.
 
-Web app per smartphone, offline e senza raccolta di dati; il server serve solo
+Web app per smartphone e desktop, offline e senza raccolta di dati; il server serve solo
 a chi vuole l'account.
 
 ## Stato
@@ -24,9 +24,11 @@ senza accesso nulla lascia il browser.
 
 Dalla versione 15: grammi di
 lievito a 0,01 g sotto 1 g, stima dell'errore della dose solo per la tonda, e il
-simulatore. Per la tonda il **simulatore** parte dai grammi di lievito pesati davvero e
+simulatore. Il **simulatore** parte dai grammi di lievito pesati davvero e
 stima quando l'impasto raddoppia, quanto è cresciuto a un'ora scelta e la
-temperatura al cuore. Non è tarato su impasti reali; per la teglia non c'è.
+temperatura al cuore. Non è tarato su impasti reali. Dalla versione 16 c'è anche per la teglia, con una stima più incerta, e su schermo largo la
+pagina si dispone in colonne con i grafici di crescita, temperatura, composizione e lavoro
+del lievito.
 
 Il modello della dose riproduce la tabella De Santis entro il 12,6%, ma non
 è ancora validato su impasti reali; la dose della teglia è provvisoria.
@@ -45,9 +47,9 @@ Dettagli, fonti e decisioni in [`docs/architettura.md`](docs/architettura.md).
 
 | Percorso | Contenuto |
 |---|---|
-| `app/` | la web app: `modello.js` (calcolo), `ricette.js` (ricette, osservazioni, analisi, scambio), `unione.js` (identità e cancellazioni), `sincronia.js` (sincronizzazione), `guida.js` (guida passo per passo), `simulatore.js` (simulatore della tonda), `ui.js`, `index.html`, `sw.js` |
+| `app/` | la web app: `modello.js` (calcolo), `ricette.js` (ricette, osservazioni, analisi, scambio), `unione.js` (identità e cancellazioni), `sincronia.js` (sincronizzazione), `guida.js` (guida passo per passo), `simulatore.js` (simulatore), `grafici.js` (grafici su schermo largo), `ui.js`, `index.html`, `sw.js` |
 | `server/`, `functions/`, `migrations/` | account facoltativo: accesso con Telegram, sincronizzazione, schema D1 (`wrangler.toml`) |
-| `test/` | test del modello, del simulatore, delle ricette, dell'interfaccia, offline, della sincronizzazione e dell'account (wrangler) |
+| `test/` | test del modello, del simulatore, delle ricette, dell'interfaccia, della versione desktop, offline, della sincronizzazione e dell'account (wrangler) |
 | `openspec/` | specifiche di comportamento e change archiviate |
 | `docs/architettura.md` | specifica: scopo, principi, modello, decisioni |
 | `docs/affinamento/` | stato, backlog, diario e revisioni del metodo Spirale |

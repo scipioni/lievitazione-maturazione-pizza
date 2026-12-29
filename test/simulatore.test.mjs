@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { readFile } from 'node:fs/promises';
 import { avvia } from './server.mjs';
-import { calcola } from '../app/modello.js';
+import { calcola, velocita, C, K } from '../app/modello.js';
 
 // C20 simulatore-impasto: i punti 1–9 del criterio in openspec/changes/simulatore-impasto/design.md.
 // I valori attesi sono le costanti del criterio (conto dell'esaminatore di P-021), non il codice provato.
@@ -94,9 +94,72 @@ test('punto 5, modulo: grammi non validi danno null', async () => {
   const { simula } = await modulo(), r = calcolo(CASI.A);
   for (const g of [NaN, Infinity, 0, -1]) assert.equal(simula(r, 'fresco', g), null, String(g));
 });
-test('punto 7, modulo: la teglia dà null', async () => {
-  const { simula } = await modulo();
-  assert.equal(simula(calcolo({ ...base, tipo: 'teglia', idr: 80 }), 'fresco', 5), null);
+// --- teglia (D29): valori attesi rifatti qui, senza le funzioni del simulatore ---
+const TEGLIA = { ...base, tipo: 'teglia', idr: 80 };
+const TEGLIE = { frigo: TEGLIA, 'con puntata': { ...TEGLIA, p: 2 }, 'senza frigo': { ...TEGLIA, f: 0, a: 8 }, 'un\'ora di ambiente': { ...TEGLIA, a: 1 } };
+for (const [n, c] of Object.entries(TEGLIE)) {
+  test('teglia, modulo, ' + n + ': con i grammi esatti pronta all\'ora del forno', async () => {
+    const { simula } = await modulo(), r = calcolo(c), s = simula(r, 'fresco', r.grammi.fresco);
+    vicino(s.pronta, (c.f + c.a) * 60, TOL.minuti, 'pronta');
+    assert.equal(s.causa, null);
+    // stesso programma, stesso campo della tonda: la dose si confronta senza il fattore 3,6
+    const tonda = calcolo({ ...c, tipo: 'tonda' });
+    assert.equal(s.fuoriCampo, simula(tonda, 'fresco', tonda.grammi.fresco).fuoriCampo);
+  });
+  test('teglia, modulo, ' + n + ': la fascia è quella dei fattori 2,1 e 5,7', async () => {
+    const { simula } = await modulo(), r = calcolo(c), g = r.grammi.fresco, s = simula(r, 'fresco', g);
+    // se il fattore vero fosse 2,1 questi grammi varrebbero come 3,6/2,1 volte tanti
+    for (const [k, F] of [[0, 2.1], [1, 5.7]]) vicino(s.fascia[k], simula(r, 'fresco', (g * 3.6) / F).pronta, TOL.minuti, 'fattore ' + F);
+    assert.ok(s.fascia[0] < s.pronta && s.pronta < s.fascia[1]);
+  });
+  test('teglia, modulo, ' + n + ': volume della massa, poi dei panetti dallo staglio', async () => {
+    const { simula, volume } = await modulo(), r = calcolo(c), s = simula(r, 'fresco', r.grammi.fresco);
+    const staglio = r.eventi.find((e) => e.codice === 'staglio').ore, stesura = r.eventi.find((e) => e.codice === 'stesura').ore;
+    const x = (ore) => { // tempo equivalente su quello del raddoppio, che non ha il fattore 3,6
+      const p = c.p, freddo = Math.max(0, Math.min(ore, c.f) - p), caldo = ore - freddo;
+      return (caldo * velocita(c.T) + freddo * velocita(c.Tf)) * (r.percentuali.lievito / C) ** (1 / K);
+    };
+    const attesi = (ore, da) => [0.79, 1.21].flatMap((q) => [1.189, 1.58].flatMap((m) => {
+      const a = (x(ore) / q) ** m, b = (x(da) / q) ** m;
+      return [1 + a - b, (1 + a) / (1 + b)]; // gas tolto o tenuto allo staglio (P-022)
+    }));
+    const v = volume(s, stesura * 60), e = attesi(stesura, staglio);
+    assert.ok(v.panetti);
+    vicino(v.min, Math.min(...e), 1e-6, 'minimo'); vicino(v.max, Math.max(...e), 1e-6, 'massimo');
+    const inizio = volume(s, staglio * 60);
+    vicino(inizio.min, 1, EPS, 'allo staglio'); vicino(inizio.max, 1, EPS, 'allo staglio');
+    if (staglio > 0) {
+      const w = volume(s, staglio * 60 - 1), z = attesi(staglio - 1 / 60, 0);
+      assert.equal(w.panetti, false);
+      vicino(w.max, Math.max(...z), 1e-6, 'massa');
+    }
+  });
+}
+test('teglia, modulo: doppio del lievito, pronta prima e per i grammi cambiati', async () => {
+  const { simula } = await modulo(), r = calcolo(TEGLIA), s = simula(r, 'fresco', 2 * r.grammi.fresco);
+  assert.ok(s.scarto < -60, 'scarto ' + s.scarto);
+  assert.equal(s.causa, 'grammi');
+});
+test('teglia, modulo: cuore allo staglio e alla stesura, e la curva finisce lì', async () => {
+  const { cuore, curvaCuore } = await modulo(), r = calcolo(TEGLIA), x = cuore(r), curva = curvaCuore(r);
+  assert.equal(x.forno, undefined);
+  assert.ok(x.stesura[0] > x.staglio[1] && x.stesura[1] <= 20, JSON.stringify(x));
+  vicino(curva.at(-1).m, (24 + 6 - 1) * 60, EPS, 'fine');
+  vicino(curva.at(-1).min, x.stesura[0], TOL.cuore, 'minimo'); vicino(curva.at(-1).max, x.stesura[1], TOL.cuore, 'massimo');
+  for (const p of curva) assert.ok(Number.isFinite(p.min) && p.min <= p.max && p.min >= 3.9 && p.max <= 24, JSON.stringify(p));
+});
+for (const n of ['A', 'D', 'K']) test('curva del cuore, caso ' + n + ': da 24 °C ai valori di cuore()', async () => {
+  const { cuore, curvaCuore } = await modulo(), r = calcolo(CASI[n]), curva = curvaCuore(r), x = cuore(r);
+  assert.deepEqual([curva[0].min, curva[0].max], [24, 24]);
+  vicino(curva.at(-1).min, x.forno[0], TOL.cuore, 'minimo'); vicino(curva.at(-1).max, x.forno[1], TOL.cuore, 'massimo');
+});
+test('lavoro del lievito: la somma è il tempo equivalente del piano', async () => {
+  const { lavoro } = await modulo();
+  for (const c of [CASI.A, CASI.C, CASI.D, CASI.K, TEGLIA]) {
+    const r = calcolo(c), l = lavoro(r);
+    vicino(l.frigo.teq + l.ambiente.teq, r.teq, 1e-9, 'tempo equivalente');
+    vicino(l.frigo.ore + l.ambiente.ore, c.f + c.a, 1e-9, 'ore');
+  }
 });
 
 // ===================================================================== pagina
@@ -429,13 +492,24 @@ test('punto 6: ricetta con altri ingressi: tornano; con gli stessi ingressi: res
 });
 
 // --- punto 7 ---
-test('punto 7: teglia solo con la frase; tornati alla tonda, grammi proposti', async (t) => {
+test('punto 7: teglia con i suoi valori (D29); tornati alla tonda, grammi proposti', async (t) => {
   const { p } = await cambiati(t);
   await p.click('text=Teglia');
   const v = await leggi(p);
   assert.ok(v.simulatore, 'la sezione si vede');
-  assert.equal(v['s-teglia'], 'Il simulatore non è disponibile per la teglia.');
-  for (const id of ID.filter((x) => !['simulatore', 's-teglia'].includes(x))) assert.equal(v[id], null, id + ' nascosto');
+  const piano = await leggiPiano(p);
+  assert.equal(v['s-grammi'] + ' g', piano.lieviti.fresco);
+  vicino(orologio(v['s-pronta']), orologio(piano.orari.forno), 15, 'pronta vicino al forno');
+  assert.match(v['s-teglia'] ?? '', /da 2 a 6 volte/);
+  assert.equal(v['s-tarato'], TARATO);
+  assert.equal(v['s-campo'], null);
+  leggiVolume(v['s-volume']); leggiGradi(v['s-cuore-staglio']); leggiGradi(v['s-cuore-forno']);
+  assert.match(await p.textContent('#s-pronta-che'), /pronto per il forno/);
+  assert.equal(await p.textContent('#s-cuore-quando'), 'alla stesura');
+  assert.match(await p.textContent('#s-volume-rif'), /^Panetti, rispetto allo staglio/);
+  await cursore(p, 600);
+  assert.match(await p.textContent('#s-volume-rif'), /^Massa intera/);
+  await larghezza(p, 'teglia');
   await p.click('text=Tonda napoletana');
   const w = await tornati(p, CASI.A);
   assert.deepEqual([w['s-grammi'], w['s-teglia']], ['1,1', null]);
@@ -581,9 +655,9 @@ for (const g of [1000, 10000]) test('punto 9: ricalcolo entro 100 ms con la CPU 
   t.diagnostic('mediana ' + mediana.toFixed(1) + ' ms, massimo ' + ms[19].toFixed(1) + ' ms');
   assert.ok(mediana > 0 && mediana <= 100, 'mediana ' + mediana.toFixed(1) + ' ms');
 });
-test('punto 9: versione 15 in sw.js e ui.js', async () => {
+test('punto 9: versione 16 in sw.js e ui.js', async () => {
   const file = (f) => readFile(new URL('../app/' + f, import.meta.url), 'utf8');
-  assert.deepEqual([(await file('sw.js')).match(/'impasto-v(\d+)'/)?.[1], (await file('ui.js')).match(/VERSIONE = \{ n: (\d+)/)?.[1]], ['15', '15']);
+  assert.deepEqual([(await file('sw.js')).match(/'impasto-v(\d+)'/)?.[1], (await file('ui.js')).match(/VERSIONE = \{ n: (\d+)/)?.[1]], ['16', '16']);
 });
 
 // --- C22 punto 10 (openspec/changes/correzioni-username-e-teglia/design.md) ---

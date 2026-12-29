@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 69**, 2026-12-28 (versione 15 pubblicata). Traguardi, piano delle
+> Stato: **bozza 70**, 2026-12-29 (versione 16). Traguardi, piano delle
 > change (C1–C23), backlog e domande in `docs/affinamento/stato.md`; il
 > comportamento del prodotto in `openspec/specs/`; le evidenze in
 > `prototipi/`. Online su https://impasto-pizza.pages.dev con C1–C10 e
@@ -47,7 +47,8 @@ Un calcolatore e un **quaderno di esperienze** per chi fa la pizza in casa.
    2026-12-26; nel prodotto con C20, misurato con C21): dai grammi di lievito che si pesano e
    dalle temperature stima l'ora di **«pronto»** e il **volume** nel tempo, con
    la **temperatura al cuore** a parte e un **avviso qualitativo sulla tenuta**
-   (§6, §8; D24–D27). Si parte dalla tonda; la teglia aspetta Q49. La
+   (§6, §8; D24–D27). Dalla versione 16 anche per la teglia, con una fascia più
+   larga (richiesta dell'utente del 2026-12-29; D29). La
    taratura su impasti reali è rimandata dall'utente: fino ad allora il
    simulatore si dichiara non tarato (P6).
 
@@ -58,7 +59,8 @@ dividere il tempo tra frigo (maturazione) e temperatura ambiente
 
 Si usa dal **telefono**: un'interfaccia web pensata per lo smartphone,
 servita come file statici; il server serve solo all'account facoltativo
-(I2).
+(I2). Da 1024 px in su la stessa pagina si dispone in colonne e aggiunge i
+grafici (richiesta dell'utente del 2026-12-29; D30).
 
 Due tipi di pizza, con regole diverse:
 
@@ -298,7 +300,7 @@ olio + lievito), poi ogni ingrediente come % della farina.
   2023) e da tre guide; due la chiamano una stima, e vale per le farine 0 e
   00, non per le integrali **[documentato: P-013]**.
 
-### Simulatore dell'impasto (I5, tonda)
+### Simulatore dell'impasto (I5)
 
 Regole provate sul prodotto, per coerenza con il calcolatore e non su
 impasti reali **[verificato: P-021 e C21, parziale]** (taratura: rischio
@@ -319,6 +321,14 @@ accettato; telefono: Q17).
   **[da verificare]** (Q40, rinviata alla taratura).
 - **Tenuta**: il W di D19 con l'avviso che una farina più debole può cedere
   prima; nessun numero.
+- **Teglia** (D29) **[da verificare]** (Q30, Q49): «pronto» è l'ora in cui il
+  tempo equivalente arriva a (3,6 · C / dose)^(1/k), cioè la regola della dose
+  del piano letta al contrario, non un raddoppio; la fascia viene dai fattori
+  2,1 e 5,7 delle ricette complete (P-006), da 0,64 a 1,47 volte quel tempo. Il
+  volume usa la curva di D24 con il raddoppio della tonda: la massa da fine
+  impasto fino allo staglio, poi il panetto dallo staglio, con il gas tolto del
+  tutto o tenuto del tutto (P-022); il gas tolto dalla stesura non è contato.
+  Cuore alla stesura, su panetti fino a 600 g alti 5 cm (misure assunte).
 
 ## 7. Orari di staglio e stesura
 
@@ -389,9 +399,12 @@ change C9, `account-telegram`); qui restano le scelte che le vincolano.
   all'impasto (manuali); che lo rendano più estensibile e l'alveolatura più
   regolare non è sostenuto da misure **[documentato: P-017]**, e la guida
   non lo dice.
-- Simulatore (I5, D27): una sezione della stessa pagina, solo per la tonda,
-  con gli stessi grammi del piano (una sola funzione, `grammiDaPesare` in
+- Simulatore (I5, D27, D29): una sezione della stessa pagina, con gli stessi
+  grammi del piano (una sola funzione, `grammiDaPesare` in
   `modello.js`); il comportamento in `simulatore-impasto`.
+- Desktop (D30): da 1024 px due colonne, da 1280 px tre (ingressi, simulatore,
+  piano), con i grafici di `app/grafici.js`; il comportamento in
+  `interfaccia-calcolatore`.
 - Account (I2, U6): pulsante «Accedi con Telegram», facoltativo; da
   collegato, sincronizzazione automatica delle ricette, nome dell'utente,
   «Esci» e «Cancella account e dati» con una breve informativa su cosa si
@@ -479,8 +492,10 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D24 | Volume nel simulatore (I5, tonda): fascia V = 1 + (t_eq/t_eq,2)^m con m da 1,189 a 1,58 e raddoppio all'ora di D4 ±21% (dose ±25%); solo tra 1× e 2×, oltre «più del doppio» senza numero; fuori dal campo di D4 (dose 0,03–0,4%, 18–26 °C) lo dice (P6) | P-018 `smentita`: la curva unica cade su 6 serie pubblicate su 7 e a dosi del 4–6% sbaglia l'ora fino a 9 volte; a 0,066% e 22 °C (Covino 2023) l'ora regge (+12%) e 15 punti su 17 stanno nella fascia, in campione (Q43) |
 | D25 | «Pronto» nell'impasto reale (tonda): 2× da fine impasto o, con le pieghe, dall'ultima serie (la crescita precedente non si conta), Vu + Vspia − 1 = 2, con Vu letto sulla massa all'uscita dal frigo e Vspia su un pezzo preso all'uscita, schiacciato, accanto ai panielli; l'ora che ne esce è quella della stima dell'errore (D14) | P-019 `smentita` (conto sul modello, nessuna misura): 30 g in vetro tenuti in frigo stanno entro 30 min dall'impasto solo nel 26% dei casi, il solo segno all'uscita (P-009) legge di solito meno di 2×; le due letture sono da provare (Q46) |
 | D26 | Simulatore (I5): t_eq, volume e «pronto» sulle temperature nominali, come `calcola`; la temperatura al cuore si calcola a parte (cilindro 2D, λ 0,33 W/m·K, h 4,5–8,5 W/m²·K in frigo e 6–12 in aria), si mostra come fascia «non tarata» e non decide «pronto» né avvisi | P-020 `non concluso`: nessuna serie pubblicata per verificare il cuore (h del frigo da due pagnotte con forma assunta, h in aria di seconda mano); su De Santis il conto nominale batte quello con il calore in tutte le varianti; C e k sono tarati su valori nominali; rischio accettato della taratura rimandata (Q40) |
-| D27 | Simulatore (I5): l'ora di «pronto» viene dai grammi pesati, proposti dalla dose a 0,1 g e a 0,01 g sotto 1 g, modificabili; oltre 15 min dal forno la pagina dice di quanto e perché (arrotondamento o lievito cambiato). Piano e simulatore mostrano gli stessi grammi. Tenuta: il W di D19 con un avviso a parole. Teglia: non disponibile. Sostituisce lo 0,1 g fisso di Q9 | P-021 `parziale`: con i grammi proposti 980 casi su 999 entro un'ora; con quelli che il piano mostrava prima di C19 (0,1 g sempre) 372 oltre un'ora e 47 «0,0 g»; `calcola` non cambia, ricalcolo entro 100 ms con la CPU 4 volte più lenta |
+| D27 | Simulatore (I5): l'ora di «pronto» viene dai grammi pesati, proposti dalla dose a 0,1 g e a 0,01 g sotto 1 g, modificabili; oltre 15 min dal forno la pagina dice di quanto e perché (arrotondamento o lievito cambiato). Piano e simulatore mostrano gli stessi grammi. Tenuta: il W di D19 con un avviso a parole. Teglia: vedi D29 (fino alla versione 15 non disponibile). Sostituisce lo 0,1 g fisso di Q9 | P-021 `parziale`: con i grammi proposti 980 casi su 999 entro un'ora; con quelli che il piano mostrava prima di C19 (0,1 g sempre) 372 oltre un'ora e 47 «0,0 g»; `calcola` non cambia, ricalcolo entro 100 ms con la CPU 4 volte più lenta |
 | D28 | Segno del raddoppio nell'impasto reale (teglia), da annotare accanto al giudizio di «pronto» (U25): almeno 2× del panetto dallo staglio, letto alla stesura su un panetto vero in un contenitore segnato, senza spia; si stende all'ora del piano e il raddoppio resta un'osservazione: niente correzione della dose né percentuale d'errore dell'app (D14) finché non c'è un impasto reale (Q49) | P-022 `parziale`: su 18 gruppi di ricette 11 danno solo ore, 6 il doppio nell'appretto (3 detto del panetto), nessuno il doppio da fine impasto. Con la dose × 3,6 il modello mette il panetto alla stesura tra 1,3 e 3,4×, e il doppio da fine impasto prima, in 12 programmi su 15 già in frigo |
+| D29 | Simulatore per la teglia: «pronto per il forno» = regola della dose × 3,6 letta al contrario, fascia dai fattori 2,1–5,7; volume della massa fino allo staglio, poi del panetto dallo staglio (gas tolto o tenuto); cuore alla stesura; dichiarato più incerto della tonda. Non corregge la dose (D28 resta) | richiesta dell'utente, 2026-12-29, che supera il «non disponibile» di D27; P-006 (fattori), P-022 (conto del panetto), D24; nessun impasto reale: Q30, Q49, change C11; test in `test/simulatore.test.mjs` |
+| D30 | Desktop: stessa pagina e stesso ordine del documento, disposta in colonne con CSS grid da 1024 e 1280 px; grafici SVG scritti a mano in `app/grafici.js` (crescita, cuore, composizione, lavoro del lievito), senza librerie; sotto 1024 px non si disegnano né si calcolano | richiesta dell'utente, 2026-12-29; D7 (nessun componente in più), P1; test in `test/desktop.test.mjs` |
 
 ## 11. Questioni aperte
 
