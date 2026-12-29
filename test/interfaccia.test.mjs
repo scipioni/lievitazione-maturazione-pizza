@@ -917,9 +917,9 @@ test('C19 punto 10: senza account la ricetta salvata non esce dal browser', asyn
   await ctx.close();
 });
 
-test('C22 punto 11 (F): versione 17 in sw.js e ui.js', async () => {
+test('C22 punto 11 (F): versione 18 in sw.js e ui.js', async () => {
   const leggi = (f) => readFile(new URL('../app/' + f, import.meta.url), 'utf8');
-  assert.deepEqual([(await leggi('sw.js')).match(/'impasto-v(\d+)'/)?.[1], (await leggi('ui.js')).match(/VERSIONE = \{ n: (\d+)/)?.[1]], ['17', '17']);
+  assert.deepEqual([(await leggi('sw.js')).match(/'impasto-v(\d+)'/)?.[1], (await leggi('ui.js')).match(/VERSIONE = \{ n: (\d+)/)?.[1]], ['18', '18']);
 });
 
 test('C19 punto 11: 360 px con il modulo aperto, senza scorrimento orizzontale', async () => {
@@ -972,5 +972,43 @@ test('C22 punto 9: aiuto di «Pronta» con le pieghe', async (t) => {
 test('C22 punto 10: nomi dei pulsanti usati nelle specifiche', async () => {
   const { p, ctx } = await pagina();
   assert.deepEqual([await testi(p, '#predefiniti'), await testi(p, '#esporta-json'), await testi(p, '#esporta-csv')], [['Valori predefiniti'], ['↓ JSON'], ['↓ CSV']]);
+  await ctx.close();
+});
+
+// --- ore sempre a 24 ore, anche con il browser in inglese ---
+test('campi orari a 24 ore con il browser in inglese: niente AM/PM', async () => {
+  const { p, ctx, errori } = await pagina({ locale: 'en-US' });
+  for (const id of ['inizio', 'ora-forno']) {
+    assert.equal(await p.getAttribute('#' + id, 'type'), 'text');
+    assert.match(await p.inputValue('#' + id), /^([01]\d|2[0-3]):[0-5]\d$/);
+  }
+  assert.doesNotMatch(await p.evaluate(() => document.body.innerText), /\d\s?[AP]M\b/);
+  assert.deepEqual(errori, []);
+  await ctx.close();
+});
+test('ora del forno scritta: con e senza due punti, a metà e sbagliata', async () => {
+  const { p, ctx, errori } = await pagina();
+  const forno = () => p.textContent('#fine');
+  const scrivi = async (testo) => { await p.click('#ora-forno'); await p.keyboard.press('Control+A'); await p.keyboard.type(testo); };
+  for (const [testo, atteso] of [['2135', '21:35'], ['19:05', '19:05'], ['8.30', '08:30'], ['835', '08:35'], ['7', '07:00'], ['0000', '00:00']]) {
+    await scrivi(testo);
+    await p.keyboard.press('Tab');
+    assert.equal(await p.inputValue('#ora-forno'), atteso, testo);
+    assert.equal(await forno(), 'domani alle ' + atteso, testo);
+  }
+  await scrivi('2135');
+  assert.equal(await forno(), 'domani alle 21:35', 'subito, senza uscire dal campo');
+  await scrivi('22'); // a metà: resta l'ultima ora valida
+  assert.equal(await forno(), 'domani alle 21:35');
+  for (const testo of ['2560', '12:75', 'abc']) {
+    await scrivi(testo);
+    await p.keyboard.press('Tab');
+    assert.equal(await p.inputValue('#ora-forno'), '21:35', testo);
+    assert.equal(await forno(), 'domani alle 21:35', testo);
+  }
+  await p.fill('#ora-forno', '');
+  await p.keyboard.press('Tab');
+  assert.equal(await p.inputValue('#ora-forno'), '20:00');
+  assert.deepEqual(errori, []);
   await ctx.close();
 });

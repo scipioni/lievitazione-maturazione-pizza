@@ -76,12 +76,12 @@
           <legend class="text-xs font-medium uppercase tracking-wide text-stone-500">Pronta per andare in forno</legend>
           <div class="mt-1 grid grid-cols-[minmax(0,1fr)_minmax(0,8rem)] gap-2">
             <select id="giorno" aria-label="Giorno del forno" class="h-12 rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100 w-full min-w-0 text-base"></select>
-            <input id="ora-forno" type="time" value="20:00" aria-label="Ora del forno" class="h-12 rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100 w-full min-w-0">
+            <input id="ora-forno" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="20:00" value="20:00" aria-label="Ora del forno, 24 ore" class="h-12 rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100 w-full min-w-0">
           </div>
         </fieldset>
         <label class="col-span-2 flex items-center justify-between gap-3">
           <span class="text-xs font-medium uppercase tracking-wide text-stone-500">Impasto alle <span class="normal-case tracking-normal text-stone-400">(ora attuale)</span></span>
-          <input id="inizio" type="time" class="h-12 rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100 w-32 min-w-0 shrink-0">
+          <input id="inizio" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="18:30" class="h-12 rounded-xl border border-farina-200 bg-farina-50 px-3 text-lg font-semibold text-stone-900 outline-none focus:border-pomodoro-500 focus:ring-2 focus:ring-pomodoro-100 w-32 min-w-0 shrink-0">
         </label>
         <div id="maturazione-blocco" class="col-span-2 rounded-2xl bg-sky-50 px-4 pt-3 pb-4 ring-1 ring-sky-100">
           <div class="flex items-baseline justify-between text-xs font-medium uppercase tracking-wide">
@@ -155,12 +155,12 @@
 
       <section class="relative rounded-3xl bg-white p-5 shadow-sm ring-1 ring-farina-200">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-stone-500">Programma</h2>
-        <div class="hidden lg:block" aria-hidden="true">
+        <div aria-hidden="true">
           <p class="mt-1 text-xs text-stone-500">Altezza: le ore. Larghezza: quanto lavora il lievito.</p>
           <div id="gr-programma" class="gr mt-3"></div>
           <table class="mt-4 w-full text-xs tabular-nums text-stone-600"><thead class="text-stone-500"><tr><th></th><th class="pb-1 text-right font-medium">Orologio</th><th class="pb-1 text-right font-medium">Lavoro a 20 °C</th></tr></thead><tbody id="gr-lavoro"></tbody></table>
         </div>
-        <ol id="programma" class="mt-4 space-y-0 lg:sr-only"></ol>
+        <ol id="programma" class="sr-only"></ol>
       </section>
 
       <ul id="avvisi" class="space-y-2"></ul>

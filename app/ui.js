@@ -8,7 +8,7 @@ import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esp
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']; // le ore di frigo e di ambiente vengono dall'ora del forno e dallo slider (C13)
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
-const VERSIONE = { n: 17, data: '2026-12-29' }; // n = numero della cache in sw.js (lo controlla un test)
+const VERSIONE = { n: 18, data: '2026-12-29' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
@@ -45,12 +45,34 @@ const lievitoScelto = () => document.querySelector('input[name="lievito"]:checke
 
 // --- ora del forno e maturazione (C13): ore di frigo e di ambiente ricavate dagli orari ---
 let oreAmbienteScelte = 6; // ultima scelta dello slider; si accorcia solo se il tempo totale non basta
+// campi orari di testo, sempre a 24 ore: type="time" segue la lingua del browser e può mostrare AM/PM
+/** «20:35», «8.05» o «2035» → «HH:MM»; a fine scrittura anche «835» e «8». null se non è un'ora. */
+function leggiOra(testo, finita = false) {
+  const t = testo.trim(), m = /^(\d{1,2})[:.,](\d{2})$/.exec(t) ?? /^(\d{2})(\d{2})$/.exec(t) ?? (finita ? /^(\d)(\d{2})$/.exec(t) ?? /^(\d{1,2})()$/.exec(t) : null);
+  if (!m || +m[1] > 23 || +m[2] > 59) return null;
+  return m[1].padStart(2, '0') + ':' + (m[2] || '00');
+}
+/** Ora del campo: '' se vuoto; mentre si scrive vale l'ultima ora valida. */
+function oraScritta(id) {
+  const c = $('#' + id);
+  if (!c.value.trim()) return '';
+  const o = leggiOra(c.value);
+  if (o) c.dataset.ora = o;
+  return o ?? c.dataset.ora ?? '';
+}
+for (const id of ['inizio', 'ora-forno']) {
+  const c = $('#' + id);
+  c.addEventListener('focus', () => c.select());
+  c.addEventListener('input', () => { if (/^\d{4}$/.test(c.value)) c.value = leggiOra(c.value) ?? c.value; }); // i due punti li mette la pagina
+  // prima del ricalcolo del modulo: l'ora in ordine, o l'ultima valida se non si legge
+  c.addEventListener('change', () => { if (c.value.trim()) c.value = leggiOra(c.value, true) ?? c.dataset.ora ?? ''; else if (id === 'ora-forno') c.value = ORA_SERA; });
+}
 const hm = (s, def) => (s || def).split(':').map(Number);
-function inizioData() { const [h, m] = hm($('#inizio').value, adesso()); const d = new Date(); d.setHours(h, m, 0, 0); return d; }
+function inizioData() { const [h, m] = hm(oraScritta('inizio'), adesso()); const d = new Date(); d.setHours(h, m, 0, 0); return d; }
 const oggiMezzanotte = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 function fornoData() {
   const d = oggiMezzanotte(); d.setDate(d.getDate() + Number($('#giorno').value || 0));
-  const [h, m] = hm($('#ora-forno').value, ORA_SERA); d.setHours(h, m, 0, 0); return d;
+  const [h, m] = hm(oraScritta('ora-forno'), ORA_SERA); d.setHours(h, m, 0, 0); return d;
 }
 const nomeGiorno = (g, d) => g === 0 ? 'Oggi' : g === 1 ? 'Domani' : g === 2 ? 'Dopodomani'
   : new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'short' }).format(d).replace(/^./, (c) => c.toUpperCase());
@@ -129,7 +151,7 @@ const giorniFra = (a, b) => Math.round((new Date(b).setHours(0, 0, 0, 0) - new D
 const oraMinuti = (d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 
 function fine(ore) {
-  const v = $('#inizio').value;
+  const v = oraScritta('inizio');
   if (!v) return 'dopo ' + num1(ore) + ' h';
   const d = istanteDopo(ore);
   const g = giorniFra(new Date(), d);
@@ -139,7 +161,7 @@ function fine(ore) {
 }
 
 function orario(ore) {
-  const v = $('#inizio').value;
+  const v = oraScritta('inizio');
   if (!v) {
     const h = Math.floor(ore), m = Math.round((ore - h) * 60);
     return ore === 0 ? 'inizio' : '+' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') + ' min' : '');
@@ -226,15 +248,15 @@ function rendiSimulatore(r) {
   rendiGrammi();
 }
 
-// --- grafici (D30): solo da 1024 px in su; sul telefono non si disegna né si calcola nulla ---
+// --- grafici (D30): il programma in scala sempre, gli altri solo da 1024 px in su (sotto non si calcolano) ---
 const largo = matchMedia('(min-width: 64rem)');
 let muoviGrafici = null;
 const giornoBreve = new Intl.DateTimeFormat('it-IT', { weekday: 'short', day: 'numeric' });
-const quando = (minuti) => { if (!$('#inizio').value) return orario(minuti / 60); const d = istanteDopo(minuti / 60); return giornoBreve.format(d) + ', ' + oraMinuti(d); };
+const quando = (minuti) => { if (!oraScritta('inizio')) return orario(minuti / 60); const d = istanteDopo(minuti / 60); return giornoBreve.format(d) + ', ' + oraMinuti(d); };
 /** Tacche a ore tonde dell'orologio; senza ora d'impasto, ore dall'inizio. */
 function tacche(max) {
   const ore = max / 60, passo = [3, 6, 12, 24, 48].find((p) => ore / p <= 9) ?? 96, out = [];
-  if (!$('#inizio').value) { for (let h = 0; h <= ore; h += passo) out.push({ m: h * 60, testo: '+' + h + ' h' }); return out; }
+  if (!oraScritta('inizio')) { for (let h = 0; h <= ore; h += passo) out.push({ m: h * 60, testo: '+' + h + ' h' }); return out; }
   const da = inizioData(), d = new Date(da); d.setHours(0, 0, 0, 0);
   for (let m = (d - da) / 60000; m <= max; d.setHours(d.getHours() + passo), m = (d - da) / 60000)
     if (m >= 0) { const notte = d.getHours() === 0; out.push({ m, testo: notte ? giornoBreve.format(d) : oraMinuti(d), forte: notte }); }
@@ -267,13 +289,17 @@ function disegnaTempo() {
   $('#gr-volume-rif').textContent = teglia ? 'massa fino allo staglio, poi panetti rispetto allo staglio' : 'rispetto a fine impasto';
   $('#gr-righe').innerHTML = ev.map((e) => { const m = Math.round(e.ore * 60), c = cuoreA(m); return `<tr><td class="py-1.5">${NOMI_BREVI[e.codice]}</td><td>${orario(e.ore)}</td><td>${testoVolume(volume(s, m))}</td><td>${c ? gradi(c) : '–'}</td></tr>`; }).join('');
 }
-/** Grafici del piano: composizione dell'impasto e programma in scala, con il lavoro del lievito tra frigo e ambiente. */
-function disegnaPiano(r) {
-  if (!largo.matches) return;
+/** Composizione dell'impasto, solo su schermo largo. */
+function disegnaDosi(r) {
   const g = r.grammi, i = r.ingressi, fresco = i.lievito === 'fresco' || !(i.lievito in g) ? g.fresco : g[i.lievito];
   const tot = g.farina + g.acqua + g.sale + g.olio + fresco;
   barra($('#gr-dosi'), "Composizione dell'impasto", [['farina', 'Farina', g.farina], ['acqua', 'Acqua', g.acqua], ['sale', 'Sale', g.sale], ['olio', 'Olio', g.olio], ['lievito', 'Lievito', fresco]]
     .filter(([, , v]) => v > 0).map(([k, nome, v]) => ({ classe: 'gr-d-' + k, quota: v / tot, testo: nome + ' ' + num((100 * v) / tot) + '%', titolo: nome + ' ' + num((100 * v) / tot, 1) + '%' })));
+}
+/** Programma in scala, con il lavoro del lievito tra frigo e ambiente: anche sul telefono. */
+function disegnaPiano(r) {
+  if (largo.matches) disegnaDosi(r);
+  const i = r.ingressi;
   const l = lavoro(r), p = (i.puntata?.ore ?? 0) * 60, f = i.oreFrigo * 60, max = (i.oreFrigo + i.oreAmbiente) * 60;
   const v = (k) => (l[k].ore > 0 ? l[k].teq / l[k].ore : 0);
   const testo = document.createElement('i'); // orario() dà HTML: qui serve il testo

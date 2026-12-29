@@ -220,18 +220,14 @@ Da 1024 px di larghezza la pagina SHALL disporsi in due colonne, con gli ingress
 
 #### Scenario: Finestra ristretta
 - **WHEN** la finestra passa da 1440 a 800 px
-- **THEN** la pagina torna a una colonna e i grafici spariscono
+- **THEN** la pagina torna a una colonna e resta solo il grafico del programma
 
 ### Requirement: Grafici su schermo largo
-Da 1024 px la pagina SHALL mostrare la crescita dell'impasto e la temperatura al cuore nel tempo, sullo stesso asse, con le fasi e gli eventi del programma, la composizione dell'impasto e, al posto dell'elenco del programma, il programma in scala: gli stessi passi e orari accanto a una fascia alta quanto le ore e larga quanto lavora il lievito, con le ore di frigo e di ambiente e il lavoro di ciascuna. L'elenco SHALL restare per i lettori di schermo. I grafici SHALL dire gli stessi valori dei testi, seguire ogni modifica e non dare numeri di volume sopra 2×; i valori SHALL essere leggibili anche in tabella.
+Da 1024 px la pagina SHALL mostrare la crescita dell'impasto e la temperatura al cuore nel tempo, sullo stesso asse, con le fasi e gli eventi del programma, e la composizione dell'impasto. I grafici SHALL dire gli stessi valori dei testi, seguire ogni modifica e non dare numeri di volume sopra 2×; i valori SHALL essere leggibili anche in tabella.
 
 #### Scenario: Clic nel grafico
 - **WHEN** l'utente tocca un punto del grafico della crescita
 - **THEN** il cursore dell'ora va in quel punto e il volume scritto è quello del grafico
-
-#### Scenario: Passi vicini
-- **WHEN** due passi del programma hanno la stessa ora o quasi
-- **THEN** le loro etichette non si sovrappongono e una linea le collega al loro orario
 
 #### Scenario: Grammi illeggibili
 - **WHEN** il campo dei grammi non è un numero
@@ -240,3 +236,29 @@ Da 1024 px la pagina SHALL mostrare la crescita dell'impasto e la temperatura al
 #### Scenario: Senza rete
 - **WHEN** l'utente ricarica la pagina senza rete dopo la prima visita
 - **THEN** i grafici ci sono ancora
+
+### Requirement: Programma in scala
+A ogni larghezza la pagina SHALL mostrare il programma come grafico verticale in scala: i passi con i loro orari accanto a una fascia alta quanto le ore e larga quanto lavora il lievito, con le serie di pieghe, le ore di frigo e di ambiente e il lavoro di ciascuna. Lo stesso programma SHALL restare come elenco per i lettori di schermo.
+
+#### Scenario: Telefono
+- **WHEN** la pagina è aperta a 360 px
+- **THEN** il grafico si legge per intero, senza scorrimento orizzontale
+
+#### Scenario: Passi vicini
+- **WHEN** due passi del programma hanno la stessa ora o quasi
+- **THEN** le loro etichette non si sovrappongono e una linea le collega al loro orario
+
+### Requirement: Ore a 24 ore
+La pagina SHALL mostrare e accettare le ore sempre nel formato a 24 ore, qualunque sia la lingua del browser. I campi orari SHALL accettare l'ora con o senza i due punti; mentre si scrive, e con un'ora che non esiste, SHALL valere l'ultima ora valida.
+
+#### Scenario: Browser in inglese
+- **WHEN** la pagina è aperta con il browser in inglese
+- **THEN** l'ora del forno è «20:00», senza AM o PM
+
+#### Scenario: Senza due punti
+- **WHEN** l'utente scrive 2135 nell'ora del forno
+- **THEN** il campo mostra «21:35» e il piano si aggiorna
+
+#### Scenario: Ora sbagliata
+- **WHEN** l'utente scrive 12:75 ed esce dal campo
+- **THEN** torna l'ultima ora valida

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { avvia } from './server.mjs';
 
-// Versione desktop (D30): disposizione in colonne e grafici, da 1024 px in su; sul telefono non cambia nulla.
+// Disposizione in colonne e grafici (D30): da 1024 px in su; il programma in scala anche sul telefono.
 let srv, browser;
 before(async () => {
   srv = await avvia(new URL('../app/', import.meta.url).pathname);
@@ -27,7 +27,7 @@ const entro = async (p) => { const [s, c] = await p.evaluate(() => [document.doc
 const fuoriScheda = (p) => p.evaluate(() => [...document.querySelectorAll('main > section, #risultati > section')].flatMap((s) => {
   const r = s.getBoundingClientRect();
   return [...s.querySelectorAll('input:not(.sr-only), button, p, svg, .gr-barra')]
-    .filter((e) => !e.closest('#programma')) // su schermo largo l'elenco resta solo per i lettori di schermo
+    .filter((e) => !e.closest('#programma')) // l'elenco resta solo per i lettori di schermo
     .filter((e) => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > r.right + 0.5 || q.left < r.left - 0.5); }).map((e) => (s.id || 'piano') + ': ' + (e.id || e.tagName));
 }));
 
@@ -45,17 +45,17 @@ for (const [w, colonne] of [[1024, 2], [1279, 2], [1280, 3], [1920, 3]]) test(w 
   assert.deepEqual(errori, []);
 });
 
-test('sotto 1024 px una colonna, senza grafici disegnati; allargando compaiono, stringendo spariscono', async (t) => {
+test('sotto 1024 px una colonna, con il solo programma in scala; allargando compaiono, stringendo spariscono', async (t) => {
   const { p, errori } = await pagina(t, 1023);
-  const svg = () => p.locator('.gr svg, .gr-barra').count();
-  assert.equal(await svg(), 0);
+  assert.equal(await p.locator('.gr svg, .gr-barra').count(), 1);
+  assert.ok(await p.isVisible('#gr-programma svg'));
   const [a, s] = [await riquadro(p, '#pizza'), await riquadro(p, '#simulatore')];
   assert.ok(Math.abs(a.x - s.x) < 1 && s.y > a.y + a.height);
   await p.setViewportSize({ width: 1440, height: 900 });
   await p.waitForFunction(() => document.querySelectorAll('.gr svg').length === 3 && document.querySelectorAll('.gr-barra').length === 1);
   await p.setViewportSize({ width: 800, height: 900 });
   await p.waitForFunction(() => document.querySelectorAll('#gr-volume svg, #gr-cuore svg').length === 0);
-  assert.equal(await p.locator('.gr svg >> visible=true').count(), 0);
+  assert.equal(await p.locator('.gr svg >> visible=true').count(), 1);
   assert.equal(await p.locator('.gr-barra >> visible=true').count(), 0);
   assert.deepEqual(errori, []);
 });
@@ -118,7 +118,7 @@ test('senza rete i grafici ci sono ancora', async (t) => {
   assert.deepEqual(errori, []);
 });
 
-for (const w of [1024, 1440]) test('programma in scala a ' + w + ' px: stessi passi dell\'elenco, in ordine e senza sovrapporsi', async (t) => {
+for (const w of [360, 1024, 1440]) test('programma in scala a ' + w + ' px: stessi passi dell\'elenco, in ordine e senza sovrapporsi', async (t) => {
   const { p, errori } = await pagina(t, w);
   for (const [tipo, giorno, ora, ambiente, puntata] of [['Tonda napoletana', 1, '20:00', 6, false], ['Teglia', 0, '19:30', 6, true], ['Teglia', 0, '15:00', 5, false], ['Teglia', 3, '20:00', 1, true]]) {
     await p.click('text=' + tipo);
@@ -136,4 +136,17 @@ for (const w of [1024, 1440]) test('programma in scala a ' + w + ' px: stessi pa
     assert.deepEqual(await fuoriScheda(p), []);
   }
   assert.deepEqual(errori, []);
+});
+
+test('programma in scala: ridisegnato solo quando cambia', async (t) => {
+  const { p } = await pagina(t, 360);
+  await p.evaluate(() => { document.querySelector('#gr-programma svg').dataset.segno = '1'; });
+  const segnato = () => p.locator('#gr-programma svg[data-segno]').count();
+  await p.fill('#impasto', '1500');
+  assert.equal(await segnato(), 1, 'la quantità non cambia il programma');
+  await p.fill('#ora-forno', '21:15');
+  assert.equal(await segnato(), 0);
+  assert.match(await p.locator('.gr-ev-ora').last().textContent(), /^21:15/);
+  await p.fill('#inizio', '09:00');
+  assert.equal(await p.locator('.gr-ev-ora').first().textContent(), '09:00');
 });

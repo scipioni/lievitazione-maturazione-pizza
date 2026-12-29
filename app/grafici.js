@@ -138,8 +138,10 @@ export function barra(el, nome, parti) {
  * d: { max, fasi: [{da, a, tipo, velocita}], tacche, pieghe: [minuti], eventi: [{m, icona, nome, ora, dettaglio, forno}] }, in minuti.
  */
 export function programmaInScala(el, d) {
-  if (!el.clientWidth) return;
-  const largo = el.clientWidth, X = 48, FASCIA = 40, TESTI = X + FASCIA + 14, SPAZIO = 8, MEZZA = 14; // MEZZA: centro dell'icona
+  const largo = el.clientWidth, chiave = JSON.stringify([largo, d]);
+  if (!largo || el.dataset.chiave === chiave) return; // stesso programma: quantità e farina non lo cambiano
+  el.dataset.chiave = chiave;
+  const X = 48, FASCIA = 40, TESTI = X + FASCIA + 14, SPAZIO = 8, MEZZA = 14; // MEZZA: centro dell'icona
   const etichette = d.eventi.map((e) => {
     const r = elemento('div', 'gr-ev' + (e.forno ? ' gr-ev-forno' : '')), t = elemento('div');
     t.append(elemento('p', 'gr-ev-nome', e.nome), elemento('p', 'gr-ev-ora', e.ora));
