@@ -2,48 +2,48 @@
 
 ## 1. Stato al 2026-12-29
 
-**Versione 19** (C24, D29, D30), push su `main` il 2026-12-29: simulatore anche per la teglia,
-colonne e grafici su desktop, programma in scala anche sul
-telefono, ore sempre a 24 ore, fascia del volume marrone invece che rossa. Suite 396 su 396 in locale; provata solo su Chromium, non sul
-telefono. Rischio della teglia senza impasto reale accettato (U27) fino a C11. Esito del
-deploy: `gh run list -L3`.
-
 **Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia), PWA
-offline su https://impasto-pizza.pages.dev, versione 15 online dal 2026-12-28, poi le versioni 16–19.
-In corso l'incremento **I5**, simulatore dell'impasto (tonda), con il metodo
-Spirale (skill 1.15). Specifica `docs/architettura.md` (bozza 70); traguardi,
-backlog, domande e rischi in `docs/affinamento/stato.md`; cronologia in
-`docs/affinamento/diario.md`.
+offline su https://impasto-pizza.pages.dev. In corso l'incremento **I5**,
+simulatore dell'impasto, con il metodo Spirale (skill 1.15). Specifica
+`docs/architettura.md` (bozza 70); traguardi, backlog, domande e rischi in
+`docs/affinamento/stato.md`; cronologia in `docs/affinamento/diario.md`.
 
 **Fatto e verificato**
-- I5: LCA raggiunto; C19, C20, C21 e C22 archiviate e pubblicate. Suite 364 su
-  364 in locale e nella GitHub Action.
-- CS9 misurata sul prodotto (C21, verdetto `parziale`, limite accettato con U24).
-- Username Telegram tolti dal codice e dal D1 online (C22, migrazione 0002
-  applicata il 2026-12-28): utenti, sessioni e ricette nello stesso numero di prima.
+- **Versione 19 online** dal 2026-12-29: GitHub Action riuscita, file principali
+  del sito uguali a quelli locali, suite 396 su 396 in locale.
+- Versioni 16–19 (C24, D29, D30), senza change OpenSpec: simulatore anche per la
+  teglia, colonne e grafici su desktop, programma in scala, ore a 24 ore.
+  Dose, orari e dati salvati non sono cambiati.
+- I5: LCA raggiunto; C19–C22 archiviate e pubblicate. CS9 misurata sul prodotto
+  (C21, verdetto `parziale`, limite accettato con U24).
 
 **Non fatto / non verificato**
-- Telefono, tutto sulla versione 15: guida (C18, Q36), simulatore e uso in
-  generale (Q17), accesso con il Telegram vero (Q25).
+- Telefono vero, mai provato: guida (C18, Q36), simulatore, programma in scala e
+  uso in generale (Q17), accesso con il Telegram vero (Q25). Finora solo Chromium.
+- `docs/prova-telefono.md` non copre il simulatore della teglia né le novità 16–19.
 - IOC di I5: mancano la prova d'uso sul telefono (Q17) e la conferma dell'utente.
 - Nessun impasto reale (U3): dose della teglia, puntata e simulatore mai tarati
-  (Q30, Q31, Q40, Q43, Q46, Q49).
+  (Q30, Q31, Q40, Q43, Q46, Q49). Per la teglia rischio accettato (U27) fino a C11.
+- Test del ricalcolo (100 ms): margine stretto a macchina carica (77–84 ms).
 - CPU delle Functions (Q27). Change aperte: `prova-guida` (C18, 4/5) e
-  `account-telegram` (C9, 13/15).
-- Q53 (C), aperta: teglia con al massimo 1 h di ambiente, un solo passo della
-  guida dice di far lievitare e subito dopo di stendere.
+  `account-telegram` (C9, 13/15). L'avviso di
+  `controlla.py` su C24 senza cartella è atteso.
+- Minori: Q53 (guida della teglia con poco ambiente); il campo «Data» delle
+  osservazioni segue ancora la lingua del browser.
 
 ## 2. Git
 
-- `main`, `origin/main` e `affinamento` allo stesso commit, quello della versione 19. Il push di
-  `main` ripubblica il sito.
+- `main`, `origin/main` e `affinamento` allo stesso commit: la versione 19
+  (`596557a`) più questa nota.
+- Il push di `main` ripubblica il sito.
 - Rami di backup solo locali: `affinamento-pre-squash`, `-i4` e `-i5`. **Non
   cancellare `affinamento-pre-squash-i5`**: ha i commit citati nei documenti, e
   `test/prova-simulatore/run.sh` usa cef87ca e f3369fd.
 
 ## 3. In esecuzione
 
-- Nulla in locale per questo progetto (i container `kamelia-*` sono di un altro).
+- Nessun processo locale. Questo progetto non usa container: quelli attivi sulla
+  macchina sono di altri, non toccarli.
 - Online: Cloudflare Pages `impasto-pizza` con Functions e D1 `impasto` (WEUR).
 
 ## 4. File locali non versionati e segreti
@@ -55,8 +55,9 @@ backlog, domande e rischi in `docs/affinamento/stato.md`; cronologia in
 
 ## 5. Prossimi passi
 
-1. Utente: le tre liste di `docs/prova-telefono.md` su Android e iPhone, annotando
-   la versione. Poi registrare le risposte in C18 e C9 (attività 4.3).
+1. Aggiungere a `docs/prova-telefono.md` il simulatore della teglia e le novità
+   16–19; poi l'utente fa le liste su Android e iPhone, annotando la versione.
+   Registrare le risposte in C18 e C9 (attività 4.3).
 2. **Prima dell'impasto**: proporre C11 `prova-impasto-reale` con OpenSpec, perché
    il criterio va scritto prima della prova.
 3. Utente: impasto in teglia senza puntata (C11), con
@@ -65,9 +66,11 @@ backlog, domande e rischi in `docs/affinamento/stato.md`; cronologia in
 ## 6. Decisioni prese
 
 - Registro con i perché in `docs/architettura.md` §10 (D1–D30); domande decise
-  (fino a U26) in `docs/affinamento/stato-archivio.md`.
+  (fino a U27) in `docs/affinamento/stato-archivio.md`.
 - **Non tornare online a una versione prima della 15**: legge la colonna
   `username`, che non c'è più, e l'account si romperebbe.
+- Colori del grafico: il rosso sembrava un pericolo. Marrone della fascia e verde
+  di «pronto» si confondono per i daltonici: accettato, li distingue la forma.
 
 ## 7. Problemi aperti esterni
 
