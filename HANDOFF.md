@@ -1,77 +1,68 @@
 # HANDOFF — lievitazione-maturazione-pizza
 
-## 1. Stato al 2026-12-28
+## 1. Stato al 2026-12-29
 
-**Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia),
-PWA offline su https://impasto-pizza.pages.dev (versione 15, dal 2026-12-28). In corso
-l'incremento **I5**, simulatore dell'impasto (tonda), con il metodo Spirale
-(skill 1.15). Specifica `docs/architettura.md` (bozza 69); traguardi, backlog,
-domande e rischi in `docs/affinamento/stato.md`; cronologia in
+**Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia), PWA
+offline su https://impasto-pizza.pages.dev, **versione 15 online** dal 2026-12-28.
+In corso l'incremento **I5**, simulatore dell'impasto (tonda), con il metodo
+Spirale (skill 1.15). Specifica `docs/architettura.md` (bozza 69); traguardi,
+backlog, domande e rischi in `docs/affinamento/stato.md`; cronologia in
 `docs/affinamento/diario.md`.
 
-**Fatto**
-- I5 · LCA raggiunto (R09 confermata): volume come fascia (P-018), «pronto» da
-  fine impasto con due letture (P-019), cuore a parte (P-020), prova su una
-  copia dell'app (P-021 `parziale`, rischio accettato U22).
-- Revisioni di coerenza alle iterazioni 33 (R10) e 36 (R11), confermate; U25 e
-  U26 decise: «pronto» della teglia a giudizio, prima la teglia e poi la tonda.
-- «Pronto» per la teglia (P-022 `parziale`, D28): almeno 2× dei panetti dallo
-  staglio, da annotare e non da usare per correggere la dose (Q49).
-- C19 `grammi-lievito-e-testi` archiviata (versione 13): lievito a 0,01 g sotto
-  1 g, centesimi nelle osservazioni, testi, nessuna stima dell'errore per la
-  teglia (U23).
-- C20 `simulatore-impasto` archiviata (versione 14): sezione per la tonda, modulo
-  `app/simulatore.js`. Suite 323 su 323; C19 e C20 non provate su un telefono.
-- C21 `prova-simulatore` archiviata: CS9 misurata sul prodotto (980 su 999 entro
-  un'ora, 19 spiegati), verdetto `parziale` con il limite accettato (U24); U22 chiuso.
-- C22 `correzioni-username-e-teglia` archiviata (versione 15): il codice non salva
-  più lo username; testi della guida per la teglia; avviso della dose piccola sul
-  lievito scelto, con i grammi di soluzione. Suite 364 su 364 in locale e nella GitHub
-  Action. Migrazione 0002 applicata al D1 online il 2026-12-28: username cancellati
-  (Q50 chiusa). **Non tornare a una versione prima della 15**: l'account si romperebbe.
-- I4 (puntata e guida) pubblicato; C18 prova la guida sul sito, punti 0–4 sì.
+**Fatto e verificato**
+- I5: LCA raggiunto; C19, C20, C21 e C22 archiviate e pubblicate. Suite 364 su
+  364 in locale e nella GitHub Action.
+- CS9 misurata sul prodotto (C21, verdetto `parziale`, limite accettato con U24).
+- Username Telegram tolti dal codice e dal D1 online (C22, migrazione 0002
+  applicata il 2026-12-28): utenti, sessioni e ricette nello stesso numero di prima.
 
 **Non fatto / non verificato**
-- IOC di I5: mancano la prova d'uso sul telefono (Q17, versione 15) e la
-  conferma dell'utente.
-- Simulatore mai tarato su impasti reali (Q40, Q43, Q46, Q49).
-- Telefono: guida (C18, Q36), uso in generale (Q17), Telegram vero (Q25). CPU
-  delle Functions (Q27); C9 non archiviata. Impasti reali (U3, C11 e C23).
+- Telefono, tutto sulla versione 15: guida (C18, Q36), simulatore e uso in
+  generale (Q17), accesso con il Telegram vero (Q25).
+- IOC di I5: mancano la prova d'uso sul telefono (Q17) e la conferma dell'utente.
+- Nessun impasto reale (U3): dose della teglia, puntata e simulatore mai tarati
+  (Q30, Q31, Q40, Q43, Q46, Q49).
+- CPU delle Functions (Q27). Change aperte: `prova-guida` (C18, 4/5) e
+  `account-telegram` (C9, 13/15).
+- Q53 (C), aperta: teglia con al massimo 1 h di ambiente, un solo passo della
+  guida dice di far lievitare e subito dopo di stendere.
 
 ## 2. Git
 
-- `affinamento` ha un commit di soli documenti non pushato (pubblicazione e migrazione);
-  per il resto è allineato a `main`: I5, P-018–P-022 e C19–C22 uniti in un solo commit
-  dopo 56d6be5. Il push di `main` ripubblica il sito.
-- Backup locali: `affinamento-pre-squash`, `affinamento-pre-squash-i4`,
-  `affinamento-pre-squash-i5`. **Non cancellare l'ultimo**: contiene i commit citati nei
-  documenti (da 8617a6c a d1511ca), e `test/prova-simulatore/run.sh` usa cef87ca e f3369fd.
+- Albero pulito. `main` e `origin/main` a a5a5ccd (I5 e C19–C22 in un solo commit).
+- `affinamento` è avanti di soli documenti, **non pushati**: 45aa0ac e questa nota.
+  Il push di `main` ripubblica il sito.
+- Rami di backup solo locali: `affinamento-pre-squash`, `-i4` e `-i5`. **Non
+  cancellare `affinamento-pre-squash-i5`**: ha i commit citati nei documenti, e
+  `test/prova-simulatore/run.sh` usa cef87ca e f3369fd.
 
 ## 3. In esecuzione
 
-- Nulla in locale. Online: Cloudflare Pages `impasto-pizza` con Functions e
-  D1 `impasto` (WEUR).
+- Nulla in locale per questo progetto (i container `kamelia-*` sono di un altro).
+- Online: Cloudflare Pages `impasto-pizza` con Functions e D1 `impasto` (WEUR).
 
 ## 4. File locali non versionati e segreti
 
-- `TG_CLIENT_SECRET` solo tra le variabili cifrate di Pages; token Cloudflare
-  nei secret di GitHub. Wrangler autenticato via OAuth su questa macchina:
+- `TG_CLIENT_SECRET` solo tra le variabili cifrate di Pages; token Cloudflare nei
+  secret di GitHub. Wrangler autenticato via OAuth su questa macchina:
   `npx wrangler logout` quando non serve più.
-- Ignorati: `.wrangler/`, `.dev.vars`, `node_modules/`, `app/stile.css`,
-  gli .ics generati da P-016.
+- Ignorati: `.wrangler/`, `.dev.vars`, `node_modules/`, `app/stile.css`, .ics di P-016.
 
 ## 5. Prossimi passi
 
-1. Utente: `docs/prova-telefono.md`, tutte le liste sulla versione 15: guida (C18,
-   annotando la versione), «Account» (Q25), «Simulatore» (Q17).
-2. Utente: impasti reali con
-   `prototipi/019-segno-raddoppio/foglio.md`, prima la teglia (C11), poi la tonda (C23).
+1. Utente: le tre liste di `docs/prova-telefono.md` su Android e iPhone, annotando
+   la versione. Poi registrare le risposte in C18 e C9 (attività 4.3).
+2. **Prima dell'impasto**: proporre C11 `prova-impasto-reale` con OpenSpec, perché
+   il criterio va scritto prima della prova.
+3. Utente: impasto in teglia senza puntata (C11), con
+   `prototipi/019-segno-raddoppio/foglio.md`; poi la tonda con puntata e guida (C23).
 
 ## 6. Decisioni prese
 
-Registro completo con i perché in `docs/architettura.md` §10 (D1–D28). Di I5:
-D24 volume come fascia, D25 due letture del raddoppio, D26 temperature
-nominali e cuore a parte, D27 ora di «pronto» dai grammi pesati.
+- Registro con i perché in `docs/architettura.md` §10 (D1–D28); domande decise
+  (fino a U26) in `docs/affinamento/stato-archivio.md`.
+- **Non tornare online a una versione prima della 15**: legge la colonna
+  `username`, che non c'è più, e l'account si romperebbe.
 
 ## 7. Problemi aperti esterni
 
@@ -81,11 +72,8 @@ nominali e cuore a parte, D27 ora di «pronto» dai grammi pesati.
 
 ```sh
 cd /lab/impasto-pizza && git switch affinamento
-npm test                                    # suite del prodotto (Chromium, wrangler)
+npm test                                    # suite del prodotto (~3 min)
 python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30
 python3 .claude/skills/spirale/modelli/controlla.py --contesto   # avvio di un'iterazione
-prototipi/021-prova-simulatore/run.sh       # prova di P-021 (~5 min): solo con l'app al commit 9ca103f
-test/prova-simulatore/run.sh                # prova del simulatore sul prodotto (C21, ~12 min): codice di cef87ca
-test/prova-guida/run.sh                     # prova della guida (C18): non più eseguibile: online c'è la 15
 gh run list -L3                             # deploy
 ```
