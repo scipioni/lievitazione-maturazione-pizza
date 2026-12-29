@@ -917,9 +917,9 @@ test('C19 punto 10: senza account la ricetta salvata non esce dal browser', asyn
   await ctx.close();
 });
 
-test('C22 punto 11 (F): versione 18 in sw.js e ui.js', async () => {
+test('C22 punto 11 (F): versione 19 in sw.js e ui.js', async () => {
   const leggi = (f) => readFile(new URL('../app/' + f, import.meta.url), 'utf8');
-  assert.deepEqual([(await leggi('sw.js')).match(/'impasto-v(\d+)'/)?.[1], (await leggi('ui.js')).match(/VERSIONE = \{ n: (\d+)/)?.[1]], ['18', '18']);
+  assert.deepEqual([(await leggi('sw.js')).match(/'impasto-v(\d+)'/)?.[1], (await leggi('ui.js')).match(/VERSIONE = \{ n: (\d+)/)?.[1]], ['19', '19']);
 });
 
 test('C19 punto 11: 360 px con il modulo aperto, senza scorrimento orizzontale', async () => {

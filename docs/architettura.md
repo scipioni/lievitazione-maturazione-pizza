@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 70**, 2026-12-29 (versione 18). Traguardi, piano delle
+> Stato: **bozza 70**, 2026-12-29 (versione 19). Traguardi, piano delle
 > change (C1–C23), backlog e domande in `docs/affinamento/stato.md`; il
 > comportamento del prodotto in `openspec/specs/`; le evidenze in
 > `prototipi/`. Online su https://impasto-pizza.pages.dev con C1–C10 e
