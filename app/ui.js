@@ -1,6 +1,6 @@
 import { calcola, TIPI, puntataProposta, grammiDaPesare } from './modello.js';
 import { simula, volume, cuore, curvaCuore, lavoro } from './simulatore.js';
-import { graficiTempo, barra } from './grafici.js';
+import { graficiTempo, barra, programmaInScala } from './grafici.js';
 import { passi, stato as statoGuida, conto, ics } from './guida.js';
 import { Sincronia } from './sincronia.js';
 import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esportaJSON, esportaCSV, importa, ESITI, LIEVITI, elenco, aggiungiOsservazione, eliminaOsservazione, eliminaRicetta } from './ricette.js';
@@ -8,7 +8,7 @@ import { ricetta, salva, osservazione, erroreStimato, riepilogo, classifica, esp
 const $ = (s) => document.querySelector(s);
 const CAMPI = ['impasto', 'idratazione', 'tAmbiente', 'tFrigo']; // le ore di frigo e di ambiente vengono dall'ora del forno e dallo slider (C13)
 const CAMPI_W = ['w1', 'w2']; // W delle due farine: facoltativi (D20)
-const VERSIONE = { n: 16, data: '2026-12-29' }; // n = numero della cache in sw.js (lo controlla un test)
+const VERSIONE = { n: 17, data: '2026-12-29' }; // n = numero della cache in sw.js (lo controlla un test)
 const K_ULTIMI = 'impasto:ultimi';
 const K_PREF = 'impasto:preferite';
 const K_SYNC = 'impasto:sync';
@@ -267,22 +267,29 @@ function disegnaTempo() {
   $('#gr-volume-rif').textContent = teglia ? 'massa fino allo staglio, poi panetti rispetto allo staglio' : 'rispetto a fine impasto';
   $('#gr-righe').innerHTML = ev.map((e) => { const m = Math.round(e.ore * 60), c = cuoreA(m); return `<tr><td class="py-1.5">${NOMI_BREVI[e.codice]}</td><td>${orario(e.ore)}</td><td>${testoVolume(volume(s, m))}</td><td>${c ? gradi(c) : '–'}</td></tr>`; }).join('');
 }
-/** Barre del piano: composizione dell'impasto e lavoro del lievito tra frigo e ambiente. */
+/** Grafici del piano: composizione dell'impasto e programma in scala, con il lavoro del lievito tra frigo e ambiente. */
 function disegnaPiano(r) {
   if (!largo.matches) return;
   const g = r.grammi, i = r.ingressi, fresco = i.lievito === 'fresco' || !(i.lievito in g) ? g.fresco : g[i.lievito];
   const tot = g.farina + g.acqua + g.sale + g.olio + fresco;
   barra($('#gr-dosi'), "Composizione dell'impasto", [['farina', 'Farina', g.farina], ['acqua', 'Acqua', g.acqua], ['sale', 'Sale', g.sale], ['olio', 'Olio', g.olio], ['lievito', 'Lievito', fresco]]
     .filter(([, , v]) => v > 0).map(([k, nome, v]) => ({ classe: 'gr-d-' + k, quota: v / tot, testo: nome + ' ' + num((100 * v) / tot) + '%', titolo: nome + ' ' + num((100 * v) / tot, 1) + '%' })));
-  const l = lavoro(r);
-  for (const [id, k, nome] of [['#gr-ore', 'ore', "Ore sull'orologio"], ['#gr-teq', 'teq', 'Lavoro del lievito']]) {
-    const somma = l.frigo[k] + l.ambiente[k];
-    barra($(id), nome, [['frigo', l.frigo[k]], ['ambiente', l.ambiente[k]]].map(([f, v]) => ({ classe: 'gr-b-' + f, quota: v / somma, testo: num1(v) + ' h', titolo: f + ' ' + num1(v) + ' h, ' + num((100 * v) / somma) + '%' })));
-  }
+  const l = lavoro(r), p = (i.puntata?.ore ?? 0) * 60, f = i.oreFrigo * 60, max = (i.oreFrigo + i.oreAmbiente) * 60;
+  const v = (k) => (l[k].ore > 0 ? l[k].teq / l[k].ore : 0);
+  const testo = document.createElement('i'); // orario() dà HTML: qui serve il testo
+  programmaInScala($('#gr-programma'), {
+    max, tacche: tacche(max).map((t) => ({ ...t, testo: t.testo.replace(' h', '') })),
+    fasi: [{ da: 0, a: f ? p : max, tipo: 'ambiente', velocita: v('ambiente') }, { da: p, a: f, tipo: 'frigo', velocita: v('frigo') }, { da: f || max, a: max, tipo: 'ambiente', velocita: v('ambiente') }],
+    pieghe: Array.from({ length: i.puntata?.pieghe ?? 0 }, (_, k) => (k + 1) * i.puntata.intervallo),
+    eventi: r.eventi.map((e) => { testo.innerHTML = orario(e.ore); return { m: e.ore * 60, icona: ICONE[e.codice], nome: e.nome, ora: testo.textContent, dettaglio: e.dettaglio, forno: e.codice === 'forno' }; }),
+  });
+  $('#gr-lavoro').innerHTML = [['frigo', 'Frigo', i.tFrigo], ['ambiente', 'Ambiente', i.tAmbiente]].filter(([k]) => l[k].ore > 0)
+    .map(([k, nome, T]) => `<tr><td class="py-0.5"><i class="gr-pallino gr-b-${k}"></i> ${nome}, ${num1(T)} °C</td><td class="text-right">${num1(l[k].ore)} h</td><td class="text-right font-semibold text-stone-800">${num1(l[k].teq)} h</td></tr>`).join('');
 }
 const ridisegna = () => { if (sim.r) disegnaPiano(sim.r); disegnaTempo(); };
 largo.addEventListener('change', ridisegna);
 { let prima = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w && w !== prima) { prima = w; disegnaTempo(); } }).observe($('#s-corpo')); }
+{ let prima = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w && w !== prima) { prima = w; if (sim.r) disegnaPiano(sim.r); } }).observe($('#gr-programma')); }
 
 $('#s-grammi').addEventListener('input', rendiGrammi);
 $('#s-ora').addEventListener('input', rendiVolume);

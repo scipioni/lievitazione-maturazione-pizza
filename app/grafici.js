@@ -132,3 +132,42 @@ export function barra(el, nome, parti) {
   }
   el.replaceChildren(b);
 }
+
+/**
+ * Programma in verticale, in scala: altezza = ore, larghezza della fascia = velocità del lievito, quindi area = lavoro.
+ * d: { max, fasi: [{da, a, tipo, velocita}], tacche, pieghe: [minuti], eventi: [{m, icona, nome, ora, dettaglio, forno}] }, in minuti.
+ */
+export function programmaInScala(el, d) {
+  if (!el.clientWidth) return;
+  const largo = el.clientWidth, X = 48, FASCIA = 40, TESTI = X + FASCIA + 14, SPAZIO = 8, MEZZA = 14; // MEZZA: centro dell'icona
+  const etichette = d.eventi.map((e) => {
+    const r = elemento('div', 'gr-ev' + (e.forno ? ' gr-ev-forno' : '')), t = elemento('div');
+    t.append(elemento('p', 'gr-ev-nome', e.nome), elemento('p', 'gr-ev-ora', e.ora));
+    if (e.dettaglio) t.append(elemento('p', 'gr-ev-dettaglio', e.dettaglio));
+    r.append(elemento('span', 'gr-ev-icona', e.icona), t);
+    r.style.left = TESTI + 'px'; r.style.width = largo - TESTI + 'px';
+    return r;
+  });
+  el.replaceChildren(...etichette);
+  const alti = etichette.map((r) => r.offsetHeight), ultima = alti.at(-1);
+  // la fascia finisce all'altezza dell'ultima etichetta, che prosegue sotto: così il forno sta al suo orario
+  const fascia = Math.max(420, alti.slice(0, -1).reduce((s, a) => s + a + SPAZIO, 0) + 20);
+  const alto = fascia + Math.max(ultima, 2 * MEZZA), y = (m) => MEZZA + (fascia * m) / d.max;
+  // ogni etichetta all'altezza del suo orario; dove si toccano si spostano: prima in giù, poi in su dal fondo
+  const su = [];
+  d.eventi.forEach((e, k) => { su[k] = Math.max(y(e.m) - MEZZA, k ? su[k - 1] + alti[k - 1] + SPAZIO : 0); });
+  for (let k = su.length - 1, fondo = alto; k >= 0; k--) { su[k] = Math.min(su[k], fondo - alti[k]); fondo = su[k] - SPAZIO; }
+  etichette.forEach((r, k) => { r.style.top = su[k] + 'px'; });
+
+  const svg = nodo('svg', { viewBox: `0 0 ${largo} ${alto}`, width: largo, height: alto });
+  const veloce = Math.max(...d.fasi.filter((f) => f.a > f.da).map((f) => f.velocita));
+  svg.append(nodo('rect', { x: X, y: y(0), width: FASCIA, height: fascia, class: 'gr-fondo' }));
+  for (const t of d.tacche) {
+    svg.append(nodo('line', { x1: X - 4, x2: t.forte ? X + FASCIA : X, y1: y(t.m), y2: y(t.m), class: 'gr-asse' }));
+    svg.append(nodo('text', { x: X - 7, y: y(t.m) + 4, class: t.forte ? 'gr-tacca gr-forte' : 'gr-tacca', 'text-anchor': 'end' }, t.testo));
+  }
+  for (const f of d.fasi) if (f.a > f.da) svg.append(nodo('rect', { x: X, y: y(f.da), width: Math.max(3, (FASCIA * f.velocita) / veloce), height: y(f.a) - y(f.da), class: 'gr-p-' + f.tipo }));
+  for (const m of d.pieghe) svg.append(nodo('circle', { cx: X + FASCIA / 2, cy: y(m), r: 2.5, class: 'gr-piega' }));
+  d.eventi.forEach((e, k) => svg.append(nodo('path', { d: `M${X} ${n1(y(e.m))}H${X + FASCIA + 3}L${TESTI - 3} ${n1(su[k] + MEZZA)}`, class: 'gr-filo' })));
+  el.prepend(svg);
+}

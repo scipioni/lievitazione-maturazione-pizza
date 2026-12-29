@@ -2,13 +2,13 @@
 
 ## 1. Stato al 2026-12-29
 
-**Versione 16** (C24, D29, D30), push su `main` il 2026-12-29: simulatore anche per la teglia,
-colonne e grafici su desktop. Suite 390 su 390 in locale; provata solo su Chromium, non sul
+**Versione 17** (C24, D29, D30), push su `main` il 2026-12-29: simulatore anche per la teglia,
+colonne e grafici su desktop, programma in scala compreso. Suite 392 su 392 in locale; provata solo su Chromium, non sul
 telefono. Rischio della teglia senza impasto reale accettato (U27) fino a C11. Esito del
 deploy: `gh run list -L3`.
 
 **Obiettivo**: calcolatore domestico per impasti da pizza (tonda e teglia), PWA
-offline su https://impasto-pizza.pages.dev, versione 15 online dal 2026-12-28, poi la 16.
+offline su https://impasto-pizza.pages.dev, versione 15 online dal 2026-12-28, poi la 16 e la 17.
 In corso l'incremento **I5**, simulatore dell'impasto (tonda), con il metodo
 Spirale (skill 1.15). Specifica `docs/architettura.md` (bozza 70); traguardi,
 backlog, domande e rischi in `docs/affinamento/stato.md`; cronologia in
@@ -34,7 +34,7 @@ backlog, domande e rischi in `docs/affinamento/stato.md`; cronologia in
 
 ## 2. Git
 
-- `main`, `origin/main` e `affinamento` allo stesso commit, quello della versione 16. Il push di
+- `main`, `origin/main` e `affinamento` allo stesso commit, quello della versione 17. Il push di
   `main` ripubblica il sito.
 - Rami di backup solo locali: `affinamento-pre-squash`, `-i4` e `-i5`. **Non
   cancellare `affinamento-pre-squash-i5`**: ha i commit citati nei documenti, e

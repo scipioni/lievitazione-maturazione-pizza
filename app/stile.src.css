@@ -95,6 +95,18 @@
   .gr-d-farina { background: #f2a600; } .gr-d-acqua { background: #257de0; } .gr-d-sale { background: #ee7fac; } .gr-d-olio { background: #008a17; } .gr-d-lievito { background: #6a4ce2; }
   .gr-b-frigo { background: #0284c7; } .gr-b-ambiente { background: #f59e0b; }
   .gr-barra .gr-d-farina, .gr-barra .gr-b-ambiente { color: #1c1917; }
+  /* programma in scala */
+  #gr-programma svg { cursor: default; }
+  .gr-fondo { fill: #f4ede1; fill-opacity: 0.6; }
+  .gr-p-frigo { fill: #0284c7; } .gr-p-ambiente { fill: #f59e0b; }
+  .gr-piega { fill: #fff; stroke: #78350f; stroke-width: 1.5; }
+  .gr-filo { fill: none; stroke: #78716c; stroke-linejoin: round; }
+  .gr-ev { position: absolute; display: flex; gap: 0.5rem; font-size: 0.8125rem; line-height: 1.15rem; }
+  .gr-ev-icona { display: flex; width: 28px; height: 28px; flex: none; align-items: center; justify-content: center; border-radius: 50%; background: #f4ede1; font-size: 0.875rem; }
+  .gr-ev-forno .gr-ev-icona { background: #d9472b; }
+  .gr-ev-nome { font-weight: 600; color: #1c1917; }
+  .gr-ev-ora { color: #57534e; font-variant-numeric: tabular-nums; }
+  .gr-ev-dettaglio { font-size: 0.75rem; line-height: 1rem; color: #57534e; }
   @media (prefers-reduced-motion: reduce) { .gr-barra span { transition: none; } }
 }
 

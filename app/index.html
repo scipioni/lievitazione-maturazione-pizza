@@ -153,15 +153,14 @@
         </div>
       </section>
 
-      <section class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-farina-200">
+      <section class="relative rounded-3xl bg-white p-5 shadow-sm ring-1 ring-farina-200">
         <h2 class="text-sm font-semibold uppercase tracking-wide text-stone-500">Programma</h2>
-        <div id="lavoro" class="mt-3 hidden rounded-2xl bg-farina-50 p-3 ring-1 ring-farina-200 lg:block">
-          <p class="flex justify-between text-xs text-stone-500"><span>Ore sull'orologio</span><span><i class="gr-pallino gr-b-frigo"></i> frigo <i class="gr-pallino gr-b-ambiente ml-2"></i> ambiente</span></p>
-          <div id="gr-ore" class="mt-1"></div>
-          <p class="mt-3 text-xs text-stone-500">Lavoro del lievito <span class="text-stone-400">(ore equivalenti a 20 °C)</span></p>
-          <div id="gr-teq" class="mt-1"></div>
+        <div class="hidden lg:block" aria-hidden="true">
+          <p class="mt-1 text-xs text-stone-500">Altezza: le ore. Larghezza: quanto lavora il lievito.</p>
+          <div id="gr-programma" class="gr mt-3"></div>
+          <table class="mt-4 w-full text-xs tabular-nums text-stone-600"><thead class="text-stone-500"><tr><th></th><th class="pb-1 text-right font-medium">Orologio</th><th class="pb-1 text-right font-medium">Lavoro a 20 °C</th></tr></thead><tbody id="gr-lavoro"></tbody></table>
         </div>
-        <ol id="programma" class="mt-4 space-y-0"></ol>
+        <ol id="programma" class="mt-4 space-y-0 lg:sr-only"></ol>
       </section>
 
       <ul id="avvisi" class="space-y-2"></ul>

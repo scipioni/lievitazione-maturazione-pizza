@@ -223,11 +223,15 @@ Da 1024 px di larghezza la pagina SHALL disporsi in due colonne, con gli ingress
 - **THEN** la pagina torna a una colonna e i grafici spariscono
 
 ### Requirement: Grafici su schermo largo
-Da 1024 px la pagina SHALL mostrare la crescita dell'impasto e la temperatura al cuore nel tempo, sullo stesso asse, con le fasi e gli eventi del programma, la composizione dell'impasto e le ore di frigo e di ambiente accanto al lavoro del lievito. I grafici SHALL dire gli stessi valori dei testi, seguire ogni modifica e non dare numeri di volume sopra 2×; i valori SHALL essere leggibili anche in tabella.
+Da 1024 px la pagina SHALL mostrare la crescita dell'impasto e la temperatura al cuore nel tempo, sullo stesso asse, con le fasi e gli eventi del programma, la composizione dell'impasto e, al posto dell'elenco del programma, il programma in scala: gli stessi passi e orari accanto a una fascia alta quanto le ore e larga quanto lavora il lievito, con le ore di frigo e di ambiente e il lavoro di ciascuna. L'elenco SHALL restare per i lettori di schermo. I grafici SHALL dire gli stessi valori dei testi, seguire ogni modifica e non dare numeri di volume sopra 2×; i valori SHALL essere leggibili anche in tabella.
 
 #### Scenario: Clic nel grafico
 - **WHEN** l'utente tocca un punto del grafico della crescita
 - **THEN** il cursore dell'ora va in quel punto e il volume scritto è quello del grafico
+
+#### Scenario: Passi vicini
+- **WHEN** due passi del programma hanno la stessa ora o quasi
+- **THEN** le loro etichette non si sovrappongono e una linea le collega al loro orario
 
 #### Scenario: Grammi illeggibili
 - **WHEN** il campo dei grammi non è un numero

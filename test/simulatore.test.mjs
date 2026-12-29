@@ -655,9 +655,9 @@ for (const g of [1000, 10000]) test('punto 9: ricalcolo entro 100 ms con la CPU 
   t.diagnostic('mediana ' + mediana.toFixed(1) + ' ms, massimo ' + ms[19].toFixed(1) + ' ms');
   assert.ok(mediana > 0 && mediana <= 100, 'mediana ' + mediana.toFixed(1) + ' ms');
 });
-test('punto 9: versione 16 in sw.js e ui.js', async () => {
+test('punto 9: versione 17 in sw.js e ui.js', async () => {
   const file = (f) => readFile(new URL('../app/' + f, import.meta.url), 'utf8');
-  assert.deepEqual([(await file('sw.js')).match(/'impasto-v(\d+)'/)?.[1], (await file('ui.js')).match(/VERSIONE = \{ n: (\d+)/)?.[1]], ['16', '16']);
+  assert.deepEqual([(await file('sw.js')).match(/'impasto-v(\d+)'/)?.[1], (await file('ui.js')).match(/VERSIONE = \{ n: (\d+)/)?.[1]], ['17', '17']);
 });
 
 // --- C22 punto 10 (openspec/changes/correzioni-username-e-teglia/design.md) ---

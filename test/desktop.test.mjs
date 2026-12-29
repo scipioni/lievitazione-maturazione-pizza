@@ -26,7 +26,9 @@ const entro = async (p) => { const [s, c] = await p.evaluate(() => [document.doc
 /** Nessun elemento visibile esce dalla sua scheda. */
 const fuoriScheda = (p) => p.evaluate(() => [...document.querySelectorAll('main > section, #risultati > section')].flatMap((s) => {
   const r = s.getBoundingClientRect();
-  return [...s.querySelectorAll('input:not(.sr-only), button, p, svg, .gr-barra')].filter((e) => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > r.right + 0.5 || q.left < r.left - 0.5); }).map((e) => (s.id || 'piano') + ': ' + (e.id || e.tagName));
+  return [...s.querySelectorAll('input:not(.sr-only), button, p, svg, .gr-barra')]
+    .filter((e) => !e.closest('#programma')) // su schermo largo l'elenco resta solo per i lettori di schermo
+    .filter((e) => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > r.right + 0.5 || q.left < r.left - 0.5); }).map((e) => (s.id || 'piano') + ': ' + (e.id || e.tagName));
 }));
 
 for (const [w, colonne] of [[1024, 2], [1279, 2], [1280, 3], [1920, 3]]) test(w + ' px: ' + colonne + ' colonne, niente fuori dalle schede', async (t) => {
@@ -50,9 +52,10 @@ test('sotto 1024 px una colonna, senza grafici disegnati; allargando compaiono, 
   const [a, s] = [await riquadro(p, '#pizza'), await riquadro(p, '#simulatore')];
   assert.ok(Math.abs(a.x - s.x) < 1 && s.y > a.y + a.height);
   await p.setViewportSize({ width: 1440, height: 900 });
-  await p.waitForFunction(() => document.querySelectorAll('.gr svg').length === 2 && document.querySelectorAll('.gr-barra').length === 3);
+  await p.waitForFunction(() => document.querySelectorAll('.gr svg').length === 3 && document.querySelectorAll('.gr-barra').length === 1);
   await p.setViewportSize({ width: 800, height: 900 });
-  await p.waitForFunction(() => document.querySelectorAll('.gr svg').length === 0);
+  await p.waitForFunction(() => document.querySelectorAll('#gr-volume svg, #gr-cuore svg').length === 0);
+  assert.equal(await p.locator('.gr svg >> visible=true').count(), 0);
   assert.equal(await p.locator('.gr-barra >> visible=true').count(), 0);
   assert.deepEqual(errori, []);
 });
@@ -88,9 +91,9 @@ test('cambiare i grammi ridisegna la curva; con grammi illeggibili sparisce e po
   await p.fill('#s-grammi', '2,2');
   assert.notEqual(await curva(), prima);
   await p.fill('#s-grammi', 'abc');
-  assert.equal(await p.locator('.gr svg').count(), 0);
+  assert.equal(await p.locator('#simulatore .gr svg').count(), 0);
   await p.fill('#s-grammi', '1,1');
-  assert.equal(await p.locator('.gr svg').count(), 2);
+  assert.equal(await p.locator('#simulatore .gr svg').count(), 2);
   assert.deepEqual(errori, []);
 });
 
@@ -111,6 +114,26 @@ test('senza rete i grafici ci sono ancora', async (t) => {
   await p.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   await p.context().setOffline(true);
   await p.reload();
-  assert.equal(await p.locator('.gr svg').count(), 2);
+  assert.equal(await p.locator('.gr svg').count(), 3);
+  assert.deepEqual(errori, []);
+});
+
+for (const w of [1024, 1440]) test('programma in scala a ' + w + ' px: stessi passi dell\'elenco, in ordine e senza sovrapporsi', async (t) => {
+  const { p, errori } = await pagina(t, w);
+  for (const [tipo, giorno, ora, ambiente, puntata] of [['Tonda napoletana', 1, '20:00', 6, false], ['Teglia', 0, '19:30', 6, true], ['Teglia', 0, '15:00', 5, false], ['Teglia', 3, '20:00', 1, true]]) {
+    await p.click('text=' + tipo);
+    await p.selectOption('#giorno', String(giorno)); await p.fill('#ora-forno', ora); await p.fill('#maturazione', String(ambiente));
+    await p.evaluate((si) => { const c = document.querySelector('#puntata-attiva'); if (c.checked !== si) c.click(); }, puntata);
+    const x = await p.evaluate(() => {
+      const testi = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.trim());
+      const q = document.querySelector('#gr-programma').getBoundingClientRect();
+      return { nomi: testi('.gr-ev-nome'), ore: testi('.gr-ev-ora'), elenco: testi('[data-ev] p:nth-child(1)'), orari: testi('[data-ev] p:nth-child(2)'), alto: q.height, largo: q.width,
+        posti: [...document.querySelectorAll('.gr-ev')].map((e) => { const r = e.getBoundingClientRect(); return [r.top - q.top, r.bottom - q.top, e.scrollWidth - e.clientWidth]; }), pieghe: document.querySelectorAll('.gr-piega').length };
+    });
+    assert.deepEqual([x.nomi, x.ore], [x.elenco, x.orari]);
+    x.posti.forEach(([su, giu, fuori], k) => { assert.ok(su >= -0.5 && giu <= x.alto + 0.5 && fuori <= 0, tipo + ' ' + x.nomi[k] + ': ' + [su, giu, fuori, x.alto]); if (k) assert.ok(su >= x.posti[k - 1][1], x.nomi[k] + ' sopra il precedente'); });
+    assert.equal(x.pieghe > 0, puntata && await p.locator('[data-ev="frigo"]').count() > 0);
+    assert.deepEqual(await fuoriScheda(p), []);
+  }
   assert.deepEqual(errori, []);
 });

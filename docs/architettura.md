@@ -1,6 +1,6 @@
 # Lievitazione e maturazione pizza — Specifica di architettura
 
-> Stato: **bozza 70**, 2026-12-29 (versione 16). Traguardi, piano delle
+> Stato: **bozza 70**, 2026-12-29 (versione 17). Traguardi, piano delle
 > change (C1–C23), backlog e domande in `docs/affinamento/stato.md`; il
 > comportamento del prodotto in `openspec/specs/`; le evidenze in
 > `prototipi/`. Online su https://impasto-pizza.pages.dev con C1–C10 e
@@ -495,7 +495,7 @@ locale e un finto Telegram (`test/account.test.mjs`).
 | D27 | Simulatore (I5): l'ora di «pronto» viene dai grammi pesati, proposti dalla dose a 0,1 g e a 0,01 g sotto 1 g, modificabili; oltre 15 min dal forno la pagina dice di quanto e perché (arrotondamento o lievito cambiato). Piano e simulatore mostrano gli stessi grammi. Tenuta: il W di D19 con un avviso a parole. Teglia: vedi D29 (fino alla versione 15 non disponibile). Sostituisce lo 0,1 g fisso di Q9 | P-021 `parziale`: con i grammi proposti 980 casi su 999 entro un'ora; con quelli che il piano mostrava prima di C19 (0,1 g sempre) 372 oltre un'ora e 47 «0,0 g»; `calcola` non cambia, ricalcolo entro 100 ms con la CPU 4 volte più lenta |
 | D28 | Segno del raddoppio nell'impasto reale (teglia), da annotare accanto al giudizio di «pronto» (U25): almeno 2× del panetto dallo staglio, letto alla stesura su un panetto vero in un contenitore segnato, senza spia; si stende all'ora del piano e il raddoppio resta un'osservazione: niente correzione della dose né percentuale d'errore dell'app (D14) finché non c'è un impasto reale (Q49) | P-022 `parziale`: su 18 gruppi di ricette 11 danno solo ore, 6 il doppio nell'appretto (3 detto del panetto), nessuno il doppio da fine impasto. Con la dose × 3,6 il modello mette il panetto alla stesura tra 1,3 e 3,4×, e il doppio da fine impasto prima, in 12 programmi su 15 già in frigo |
 | D29 | Simulatore per la teglia: «pronto per il forno» = regola della dose × 3,6 letta al contrario, fascia dai fattori 2,1–5,7; volume della massa fino allo staglio, poi del panetto dallo staglio (gas tolto o tenuto); cuore alla stesura; dichiarato più incerto della tonda. Non corregge la dose (D28 resta) | richiesta dell'utente, 2026-12-29, che supera il «non disponibile» di D27; P-006 (fattori), P-022 (conto del panetto), D24; nessun impasto reale: Q30, Q49, change C11; test in `test/simulatore.test.mjs` |
-| D30 | Desktop: stessa pagina e stesso ordine del documento, disposta in colonne con CSS grid da 1024 e 1280 px; grafici SVG scritti a mano in `app/grafici.js` (crescita, cuore, composizione, lavoro del lievito), senza librerie; sotto 1024 px non si disegnano né si calcolano | richiesta dell'utente, 2026-12-29; D7 (nessun componente in più), P1; test in `test/desktop.test.mjs` |
+| D30 | Desktop: stessa pagina e stesso ordine del documento, disposta in colonne con CSS grid da 1024 e 1280 px; grafici SVG scritti a mano in `app/grafici.js` (crescita, cuore, composizione, programma in scala con il lavoro del lievito), senza librerie; sotto 1024 px non si disegnano né si calcolano | richiesta dell'utente, 2026-12-29; D7 (nessun componente in più), P1; test in `test/desktop.test.mjs` |
 
 ## 11. Questioni aperte
 
