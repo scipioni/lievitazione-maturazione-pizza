@@ -81,7 +81,7 @@ simulatore dell'impasto, con il metodo Spirale (skill 1.15). Specifica
 ```sh
 cd /lab/impasto-pizza && git switch affinamento
 npm test                                    # suite del prodotto (~3 min)
-python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30
-python3 .claude/skills/spirale/modelli/controlla.py --contesto   # avvio di un'iterazione
+python3 ~/.claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30
+python3 ~/.claude/skills/spirale/modelli/controlla.py --contesto   # avvio di un'iterazione
 gh run list -L3                             # deploy
 ```

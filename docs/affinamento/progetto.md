@@ -134,7 +134,7 @@ Le autorizzazioni valgono come registrate in `stato.md`; qui c'è il modo d'uso.
 Claude Code.
 
 - Ciclo, una sessione per iterazione: `CHECK_ARGS="--prototipi-da 13
-  --diario-da 2026-11-30" sh .claude/skills/spirale/modelli/ciclo.sh`
+  --diario-da 2026-11-30" sh ~/.claude/skills/spirale/modelli/ciclo.sh`
   (`claude -p`), ognuna da un contesto vuoto, finché lo script di controllo
   con `--contesto` esce con 3 o un'iterazione chiude con una riga `STOP:
   <motivo>`. Per fermarti, chiudi la risposta con quella riga.
@@ -182,7 +182,7 @@ pubblicazione. Nessuna spesa: solo piani gratuiti. Le risorse di Cloudflare
 
 ## Script di controllo
 
-`python3 .claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30`
+`python3 ~/.claude/skills/spirale/modelli/controlla.py --prototipi-da 13 --diario-da 2026-11-30`
 
 Dalla radice del progetto. I prototipi 001–012 sono scritti con i modelli
 precedenti (fino al metodo 1.2): si controllano solo quelli da P-013 in poi;
